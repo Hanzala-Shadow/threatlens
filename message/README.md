@@ -119,7 +119,7 @@ python -m message.additional_validation evaluate --root data/indian-external-0.1
 python -m message.proof --model artifacts/message-0.11.0 --ocr artifacts/ocr --output artifacts/proof-message-0.11.0
 ```
 
-The declared grid compares four sparse word/character configurations and six multilingual configurations on development data. The selected artifact carries encoder assets only if it uses them. Input snapshots stay immutable; verification writes to a separate copy. The Indian regression-copy command requires either identical protected training groups or a checksum-verified new training manifest explicitly protecting that frozen cohort.
+The declared grid compares four sparse word/character configurations and six multilingual configurations on development data. The selected artifact carries encoder assets only if it uses them. Input snapshots stay immutable; verification writes to a separate copy. It reloads the saved artifact, reproduces the recorded internal test and channel metrics, and checks the current financial and paired-notification subsets separately. The Indian regression-copy command requires either identical protected training groups or a checksum-verified new training manifest explicitly protecting that frozen cohort.
 
 Encoder files, preprocessing code, and exact inference dependencies are checked before model loading. Inference loads local files only and runs on CPU. The first/last 126 wordpieces bound encoder work; full-message lexical features also remain, with limited semantic coverage in long-message middles. These are experimental commands; passing code checks does not establish model acceptance.
 

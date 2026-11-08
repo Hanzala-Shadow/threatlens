@@ -83,6 +83,45 @@ def verify(model_path, data, output):
         regression_copy("data/roman-urdu-external", data / "roman-regression")
     output.mkdir(parents=True)
     reports = {}
+    predictions = data / "regression-predictions" / model.manifest["model_version"]
+    reports["current_internal"] = text_report(
+        model,
+        data / "splits/test.csv",
+        predictions / "current_internal.json",
+        output / "current_internal.json",
+    )
+    training_metrics = json.loads((Path(model_path) / "metrics.json").read_text())
+    if (
+        training_metrics["model_version"] != model.manifest["model_version"]
+        or training_metrics["source_commit"] != model.manifest["source_commit"]
+        or any(
+            reports["current_internal"][key] != value
+            for key, value in training_metrics["test"].items()
+        )
+    ):
+        raise ValueError("Reloaded artifact does not reproduce its recorded internal test")
+    from message.selection import by_channel
+
+    test_rows = read_csv(data / "splits/test.csv")
+    test_predictions = json.loads((predictions / "current_internal.json").read_text())
+    if [r["message_id"] for r in test_rows] != [r["message_id"] for r in test_predictions]:
+        raise ValueError("Internal predictions do not match test rows")
+    channels = by_channel(
+        test_rows, [r["score"] for r in test_predictions], model.manifest["threshold"]
+    )
+    if channels != training_metrics["test_channels"]:
+        raise ValueError("Reloaded artifact does not reproduce internal channel metrics")
+    reports["current_internal"].update(
+        {
+            "channels": channels,
+            "role": "Internal group test; reproduced from the saved artifact.",
+        }
+    )
+    write_json(output / "current_internal.json", reports["current_internal"])
+    print(
+        json.dumps({"completed": "current_internal", "metrics": reports["current_internal"]}),
+        flush=True,
+    )
     image_cohorts = [("financial", data / "evaluation")]
     if not reclassified:
         image_cohorts.append(("roman", data / "roman-regression"))
@@ -98,26 +137,31 @@ def verify(model_path, data, output):
             ),
             flush=True,
         )
-    predictions = data / "regression-predictions" / model.manifest["model_version"]
-    if reclassified:
-        from message.data import write_csv
+    from message.data import write_csv
 
-        roman_rows = [
-            r
-            for r in read_csv(data / "splits/test.csv")
-            if r["source"].startswith("roman_training")
-        ]
-        write_csv(data / "roman-internal/messages.csv", roman_rows)
-        reports["roman_internal"] = text_report(
-            model,
-            data / "roman-internal/messages.csv",
-            predictions / "roman_internal.json",
-            output / "roman_internal.json",
+    for name, prefix in [
+        ("roman_internal", "roman_training"),
+        ("notification_internal", "notification_synthetic"),
+        ("financial_internal", "fintech_"),
+    ]:
+        subset = [r for r in test_rows if r["source"].startswith(prefix)]
+        if not subset:
+            continue
+        path = data / name.replace("_", "-") / "messages.csv"
+        write_csv(path, subset)
+        reports[name] = text_report(
+            model, path, predictions / f"{name}.json", output / f"{name}.json"
         )
-        reports["roman_internal"]["role"] = (
-            "Group-held-out internal test from retired benchmark; not independent acceptance."
+        reports[name]["role"] = (
+            "Observed external negative-only false-positive check."
+            if name == "exais"
+            else "Previous group-held-out internal regression."
+            if name == "previous_internal"
+            else "Observed external regression; excluded from fitting."
         )
-        write_json(output / "roman_internal.json", reports["roman_internal"])
+        write_json(output / f"{name}.json", reports[name])
+        reports[name]["role"] = "Group-held-out internal subset; not independent acceptance."
+        write_json(output / f"{name}.json", reports[name])
     for name, path in [
         ("email", Path("data/splits/test.csv")),
         ("sms", Path("data/independent/messages.csv")),
@@ -134,10 +178,13 @@ def verify(model_path, data, output):
     for name, _ in image_cohorts:
         checks[name + "_text"] = passes(reports[name]["text"], targets)
         checks[name + "_screenshots"] = reports[name]["screenshot_targets_met"]
-    for name in ["email", "sms", "regional", "previous_internal"]:
+    for name in ["current_internal", "email", "sms", "regional", "previous_internal"]:
         checks[name] = passes(reports[name], targets)
-    if reclassified:
-        checks["roman_internal"] = passes(reports["roman_internal"], targets)
+    for channel, result in channels.items():
+        checks["current_internal_" + channel] = passes(result, targets)
+    for name in ["roman_internal", "notification_internal", "financial_internal"]:
+        if name in reports:
+            checks[name] = passes(reports[name], targets)
     checks["exais_false_positives"] = (
         reports["exais"]["false_positive_rate"] is not None
         and reports["exais"]["false_positive_rate"] <= targets["false_positive_rate_maximum"]
@@ -153,6 +200,8 @@ def verify(model_path, data, output):
         else "failed_numerical_targets",
         "report_sha256": {name: sha256(output / f"{name}.json") for name in reports},
         "notes": [
+            "The saved artifact reproduces its recorded current internal test and both channels.",
+            "Current financial, controlled-notification and retired-Roman internal subsets are separate.",
             "No reserved external examples enter fitting, features or threshold selection.",
             "Financial holdout comes from a separate file of the same author as added training.",
             "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
