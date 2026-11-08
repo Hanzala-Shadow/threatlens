@@ -1,0 +1,50 @@
+"""Text features shared by training and offline inference."""
+
+import re
+import unicodedata
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.pipeline import FeatureUnion
+
+
+def canonicalize(text):
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub(r"<\s*url\s*>|https?://\S+|www\.\S+", " urltoken ", text)
+    text = re.sub(r"<\s*email(?:_address)?\s*>|[\w.+-]+@[\w.-]+", " emailtoken ", text)
+    text = re.sub(r"<\s*phone(?:_number)?\s*>|\+?\b\d[\d ().-]{5,}\d\b", " phonetoken ", text)
+    text = re.sub(r"<\s*named_entity\s*>", " entitytoken ", text)
+    text = re.sub(r"\b\d+(?:[.,]\d+)*\b", " numbertoken ", text)
+    return " ".join(text.split())
+
+
+def vectorizer(kind):
+    word = TfidfVectorizer(
+        preprocessor=canonicalize,
+        lowercase=False,
+        analyzer="word",
+        ngram_range=(1, 2),
+        max_features=100_000,
+        min_df=2,
+        sublinear_tf=True,
+    )
+    if kind == "word":
+        return word
+    if kind != "word_char":
+        raise ValueError("Unknown feature configuration")
+    return FeatureUnion(
+        [
+            ("word", word),
+            (
+                "character",
+                TfidfVectorizer(
+                    preprocessor=canonicalize,
+                    lowercase=False,
+                    analyzer="char_wb",
+                    ngram_range=(3, 5),
+                    max_features=100_000,
+                    min_df=2,
+                    sublinear_tf=True,
+                ),
+            ),
+        ]
+    )

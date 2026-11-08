@@ -18,7 +18,7 @@ from message.evaluate import benchmark, choose_threshold, metrics
 from message.model import sha256
 
 
-def train(data, output, version, track=False):
+def train(data, output, version, track=False, broader=False):
     data, output = Path(data), Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory to preserve earlier run evidence")
@@ -40,31 +40,83 @@ def train(data, output, version, track=False):
         raise ValueError("Commit code changes before training")
     training, validation, test = (parts[n] for n in ["train", "validation", "test"])
     selected, candidates = None, []
-    for weight in [None, "balanced"]:
+    configurations = [("baseline_word", 1.0, w) for w in [None, "balanced"]]
+    if broader:
+        configurations = [
+            (f, c, w)
+            for f, c in [("word", 1.0), ("word_char", 1.0), ("word_char", 4.0)]
+            for w in [None, "balanced"]
+        ]
+    for feature_set, regularization, weight in configurations:
+        features = TfidfVectorizer(
+            analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
+        )
+        if broader:
+            from message.features import vectorizer
+
+            features = vectorizer(feature_set)
         pipeline = Pipeline(
             [
-                (
-                    "tfidf",
-                    TfidfVectorizer(
-                        analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
-                    ),
-                ),
+                ("tfidf", features),
                 (
                     "classifier",
-                    LogisticRegression(C=1.0, max_iter=1000, class_weight=weight, random_state=42),
+                    LogisticRegression(
+                        C=regularization, max_iter=1000, class_weight=weight, random_state=42
+                    ),
                 ),
             ]
         )
-        pipeline.fit([r["text"] for r in training], [int(r["label"]) for r in training])
+        fit_options = (
+            {
+                "classifier__sample_weight": [
+                    0.5 if r["source"] == "nus_weak_negative" else 1.0 for r in training
+                ]
+            }
+            if broader
+            else {}
+        )
+        pipeline.fit(
+            [r["text"] for r in training], [int(r["label"]) for r in training], **fit_options
+        )
         scores = pipeline.predict_proba([r["text"] for r in validation])[:, 1]
         labels = [int(r["label"]) for r in validation]
-        threshold = choose_threshold(labels, scores)
+        selection = {}
+        if broader:
+            from message.selection import select_threshold
+
+            targets = json.loads(Path("message/acceptance.json").read_text())
+            threshold, selection = select_threshold(validation, scores, targets)
+        else:
+            threshold = choose_threshold(labels, scores)
         result = metrics(labels, scores, threshold)
-        candidates.append({"class_weight": weight, "threshold": threshold, "validation": result})
+        candidates.append(
+            {
+                "feature_set": feature_set,
+                "C": regularization,
+                "class_weight": weight,
+                "threshold": threshold,
+                "validation": result,
+                **selection,
+            }
+        )
         rank = (result["f1"] or 0, result["precision"] or 0)
+        if broader:
+            rank = (selection["targets_met"], selection["worst_channel_f1"], *rank)
         if selected is None or rank > selected[0]:
-            selected = (rank, pipeline, threshold, weight)
-    _, pipeline, threshold, weight = selected
+            selected = (rank, pipeline, threshold, weight, feature_set, regularization)
+        print(json.dumps({"completed_candidate": candidates[-1]}), flush=True)
+    rank, pipeline, threshold, weight, feature_set, regularization = selected
+    if broader and not rank[0]:
+        write_json(
+            output / "selection.json",
+            {
+                "source_commit": source_commit,
+                "candidates": candidates,
+                "status": "failed_development_targets",
+                "test_evaluated": False,
+            },
+        )
+        return {"status": "failed_development_targets", "test_evaluated": False}
     test_scores = pipeline.predict_proba([r["text"] for r in test])[:, 1]
     test_labels = [int(r["label"]) for r in test]
     test_metrics = metrics(test_labels, test_scores, threshold)
@@ -75,9 +127,17 @@ def train(data, output, version, track=False):
     report = {
         "model_version": version,
         "source_commit": source_commit,
-        "threshold_rule": "Maximize validation F1; ties: precision, then higher threshold.",
+        "threshold_rule": (
+            "Meet development targets overall and for both channels; then maximize weakest-channel "
+            "F1, aggregate F1, precision, and threshold. "
+            "SMS precision guard assumes 10% prevalence."
+            if broader
+            else "Maximize validation F1; ties: precision, then higher threshold."
+        ),
         "candidates": candidates,
         "selected_class_weight": weight,
+        "selected_feature_set": feature_set,
+        "selected_C": regularization,
         "test": test_metrics,
         "majority_baseline": metrics(test_labels, [majority] * len(test), 0.5),
         "latency": benchmark(pipeline, [r["text"] for r in test]),
@@ -90,6 +150,10 @@ def train(data, output, version, track=False):
         ],
         "score_note": "Uncalibrated phishing class score; does not establish safety.",
     }
+    if broader:
+        from message.selection import by_channel
+
+        report["test_channels"] = by_channel(test, test_scores, threshold)
     output.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, output / "pipeline.joblib", compress=3)
     lock = Path("message/requirements-training.lock")
@@ -104,6 +168,8 @@ def train(data, output, version, track=False):
         "split_manifest_sha256": sha256(data / "splits/manifest.json"),
         "lock_sha256": sha256(lock),
         "mlflow_run_id": None,
+        "feature_set": feature_set,
+        "training_scope": "broader" if broader else "historical_baseline",
     }
     write_json(
         output / "signature.json",
@@ -164,5 +230,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--version", default="message-0.1.0")
     parser.add_argument("--track", action="store_true")
+    parser.add_argument("--broader", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(train(args.data, args.output, args.version, args.track), indent=2))
+    print(
+        json.dumps(train(args.data, args.output, args.version, args.track, args.broader), indent=2)
+    )

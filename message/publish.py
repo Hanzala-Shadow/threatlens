@@ -40,21 +40,27 @@ def authenticated_storage(root, username, password):
             local.write_bytes(previous)
 
 
-def publish(model):
+def publish(model, data=Path("data"), validation_report=None, publication_output=None):
     root = Path.cwd()
     model = Path(model)
+    data = Path(data)
     username = os.environ.get("MLFLOW_TRACKING_USERNAME")
     password = os.environ.get("MLFLOW_TRACKING_PASSWORD")
     if username != "Hanzala-Shadow" or not password:
         raise ValueError("Configure the private project credentials at runtime")
     manifest = json.loads((model / "manifest.json").read_text())
     run_id = manifest.get("mlflow_run_id") or track(model)
-    targets = ["data/raw", "data/processed", "data/splits", str(model), "artifacts/ocr"]
+    data_targets = [str(data / name) for name in ["raw", "processed", "splits"]]
+    if data != Path("data"):
+        data_targets = [str(data)]
+    targets = [*data_targets, str(model), "artifacts/ocr"]
     validation_run_id = None
-    validation_report = root / "artifacts/independent-validation.json"
+    validation_report = Path(validation_report or "artifacts/independent-validation.json")
     if validation_report.is_file():
         from message.validation import track_evaluation
 
+        if json.loads(validation_report.read_text())["model_sha256"] != manifest["model_sha256"]:
+            raise ValueError("Validation report belongs to a different model")
         validation_run_id = track_evaluation(validation_report, run_id)
         targets.append("data/independent")
     with authenticated_storage(root, username, password):
@@ -99,12 +105,20 @@ def publish(model):
             "openblas_threads": os.environ.get("OPENBLAS_NUM_THREADS"),
         },
     }
-    write_json("artifacts/publication.json", result)
+    write_json(publication_output or "artifacts/publication.json", result)
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=Path, default=Path("artifacts/message-0.1.0"))
+    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--validation-report", type=Path)
+    parser.add_argument("--publication-output", type=Path)
     args = parser.parse_args()
-    print(json.dumps(publish(args.model), indent=2))
+    print(
+        json.dumps(
+            publish(args.model, args.data, args.validation_report, args.publication_output),
+            indent=2,
+        )
+    )

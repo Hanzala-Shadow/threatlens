@@ -246,7 +246,7 @@ def passes(result, targets):
     )
 
 
-def evaluate(root, model_path, ocr_path, output):
+def evaluate(root, model_path, ocr_path, output, training_data=None):
     root, output = Path(root), Path(output)
     if output.exists():
         raise ValueError("Use a new report path to preserve evaluation history")
@@ -259,14 +259,31 @@ def evaluate(root, model_path, ocr_path, output):
         if sha256(root / name) != manifest[key]:
             raise ValueError("Frozen evaluation data checksum mismatch")
     model = MessageModel(model_path)
+    overlap_manifest = None
     if model.manifest["dataset_sha256"] != manifest["reference_sha256"]:
-        raise ValueError("Overlap reference does not match this model's training corpus")
+        if training_data is None:
+            raise ValueError("Overlap reference does not match this model's training corpus")
+        training_data = Path(training_data)
+        overlap_manifest = sha256(training_data / "splits/manifest.json")
+        training_manifest = json.loads((training_data / "splits/manifest.json").read_text())
+        references = set(training_manifest["evaluation_references"].values())
+        expected = {manifest["messages_sha256"], manifest["ordinary_spam_sha256"]}
+        if (
+            overlap_manifest != model.manifest["split_manifest_sha256"]
+            or sha256(training_data / "processed/messages.csv") != model.manifest["dataset_sha256"]
+            or not expected <= references
+            or training_manifest["group_overlap"] != 0
+        ):
+            raise ValueError("Broader training overlap evidence does not match this frozen set")
     threshold = model.manifest["threshold"]
     rows = read_csv(root / "messages.csv")
     text_scores = [model.score(row["text"]).score for row in rows]
     text_metrics = metrics([int(r["label"]) for r in rows], text_scores, threshold)
+    predictions_root = root / "predictions" / model.manifest["model_version"]
+    if predictions_root.exists():
+        raise ValueError("Predictions for this model version already exist; preserve the first run")
     write_json(
-        root / "text-predictions.json",
+        predictions_root / "text.json",
         [
             {"message_id": r["message_id"], "label": int(r["label"]), "score": score}
             for r, score in zip(rows, text_scores, strict=True)
@@ -299,7 +316,7 @@ def evaluate(root, model_path, ocr_path, output):
                 "boxes": [region.bbox for region in regions],
             }
         )
-    write_json(root / "ocr-predictions.json", predictions)
+    write_json(predictions_root / "ocr.json", predictions)
     screenshot_metrics = metrics(
         [r["label"] for r in predictions],
         [r["score"] if r["score"] is not None else 1 - r["label"] for r in predictions],
@@ -315,6 +332,8 @@ def evaluate(root, model_path, ocr_path, output):
         "threshold": threshold,
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "dataset_manifest_sha256": sha256(root / "manifest.json"),
+        "training_overlap_manifest_sha256": overlap_manifest,
+        "benchmark_role": "observed regression set" if training_data else "external evaluation",
         "dataset": manifest,
         "text": text_metrics,
         "screenshots": screenshot_metrics,
@@ -397,6 +416,7 @@ if __name__ == "__main__":
     evaluation.add_argument("--root", type=Path, default=Path("data/independent"))
     evaluation.add_argument("--model", type=Path, default=Path("artifacts/message-0.1.0"))
     evaluation.add_argument("--ocr", type=Path, default=Path("artifacts/ocr"))
+    evaluation.add_argument("--training-data", type=Path)
     evaluation.add_argument(
         "--output", type=Path, default=Path("artifacts/independent-validation.json")
     )
@@ -404,6 +424,6 @@ if __name__ == "__main__":
     result = (
         prepare(args.root, args.reference, args.per_class, args.font)
         if args.command == "prepare"
-        else (evaluate(args.root, args.model, args.ocr, args.output))
+        else (evaluate(args.root, args.model, args.ocr, args.output, args.training_data))
     )
     print(json.dumps(result, indent=2, allow_nan=False))

@@ -23,7 +23,11 @@ def track(directory):
     if os.environ.get("MLFLOW_TRACKING_URI", uri) != uri:
         raise ValueError("Use the private ThreatLens MLflow endpoint")
     mlflow.set_tracking_uri(uri)
-    mlflow.set_experiment("message-baseline")
+    mlflow.set_experiment(
+        "message-broader-training"
+        if manifest.get("training_scope") == "broader"
+        else "message-baseline"
+    )
     with mlflow.start_run(run_name=manifest["model_version"]) as run:
         manifest["mlflow_run_id"] = run.info.run_id
         write_json(directory / "manifest.json", manifest)
@@ -35,6 +39,8 @@ def track(directory):
                 "threshold": manifest["threshold"],
                 "seed": 42,
                 "class_weight": str(report["selected_class_weight"]),
+                "feature_set": report.get("selected_feature_set", "baseline_word"),
+                "C": report.get("selected_C", 1.0),
                 "compute": "Google Colab CPU",
             }
         )

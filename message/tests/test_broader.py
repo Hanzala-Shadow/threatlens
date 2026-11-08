@@ -1,0 +1,68 @@
+import numpy as np
+
+from message.broader import deduplicate, quarantine, record
+from message.evaluate import metrics
+from message.features import canonicalize
+from message.selection import select_threshold, threshold_counts
+
+
+def test_redacted_and_original_entities_share_features():
+    assert canonicalize("Visit <URL> or call <PHONE_NUMBER>") == canonicalize(
+        "Visit https://bank.invalid/a or call 07700900123"
+    )
+
+
+def test_weak_duplicates_never_replace_explicit_labels():
+    rows, conflicts = deduplicate(
+        [
+            record("Lunch tomorrow?", 0, "smishdetect_english"),
+            record("Lunch tomorrow?", 0, "nus_weak_negative"),
+            record("Conflicting row", 0, "smishdetect_english"),
+            record("Conflicting row", 1, "imc25_smishing"),
+        ]
+    )
+    assert len(rows) == 1 and rows[0]["source"] == "smishdetect_english"
+    assert conflicts == 1
+
+
+def test_frozen_reference_removes_training_overlap_instead_of_test_rows():
+    reference = [record("Verify your account at https://first.invalid", 1, "held_out")]
+    candidates = [
+        record("Verify your account at <URL>", 1, "imc25_smishing"),
+        record("We will meet at the library tomorrow", 0, "smishdetect_english"),
+    ]
+    clean, removed = quarantine(reference, candidates)
+    assert [r["label"] for r in clean] == ["0"]
+    assert removed["frozen_evaluation_overlap"] == 1
+
+
+def test_vectorized_threshold_counts_match_confusion_metrics_with_ties():
+    labels, scores = [0, 1, 0, 1, 1], [0.1, 0.4, 0.4, 0.8, 0.9]
+    thresholds = np.array([0.1, 0.4, 0.5, 0.9])
+    precision, recall, fpr, f1, both = threshold_counts(labels, scores, thresholds)
+    assert both
+    for i, threshold in enumerate(thresholds):
+        expected = metrics(labels, scores, threshold)
+        assert [precision[i], recall[i], fpr[i], f1[i]] == [
+            expected[k] for k in ["precision", "recall", "false_positive_rate", "f1"]
+        ]
+
+
+def test_channel_gate_cannot_hide_failed_sms_in_email_average():
+    rows = [
+        record(f"Example {i}", label, source)
+        for i, (source, label) in enumerate(
+            [
+                ("enron_legitimate", 0),
+                ("nazario_phishing", 1),
+                ("smishdetect_english", 0),
+                ("imc25_smishing", 1),
+            ]
+        )
+    ]
+    _, report = select_threshold(
+        rows,
+        [0.1, 0.9, 0.7, 0.6],
+        {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
+    )
+    assert not report["targets_met"]
