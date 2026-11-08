@@ -31,7 +31,10 @@ SOURCES = [
         "licence": "Public research corpus; no explicit redistribution licence. Research only.",
         "authors": "Tao Chen and Min-Yen Kan (2013)",
         "record": "https://github.com/kite1988/nus-sms-corpus",
-        "label_note": "Personal conversation assumed benign; weak negatives used in training only.",
+        "label_note": (
+            "Personal conversation assumed benign; weak training labels and optional "
+            "development diagnostic, never gold evaluation labels."
+        ),
     },
 ]
 HF_REVISION = "9d7c131cc63187c54dfd069d8070776c82f0be45"
