@@ -1,6 +1,6 @@
 import numpy as np
 
-from message.broader import conversation_split, deduplicate, quarantine, record
+from message.broader import conversation_split, deduplicate, gateway_records, quarantine, record
 from message.evaluate import metrics
 from message.features import canonicalize
 from message.selection import select_threshold, threshold_counts
@@ -16,6 +16,27 @@ def test_corpus_annotation_markers_are_removed():
     assert canonicalize("Dear <NAMED_ENTITY>, call on <DATE_TIME> at <LOCATION>") == (
         "dear , call on at"
     )
+
+
+def test_bare_domains_share_url_features_without_losing_normal_sentence_words():
+    assert canonicalize("Visit example.com/claim") == canonicalize("Visit <URL>")
+    assert (
+        canonicalize("Thanks.See you tomorrow e.g. at noon")
+        == "thanks.see you tomorrow e.g. at noon"
+    )
+
+
+def test_gateway_parser_preserves_quoted_body_and_discards_sender_metadata():
+    raw = (
+        b"messageID,objectID,destination number,message,time,error in time\n"
+        b'1,private-id,private-destination,"Verify account, then visit example.com",'
+        b"private-sender,1700000000,0\n"
+    )
+    rows = gateway_records(raw, 10)
+    assert len(rows) == 1
+    assert rows[0]["text"] == "Verify account, then visit example.com"
+    assert rows[0]["label"] == "1"
+    assert "private" not in str(rows)
 
 
 def test_weak_duplicates_never_replace_explicit_labels():

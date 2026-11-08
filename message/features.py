@@ -11,6 +11,13 @@ def canonicalize(text):
     text = unicodedata.normalize("NFKC", text).casefold()
     text = re.sub(r"<\s*url\s*>|https?://\S+|www\.\S+", " urltoken ", text)
     text = re.sub(r"<\s*email(?:_address)?\s*>|[\w.+-]+@[\w.-]+", " emailtoken ", text)
+    text = re.sub(
+        r"\b(?:[a-z0-9][a-z0-9-]*\.)+"
+        r"(?:com|net|org|info|biz|me|io|co|uk|us|cc|top|xyz|online|site|click|club|link|live)"
+        r"\b(?:/[^\s]*)?",
+        " urltoken ",
+        text,
+    )
     text = re.sub(r"<\s*phone(?:_number)?\s*>|\+?\b\d[\d ().-]{5,}\d\b", " phonetoken ", text)
     # Corpus annotation tags must not become phishing features.
     text = re.sub(r"<\s*[a-z_]+\s*>", " ", text)

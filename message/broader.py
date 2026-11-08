@@ -1,7 +1,9 @@
 """Prepare broader research training data without consuming the frozen evaluation sets."""
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import subprocess
 import urllib.request
@@ -38,6 +40,17 @@ SOURCES = [
     },
 ]
 HF_REVISION = "9d7c131cc63187c54dfd069d8070776c82f0be45"
+GATEWAY_SOURCE = {
+    "name": "phishing_messages.csv",
+    "url": "https://raw.githubusercontent.com/wspr-ncsu/sms-phishing/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/phishing_messages.csv",
+    "sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+    "licence": "MIT",
+    "authors": "Nahapetyan et al. (IEEE Symposium on Security and Privacy, 2024)",
+    "record": "https://github.com/wspr-ncsu/sms-phishing",
+    "label_note": (
+        "Public gateway messages marked phishing by VirusTotal or APWG; language unverified."
+    ),
+}
 for _split, _hash in [
     ("train", "9fb92ea7e185297f4dd66442a7ed5f11ffc82d501c1ca2ea38385f430b9fe18e"),
     ("validation", "a6a652087bbc328618cc39720a3ec66be53e106d9184dcf83791bc4da705a1fc"),
@@ -127,12 +140,37 @@ def conversation_split(rows):
     return fitting, diagnostic
 
 
-def prepare(root, base, weak_limit, conversation_development=False):
+def gateway_records(raw, limit):
+    """Read the audited body column; the published header omits a sender column."""
+    reader = csv.reader(io.StringIO(raw.decode("utf-8-sig")))
+    if next(reader) != [
+        "messageID",
+        "objectID",
+        "destination number",
+        "message",
+        "time",
+        "error in time",
+    ]:
+        raise ValueError("Unexpected gateway source header")
+    rows = []
+    for values in reader:
+        if len(values) != 7:
+            raise ValueError("Unexpected gateway record width")
+        text = values[3]
+        if 15 <= len(text) <= 1000 and sum(ord(c) < 128 for c in text) / len(text) >= 0.95:
+            rows.append(record(text, 1, "ncsu_gateway_phishing"))
+    rows, _ = deduplicate(rows)
+    return rows[:limit]
+
+
+def prepare(
+    root, base, weak_limit, conversation_development=False, gateway=False, gateway_limit=10000
+):
     import pyarrow.parquet as pq
 
     root, base = Path(root), Path(base)
-    if weak_limit < 0:
-        raise ValueError("Weak negative sample size cannot be negative")
+    if weak_limit < 0 or gateway_limit < 0:
+        raise ValueError("Source sample sizes cannot be negative")
     if (root / "splits/manifest.json").exists():
         raise ValueError("Use a new data directory to preserve the frozen splits")
     baseline = json.loads((base / "splits/manifest.json").read_text())
@@ -145,7 +183,8 @@ def prepare(root, base, weak_limit, conversation_development=False):
             raise ValueError("Frozen external dataset checksum mismatch")
     raw = root / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    for source in SOURCES:
+    sources = SOURCES + ([GATEWAY_SOURCE] if gateway else [])
+    for source in sources:
         path = raw / source["name"]
         if not path.exists():
             with urllib.request.urlopen(source["url"], timeout=120) as response:
@@ -175,6 +214,8 @@ def prepare(root, base, weak_limit, conversation_development=False):
         if row["label"] not in {"smish", "normal", "promo"}:
             raise ValueError("Unknown explicit SMS label")
         rows.append(record(row["text"], int(row["label"] == "smish"), "smishdetect_english"))
+    if gateway:
+        rows += gateway_records((raw / GATEWAY_SOURCE["name"]).read_bytes(), gateway_limit)
     with zipfile.ZipFile(raw / "nus.zip") as archive:
         item = archive.getinfo("smsCorpus_en_2015.03.09_all.xml")
         if item.file_size > 64 * 1024 * 1024:
@@ -214,7 +255,7 @@ def prepare(root, base, weak_limit, conversation_development=False):
     manifest = {
         "seed": 42,
         "dataset_sha256": sha256(root / "processed/messages.csv"),
-        "sources": SOURCES,
+        "sources": sources,
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "excluded_imc_categories": ["spam", "wrong number", "empty/unknown"],
         "exact_label_conflicts_removed": conflicts,
@@ -233,6 +274,14 @@ def prepare(root, base, weak_limit, conversation_development=False):
             "label_policy": "Assumed benign; weak-label model-selection diagnostic only.",
         },
         "weak_negative_sample_limit": weak_limit,
+        "gateway_sample_limit": gateway_limit if gateway else 0,
+        "gateway_policy": (
+            "Body only; sender, destination, identifiers and timestamps discarded. "
+            "15-1000 characters and >=95% ASCII; no manual language verification. "
+            "Content-hash sampling before overlap exclusions."
+        )
+        if gateway
+        else None,
         "splits": {
             name: {
                 "sha256": sha256(root / f"splits/{name}.csv"),
@@ -259,9 +308,19 @@ if __name__ == "__main__":
     parser.add_argument("--base", type=Path, default=Path("data"))
     parser.add_argument("--weak-limit", type=int, default=20_000)
     parser.add_argument("--conversation-development", action="store_true")
+    parser.add_argument("--gateway", action="store_true")
+    parser.add_argument("--gateway-limit", type=int, default=10000)
     args = parser.parse_args()
     print(
         json.dumps(
-            prepare(args.root, args.base, args.weak_limit, args.conversation_development), indent=2
+            prepare(
+                args.root,
+                args.base,
+                args.weak_limit,
+                args.conversation_development,
+                args.gateway,
+                args.gateway_limit,
+            ),
+            indent=2,
         )
     )
