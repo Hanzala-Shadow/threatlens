@@ -3,6 +3,7 @@
 import argparse
 import importlib.metadata
 import json
+import shutil
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -25,7 +26,7 @@ def sample_weight(row, policy):
     return 0.5 if row["source"] == "nus_weak_negative" else 1.0
 
 
-def train(data, output, version, track=False, broader=False):
+def train(data, output, version, track=False, broader=False, encoder=None):
     data, output = Path(data), Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory to preserve earlier run evidence")
@@ -78,7 +79,19 @@ def train(data, output, version, track=False, broader=False):
             configurations = [
                 ("financial_word_char", c, w) for c in [1.0, 4.0] for w in [None, "balanced"]
             ]
-    for weak_negatives in [False, True] if broader else [True]:
+    if encoder:
+        if not broader:
+            raise ValueError("Semantic features require the broader development gates")
+        encoder = Path(encoder)
+        encoder_manifest = json.loads((encoder / "manifest.json").read_text())
+        for name, expected in encoder_manifest["files"].items():
+            if sha256(encoder / name) != expected:
+                raise ValueError("Encoder checksum mismatch")
+        configurations = [
+            ("semantic_lexical", c, w) for c in [0.1, 1.0, 4.0] for w in [None, "balanced"]
+        ]
+    phases = [True] if encoder or not broader else [False, True]
+    for weak_negatives in phases:
         fitting_rows = [r for r in training if weak_negatives or r["source"] != "nus_weak_negative"]
         feature_cache = {}
         for feature_set, regularization, weight in configurations:
@@ -88,7 +101,11 @@ def train(data, output, version, track=False, broader=False):
             if broader:
                 from message.features import vectorizer
 
-                if feature_set == "financial_word_char":
+                if feature_set == "semantic_lexical":
+                    from message.semantic import SemanticFeatures
+
+                    features = SemanticFeatures(str(encoder), device="cuda")
+                elif feature_set == "financial_word_char":
                     from message.financial_features import financial_vectorizer
 
                     features = financial_vectorizer()
@@ -203,6 +220,8 @@ def train(data, output, version, track=False, broader=False):
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] != "nus_weak_negative"]
+    if encoder:
+        pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
     test_scores = pipeline.predict_proba([r["text"] for r in test])[:, 1]
     test_labels = [int(r["label"]) for r in test]
     test_metrics = metrics(test_labels, test_scores, threshold)
@@ -237,14 +256,21 @@ def train(data, output, version, track=False, broader=False):
             "Team agreement on acceptable false positives and missed phishing.",
         ],
         "score_note": "Uncalibrated phishing class score; does not establish safety.",
+        "compute": "Colab GPU frozen-encoder features; CPU Logistic Regression and inference"
+        if encoder
+        else "Google Colab CPU",
     }
     if broader:
         from message.selection import by_channel
 
         report["test_channels"] = by_channel(test, test_scores, threshold)
     output.mkdir(parents=True, exist_ok=True)
+    if encoder:
+        shutil.copytree(encoder, output / "encoder")
     joblib.dump(pipeline, output / "pipeline.joblib", compress=3)
-    lock = Path("message/requirements-training.lock")
+    lock = Path(
+        "message/requirements-semantic.lock" if encoder else "message/requirements-training.lock"
+    )
     artifact = {
         "model_version": version,
         "model_sha256": sha256(output / "pipeline.joblib"),
@@ -263,9 +289,20 @@ def train(data, output, version, track=False, broader=False):
         if broader
         else None,
         "financial_preprocessing_sha256": sha256(Path(__file__).with_name("financial_features.py"))
-        if feature_set == "financial_word_char"
+        if feature_set in {"financial_word_char", "semantic_lexical"}
         else None,
     }
+    if encoder:
+        artifact.update(
+            {
+                "semantic_preprocessing_sha256": sha256(Path(__file__).with_name("semantic.py")),
+                "encoder": encoder_manifest,
+                "semantic_dependency_versions": {
+                    name: importlib.metadata.version(name).split("+")[0]
+                    for name in ["torch", "transformers", "huggingface-hub", "safetensors"]
+                },
+            }
+        )
     write_json(
         output / "signature.json",
         {
@@ -305,7 +342,11 @@ if __name__ == "__main__":
     parser.add_argument("--version", default="message-0.1.0")
     parser.add_argument("--track", action="store_true")
     parser.add_argument("--broader", action="store_true")
+    parser.add_argument("--encoder", type=Path)
     args = parser.parse_args()
     print(
-        json.dumps(train(args.data, args.output, args.version, args.track, args.broader), indent=2)
+        json.dumps(
+            train(args.data, args.output, args.version, args.track, args.broader, args.encoder),
+            indent=2,
+        )
     )

@@ -1,6 +1,7 @@
 """Load an explicitly configured, checksum-verified model from trusted storage."""
 
 import hashlib
+import importlib.metadata
 import json
 import math
 from pathlib import Path
@@ -45,11 +46,26 @@ class MessageModel:
             raise ValueError("Invalid threshold")
         if not 0 < threshold < 1 or self.manifest["positive_class"] != 1:
             raise ValueError("Invalid classifier metadata")
+        if self.manifest.get("encoder"):
+            if (
+                sha256(Path(__file__).with_name("semantic.py"))
+                != self.manifest["semantic_preprocessing_sha256"]
+            ):
+                raise ValueError("Incompatible semantic preprocessing code")
+            for name, expected in self.manifest["semantic_dependency_versions"].items():
+                if importlib.metadata.version(name).split("+")[0] != expected:
+                    raise ValueError("Incompatible semantic dependency: " + name)
+            for name, expected in self.manifest["encoder"]["files"].items():
+                path = directory / "encoder" / name
+                if Path(name).name != name or path.is_symlink() or sha256(path) != expected:
+                    raise ValueError("Encoder checksum mismatch")
         self.pipeline = joblib.load(model_path)
+        if self.manifest.get("encoder"):
+            self.pipeline.named_steps["tfidf"].configure(directory / "encoder", device="cpu")
         self.positive_index = list(self.pipeline.classes_).index(1)
 
     def score(self, text):
-        score = float(self.pipeline.predict_proba([text])[0, self.positive_index])
+        score = self.scores([text])[0]
         threshold = float(self.manifest["threshold"])
         return MessageScore(
             model_version=self.manifest["model_version"],
@@ -57,3 +73,12 @@ class MessageModel:
             threshold=threshold,
             label="suspicious" if score >= threshold else "low_risk",
         )
+
+    def scores(self, texts):
+        if not texts:
+            return []
+        values = self.pipeline.predict_proba(texts)[:, self.positive_index]
+        scores = [float(value) for value in values]
+        if any(not math.isfinite(value) or not 0 <= value <= 1 for value in scores):
+            raise ValueError("Invalid classifier output")
+        return scores

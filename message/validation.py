@@ -283,7 +283,7 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
             raise ValueError("Broader training overlap evidence does not match this frozen set")
     threshold = model.manifest["threshold"]
     rows = read_csv(root / "messages.csv")
-    text_scores = [model.score(row["text"]).score for row in rows]
+    text_scores = model.scores([row["text"] for row in rows])
     text_metrics = metrics([int(r["label"]) for r in rows], text_scores, threshold)
     predictions_root = root / "predictions" / model.manifest["model_version"]
     if predictions_root.exists():
@@ -329,7 +329,7 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
         threshold,
     )
     spam = read_csv(root / "ordinary-spam.csv")
-    spam_flagged = sum(model.score(row["text"]).score >= threshold for row in spam)
+    spam_flagged = sum(score >= threshold for score in model.scores([r["text"] for r in spam]))
     targets = json.loads(Path("message/acceptance.json").read_text())
     all_scored = all(r["score"] is not None for r in predictions)
     report = {

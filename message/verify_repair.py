@@ -42,7 +42,7 @@ def regression_copy(source, destination):
 
 def text_report(model, data, predictions, report_path):
     rows = read_csv(data)
-    scores = [model.score(row["text"]).score for row in rows]
+    scores = model.scores([row["text"] for row in rows])
     result = metrics([int(r["label"]) for r in rows], scores, model.manifest["threshold"])
     result.update(
         {
