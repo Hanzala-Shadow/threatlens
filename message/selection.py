@@ -55,15 +55,6 @@ def select_threshold(rows, scores, targets):
             fpr <= targets["false_positive_rate_maximum"]
         )
         worst_f1 = np.minimum(worst_f1, f1)
-        if name == "sms":
-            # Guard precision under a low-prevalence workload rather than a positive-heavy corpus.
-            standardized = np.divide(
-                recall * 0.1,
-                recall * 0.1 + fpr * 0.9,
-                out=np.zeros_like(recall),
-                where=recall * 0.1 + fpr * 0.9 > 0,
-            )
-            valid &= standardized >= targets["precision_minimum"]
     # Gate first; then protect the weakest channel before aggregate F1 and precision.
     index = np.lexsort((thresholds, overall[0], overall[3], worst_f1, valid))[-1]
     threshold = float(thresholds[index])

@@ -146,8 +146,7 @@ def train(data, output, version, track=False, broader=False):
         "source_commit": source_commit,
         "threshold_rule": (
             "Meet development targets overall and for both channels; then maximize weakest-channel "
-            "F1, aggregate F1, precision, and threshold. "
-            "SMS precision guard assumes 10% prevalence."
+            "F1, aggregate F1, precision, and threshold."
             if broader
             else "Maximize validation F1; ties: precision, then higher threshold."
         ),

@@ -85,3 +85,24 @@ def test_broader_selection_requires_both_channels():
         {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
     )
     assert not report["targets_met"]
+
+
+def test_selection_uses_the_agreed_metrics_without_an_assumed_prevalence():
+    rows = []
+    scores = []
+    for source, label, values in [
+        ("enron_legitimate", 0, [0.1] * 20),
+        ("nazario_phishing", 1, [0.95] * 20),
+        ("smishdetect_english", 0, [0.1] * 19 + [0.8]),
+        ("imc25_smishing", 1, [0.9] * 80 + [0.6] * 20),
+    ]:
+        rows.extend(record(f"{source} {i}", label, source) for i in range(len(values)))
+        scores.extend(values)
+    threshold, report = select_threshold(
+        rows,
+        scores,
+        {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
+    )
+    assert report["targets_met"]
+    assert threshold == 0.6
+    assert report["channels"]["sms"]["false_positive_rate"] == 0.05
