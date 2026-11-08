@@ -61,7 +61,11 @@ def select_threshold(rows, scores, targets, conversation_scores=None):
         worst_f1 = np.minimum(worst_f1, f1)
     populations = {
         name: np.array([row["source"].startswith(prefix) for row in rows])
-        for name, prefix in [("reviewed_regional_sms", "pakistan_"), ("financial_sms", "fintech_")]
+        for name, prefix in [
+            ("reviewed_regional_sms", "pakistan_"),
+            ("financial_sms", "fintech_"),
+            ("roman_sms", "roman_training"),
+        ]
     }
     for mask in populations.values():
         if not mask.any():

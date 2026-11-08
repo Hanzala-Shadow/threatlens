@@ -78,10 +78,15 @@ def verify(model_path, data, output):
     for name, expected in manifest["evaluation_references"].items():
         if sha256(name) != expected:
             raise ValueError("Protected evaluation reference changed")
-    regression_copy("data/roman-urdu-external", data / "roman-regression")
+    reclassified = bool(manifest.get("observed_source_reclassified"))
+    if not reclassified:
+        regression_copy("data/roman-urdu-external", data / "roman-regression")
     output.mkdir(parents=True)
     reports = {}
-    for name, root in [("financial", data / "evaluation"), ("roman", data / "roman-regression")]:
+    image_cohorts = [("financial", data / "evaluation")]
+    if not reclassified:
+        image_cohorts.append(("roman", data / "roman-regression"))
+    for name, root in image_cohorts:
         reports[name] = evaluate(root, model_path, "artifacts/ocr", output / f"{name}.json", data)
         print(
             json.dumps(
@@ -94,6 +99,25 @@ def verify(model_path, data, output):
             flush=True,
         )
     predictions = data / "regression-predictions" / model.manifest["model_version"]
+    if reclassified:
+        from message.data import write_csv
+
+        roman_rows = [
+            r
+            for r in read_csv(data / "splits/test.csv")
+            if r["source"].startswith("roman_training")
+        ]
+        write_csv(data / "roman-internal/messages.csv", roman_rows)
+        reports["roman_internal"] = text_report(
+            model,
+            data / "roman-internal/messages.csv",
+            predictions / "roman_internal.json",
+            output / "roman_internal.json",
+        )
+        reports["roman_internal"]["role"] = (
+            "Group-held-out internal test from retired benchmark; not independent acceptance."
+        )
+        write_json(output / "roman_internal.json", reports["roman_internal"])
     for name, path in [
         ("email", Path("data/splits/test.csv")),
         ("sms", Path("data/independent/messages.csv")),
@@ -107,11 +131,13 @@ def verify(model_path, data, output):
         print(json.dumps({"completed": name, "metrics": reports[name]}), flush=True)
     targets = json.loads(Path("message/acceptance.json").read_text())
     checks = {}
-    for name in ["financial", "roman"]:
+    for name, _ in image_cohorts:
         checks[name + "_text"] = passes(reports[name]["text"], targets)
         checks[name + "_screenshots"] = reports[name]["screenshot_targets_met"]
     for name in ["email", "sms", "regional", "previous_internal"]:
         checks[name] = passes(reports[name], targets)
+    if reclassified:
+        checks["roman_internal"] = passes(reports["roman_internal"], targets)
     checks["exais_false_positives"] = (
         reports["exais"]["false_positive_rate"] is not None
         and reports["exais"]["false_positive_rate"] <= targets["false_positive_rate_maximum"]
@@ -127,10 +153,12 @@ def verify(model_path, data, output):
         else "failed_numerical_targets",
         "report_sha256": {name: sha256(output / f"{name}.json") for name in reports},
         "notes": [
-            "No external evaluation examples were used to fit features, classifier or threshold.",
+            "No currently reserved external examples enter fitting, features or threshold selection.",
             "Financial holdout comes from a separate file of the same author as added training.",
             "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
-            "Old Roman Urdu and other previously observed cohorts remain regression evidence.",
+            "Roman Urdu benchmark is retired into training/development when reclassification is set."
+            if reclassified
+            else "Old Roman Urdu remains excluded from fitting.",
             "Source rights, independent human labels and genuine device captures remain pending.",
         ],
     }

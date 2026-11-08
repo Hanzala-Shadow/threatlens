@@ -104,6 +104,23 @@ def publish(
             if versions and versions != {manifest["model_version"]}:
                 raise ValueError("Service proof belongs to a different model version")
             client.log_artifact(run_id, str(path), artifact_path="verification")
+            if "checks" in report and "numerical_targets_met" in report:
+                client.set_tag(run_id, "acceptance_status", report["release_status"])
+                client.set_tag(
+                    run_id, "verification_targets_met", str(report["numerical_targets_met"])
+                )
+            for channel in ["text", "screenshots"]:
+                if isinstance(report.get(channel), dict):
+                    for key in ["precision", "recall", "f1", "false_positive_rate"]:
+                        value = report[channel].get(key)
+                        if value is not None:
+                            client.log_metric(
+                                run_id, f"verification_{path.stem}_{channel}_{key}", value
+                            )
+            if "confusion_matrix" in report:
+                for key in ["precision", "recall", "f1", "false_positive_rate"]:
+                    if report.get(key) is not None:
+                        client.log_metric(run_id, f"verification_{path.stem}_{key}", report[key])
             if "email" in path.stem:
                 for key in ["precision", "recall", "f1", "false_positive_rate"]:
                     if report.get(key) is not None:

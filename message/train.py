@@ -18,6 +18,13 @@ from message.evaluate import benchmark, choose_threshold, metrics
 from message.model import sha256
 
 
+def sample_weight(row, policy):
+    for prefix, weight in sorted(policy.items(), key=lambda item: -len(item[0])):
+        if row["source"].startswith(prefix):
+            return float(weight)
+    return 0.5 if row["source"] == "nus_weak_negative" else 1.0
+
+
 def train(data, output, version, track=False, broader=False):
     data, output = Path(data), Path(output)
     if output.exists() and any(output.iterdir()):
@@ -92,9 +99,7 @@ def train(data, output, version, track=False, broader=False):
             fit_options = (
                 {
                     "classifier__sample_weight": [
-                        manifest.get("training_weight_policy", {}).get("fintech_", 1.0)
-                        if r["source"].startswith("fintech_")
-                        else (0.5 if r["source"] == "nus_weak_negative" else 1.0)
+                        sample_weight(r, manifest.get("training_weight_policy", {}))
                         for r in fitting_rows
                     ]
                 }

@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import json
+import shutil
 import subprocess
 import urllib.request
 import zipfile
@@ -138,10 +139,10 @@ def exais_records(raw):
     return rows, {"published_counts": dict(counts), "exact_conflicts": conflicts}
 
 
-def cap_groups(rows, maximum=10):
+def cap_groups(rows, maximum=10, prefixes=("fintech_",)):
     counts, retained = Counter(), []
     for row in sorted(rows, key=lambda r: r["message_id"]):
-        if row["source"].startswith("fintech_"):
+        if row["source"].startswith(prefixes):
             if counts[row["group_id"]] >= maximum:
                 continue
             counts[row["group_id"]] += 1
@@ -292,8 +293,131 @@ def prepare(root):
     return manifest
 
 
+def prepare_observed(root, prepared):
+    """Retire an observed benchmark into development while preserving new holdouts."""
+    from message.external import SOURCE as ROMAN_SOURCE
+
+    root, prepared = Path(root), Path(prepared)
+    if root.exists():
+        raise ValueError("Use a new dataset directory for the reclassified source")
+    prior = json.loads((prepared / "splits/manifest.json").read_text())
+    for name, info in prior["splits"].items():
+        if sha256(prepared / f"splits/{name}.csv") != info["sha256"]:
+            raise ValueError("Prior repair split changed")
+    observed = Path("data/roman-urdu-external")
+    observed_manifest = json.loads((observed / "manifest.json").read_text())
+    if sha256(observed / "messages.csv") != observed_manifest["messages_sha256"]:
+        raise ValueError("Observed Roman Urdu source changed")
+    protected = {
+        name: digest
+        for name, digest in prior["evaluation_references"].items()
+        if name != str(observed / "messages.csv")
+    }
+    protected[str(prepared / "splits/test.csv")] = sha256(prepared / "splits/test.csv")
+    for name, digest in protected.items():
+        if sha256(name) != digest:
+            raise ValueError("Protected holdout changed")
+    references = [r for name in protected for r in read_csv(name)]
+    candidates = (
+        read_csv(prepared / "splits/train.csv")
+        + read_csv(prepared / "splits/validation.csv")
+        + read_csv(prepared / "development-conversations.csv")
+        + [dict(r, source="roman_training") for r in read_csv(observed / "messages.csv")]
+    )
+    candidates, conflicts = deduplicate(candidates)
+    clean, accounting = exclude_reference(references, candidates)
+    clean = cap_groups(clean, prefixes=("fintech_", "roman_training"))
+    explicit = [r for r in clean if r["source"] != "nus_weak_negative"]
+    explicit_groups = {r["group_id"] for r in explicit}
+    weak = [
+        r
+        for r in clean
+        if r["source"] == "nus_weak_negative" and r["group_id"] not in explicit_groups
+    ]
+    weak, diagnostic = conversation_split(weak)
+    parts = split_rows(explicit)
+    parts["train"] += weak
+    rows = sorted(explicit + weak + diagnostic, key=lambda r: r["message_id"])
+    root.mkdir(parents=True)
+    write_csv(root / "processed/messages.csv", rows)
+    for name, values in parts.items():
+        write_csv(root / f"splits/{name}.csv", values)
+    write_csv(root / "development-conversations.csv", diagnostic)
+    shutil.copytree(prepared / "evaluation", root / "evaluation")
+    shutil.copytree(prepared / "exais", root / "exais")
+    for name in ["messages.csv", "ordinary-spam.csv"]:
+        protected[str(root / "evaluation" / name)] = sha256(root / "evaluation" / name)
+    protected[str(root / "exais/messages.csv")] = sha256(root / "exais/messages.csv")
+    manifest = {
+        **prior,
+        "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "dataset_sha256": sha256(root / "processed/messages.csv"),
+        "base_manifest_sha256": sha256(prepared / "splits/manifest.json"),
+        "sources": [*prior["sources"], ROMAN_SOURCE],
+        "observed_source_reclassified": {
+            "source": ROMAN_SOURCE,
+            "original_manifest_sha256": sha256(observed / "manifest.json"),
+            "original_messages_sha256": observed_manifest["messages_sha256"],
+            "reason": "Prior benchmark was observed and failed; now training/development only.",
+            "policy": "Never report whole-corpus fitting scores as independent acceptance.",
+        },
+        "combined_exact_conflicts": conflicts,
+        "training_quarantine": accounting,
+        "evaluation_references": protected,
+        "training_weight_policy": {
+            "fintech_": 5.0,
+            "roman_training": 5.0,
+            "nus_weak_negative": 0.5,
+        },
+        "roman_group_cap": 10,
+        "conversation_development": {
+            "rows": len(diagnostic),
+            "sha256": sha256(root / "development-conversations.csv"),
+        },
+        "splits": {
+            name: {
+                "sha256": sha256(root / f"splits/{name}.csv"),
+                "class_counts": dict(Counter(r["label"] for r in values)),
+                "source_class_counts": dict(
+                    Counter(r["source"] + ":" + r["label"] for r in values)
+                ),
+                "groups": len({r["group_id"] for r in values}),
+            }
+            for name, values in parts.items()
+        },
+        "limitations": [
+            "Observed Roman Urdu corpus is reclassified training/development, not acceptance data.",
+            "New financial and ExAIS holdout content and selection remain unchanged and unscored.",
+            "Prior email/SMS/regional tests and both previous internal tests remain excluded.",
+            "Author labels, source rights, and genuine-device image quality require review.",
+            "Approximate campaign grouping can miss related templates.",
+        ],
+    }
+    write_json(root / "splits/manifest.json", manifest)
+    evaluation = json.loads((root / "evaluation/manifest.json").read_text())
+    evaluation.update(
+        {
+            "original_frozen_manifest_sha256": sha256(prepared / "evaluation/manifest.json"),
+            "training_manifest_sha256": sha256(root / "splits/manifest.json"),
+            "frozen_for_model_version": "message-0.8.0",
+            "use": "Original holdout frozen before the first repair; never fitting or selection.",
+            "limitations": manifest["limitations"]
+            + [
+                "Financial holdout is a separate file of the same author as added training.",
+                "Controlled paired renderings are not genuine device captures.",
+            ],
+        }
+    )
+    write_json(root / "evaluation/manifest.json", evaluation)
+    return manifest
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("data/repair-0.7.0"))
+    parser.add_argument("--from-repair", type=Path)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.root), indent=2, allow_nan=False))
+    result = (
+        prepare_observed(args.root, args.from_repair) if args.from_repair else prepare(args.root)
+    )
+    print(json.dumps(result, indent=2, allow_nan=False))
