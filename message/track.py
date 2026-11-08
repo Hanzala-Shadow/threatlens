@@ -53,7 +53,23 @@ def track(directory):
                 "latency_p95_ms": report["latency"]["p95_ms"],
             }
         )
-        mlflow.log_artifacts(str(directory), artifact_path="model")
+        if manifest.get("encoder"):
+            mlflow.log_params(
+                {
+                    "encoder": manifest["encoder"]["repository"],
+                    "encoder_revision": manifest["encoder"]["revision"],
+                    "semantic_scale": 3.0,
+                    "encoder_storage": "Private DVC model directory",
+                }
+            )
+            for path in directory.iterdir():
+                if path.is_file():
+                    mlflow.log_artifact(str(path), artifact_path="model")
+            mlflow.log_artifact(
+                str(directory / "encoder/manifest.json"), artifact_path="model/encoder"
+            )
+        else:
+            mlflow.log_artifacts(str(directory), artifact_path="model")
     return manifest["mlflow_run_id"]
 
 
