@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import subprocess
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -243,6 +244,51 @@ def evaluate(root, model, output, suite):
     return result
 
 
+def regression_copy(from_root, root, model, training_data):
+    source, root, training_data = Path(from_root), Path(root), Path(training_data)
+    if root.exists():
+        raise ValueError("Preserve the first Malawi regression predictions")
+    original = json.loads((source / "manifest.json").read_text())
+    frozen = model_identity(model)
+    split = training_data / "splits/manifest.json"
+    training = json.loads(split.read_text())
+    if (
+        sha256(split) != frozen["split_manifest_sha256"]
+        or sha256(training_data / "processed/messages.csv") != frozen["dataset_sha256"]
+        or training["group_overlap"] != 0
+    ):
+        raise ValueError("Malawi regression training proof mismatch")
+    protected = str(source / "messages.csv")
+    if training["evaluation_references"].get(protected) != original["messages_sha256"]:
+        raise ValueError("Original Malawi cohort was not explicitly protected")
+    for path, expected in {**original["references"], **training["evaluation_references"]}.items():
+        if sha256(path) != expected:
+            raise ValueError("Malawi regression reference changed")
+    if (
+        sha256(source / "messages.csv") != original["messages_sha256"]
+        or sha256(source / "source.xlsx") != SOURCE["sha256"]
+    ):
+        raise ValueError("Original Malawi source changed")
+    root.mkdir(parents=True)
+    for name in ["messages.csv", "source.xlsx"]:
+        shutil.copy2(source / name, root / name)
+    result = {
+        **original,
+        "frozen_model": frozen,
+        "training_manifest_path": str(split),
+        "original_manifest_sha256": sha256(source / "manifest.json"),
+        "protected_reference_path": protected,
+        "references": {
+            **original["references"],
+            str(split): sha256(split),
+            str(training_data / "processed/messages.csv"): frozen["dataset_sha256"],
+        },
+        "role": "Observed separate-source Malawian human-translated regression; never fitted.",
+    }
+    write_json(root / "manifest.json", result)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -252,6 +298,16 @@ if __name__ == "__main__":
     score = commands.add_parser("evaluate")
     for option in ["root", "model", "output", "suite"]:
         score.add_argument("--" + option, type=Path, required=True)
+    regression = commands.add_parser("regression")
+    for option in ["from-root", "root", "model", "training-data"]:
+        regression.add_argument("--" + option, type=Path, required=True)
     args = vars(parser.parse_args())
     command = args.pop("command")
-    print(json.dumps((prepare if command == "prepare" else evaluate)(**args), indent=2))
+    print(
+        json.dumps(
+            {"prepare": prepare, "evaluate": evaluate, "regression": regression_copy}[command](
+                **args
+            ),
+            indent=2,
+        )
+    )

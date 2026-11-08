@@ -26,6 +26,14 @@ def verify_encoder_training(info, data, manifest):
     }
     if not info.get("completed") or any(info.get(k) != v for k, v in expected.items()):
         raise ValueError("Adapted encoder does not match the protected training snapshot")
+    if bool(info.get("contact_independent_features")) != bool(
+        manifest.get("contact_independent_features")
+    ):
+        raise ValueError("Adapted encoder preprocessing does not match the training snapshot")
+    if manifest.get("contact_independent_features") and info.get(
+        "intent_preprocessing_sha256"
+    ) != sha256(Path(__file__).with_name("intent_features.py")):
+        raise ValueError("Adapted contact-independent encoder code changed")
 
 
 def validated_data(data):
@@ -86,7 +94,8 @@ def token_cache(features, texts):
     }
     cache["long"] = np.zeros(len(texts), dtype=bool)
     for start in range(0, len(texts), 256):
-        clean = [semantic_text(t) for t in texts[start : start + 256]]
+        prepare = getattr(features, "encoder_text", lambda text: text)
+        clean = [semantic_text(prepare(t)) for t in texts[start : start + 256]]
         lengths = features._tokenizer(
             clean, add_special_tokens=False, truncation=False, verbose=False
         )["input_ids"]
@@ -150,7 +159,7 @@ def validation_head(features, head, cache, labels):
     return total / len(labels), metrics(labels, scores, 0.5)
 
 
-def finetune(data, base, output, epochs=2, batch_size=32):
+def finetune(data, base, output, epochs=2, batch_size=32, contact_independent=False):
     import torch
     from safetensors.torch import save_file
     from torch.nn import functional as functional
@@ -165,6 +174,8 @@ def finetune(data, base, output, epochs=2, batch_size=32):
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True):
         raise ValueError("Commit source before adapting the encoder")
     manifest, training, development = validated_data(data)
+    if bool(manifest.get("contact_independent_features")) != contact_independent:
+        raise ValueError("Choose the preprocessing declared by the training manifest")
     parent = json.loads((base / "manifest.json").read_text())
     if (
         parent.get("supervised_training")
@@ -177,7 +188,12 @@ def finetune(data, base, output, epochs=2, batch_size=32):
             raise ValueError("Pretrained encoder asset changed")
     torch.manual_seed(43)
     rng = np.random.default_rng(43)
-    features = SemanticFeatures(str(base), device="cuda")
+    feature_type = SemanticFeatures
+    if contact_independent:
+        from message.intent_features import IntentSemanticFeatures
+
+        feature_type = IntentSemanticFeatures
+    features = feature_type(str(base), device="cuda")
     features._load()
     features._encoder.requires_grad_(True)
     head = torch.nn.Linear(features._encoder.config.hidden_size, 2).to("cuda")
@@ -217,6 +233,10 @@ def finetune(data, base, output, epochs=2, batch_size=32):
         "split_manifest_sha256": sha256(data / "splits/manifest.json"),
         "train_sha256": manifest["splits"]["train"]["sha256"],
         "base_manifest_sha256": sha256(base / "manifest.json"),
+        "contact_independent_features": contact_independent,
+        "intent_preprocessing_sha256": sha256(Path(__file__).with_name("intent_features.py"))
+        if contact_independent
+        else None,
         "epochs": epochs,
         "batch_size": batch_size,
         "seed": 43,
@@ -344,9 +364,18 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--contact-independent", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            finetune(args.data, args.base, args.output, args.epochs, args.batch_size), indent=2
+            finetune(
+                args.data,
+                args.base,
+                args.output,
+                args.epochs,
+                args.batch_size,
+                args.contact_independent,
+            ),
+            indent=2,
         )
     )

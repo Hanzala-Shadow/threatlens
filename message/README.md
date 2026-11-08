@@ -52,6 +52,8 @@ python -m message.additional_validation regression --from-root data/indian-exter
 python -m message.additional_validation evaluate --root data/indian-external-0.13.0 --model artifacts/message-0.13.0 --output artifacts/verification-message-0.13.0/indian.json --suite artifacts/verification-message-0.13.0/summary.json
 python -m message.english_validation regression --from-root data/english-external-0.12.0 --root data/english-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
 python -m message.english_validation evaluate --root data/english-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0 --output artifacts/verification-message-0.13.0/english.json --suite artifacts/verification-message-0.13.0/summary.json
+python -m message.malawi_validation prepare --root data/malawi-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
+python -m message.malawi_validation evaluate --root data/malawi-external-0.13.0 --model artifacts/message-0.13.0 --output artifacts/verification-message-0.13.0/malawi.json --suite artifacts/verification-message-0.13.0/summary.json
 python -m message.proof --model artifacts/message-0.13.0 --ocr artifacts/ocr --output artifacts/proof-message-0.13.0
 ```
 
@@ -86,6 +88,18 @@ python -m message.contact_diagnostics --model artifacts/message-0.12.0 --verific
 The approved provisional targets in [acceptance.json](acceptance.json) are precision at least 90%, recall at least 85%, and legitimate-message false positives at most 5%. Report denominators and confusion matrices for each cohort. Undefined ratios remain null. ExAIS is negative-only, so its applicable gate is false-positive rate.
 
 Verification reloads the saved artifact and reproduces its recorded internal test and email/SMS channel metrics. It separately checks current financial, notification, and Roman internal subsets; financial text and actual PaddleOCR output; historical email/SMS and regional regressions; previous internal test; ExAIS negatives; and the unchanged Indian cohort. Indian regression copies must prove that the current training manifest explicitly protects that frozen cohort. Original source labels and cohort membership stay unchanged.
+
+The original English cohort is also preserved as an observed regression. A fresh post-fit check freezes human-translated English SMS from the separate Malawian source against the selected model and threshold. Group overlap quarantine precedes all predictions. The combined cohort, balanced-source population, and negative-only telecom population have separate gates. Its broader fraud labels and translation limitations are documented in the data provenance.
+
+The 0.13.0 Malawian check failed and is now observed regression evidence. The 0.14.0 experiment uses separately checksummed contact-independent features and new complete-group partitions of the prior fitting pool. Old gold validation/test and every external cohort remain protected; the 0.13.0 internal test also has a separate regression gate. Prepare, adapt, and fit using:
+
+```bash
+python -m message.intent_data --root data/intent-0.14.0 --base data/contact-0.13.0 --malawi data/malawi-external-0.13.0
+python -m message.finetune --data data/intent-0.14.0 --base artifacts/multilingual-encoder --output artifacts/adapted-encoder-0.14.0 --epochs 2 --batch-size 32 --contact-independent
+python -m message.train --broader --contact-independent --data data/intent-0.14.0 --encoder artifacts/adapted-encoder-0.14.0 --output artifacts/message-0.14.0 --version message-0.14.0
+```
+
+Regrouping addresses new feature collisions before fitting. It does not remove failing evaluation messages or establish successful generalization. The encoder starts again from the immutable pretrained base; previous fitted weights are not reused for the newly partitioned corpus. Source-weight policies, development gates, and the ten-candidate comparison stay fixed.
 
 Model artifacts record the pipeline checksum, threshold, positive class, data/split/lock hashes, fitted source commit, environment, signature, selection evidence, test metrics, and latency. Encoder models additionally check every encoder file and exact inference dependency version before deserialization. Optional length-sorted batch scoring restores original output order; the notebook verifies agreement against ordinary CPU scoring before using it for bulk external text.
 

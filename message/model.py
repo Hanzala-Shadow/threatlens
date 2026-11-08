@@ -41,6 +41,12 @@ class MessageModel:
             and sha256(Path(__file__).with_name("financial_features.py")) != expected_financial
         ):
             raise ValueError("Incompatible financial preprocessing code")
+        expected_intent = self.manifest.get("intent_preprocessing_sha256")
+        if (
+            expected_intent
+            and sha256(Path(__file__).with_name("intent_features.py")) != expected_intent
+        ):
+            raise ValueError("Incompatible contact-independent preprocessing code")
         threshold = self.manifest["threshold"]
         if not isinstance(threshold, (int, float)) or not math.isfinite(threshold):
             raise ValueError("Invalid threshold")

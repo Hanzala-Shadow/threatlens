@@ -32,11 +32,19 @@ def sample_weight(row, policy):
     return 0.5 if row["source"] in WEAK_SOURCES else 1.0
 
 
-def train(data, output, version, track=False, broader=False, encoder=None):
+def train(
+    data, output, version, track=False, broader=False, encoder=None, contact_independent=False
+):
     data, output = Path(data), Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory to preserve earlier run evidence")
     manifest = json.loads((data / "splits/manifest.json").read_text())
+    if bool(manifest.get("contact_independent_features")) != contact_independent:
+        raise ValueError("Choose the preprocessing declared by the training manifest")
+    if contact_independent and not broader:
+        raise ValueError("Contact-independent features require broader development gates")
+    if contact_independent and not manifest.get("financial_feature_candidates"):
+        raise ValueError("Contact-independent trial requires the declared financial candidate grid")
     if sha256(data / "processed/messages.csv") != manifest["dataset_sha256"]:
         raise ValueError("Processed dataset checksum mismatch")
     parts = {
@@ -108,6 +116,11 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         configurations += [
             ("semantic_lexical", c, w) for c in [0.1, 1.0, 4.0] for w in [None, "balanced"]
         ]
+    if contact_independent:
+        configurations = [
+            ("intent_lexical" if f == "semantic_lexical" else "intent_word_char", c, w)
+            for f, c, w in configurations
+        ]
     phases = [True] if encoder or not broader else [False, True]
     for weak_negatives in phases:
         fitting_rows = [r for r in training if weak_negatives or r["source"] not in WEAK_SOURCES]
@@ -119,7 +132,15 @@ def train(data, output, version, track=False, broader=False, encoder=None):
             if broader:
                 from message.features import vectorizer
 
-                if feature_set == "semantic_lexical":
+                if feature_set == "intent_lexical":
+                    from message.intent_features import IntentSemanticFeatures
+
+                    features = IntentSemanticFeatures(str(encoder), device="cuda")
+                elif feature_set == "intent_word_char":
+                    from message.intent_features import intent_vectorizer
+
+                    features = intent_vectorizer()
+                elif feature_set == "semantic_lexical":
                     from message.semantic import SemanticFeatures
 
                     features = SemanticFeatures(str(encoder), device="cuda")
@@ -242,7 +263,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] not in WEAK_SOURCES]
-    uses_encoder = feature_set == "semantic_lexical"
+    uses_encoder = feature_set in {"semantic_lexical", "intent_lexical"}
     if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
     test_scores = pipeline.predict_proba([r["text"] for r in test])[:, 1]
@@ -268,6 +289,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         "weak_negative_training": broader and selected_weak,
         "training_source_counts": dict(Counter(r["source"] for r in fitting_rows)),
         "training_weight_policy": manifest.get("training_weight_policy", {}),
+        "contact_independent_features": contact_independent,
         "test": test_metrics,
         "majority_baseline": metrics(test_labels, [majority] * len(test), 0.5),
         "latency": benchmark(pipeline, [r["text"] for r in test]),
@@ -287,6 +309,10 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         report["candidate_encoder"] = encoder_manifest
         report["candidate_encoder_code_sha256"] = sha256(Path(__file__).with_name("semantic.py"))
         report["candidate_compute"] = "Colab Tesla T4 frozen features; CPU classifiers"
+        if contact_independent:
+            report["candidate_intent_code_sha256"] = sha256(
+                Path(__file__).with_name("intent_features.py")
+            )
         if encoder_manifest.get("supervised_training"):
             report["candidate_compute"] = (
                 "Colab GPU encoder adaptation and frozen features; CPU classifiers"
@@ -326,9 +352,14 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         if broader
         else None,
         "financial_preprocessing_sha256": sha256(Path(__file__).with_name("financial_features.py"))
-        if feature_set in {"financial_word_char", "semantic_lexical"}
+        if feature_set
+        in {"financial_word_char", "semantic_lexical", "intent_word_char", "intent_lexical"}
         else None,
     }
+    if contact_independent:
+        artifact["intent_preprocessing_sha256"] = sha256(
+            Path(__file__).with_name("intent_features.py")
+        )
     if uses_encoder:
         artifact.update(
             {
@@ -380,10 +411,19 @@ if __name__ == "__main__":
     parser.add_argument("--track", action="store_true")
     parser.add_argument("--broader", action="store_true")
     parser.add_argument("--encoder", type=Path)
+    parser.add_argument("--contact-independent", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            train(args.data, args.output, args.version, args.track, args.broader, args.encoder),
+            train(
+                args.data,
+                args.output,
+                args.version,
+                args.track,
+                args.broader,
+                args.encoder,
+                args.contact_independent,
+            ),
             indent=2,
         )
     )

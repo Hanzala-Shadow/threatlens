@@ -1,6 +1,6 @@
 # Message model repair validation
 
-Models through 0.12.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. The paired-family correction (0.11.0) passed its internal controls but failed external checks. Broader financial coverage is the next experiment. Integration and deployment remain pending.
+Models through 0.13.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. Later paired-family, broader financial, and adapted-encoder trials also failed external checks. Integration and deployment remain pending.
 
 Targets are phishing precision at least 90%, recall at least 85%, and legitimate-message false positives at most 5%. Publisher labels are provisional evidence; independent human review has not been completed.
 
@@ -97,3 +97,37 @@ The selected threshold is `0.48621398132487315`; pipeline SHA-256 is `a8a55c16a7
 The [0.12.0 model run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/15f1fc5bf75b41b6aa87d88d41e163f7) is tagged `failed_numerical_targets`; linked financial evaluation is `9afcb0b64eb3414990371fe641229b9c`. Private publication synchronized 35 objects. A fresh empty-cache retrieval passed checksum and CPU inference checks, and temporary runtime credential configuration was removed. Only 162 KB of aggregate reports and DVC pointers were transferred to the laptop.
 
 The post-evaluation contact diagnosis found 312 false alarms among 313 legitimate Indian messages with URL tokens. Neutral-link insertion also flipped an authored benign subscription probe from low risk to suspicious. Generic receipt probes were frequently flagged even without contacts, exposing a broader language-coverage gap. Contact coefficients and these diagnostics do not establish the sole cause. The next correction varies benign contact/numeric formats and fine-tunes the encoder on training groups; held-out messages, original labels, and earlier results remain preserved.
+
+## Contact-format and adapted-encoder trial
+
+Version 0.13.0 retains all 20,000 weak financial parents and applies one deterministic format variation to each. The gold development and test files remain byte-identical to 0.12.0. No evaluation messages enter fitting. After parent-group quarantine, 16,431 varied financial messages enter training; the full training split contains 68,310 messages. The private lineage file binds every varied message to its original parent.
+
+The pinned multilingual encoder was actually fine-tuned on the Colab T4 for two fixed epochs. Development head cross-entropy rose from 0.0395954 after epoch one to 0.0422132 after epoch two while training loss fell from 0.0913786 to 0.0141987. Checkpoint selection therefore retained epoch one. This is a useful overfitting guard; it does not establish absence of overfitting. Test and external predictions did not enter checkpoint selection. Encoder training took 653.77 seconds, with 4,268 successful optimizer steps and two gradient-scaler reductions. Saved weights are float32; the training-only label head remains outside the inference bundle.
+
+All ten downstream candidates passed the declared development gates. Adapted semantic plus full-message lexical features at C=0.1, unweighted classes, won the fixed ranking. The threshold is `0.7142851096330088`; pipeline SHA-256 is `83c4fbb962aaf3fac507a93f1571536f83d0bf8a61f83e68a800e8bd81f4720d`. Fitted source is `e03c6fa073f025ce60b8d39fcf114796ef0c6aee`; adapted encoder weights SHA-256 is `205abd6c772e6657716a856bd6b62e2522b909a898ee6e51c57900ebea8339fe`.
+
+The saved model reproduced its 4,268-message internal test and both channel results exactly. It passed the real service proof. Single-message CPU latency was median 65.08 ms and p95 252.18 ms in the recorded Colab runtime.
+
+| Cohort | Count | Precision | Recall | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Current internal group test | 4268 | 98.97% | 98.05% | 1.26% |
+| Financial text | 431 | 100.00% | 100.00% | 0.00% |
+| Controlled financial OCR captures | 120 | 100.00% | 100.00% | 0.00% |
+| Historical email | 2050 | 98.94% | 98.42% | 0.11% |
+| Historical SMS | 5349 | 87.87% | 91.46% | 1.34% |
+| Regional SMS | 685 | 100.00% | 98.14% | 0.00% |
+| Previous internal group test | 5201 | 99.12% | 97.20% | 1.31% |
+| ExAIS negatives | 2391 | 0.00% | undefined | 32.33% |
+| Indian financial | 2888 | 75.06% | 95.48% | 41.45% |
+| English source regression | 284 | 84.13% | 93.81% | 11.70% |
+| Fresh Malawian human-translated source | 728 | 60.22% | 83.94% | 45.98% |
+
+The Malawian source was frozen after this model was saved and before any of its predictions. Of 824 publisher rows in the two human-translation sheets, exact deduplication left 729; one prior-reference overlap was removed before scoring. The remaining cohort has 330 fraud and 398 normal messages. Its balanced-source population separately failed (70.84% precision, 83.94% recall, 35.19% false positives), as did telecom negatives (69/74 false alarms). The full fresh-source failure confirms that internal performance does not establish generalization. Preserve these first predictions; this source is observed regression evidence for later versions.
+
+The frozen contact diagnosis still found a neutral URL flipping a benign authored receipt from 0.0394 to 0.9295. Plain financial statements and ordinary telecom messages also failed, so destination shortcuts are not the sole coverage problem. No failed evaluation examples are relabelled or consumed as training data.
+
+## Contact-independent experiment protocol
+
+Version 0.14.0 removes normalized URL, telephone, email, and numeric tokens before both lexical and encoder representations. Requested actions and negation remain. Destination extraction and downstream service fields stay available. Earlier feature modules remain immutable; a separately checksummed implementation is used for the new model.
+
+The pre-fit projection audit found 30 groups spanning the old training/validation partitions, 23 spanning training/test, three spanning validation/test, and 226 spanning training/weak-development. The old split cannot be reused with the changed representation. Regroup only the prior fitting pool under the new representation, preserve supplied parent/family links, and quarantine components touching every old reserved source and old weak development group. Conflicting projected labels and empty fitting projections are removed before prediction. Weak rows duplicating explicit groups cannot enter gold splits. Make new complete-group gold partitions from the remaining explicit fitting pool; weak negatives remain training/development only. Every previous gold validation/test remains protected, including the unchanged 4,268-message contact test, which gets a separate regression gate. This is a new partition of observed research data, not a fresh independent source.

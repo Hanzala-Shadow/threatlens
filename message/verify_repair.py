@@ -115,7 +115,9 @@ def verify(model_path, data, output):
     reports["current_internal"].update(
         {
             "channels": channels,
-            "role": "Internal group test; reproduced from the saved artifact.",
+            "role": manifest.get("contact_independent_trial", {}).get(
+                "current_internal_role", "Internal group test; reproduced from the saved artifact."
+            ),
         }
     )
     write_json(output / "current_internal.json", reports["current_internal"])
@@ -155,13 +157,21 @@ def verify(model_path, data, output):
         )
         reports[name]["role"] = "Group-held-out internal subset; not independent acceptance."
         write_json(output / f"{name}.json", reports[name])
-    for name, path in [
+    text_cohorts = [
         ("email", Path("data/splits/test.csv")),
         ("sms", Path("data/independent/messages.csv")),
         ("regional", Path("data/pakistan/evaluation/messages.csv")),
         ("previous_internal", Path("data/broader-0.6.0/splits/test.csv")),
         ("exais", data / "exais/messages.csv"),
-    ]:
+    ]
+    prior_contact_test = manifest.get("contact_independent_trial", {}).get(
+        "preserved_internal_test"
+    )
+    if prior_contact_test:
+        if prior_contact_test not in manifest["evaluation_references"]:
+            raise ValueError("Previous contact test was not explicitly protected")
+        text_cohorts.append(("contact_internal", Path(prior_contact_test)))
+    for name, path in text_cohorts:
         reports[name] = text_report(
             model, path, predictions / f"{name}.json", output / f"{name}.json"
         )
@@ -169,7 +179,7 @@ def verify(model_path, data, output):
             "Observed external negative-only false-positive check."
             if name == "exais"
             else "Previous group-held-out internal regression."
-            if name == "previous_internal"
+            if name in {"previous_internal", "contact_internal"}
             else "Observed external regression; excluded from fitting."
         )
         write_json(output / f"{name}.json", reports[name])
@@ -181,6 +191,8 @@ def verify(model_path, data, output):
         checks[name + "_screenshots"] = reports[name]["screenshot_targets_met"]
     for name in ["current_internal", "email", "sms", "regional", "previous_internal"]:
         checks[name] = passes(reports[name], targets)
+    if "contact_internal" in reports:
+        checks["contact_internal"] = passes(reports["contact_internal"], targets)
     for channel, result in channels.items():
         checks["current_internal_" + channel] = passes(result, targets)
     for name in ["roman_internal", "notification_internal", "financial_internal"]:
