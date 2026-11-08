@@ -1,8 +1,9 @@
 {
   "mlflow_run_id": "315e8b2730384968874d7c14ba1880f1",
+  "validation_mlflow_run_id": "aab997673978422c942382ebab1de1d6",
   "dvc_remote": "s3://dvc",
   "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
-  "uploaded_objects": 15,
+  "uploaded_objects": 128,
   "fresh_model_retrieval": "passed",
   "retrieved_model_version": "message-0.1.0",
   "model_sha256": "2cb37557f9f6341f8a4220a4699589a19bdf81bbc6a02ae3f0d5c30200286d82",

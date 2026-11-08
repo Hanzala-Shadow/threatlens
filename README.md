@@ -36,4 +36,4 @@ Git stores source, dependency locks, schemas, small examples, and sanitized eval
 
 ## Current stage
 
-Independent message and image implementation. No combined application or deployment is released. Model quality must be supported by held-out evaluation and reviewed failures before integration.
+The standalone message, email, OCR, and QR implementation is on `feature/message-image`, with a trained baseline and private DVC/MLflow evidence. The separate SMS and rendered-screenshot evaluation fails the provisional acceptance targets; see `message/reports/validation.md` on that branch. Broader training coverage and independent label review are required before integration. No combined application or deployment is released.
