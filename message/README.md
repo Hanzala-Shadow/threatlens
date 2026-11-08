@@ -122,3 +122,14 @@ File fixtures belong at `JOBS_ROOT/<job_id>/<artifact_id>` using the IDs in `con
 PaddleOCR 3.3.2 uses `PP-OCRv5_mobile_det` and `en_PP-OCRv5_mobile_rec`, CPU, two threads, no automatic rotation, unwarping, or text-line orientation. Checkpoint file hashes are recorded during provisioning. Pixel coordinates refer to the original decoded raster, without applying EXIF rotation. OCR polygons become axis-aligned boxes, sorted top-to-bottom then left-to-right. The initial minimum confidence is 0.50; this is a baseline setting to validate against reviewed screenshots, not an optimized threshold.
 
 OCR and QR run independently. Non-HTTP(S) QR payloads produce a warning. Exact links are deduplicated in first occurrence order and capped at 20. Extracted text is capped at 256 KiB with a warning. The service never follows URLs or loads remote image content. Email attachments are skipped and reported. Multi-column reading order, rotated screenshots, multiple languages, and poor-quality images need further evaluation. Model scores are uncalibrated signals.
+
+The first repair candidate still failed the observed Roman Urdu regression. For the next version, the previously observed source is explicitly retired into training/development while the new financial and ExAIS holdouts remain untouched:
+
+```bash
+python -m message.repair --root data/repair-0.8.0 --from-repair data/repair-0.7.0
+python -m message.train --broader --data data/repair-0.8.0 --output artifacts/message-0.8.0 --version message-0.8.0
+python -m message.verify_repair --model artifacts/message-0.8.0 --data data/repair-0.8.0 --output artifacts/verification-message-0.8.0
+python -m message.proof --model artifacts/message-0.8.0 --ocr artifacts/ocr --output artifacts/proof-message-0.8.0
+```
+
+Verification never presents the retired source's full-corpus fitting scores as independent evidence. It reports its group-held-out internal subset separately. Existing failed reports remain unchanged. See the reclassification policy in data/README.md.

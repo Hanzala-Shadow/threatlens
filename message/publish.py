@@ -12,7 +12,7 @@ from dvc.config import Config
 from dvc.repo import Repo
 
 from message.data import write_json
-from message.model import MessageModel
+from message.model import MessageModel, sha256
 from message.track import track
 
 REMOTE = "s3://dvc"
@@ -103,12 +103,16 @@ def publish(
             } - {None}
             if versions and versions != {manifest["model_version"]}:
                 raise ValueError("Service proof belongs to a different model version")
-            client.log_artifact(run_id, str(path), artifact_path="verification")
             if "checks" in report and "numerical_targets_met" in report:
+                report["report_sha256"] = {
+                    name: sha256(path.parent / f"{name}.json") for name in report["report_sha256"]
+                }
+                write_json(path, report)
                 client.set_tag(run_id, "acceptance_status", report["release_status"])
                 client.set_tag(
                     run_id, "verification_targets_met", str(report["numerical_targets_met"])
                 )
+            client.log_artifact(run_id, str(path), artifact_path="verification")
             for channel in ["text", "screenshots"]:
                 if isinstance(report.get(channel), dict):
                     for key in ["precision", "recall", "f1", "false_positive_rate"]:
