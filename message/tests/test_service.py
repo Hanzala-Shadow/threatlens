@@ -159,6 +159,21 @@ def test_real_qr_and_ocr_fixture(runtime):
     assert result["links"][0]["bbox"] is not None
 
 
+def test_attached_message_is_not_analyzed(runtime):
+    message = EmailMessage()
+    message["Subject"] = "Meeting"
+    message.set_content("Team meeting tomorrow")
+    attached = EmailMessage()
+    attached["Subject"] = "Attachment"
+    attached.set_content("Urgent verify password at https://attachment.example.invalid/")
+    message.add_attachment(attached, filename="forwarded.eml")
+    save(runtime, message.as_bytes())
+    response = submit(runtime, body("eml", artifact_id=ARTIFACT)).json()
+    assert response["status"] == "partial"
+    assert "Urgent" not in response["result"]["extracted_text"]
+    assert response["result"]["links"] == []
+
+
 def test_qr_survives_ocr_failure(runtime):
     runtime.ocr = None
     save(runtime, qr_bytes())

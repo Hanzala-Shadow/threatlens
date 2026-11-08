@@ -39,6 +39,8 @@ Use a new version and empty artifact directory for each run. `train.py` requires
 
 Artifacts include the fitted pipeline, checksum, threshold, positive class, dataset and split hashes, dependency lock hash, environment versions, signature, failure IDs awaiting review, and metrics. Historical corpus scores alone do not release the model; see `data/README.md`.
 
+The owner approved provisional independent-review targets in `acceptance.json`: precision at least 0.90, recall at least 0.85, and false-positive rate at most 0.05. Report the counts behind all three. Passing a small controlled fixture set or the historical source split does not satisfy the independent-review requirement.
+
 ## Private tracking and storage
 
 MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiment: `message-baseline`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The credential-free Colab run can be logged later through `python -m message.track --model <artifact-directory>` on an authenticated machine. No raw email bodies are logged to MLflow.

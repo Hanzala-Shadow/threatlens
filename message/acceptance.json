@@ -1,0 +1,17 @@
+{
+  "precision_minimum": 0.90,
+  "recall_minimum": 0.85,
+  "false_positive_rate_maximum": 0.05,
+  "evaluation_population": "independent reviewed messages and screenshot text",
+  "approved_by": "project owner",
+  "approved_on": "2026-11-08",
+  "status": "provisional",
+  "release_requires": [
+    "Frozen model and threshold",
+    "Zero training/evaluation group overlap",
+    "Independent review set with both classes and documented provenance",
+    "All three metric targets met on that set with reported denominators",
+    "Two reviewed failure examples",
+    "Passing standalone text, email, OCR, QR, and failure-case proof"
+  ]
+}

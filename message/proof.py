@@ -99,7 +99,13 @@ def run(model, ocr, output):
             "blank": {"kind": "image", "artifact_id": "c" * 32},
             "missing": {"kind": "image", "artifact_id": "e" * 32},
         }
-        report = {"health": health, "cases": {}}
+        report = {
+            "health": health,
+            "source_commit": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], text=True
+            ).strip(),
+            "cases": {},
+        }
         for name, value in cases.items():
             payload = {
                 "schema_version": "1.0",

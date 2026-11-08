@@ -130,12 +130,18 @@ def extract_email(raw):
         if not msg.keys():
             raise ValueError("Missing email headers")
         plain, html = [], []
-        for part in msg.walk():
-            if part.is_multipart():
-                continue
+
+        def body_parts(part):
             if part.get_content_disposition() == "attachment" or part.get_filename():
                 result.warnings.append("Email attachments were skipped by message analysis.")
-                continue
+                return
+            if part.is_multipart():
+                for child in part.iter_parts():
+                    yield from body_parts(child)
+            else:
+                yield part
+
+        for part in body_parts(msg):
             if part.get_content_type() == "text/plain":
                 plain.append(part.get_content())
             elif part.get_content_type() == "text/html":
