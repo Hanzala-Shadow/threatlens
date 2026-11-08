@@ -40,16 +40,18 @@ Upload that bundle to Colab as instructed by the notebook. The notebook clones a
 
 GPU use is for extracting frozen multilingual representations. Logistic Regression fitting and verified service inference use CPU. The encoder is not fine-tuned. Its pinned revision, licence, file checksums, preprocessing checksums, and dependency versions are recorded in the model manifest. Inference loads verified local files only.
 
-The 0.11.0 workflow restores the immutable 0.9.0 input, Indian test snapshot, preceding overlap references, OCR checkpoints, and `artifacts/multilingual-encoder.dvc`. Its principal commands are:
+The 0.12.0 workflow restores the immutable 0.9.0 input, Indian test snapshot, preceding overlap references, OCR checkpoints, and `artifacts/multilingual-encoder.dvc`. It also restores `data/paired-0.11.0.dvc`. Its principal commands are:
 
 ```bash
-python -m message.paired_data --root data/paired-0.11.0 --base data/repair-0.9.0
-python -m message.train --broader --data data/paired-0.11.0 --encoder artifacts/multilingual-encoder --output artifacts/message-0.11.0 --version message-0.11.0
-python -c "import shutil; shutil.copytree('data/paired-0.11.0', 'data/verification-0.11.0')"
-python -m message.verify_repair --model artifacts/message-0.11.0 --data data/verification-0.11.0 --output artifacts/verification-message-0.11.0
-python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.11.0 --model artifacts/message-0.11.0 --training-data data/paired-0.11.0
-python -m message.additional_validation evaluate --root data/indian-external-0.11.0 --model artifacts/message-0.11.0 --output artifacts/verification-message-0.11.0/indian.json --suite artifacts/verification-message-0.11.0/summary.json
-python -m message.proof --model artifacts/message-0.11.0 --ocr artifacts/ocr --output artifacts/proof-message-0.11.0
+python -m message.english_validation prepare --root data/english-external-0.12.0 --base data/paired-0.11.0
+python -m message.financial_coverage --root data/coverage-0.12.0 --base data/paired-0.11.0 --source-root data/finee-0.12.0
+python -m message.train --broader --data data/coverage-0.12.0 --encoder artifacts/multilingual-encoder --output artifacts/message-0.12.0 --version message-0.12.0
+python -c "import shutil; shutil.copytree('data/coverage-0.12.0', 'data/verification-0.12.0')"
+python -m message.verify_repair --model artifacts/message-0.12.0 --data data/verification-0.12.0 --output artifacts/verification-message-0.12.0
+python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.12.0 --model artifacts/message-0.12.0 --training-data data/coverage-0.12.0
+python -m message.additional_validation evaluate --root data/indian-external-0.12.0 --model artifacts/message-0.12.0 --output artifacts/verification-message-0.12.0/indian.json --suite artifacts/verification-message-0.12.0/summary.json
+python -m message.english_validation evaluate --root data/english-external-0.12.0 --model artifacts/message-0.12.0 --training-data data/coverage-0.12.0 --output artifacts/verification-message-0.12.0/english.json --suite artifacts/verification-message-0.12.0/summary.json
+python -m message.proof --model artifacts/message-0.12.0 --ocr artifacts/ocr --output artifacts/proof-message-0.12.0
 ```
 
 Use a fresh directory and version for each experiment. Preparation and evaluation refuse to overwrite previous cohorts or predictions. Training requires a committed working tree and records its exact commit. The original input snapshot remains unchanged; verification writes into a separate copy. The notebook also checks GPU/CPU encoder agreement, retention of long-message tail requests, and CPU batch-order equivalence.
@@ -60,7 +62,7 @@ Version 0.11.0 replaces the earlier flawed authored controls with 44 complete no
 
 The declared grid compares four sparse word/character configurations (C=1 or 4, unweighted/balanced classes) and six frozen-encoder configurations (C=0.1, 1 or 4, unweighted/balanced classes), with the declared weak conversation negatives. Features, coefficients, candidate selection, and thresholds use training/development groups only. Selection first requires every declared development population to pass its targets, then ranks by weakest-population F1, aggregate F1, precision, and threshold. A failed development gate saves selection evidence without scoring test or external sets or creating a model artifact.
 
-NUS conversations use an assumed-benign training label with weight 0.5 and a separate development diagnostic; they never enter the gold test. Source labels and weighting are documented in [data provenance](../data/README.md). The previously observed Roman Urdu benchmark was explicitly retired into training/development in 0.8.0. Its full-corpus fitting score is not acceptance evidence. All other reserved external cohorts and the entire 0.9.0 test remain excluded from fitting and threshold selection.
+NUS conversations and FinEE transaction notifications use assumed-benign training labels with weight 0.5. Each source has a separate development false-positive gate; neither enters gold validation/test. Version 0.12.0 preserves the paired-family gold splits and adds only unoverlapped weak training/development groups. Source labels and weighting are documented in [data provenance](../data/README.md). The previously observed Roman Urdu benchmark was explicitly retired into training/development in 0.8.0. Its full-corpus fitting score is not acceptance evidence. All other reserved external cohorts and the entire 0.9.0 test remain excluded from fitting and threshold selection.
 
 The selected model combines full-message word/character features with frozen multilingual head/tail embeddings when that candidate wins. Semantic windows cover the first and last 126 wordpieces; lexical features retain the full message. Semantic coverage of long-message middles is limited. Sparse winners carry no encoder assets.
 
@@ -87,7 +89,7 @@ The notebook requests the approved DagsHub token through a hidden prompt, passes
 Run in the verified Colab environment after restoring the trusted model and OCR assets. A semantic model needs `requirements-semantic.lock`; the smaller sparse-model lock is insufficient. These commands do not approve the artifact for integration or deployment:
 
 ```bash
-export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.11.0"
+export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.12.0"
 export JOBS_ROOT="$PWD/jobs"
 export OCR_DET_DIR="$PWD/artifacts/ocr/PP-OCRv5_mobile_det"
 export OCR_REC_DIR="$PWD/artifacts/ocr/en_PP-OCRv5_mobile_rec"
