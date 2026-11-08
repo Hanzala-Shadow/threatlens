@@ -61,6 +61,17 @@ The original Mendeley benchmark retains its frozen labels and predictions as obs
 
 `python -m message.validation prepare` creates the separate, checksum-verified SMS set and controlled screenshot pairs in Colab. `python -m message.validation evaluate` measures the frozen model and threshold on message text and real PaddleOCR output. Provenance, sampling, label limitations, and overlap exclusions are documented in `data/README.md`. All source messages, screenshots, and per-message predictions stay in private DVC storage; Git receives aggregate reports only.
 
+To test the already fitted model on the additional Roman Urdu/English source, restore its recorded data and artifact with DVC in Colab, then run:
+
+```bash
+python -m message.external prepare
+python -m message.validation evaluate --root data/roman-urdu-external --model artifacts/message-0.6.0 --training-data data/broader-0.6.0 --output artifacts/roman-urdu-validation-0.6.0.json
+python -m message.external summarize
+python -m message.external publish
+```
+
+Preparation and evaluation refuse to overwrite a frozen cohort or predictions. Evaluation recomputes overlap from checksum-verified sources and verifies the fitted model's training manifest. No vectorizer, classifier, or threshold fitting occurs. The summary reports all rows, fixed group representatives, and source-category diagnostics. Publication requires the same temporary runtime credentials as the existing private publication flow. It stores only the new cohort, logs a separate evaluation run linked to the existing model run, and removes temporary DVC credentials. See `data/README.md` for source limitations. Reproducing this now-observed test does not make it a fresh blind test.
+
 ## Private tracking and storage
 
 MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiments: `message-baseline`, `message-broader-training`, and `message-validation`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The Colab publication cell requests the token through a hidden prompt, logs the completed run, pushes DVC data, and retrieves the model into an empty temporary cache to verify its checksum and inference. It removes temporary credential configuration afterward. No raw email bodies are logged to MLflow.

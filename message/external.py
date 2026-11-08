@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import urllib.request
@@ -260,9 +261,72 @@ def summarize(root, report_path):
     return report
 
 
+def publish(root, model_path, report_path):
+    """Store only the new cohort and link its run to the existing fitted model."""
+    import mlflow
+    from dvc.repo import Repo
+    from mlflow.tracking import MlflowClient
+
+    from message.publish import authenticated_storage
+    from message.validation import track_evaluation
+
+    root, model_path, report_path = Path(root), Path(model_path), Path(report_path)
+    username = os.environ.get("MLFLOW_TRACKING_USERNAME")
+    password = os.environ.get("MLFLOW_TRACKING_PASSWORD")
+    if username != "Hanzala-Shadow" or not password:
+        raise ValueError("Configure private project credentials at runtime")
+    model = json.loads((model_path / "manifest.json").read_text())
+    report = json.loads(report_path.read_text())
+    if (
+        report["model_sha256"] != model["model_sha256"]
+        or report["threshold"] != model["threshold"]
+        or sha256(root / "manifest.json") != report["dataset_manifest_sha256"]
+        or "group_representatives" not in report
+    ):
+        raise ValueError("External evidence does not match the frozen model and cohort")
+    publication_path = report_path.with_name(report_path.stem + "-publication.json")
+    if publication_path.exists():
+        raise ValueError("External publication evidence already exists")
+    mlflow.set_tracking_uri("https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
+    model_run = model["mlflow_run_id"]
+    run_id = track_evaluation(report_path, model_run)
+    client = MlflowClient()
+    for channel in ["text", "screenshots", "group_representatives"]:
+        for key in ["precision", "recall", "false_positive_rate"]:
+            value = report[channel].get(key)
+            if value is not None:
+                client.log_metric(model_run, "additional_external_" + channel + "_" + key, value)
+    client.set_tag(model_run, "additional_external_status", report["acceptance_status"])
+    client.set_tag(model_run, "additional_external_run_id", run_id)
+    client.log_artifact(model_run, str(report_path), artifact_path="verification")
+    with authenticated_storage(Path.cwd(), username, password):
+        with Repo(Path.cwd()) as repo:
+            repo.add(str(root))
+            uploaded = repo.push(targets=[str(root)], remote="dagshub", jobs=2)
+            if repo.status(targets=[str(root)], cloud=True, remote="dagshub"):
+                raise RuntimeError("External dataset storage is not synchronized")
+    publication = {
+        "dataset_id": SOURCE["dataset_id"],
+        "model_version": model["model_version"],
+        "model_sha256": model["model_sha256"],
+        "model_run_id": model_run,
+        "validation_run_id": run_id,
+        "uploaded_objects": uploaded,
+        "dvc_synchronization": "passed",
+        "runtime_credentials_removed": not Path(".dvc/config.local").exists(),
+        "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "dataset_manifest_sha256": sha256(root / "manifest.json"),
+        "report_sha256": sha256(report_path),
+        "unchanged_model_artifact": sha256(model_path / "pipeline.joblib") == model["model_sha256"],
+    }
+    write_json(publication_path, publication)
+    client.log_artifact(run_id, str(publication_path), artifact_path="publication")
+    return publication
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["prepare", "summarize"])
+    parser.add_argument("command", choices=["prepare", "summarize", "publish"])
     parser.add_argument("--root", type=Path, default=Path("data/roman-urdu-external"))
     parser.add_argument("--model", type=Path, default=Path("artifacts/message-0.6.0"))
     parser.add_argument("--training-data", type=Path, default=Path("data/broader-0.6.0"))
@@ -270,9 +334,10 @@ if __name__ == "__main__":
         "--report", type=Path, default=Path("artifacts/roman-urdu-validation-0.6.0.json")
     )
     args = parser.parse_args()
-    result = (
-        prepare(args.root, args.model, args.training_data)
-        if args.command == "prepare"
-        else summarize(args.root, args.report)
-    )
+    if args.command == "prepare":
+        result = prepare(args.root, args.model, args.training_data)
+    elif args.command == "summarize":
+        result = summarize(args.root, args.report)
+    else:
+        result = publish(args.root, args.model, args.report)
     print(json.dumps(result, indent=2, allow_nan=False))
