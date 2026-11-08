@@ -59,7 +59,7 @@ def publish(
     validation_run_id = None
     validation_report = Path(validation_report or "artifacts/independent-validation.json")
     if validation_report.is_file():
-        import mlflow
+        from mlflow.tracking import MlflowClient
 
         from message.validation import track_evaluation
 
@@ -67,43 +67,37 @@ def publish(
         if evaluation["model_sha256"] != manifest["model_sha256"]:
             raise ValueError("Validation report belongs to a different model")
         validation_run_id = track_evaluation(validation_report, run_id)
-        with mlflow.start_run(run_id=run_id):
-            mlflow.set_tags(
-                {
-                    "acceptance_status": evaluation["acceptance_status"],
-                    "benchmark_role": evaluation.get("benchmark_role", "external evaluation"),
-                    "validation_run_id": validation_run_id,
-                }
-            )
+        client = MlflowClient(tracking_uri="https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
+        for key, value in {
+            "acceptance_status": evaluation["acceptance_status"],
+            "benchmark_role": evaluation.get("benchmark_role", "external evaluation"),
+            "validation_run_id": validation_run_id,
+        }.items():
+            client.set_tag(run_id, key, value)
         targets.append("data/independent")
     if evidence:
-        import mlflow
+        from mlflow.tracking import MlflowClient
 
-        mlflow.set_tracking_uri("https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
-        with mlflow.start_run(run_id=run_id):
-            for path in map(Path, evidence):
-                if path.suffix != ".json":
-                    raise ValueError("Verification evidence must be sanitized JSON")
-                report = json.loads(path.read_text())
-                if report.get("model_sha256", manifest["model_sha256"]) != manifest["model_sha256"]:
-                    raise ValueError("Verification evidence belongs to a different model")
-                versions = {
-                    ((case["response"].get("result") or {}).get("message_score") or {}).get(
-                        "model_version"
-                    )
-                    for case in report.get("cases", {}).values()
-                } - {None}
-                if versions and versions != {manifest["model_version"]}:
-                    raise ValueError("Service proof belongs to a different model version")
-                mlflow.log_artifact(str(path), artifact_path="verification")
-                if "email" in path.stem:
-                    mlflow.log_metrics(
-                        {
-                            "email_regression_" + key: report[key]
-                            for key in ["precision", "recall", "f1", "false_positive_rate"]
-                            if report.get(key) is not None
-                        }
-                    )
+        client = MlflowClient(tracking_uri="https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
+        for path in map(Path, evidence):
+            if path.suffix != ".json":
+                raise ValueError("Verification evidence must be sanitized JSON")
+            report = json.loads(path.read_text())
+            if report.get("model_sha256", manifest["model_sha256"]) != manifest["model_sha256"]:
+                raise ValueError("Verification evidence belongs to a different model")
+            versions = {
+                ((case["response"].get("result") or {}).get("message_score") or {}).get(
+                    "model_version"
+                )
+                for case in report.get("cases", {}).values()
+            } - {None}
+            if versions and versions != {manifest["model_version"]}:
+                raise ValueError("Service proof belongs to a different model version")
+            client.log_artifact(run_id, str(path), artifact_path="verification")
+            if "email" in path.stem:
+                for key in ["precision", "recall", "f1", "false_positive_rate"]:
+                    if report.get(key) is not None:
+                        client.log_metric(run_id, "email_regression_" + key, report[key])
     with authenticated_storage(root, username, password):
         with Repo(root) as repo:
             repo.add(targets)
