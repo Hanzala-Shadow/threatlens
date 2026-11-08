@@ -15,7 +15,8 @@ from message.data import write_json
 from message.model import MessageModel
 from message.track import track
 
-REMOTE = "https://dagshub.com/Hanzala-Shadow/threatlens.dvc"
+REMOTE = "s3://dvc"
+ENDPOINT = "https://dagshub.com/Hanzala-Shadow/threatlens.s3"
 
 
 @contextmanager
@@ -26,9 +27,9 @@ def authenticated_storage(root, username, password):
         with Config(dvc_dir=str(root / ".dvc")).edit("local") as config:
             config.setdefault("remote", {})["dagshub"] = {
                 "url": REMOTE,
-                "auth": "basic",
-                "user": username,
-                "password": password,
+                "endpointurl": ENDPOINT,
+                "access_key_id": password,
+                "secret_access_key": password,
             }
         local.chmod(0o600)
         yield
@@ -69,6 +70,7 @@ def publish(model):
     result = {
         "mlflow_run_id": run_id,
         "dvc_remote": REMOTE,
+        "dvc_endpoint": ENDPOINT,
         "uploaded_objects": uploaded,
         "fresh_model_retrieval": "passed",
         "retrieved_model_version": check.model_version,
