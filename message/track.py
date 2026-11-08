@@ -1,0 +1,56 @@
+"""Record a completed credential-free Colab run in the private MLflow project."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+
+from message.data import write_json
+from message.model import sha256
+
+
+def track(directory):
+    import mlflow
+
+    directory = Path(directory)
+    manifest = json.loads((directory / "manifest.json").read_text())
+    report = json.loads((directory / "metrics.json").read_text())
+    if sha256(directory / "pipeline.joblib") != manifest["model_sha256"]:
+        raise ValueError("Model checksum mismatch")
+    if manifest.get("mlflow_run_id"):
+        raise ValueError("This artifact already has an MLflow run")
+    uri = "https://dagshub.com/Hanzala-Shadow/threatlens.mlflow"
+    if os.environ.get("MLFLOW_TRACKING_URI", uri) != uri:
+        raise ValueError("Use the private ThreatLens MLflow endpoint")
+    mlflow.set_tracking_uri(uri)
+    mlflow.set_experiment("message-baseline")
+    with mlflow.start_run(run_name=manifest["model_version"]) as run:
+        manifest["mlflow_run_id"] = run.info.run_id
+        write_json(directory / "manifest.json", manifest)
+        mlflow.log_params(
+            {
+                "model_version": manifest["model_version"],
+                "source_commit": manifest["source_commit"],
+                "dataset_hash": manifest["dataset_sha256"],
+                "threshold": manifest["threshold"],
+                "seed": 42,
+                "class_weight": str(report["selected_class_weight"]),
+                "compute": "Google Colab CPU",
+            }
+        )
+        mlflow.log_metrics({k: v for k, v in report["test"].items() if isinstance(v, (int, float))})
+        mlflow.log_metrics(
+            {
+                "latency_median_ms": report["latency"]["median_ms"],
+                "latency_p95_ms": report["latency"]["p95_ms"],
+            }
+        )
+        mlflow.log_artifacts(str(directory), artifact_path="model")
+    return manifest["mlflow_run_id"]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", type=Path, required=True)
+    args = parser.parse_args()
+    print(track(args.model))

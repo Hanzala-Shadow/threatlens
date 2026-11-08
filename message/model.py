@@ -1,0 +1,47 @@
+"""Load an explicitly configured, checksum-verified model from trusted storage."""
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import joblib
+import sklearn
+
+from contracts.models import MessageScore
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+class MessageModel:
+    def __init__(self, directory):
+        directory = Path(directory)
+        self.manifest = json.loads((directory / "manifest.json").read_text())
+        model_path = directory / "pipeline.joblib"
+        if model_path.is_symlink() or sha256(model_path) != self.manifest["model_sha256"]:
+            raise ValueError("Model checksum mismatch")
+        if self.manifest["sklearn_version"] != sklearn.__version__:
+            raise ValueError("Incompatible scikit-learn version")
+        threshold = self.manifest["threshold"]
+        if not isinstance(threshold, (int, float)) or not math.isfinite(threshold):
+            raise ValueError("Invalid threshold")
+        if not 0 < threshold < 1 or self.manifest["positive_class"] != 1:
+            raise ValueError("Invalid classifier metadata")
+        self.pipeline = joblib.load(model_path)
+        self.positive_index = list(self.pipeline.classes_).index(1)
+
+    def score(self, text):
+        score = float(self.pipeline.predict_proba([text])[0, self.positive_index])
+        threshold = float(self.manifest["threshold"])
+        return MessageScore(
+            model_version=self.manifest["model_version"],
+            score=score,
+            threshold=threshold,
+            label="suspicious" if score >= threshold else "low_risk",
+        )

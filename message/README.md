@@ -1,0 +1,77 @@
+# Message and image service
+
+Owner: Hanzala Ahsan. Contract: version 1.0. Python: 3.11. Port: 8011.
+
+The service scores message text with word TF-IDF and Logistic Regression, reads plain-text or HTML email bodies without executing them, extracts HTTP(S) destinations, and analyzes PNG/JPEG images using PaddleOCR and OpenCV QR decoding. URL scoring belongs to the URL service.
+
+## Installation
+
+Run from the repository root:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r message/requirements-dev.lock
+python -m pytest
+```
+
+The dev lock includes service dependencies, grouping tests, pytest, fixture generation, and linting. `requirements.lock` is the smaller inference environment. `requirements-training.lock` adds DVC and MLflow. `requirements-ocr.lock` adds PaddleOCR and CPU PaddlePaddle. `requirements-colab.lock` resolves training, OCR, and verification together. Each `.in` file declares direct versions; its `.lock` pins the complete environment. Regenerate with `uv pip compile --python-version 3.11 <input> -o <lock>` and verify compatibility before committing changes.
+
+OpenCV uses the contrib distribution required by PaddleOCR's pinned PaddleX dependency. Install the operating system's `libgl1` and `libglib2.0-0` if OpenCV reports missing shared libraries. Do not install a second OpenCV wheel alongside it.
+
+## Colab training and verification
+
+Open `message/train_colab.ipynb` in the primary Google account. The notebook receives a clean Git bundle of the source branch, creates an isolated Python 3.11 environment, installs the Colab lock, prepares data, trains the baseline, provisions the two official mobile OCR checkpoints, and runs service proof fixtures. It packages the handoff for private storage. It contains no credentials and is checked in with no outputs.
+
+The specified scikit-learn Logistic Regression estimator uses CPU. A Colab CPU runtime is sufficient for the baseline and mobile OCR proof; a GPU runtime is useful for later measured OCR experiments and optional fine-tuning. No GPU training is claimed for Logistic Regression.
+
+Manual equivalent in a clean checkout:
+
+```bash
+python -m pip install -r message/requirements-colab.lock
+python -m message.data --root data
+python -m message.train --data data --output artifacts/message-0.1.0 --version message-0.1.0
+python -m message.provision_ocr --output artifacts/ocr
+python -m message.proof --model artifacts/message-0.1.0 --ocr artifacts/ocr --output artifacts/proof
+```
+
+Use a new version and empty artifact directory for each run. `train.py` requires a committed working tree and records the exact source commit. Model selection and threshold selection use validation groups only. F1 breaks ties by precision, then higher threshold. The held-out test is evaluated after selection. The majority baseline, class counts, precision, recall, F1, false-positive rate, confusion matrix, denominators, and inference latency appear in `metrics.json`. Undefined ratios are null.
+
+Artifacts include the fitted pipeline, checksum, threshold, positive class, dataset and split hashes, dependency lock hash, environment versions, signature, failure IDs awaiting review, and metrics. Historical corpus scores alone do not release the model; see `data/README.md`.
+
+## Private tracking and storage
+
+MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiment: `message-baseline`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The credential-free Colab run can be logged later through `python -m message.track --model <artifact-directory>` on an authenticated machine. No raw email bodies are logged to MLflow.
+
+DVC remote name: `dagshub`, URL: `https://dagshub.com/Hanzala-Shadow/threatlens.dvc`. Configure HTTP basic authentication in ignored `.dvc/config.local` or through an approved runtime secret setup. Track raw, processed, split, model, and OCR directories by DVC pointers. `dvc push` uploads their bytes to private DagsHub storage; commit only pointer files and configuration. MLflow and DVC have separate purposes: run evidence and reproducible data/artifact retrieval.
+
+## Run the service
+
+Download the selected trusted artifact and OCR checkpoint directories from private storage. Do not accept uploaded model files. The pipeline checksum and exact scikit-learn version are checked before deserialization. A checksum detects corruption; the configured model directory itself must be trusted.
+
+```bash
+export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.1.0"
+export JOBS_ROOT="$PWD/jobs"
+export OCR_DET_DIR="$PWD/artifacts/ocr/PP-OCRv5_mobile_det"
+export OCR_REC_DIR="$PWD/artifacts/ocr/en_PP-OCRv5_mobile_rec"
+python -m uvicorn message.app:app --host 127.0.0.1 --port 8011
+```
+
+There are no downloads during requests. Missing model or image dependencies make `/healthz` return 503. Useful text or QR extraction can still return a partial result when scoring or OCR fails. Blank images and missing files never become low-risk results.
+
+```bash
+curl -sS http://127.0.0.1:8011/healthz
+curl -sS http://127.0.0.1:8011/v1/message/analyze \
+  -H 'Content-Type: application/json' \
+  --data-binary @contracts/examples/message-request.json
+```
+
+The successful response includes the exact versioned envelope and a finite score. The actual score depends on the selected artifact; examples do not promise a numerical result. When a model is unavailable, the same text request returns `status=partial`, `message_score=null`, retained text/links, and a warning.
+
+File fixtures belong at `JOBS_ROOT/<job_id>/<artifact_id>` using the IDs in `contracts/examples/message-request.json`. `message.proof` creates controlled text, HTML email, screenshot-plus-QR, QR-only, blank, and missing-file cases, starts the service on 127.0.0.1:8011, validates each response, and writes `service-proof.json`. Stop any existing service on that port before running proof.
+
+## Image behavior and limitations
+
+PaddleOCR 3.3.2 uses `PP-OCRv5_mobile_det` and `en_PP-OCRv5_mobile_rec`, CPU, two threads, no automatic rotation, unwarping, or text-line orientation. Checkpoint file hashes are recorded during provisioning. Pixel coordinates refer to the original decoded raster, without applying EXIF rotation. OCR polygons become axis-aligned boxes, sorted top-to-bottom then left-to-right. The initial minimum confidence is 0.50; this is a baseline setting to validate against reviewed screenshots, not an optimized threshold.
+
+OCR and QR run independently. Non-HTTP(S) QR payloads produce a warning. Exact links are deduplicated in first occurrence order and capped at 20. Extracted text is capped at 256 KiB with a warning. The service never follows URLs or loads remote image content. Email attachments are skipped and reported. Multi-column reading order, rotated screenshots, multiple languages, and poor-quality images need further evaluation. Model scores are uncalibrated signals.
