@@ -50,6 +50,13 @@ def publish(model):
     manifest = json.loads((model / "manifest.json").read_text())
     run_id = manifest.get("mlflow_run_id") or track(model)
     targets = ["data/raw", "data/processed", "data/splits", str(model), "artifacts/ocr"]
+    validation_run_id = None
+    validation_report = root / "artifacts/independent-validation.json"
+    if validation_report.is_file():
+        from message.validation import track_evaluation
+
+        validation_run_id = track_evaluation(validation_report, run_id)
+        targets.append("data/independent")
     with authenticated_storage(root, username, password):
         with Repo(root) as repo:
             repo.add(targets)
@@ -69,6 +76,7 @@ def publish(model):
                 check = retrieved.score("Team meeting at noon.")
     result = {
         "mlflow_run_id": run_id,
+        "validation_mlflow_run_id": validation_run_id,
         "dvc_remote": REMOTE,
         "dvc_endpoint": ENDPOINT,
         "uploaded_objects": uploaded,

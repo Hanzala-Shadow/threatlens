@@ -1,0 +1,12 @@
+{
+  "model_version": "message-0.1.0",
+  "model_sha256": "2cb37557f9f6341f8a4220a4699589a19bdf81bbc6a02ae3f0d5c30200286d82",
+  "threshold": 0.48449803848468975,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "source_commit": "b114ab81aa8fb73787fc14992e1a7ae3aeb5776e",
+  "dataset_sha256": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+  "split_manifest_sha256": "4673bb3dcff3c3e694a796e2a9bd6663bde19c85853ff8444ad27924acae8ade",
+  "lock_sha256": "56ed67feebe32f76ac47c938f9f5c951b8774ee684da5172d59a71b365b99d82",
+  "mlflow_run_id": "315e8b2730384968874d7c14ba1880f1"
+}

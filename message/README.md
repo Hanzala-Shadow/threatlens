@@ -43,6 +43,10 @@ Artifacts include the fitted pipeline, checksum, threshold, positive class, data
 
 The owner approved provisional independent-review targets in `acceptance.json`: precision at least 0.90, recall at least 0.85, and false-positive rate at most 0.05. Report the counts behind all three. Passing a small controlled fixture set or the historical source split does not satisfy the independent-review requirement.
 
+The first completed baseline, exact service proof, reviewed failure summaries, and private-storage verification are documented in `reports/validation.md`.
+
+`python -m message.validation prepare` creates the separate, checksum-verified SMS set and controlled screenshot pairs in Colab. `python -m message.validation evaluate` measures the frozen model and threshold on message text and real PaddleOCR output. Provenance, sampling, label limitations, and overlap exclusions are documented in `data/README.md`. All source messages, screenshots, and per-message predictions stay in private DVC storage; Git receives aggregate reports only.
+
 ## Private tracking and storage
 
 MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiment: `message-baseline`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The Colab publication cell requests the token through a hidden prompt, logs the completed run, pushes DVC data, and retrieves the model into an empty temporary cache to verify its checksum and inference. It removes temporary credential configuration afterward. No raw email bodies are logged to MLflow.
