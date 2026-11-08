@@ -158,15 +158,37 @@ def evaluate(root, model, output, suite=None):
     return result
 
 
-def regression_copy(source, destination, model):
+def regression_copy(source, destination, model, training_data=None):
     source, destination, model = Path(source), Path(destination), Path(model)
     if destination.exists():
         raise ValueError("Preserve earlier additional-source predictions")
     manifest = json.loads((source / "manifest.json").read_text())
     fitted = json.loads((model / "manifest.json").read_text())
-    for key in ["dataset_sha256", "split_manifest_sha256"]:
-        if fitted[key] != manifest["frozen_model"][key]:
+    identical_training = all(
+        fitted[key] == manifest["frozen_model"][key]
+        for key in ["dataset_sha256", "split_manifest_sha256"]
+    )
+    if not identical_training:
+        if training_data is None:
             raise ValueError("Regression copy requires identical protected training groups")
+        training_data = Path(training_data)
+        training_manifest = training_data / "splits/manifest.json"
+        training_rows = training_data / "processed/messages.csv"
+        training = json.loads(training_manifest.read_text())
+        if (
+            sha256(training_manifest) != fitted["split_manifest_sha256"]
+            or sha256(training_rows) != fitted["dataset_sha256"]
+            or training["group_overlap"] != 0
+            or manifest["messages_sha256"] not in training["evaluation_references"].values()
+        ):
+            raise ValueError("New training data does not protect the frozen external cohort")
+        manifest["references"].update(training["evaluation_references"])
+        manifest["references"].update(
+            {
+                str(training_manifest): sha256(training_manifest),
+                str(training_rows): sha256(training_rows),
+            }
+        )
     if sha256(model / "pipeline.joblib") != fitted["model_sha256"]:
         raise ValueError("Fitted model changed")
     if sha256(source / "messages.csv") != manifest["messages_sha256"]:
@@ -200,7 +222,7 @@ if __name__ == "__main__":
     if args.action == "prepare":
         result = prepare(args.root, args.model, args.training_data)
     elif args.action == "regression":
-        result = regression_copy(args.from_root, args.root, args.model)
+        result = regression_copy(args.from_root, args.root, args.model, args.training_data)
     else:
         result = evaluate(args.root, args.model, args.output, args.suite)
     print(json.dumps(result, indent=2, allow_nan=False))

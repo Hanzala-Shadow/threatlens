@@ -1,0 +1,50 @@
+# Message model repair validation
+
+Models through 0.9.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. The paired-family correction (0.11.0) is in progress. Integration and deployment remain pending.
+
+Targets are phishing precision at least 90%, recall at least 85%, and legitimate-message false positives at most 5%. Publisher labels are provisional evidence; independent human review has not been completed.
+
+## Preserved failures
+
+| Model | Cohort | Messages/captures | Precision | Recall | False positives |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.7.0 | roman-screen | 1000 | 42.24% | 53.09% | 49.41% |
+| 0.8.0 | financial | 431 | 100.00% | 100.00% | 0.00% |
+| 0.8.0 | sms | 5349 | 88.82% | 89.51% | 1.20% |
+| 0.8.0 | exais | 2391 | 0.00% | undefined | 32.29% |
+| 0.9.0 | financial | 431 | 100.00% | 100.00% | 0.00% |
+| 0.9.0 | sms | 5349 | 97.50% | 68.16% | 0.19% |
+| 0.9.0 | exais | 2391 | 0.00% | undefined | 12.80% |
+| 0.9.0 | indian | 2888 | 64.22% | 94.56% | 68.85% |
+
+For negative-only ExAIS, precision and recall cannot establish phishing detection; the false-positive gate is the applicable target. Zero precision is reported when false alarms exist and there are no positive labels. Undefined ratios remain null in JSON.
+
+## Dataset roles
+
+The 0.7.0 repair added a separate financial training file while excluding the already observed Roman Urdu benchmark. It still failed that observed benchmark. The new financial and Nigerian cohorts were not scored by 0.7.0.
+
+For 0.8.0, the Roman Urdu benchmark was explicitly retired into training/development. Whole template groups remained reserved internally, but its full-corpus fitting score is never independent acceptance. Original 0.6.0 and 0.7.0 failures remain preserved. The financial holdout and ExAIS were first scored after fitting 0.8.0. Their subsequent results are observed external regressions.
+
+For 0.9.0, compact financial fields were normalized and declared training-only receipt examples were paired with fraudulent requests. Reserved messages stayed out of fitting and threshold selection. A separate Indian publisher test was frozen against the fitted model, screened against prior observations, and scored once. It retained 2,888 messages: 1,252 benign and 1,636 fraud. Its collection/generation and independent labels are unaudited. Its result also failed.
+
+These checks expose source/coverage failures and an operating-point tradeoff. They do not identify classical overfitting as the sole cause. A later passing regression would not make an observed source a fresh blind test.
+
+## Reproducibility and storage
+
+| Model | Fitted source commit | MLflow model run |
+| --- | --- | --- |
+| 0.7.0 | `09b2d74b0cd39f788acd8367424d840bb21dd89a` | [run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/8fc2d444451949888aea6d930670e89f) |
+| 0.8.0 | `cf830f0d4d8f6591f770a94ed5c87e293681eabc` | [run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/cafd60e144d4419fb59ff2abf67f3b52) |
+| 0.9.0 | `caf380a282d686d5b44db0d1a2c252eeafca1111` | [run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/9dfe3483a7e0496cae9775cb15f6d329) |
+
+Each version retains its model, training metrics, data and evaluation manifests, service proof, and aggregate verification JSON. Versions 0.8.0 and 0.9.0 include private DVC publication and fresh-cache model retrieval checks. Temporary runtime credential configuration was removed. Source-only Git bundles and small reports were transferred to the laptop; raw messages, captures, predictions, and weights stayed in Colab/private DagsHub.
+
+The actual service passed text, HTML email, screenshot/QR, QR-only partial-result, blank-image, and missing-file checks for versions 0.7.0 through 0.9.0. That verifies implementation behavior and exact model versions; it does not override failed model accuracy.
+
+See [data provenance and limitations](../../data/README.md), [the original additional-source failure](external-validation.md), and each `repair-<version>-*.json` file for exact counts, confusion matrices, thresholds, hashes, timings, and roles.
+
+## Controlled-family split correction
+
+The 0.10.0 experiment compared six frozen-encoder candidates. Every candidate failed the controlled notification gate (precision 85.07%, recall 100%, false positives 50% on 77 development examples). The trainer refused to create a model artifact or evaluate any test/external cohort. Its [failed development run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/a80a78eedbb44c3c95a8925599a06c71), selection JSON, encoder manifest, GPU/CPU parity check, and split diagnosis are preserved.
+
+The split audit found 16/20 authored receipt families crossing partitions. Later controls link ordinary receipts and their fraudulent-request variants into whole family groups, retain matched balanced pairs, and protect every earlier external cohort and the original 0.9.0 test. This corrects the training diagnostic; earlier internal scores from the flawed controls cannot establish generalization. External failures remain valid and unchanged.

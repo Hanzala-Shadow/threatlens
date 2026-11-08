@@ -103,6 +103,26 @@ python -m message.additional_validation evaluate --root data/indian-external-0.9
 
 Preparation, fitting, and evaluation refuse to overwrite their prior results. The additional source is frozen against the already selected artifact, screened against all recorded earlier data, and scored once. Its result joins the aggregate verification gates. The financial and ExAIS sets remain outside fitting but are now observed regressions. The Indian source is publisher-labelled and unaudited; a passing result would still require independent human review and genuine-device image testing.
 
+### Corrected receipt families and multilingual comparison
+
+The 0.10.0 multilingual experiment failed development gates and never evaluated test or external data. The audit found that 16/20 earlier authored receipt families crossed partitions. Version 0.11.0 uses complete family groups, balanced matched pairs, and identical neutral URLs/help numbers in both labels. All earlier external cohorts and the 0.9.0 test remain protected.
+
+Run in a Colab T4 session with `requirements-semantic.lock`. The notebook limits installation concurrency and keeps long work in active cells. Restore the exact 0.9.0 input and Indian test snapshots, earlier references, OCR checkpoints, and `artifacts/multilingual-encoder.dvc` using its explicit DVC targets. The pinned encoder is frozen; the smoke check verifies CPU/GPU parity and long-message tail retention.
+
+```bash
+python -m message.paired_data --root data/paired-0.11.0 --base data/repair-0.9.0
+python -m message.train --broader --data data/paired-0.11.0 --encoder artifacts/multilingual-encoder --output artifacts/message-0.11.0 --version message-0.11.0
+python -c "import shutil; shutil.copytree('data/paired-0.11.0', 'data/verification-0.11.0')"
+python -m message.verify_repair --model artifacts/message-0.11.0 --data data/verification-0.11.0 --output artifacts/verification-message-0.11.0
+python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.11.0 --model artifacts/message-0.11.0 --training-data data/paired-0.11.0
+python -m message.additional_validation evaluate --root data/indian-external-0.11.0 --model artifacts/message-0.11.0 --output artifacts/verification-message-0.11.0/indian.json --suite artifacts/verification-message-0.11.0/summary.json
+python -m message.proof --model artifacts/message-0.11.0 --ocr artifacts/ocr --output artifacts/proof-message-0.11.0
+```
+
+The declared grid compares four sparse word/character configurations and six multilingual configurations on development data. The selected artifact carries encoder assets only if it uses them. Input snapshots stay immutable; verification writes to a separate copy. The Indian regression-copy command requires either identical protected training groups or a checksum-verified new training manifest explicitly protecting that frozen cohort.
+
+Encoder files, preprocessing code, and exact inference dependencies are checked before model loading. Inference loads local files only and runs on CPU. The first/last 126 wordpieces bound encoder work; full-message lexical features also remain, with limited semantic coverage in long-message middles. These are experimental commands; passing code checks does not establish model acceptance.
+
 ## Private tracking and storage
 
 MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiments: `message-baseline`, `message-broader-training`, and `message-validation`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The Colab publication cell requests the token through a hidden prompt, logs the completed run, pushes DVC data, and retrieves the model into an empty temporary cache to verify its checksum and inference. It removes temporary credential configuration afterward. No raw email bodies are logged to MLflow.

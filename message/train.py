@@ -87,7 +87,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         for name, expected in encoder_manifest["files"].items():
             if sha256(encoder / name) != expected:
                 raise ValueError("Encoder checksum mismatch")
-        configurations = [
+        configurations += [
             ("semantic_lexical", c, w) for c in [0.1, 1.0, 4.0] for w in [None, "balanced"]
         ]
     phases = [True] if encoder or not broader else [False, True]
@@ -220,7 +220,8 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] != "nus_weak_negative"]
-    if encoder:
+    uses_encoder = feature_set == "semantic_lexical"
+    if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
     test_scores = pipeline.predict_proba([r["text"] for r in test])[:, 1]
     test_labels = [int(r["label"]) for r in test]
@@ -257,15 +258,19 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         ],
         "score_note": "Uncalibrated phishing class score; does not establish safety.",
         "compute": "Colab GPU frozen-encoder features; CPU Logistic Regression and inference"
-        if encoder
+        if uses_encoder
         else "Google Colab CPU",
     }
+    if encoder:
+        report["candidate_encoder"] = encoder_manifest
+        report["candidate_encoder_code_sha256"] = sha256(Path(__file__).with_name("semantic.py"))
+        report["candidate_compute"] = "Colab Tesla T4 frozen features; CPU classifiers"
     if broader:
         from message.selection import by_channel
 
         report["test_channels"] = by_channel(test, test_scores, threshold)
     output.mkdir(parents=True, exist_ok=True)
-    if encoder:
+    if uses_encoder:
         shutil.copytree(encoder, output / "encoder")
     joblib.dump(pipeline, output / "pipeline.joblib", compress=3)
     lock = Path(
@@ -292,7 +297,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         if feature_set in {"financial_word_char", "semantic_lexical"}
         else None,
     }
-    if encoder:
+    if uses_encoder:
         artifact.update(
             {
                 "semantic_preprocessing_sha256": sha256(Path(__file__).with_name("semantic.py")),
