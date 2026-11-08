@@ -40,6 +40,20 @@ def train(data, output, version, track=False, broader=False):
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True):
         raise ValueError("Commit code changes before training")
     training, validation, test = (parts[n] for n in ["train", "validation", "test"])
+    diagnostic = []
+    diagnostic_info = manifest.get("conversation_development", {})
+    if broader and diagnostic_info.get("rows"):
+        path = data / "development-conversations.csv"
+        if sha256(path) != diagnostic_info["sha256"]:
+            raise ValueError("Conversation diagnostic checksum mismatch")
+        diagnostic = read_csv(path)
+        if len(diagnostic) != diagnostic_info["rows"] or any(
+            r["source"] != "nus_weak_negative" or r["label"] != "0" for r in diagnostic
+        ):
+            raise ValueError("Invalid weak-label conversation diagnostic")
+        for key in ["message_id", "group_id"]:
+            if {r[key] for r in diagnostic} & {r[key] for rows in parts.values() for r in rows}:
+                raise ValueError("Conversation diagnostic leakage")
     selected, candidates = None, []
     configurations = [("baseline_word", 1.0, w) for w in [None, "balanced"]]
     if broader:
@@ -90,7 +104,22 @@ def train(data, output, version, track=False, broader=False):
                 from message.selection import select_threshold
 
                 targets = json.loads(Path("message/acceptance.json").read_text())
-                threshold, selection = select_threshold(validation, scores, targets)
+                selection_rows = validation + diagnostic
+                selection_scores = list(scores)
+                if diagnostic:
+                    selection_scores += list(
+                        pipeline.predict_proba([r["text"] for r in diagnostic])[:, 1]
+                    )
+                threshold, selection = select_threshold(selection_rows, selection_scores, targets)
+                if diagnostic:
+                    selection["conversation_diagnostic"] = metrics(
+                        [0] * len(diagnostic), selection_scores[len(validation) :], threshold
+                    )
+                    selection["selection_label_policy"] = (
+                        "Explicit development labels plus group-held-out conversations "
+                        "assumed benign. "
+                        "Weak-label diagnostics do not establish acceptance."
+                    )
             else:
                 threshold = choose_threshold(labels, scores)
             result = metrics(labels, scores, threshold)
@@ -119,7 +148,7 @@ def train(data, output, version, track=False, broader=False):
                     weak_negatives,
                 )
             print(json.dumps({"completed_candidate": candidates[-1]}), flush=True)
-        if not broader or selected[0][0]:
+        if not broader or (selected[0][0] and not diagnostic):
             break
     rank, pipeline, threshold, weight, feature_set, regularization, selected_weak = selected
     if broader and not rank[0]:

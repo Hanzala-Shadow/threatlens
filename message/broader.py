@@ -115,7 +115,16 @@ def quarantine(reference, candidates):
     return retained, dict(counts)
 
 
-def prepare(root, base, weak_limit):
+def conversation_split(rows):
+    """Hold out whole weak-label groups for a development diagnostic, never a gold test."""
+    fitting, diagnostic = [], []
+    for row in rows:
+        bucket = int(hashlib.sha256(row["group_id"].encode()).hexdigest(), 16) % 5
+        (diagnostic if bucket == 0 else fitting).append(row)
+    return fitting, diagnostic
+
+
+def prepare(root, base, weak_limit, conversation_development=False):
     import pyarrow.parquet as pq
 
     root, base = Path(root), Path(base)
@@ -190,7 +199,12 @@ def prepare(root, base, weak_limit):
     rows, removed = quarantine(reference, rows)
     explicit = [r for r in rows if r["source"] != "nus_weak_negative"]
     parts = split_rows(explicit)
-    parts["train"] += [r for r in rows if r["source"] == "nus_weak_negative"]
+    weak_rows = [r for r in rows if r["source"] == "nus_weak_negative"]
+    diagnostic = []
+    if conversation_development:
+        weak_rows, diagnostic = conversation_split(weak_rows)
+        write_csv(root / "development-conversations.csv", diagnostic)
+    parts["train"] += weak_rows
     for name, values in parts.items():
         write_csv(root / f"splits/{name}.csv", values)
     write_csv(root / "processed/messages.csv", rows)
@@ -206,9 +220,15 @@ def prepare(root, base, weak_limit):
         "group_overlap": 0,
         "grouping": "canonical entities; combined templates; MinHash128 5-word Jaccard >=0.85",
         "weak_negative_policy": (
-            "NUS conversations assumed benign; train only with weight 0.5. "
-            "No evaluation labels inferred."
+            "NUS conversations assumed benign; training weight 0.5. "
+            "Optional group-held-out development diagnostic uses assumed labels, not gold truth. "
+            "No NUS examples enter the test or external evaluation."
         ),
+        "conversation_development": {
+            "rows": len(diagnostic),
+            "sha256": sha256(root / "development-conversations.csv") if diagnostic else None,
+            "label_policy": "Assumed benign; weak-label model-selection diagnostic only.",
+        },
         "weak_negative_sample_limit": weak_limit,
         "splits": {
             name: {
@@ -235,5 +255,10 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, default=Path("data/broader"))
     parser.add_argument("--base", type=Path, default=Path("data"))
     parser.add_argument("--weak-limit", type=int, default=20_000)
+    parser.add_argument("--conversation-development", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(prepare(args.root, args.base, args.weak_limit), indent=2))
+    print(
+        json.dumps(
+            prepare(args.root, args.base, args.weak_limit, args.conversation_development), indent=2
+        )
+    )

@@ -1,6 +1,6 @@
 import numpy as np
 
-from message.broader import deduplicate, quarantine, record
+from message.broader import conversation_split, deduplicate, quarantine, record
 from message.evaluate import metrics
 from message.features import canonicalize
 from message.selection import select_threshold, threshold_counts
@@ -29,6 +29,18 @@ def test_weak_duplicates_never_replace_explicit_labels():
     )
     assert len(rows) == 1 and rows[0]["source"] == "smishdetect_english"
     assert conflicts == 1
+
+
+def test_conversation_diagnostic_holds_out_whole_groups_deterministically():
+    rows = [
+        dict(record(f"Conversation {i}", 0, "nus_weak_negative"), group_id=str(i // 2))
+        for i in range(100)
+    ]
+    fitting, diagnostic = conversation_split(rows)
+    assert fitting and diagnostic
+    assert {r["group_id"] for r in fitting}.isdisjoint(r["group_id"] for r in diagnostic)
+    assert (fitting, diagnostic) == conversation_split(rows)
+    assert len(fitting) + len(diagnostic) == len(rows)
 
 
 def test_frozen_reference_removes_training_overlap_instead_of_test_rows():
