@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+import subprocess
 import time
 from pathlib import Path
 
@@ -10,7 +11,7 @@ import numpy as np
 from sklearn.metrics import confusion_matrix
 
 from message.data import read_csv, write_json
-from message.model import MessageModel
+from message.model import MessageModel, sha256
 
 
 def metrics(labels, scores, threshold):
@@ -74,12 +75,25 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.output.exists():
+        raise ValueError("Use a new report path to preserve evaluation history")
     rows = read_csv(args.data)
     model = MessageModel(args.model)
     report = metrics(
         [int(r["label"]) for r in rows],
         [model.score(r["text"]).score for r in rows],
         model.manifest["threshold"],
+    )
+    report.update(
+        {
+            "model_version": model.manifest["model_version"],
+            "model_sha256": model.manifest["model_sha256"],
+            "threshold": model.manifest["threshold"],
+            "dataset_sha256": sha256(args.data),
+            "source_commit": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], text=True
+            ).strip(),
+        }
     )
     write_json(args.output, report)
     print(json.dumps(report, indent=2))

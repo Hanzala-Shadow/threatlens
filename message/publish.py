@@ -40,7 +40,9 @@ def authenticated_storage(root, username, password):
             local.write_bytes(previous)
 
 
-def publish(model, data=Path("data"), validation_report=None, publication_output=None):
+def publish(
+    model, data=Path("data"), validation_report=None, publication_output=None, evidence=None
+):
     root = Path.cwd()
     model = Path(model)
     data = Path(data)
@@ -63,6 +65,34 @@ def publish(model, data=Path("data"), validation_report=None, publication_output
             raise ValueError("Validation report belongs to a different model")
         validation_run_id = track_evaluation(validation_report, run_id)
         targets.append("data/independent")
+    if evidence:
+        import mlflow
+
+        mlflow.set_tracking_uri("https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
+        with mlflow.start_run(run_id=run_id):
+            for path in map(Path, evidence):
+                if path.suffix != ".json":
+                    raise ValueError("Verification evidence must be sanitized JSON")
+                report = json.loads(path.read_text())
+                if report.get("model_sha256", manifest["model_sha256"]) != manifest["model_sha256"]:
+                    raise ValueError("Verification evidence belongs to a different model")
+                versions = {
+                    ((case["response"].get("result") or {}).get("message_score") or {}).get(
+                        "model_version"
+                    )
+                    for case in report.get("cases", {}).values()
+                } - {None}
+                if versions and versions != {manifest["model_version"]}:
+                    raise ValueError("Service proof belongs to a different model version")
+                mlflow.log_artifact(str(path), artifact_path="verification")
+                if "email" in path.stem:
+                    mlflow.log_metrics(
+                        {
+                            "email_regression_" + key: report[key]
+                            for key in ["precision", "recall", "f1", "false_positive_rate"]
+                            if report.get(key) is not None
+                        }
+                    )
     with authenticated_storage(root, username, password):
         with Repo(root) as repo:
             repo.add(targets)
@@ -90,6 +120,7 @@ def publish(model, data=Path("data"), validation_report=None, publication_output
         "retrieved_model_version": check.model_version,
         "model_sha256": manifest["model_sha256"],
         "credentials_removed_from_runtime_config": True,
+        "verification_evidence": [str(path) for path in (evidence or [])],
         "hardware": {
             "cpu_model": next(
                 (
@@ -115,10 +146,17 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--validation-report", type=Path)
     parser.add_argument("--publication-output", type=Path)
+    parser.add_argument("--evidence", type=Path, nargs="*", default=[])
     args = parser.parse_args()
     print(
         json.dumps(
-            publish(args.model, args.data, args.validation_report, args.publication_output),
+            publish(
+                args.model,
+                args.data,
+                args.validation_report,
+                args.publication_output,
+                args.evidence,
+            ),
             indent=2,
         )
     )
