@@ -152,14 +152,6 @@ def verify(model_path, data, output):
         reports[name] = text_report(
             model, path, predictions / f"{name}.json", output / f"{name}.json"
         )
-        reports[name]["role"] = (
-            "Observed external negative-only false-positive check."
-            if name == "exais"
-            else "Previous group-held-out internal regression."
-            if name == "previous_internal"
-            else "Observed external regression; excluded from fitting."
-        )
-        write_json(output / f"{name}.json", reports[name])
         reports[name]["role"] = "Group-held-out internal subset; not independent acceptance."
         write_json(output / f"{name}.json", reports[name])
     for name, path in [
@@ -172,6 +164,14 @@ def verify(model_path, data, output):
         reports[name] = text_report(
             model, path, predictions / f"{name}.json", output / f"{name}.json"
         )
+        reports[name]["role"] = (
+            "Observed external negative-only false-positive check."
+            if name == "exais"
+            else "Previous group-held-out internal regression."
+            if name == "previous_internal"
+            else "Observed external regression; excluded from fitting."
+        )
+        write_json(output / f"{name}.json", reports[name])
         print(json.dumps({"completed": name, "metrics": reports[name]}), flush=True)
     targets = json.loads(Path("message/acceptance.json").read_text())
     checks = {}
@@ -201,7 +201,7 @@ def verify(model_path, data, output):
         "report_sha256": {name: sha256(output / f"{name}.json") for name in reports},
         "notes": [
             "The saved artifact reproduces its recorded current internal test and both channels.",
-            "Current financial, controlled-notification and retired-Roman internal subsets are separate.",
+            "Current financial, notification and Roman subsets are reported separately.",
             "No reserved external examples enter fitting, features or threshold selection.",
             "Financial holdout comes from a separate file of the same author as added training.",
             "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
