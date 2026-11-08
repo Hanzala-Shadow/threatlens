@@ -63,7 +63,7 @@ def publish(model):
             shutil.copy2(pointer, destination / pointer.name)
             with authenticated_storage(destination, username, password):
                 with Repo(destination) as fresh:
-                    fresh.pull(targets=[pointer.name], remote="dagshub", jobs=2)
+                    fresh.pull(targets=[str(destination / pointer.name)], remote="dagshub", jobs=2)
                 retrieved = MessageModel(destination / model.name)
                 check = retrieved.score("Team meeting at noon.")
     result = {
@@ -74,6 +74,20 @@ def publish(model):
         "retrieved_model_version": check.model_version,
         "model_sha256": manifest["model_sha256"],
         "credentials_removed_from_runtime_config": True,
+        "hardware": {
+            "cpu_model": next(
+                (
+                    line.split(":", 1)[1].strip()
+                    for line in Path("/proc/cpuinfo").read_text().splitlines()
+                    if line.startswith("model name")
+                ),
+                "unavailable",
+            )
+            if Path("/proc/cpuinfo").is_file()
+            else "unavailable",
+            "logical_cpus": os.cpu_count(),
+            "openblas_threads": os.environ.get("OPENBLAS_NUM_THREADS"),
+        },
     }
     write_json("artifacts/publication.json", result)
     return result

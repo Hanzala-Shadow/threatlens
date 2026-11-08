@@ -23,7 +23,7 @@ DVC 3.64.0 requires `pathspec==0.12.1` in this environment; newer releases remov
 
 ## Colab training and verification
 
-Open `message/train_colab.ipynb` in the primary Google account. The notebook receives a clean Git bundle of the source branch, creates an isolated Python 3.11 environment, installs the Colab lock, prepares data, trains the baseline, provisions the two official mobile OCR checkpoints, and runs service proof fixtures. It packages the handoff for private storage. It contains no credentials and is checked in with no outputs.
+Open `message/train_colab.ipynb` in the primary Google account. The notebook receives a clean Git bundle of the source branch, creates an isolated Python 3.11 environment, installs the Colab lock, prepares data, trains the baseline, provisions the two official mobile OCR checkpoints, and runs service proof fixtures. It uploads data and weights directly to private DagsHub storage and exports a small metadata archive. It contains no credentials and is checked in with no outputs.
 
 The specified scikit-learn Logistic Regression estimator uses CPU. A Colab CPU runtime is sufficient for the baseline and mobile OCR proof; a GPU runtime is useful for later measured OCR experiments and optional fine-tuning. No GPU training is claimed for Logistic Regression.
 
@@ -45,7 +45,7 @@ The owner approved provisional independent-review targets in `acceptance.json`: 
 
 ## Private tracking and storage
 
-MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiment: `message-baseline`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The credential-free Colab run can be logged later through `python -m message.track --model <artifact-directory>` on an authenticated machine. No raw email bodies are logged to MLflow.
+MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiment: `message-baseline`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The Colab publication cell requests the token through a hidden prompt, logs the completed run, pushes DVC data, and retrieves the model into an empty temporary cache to verify its checksum and inference. It removes temporary credential configuration afterward. No raw email bodies are logged to MLflow.
 
 DVC remote name: `dagshub`, URL: `https://dagshub.com/Hanzala-Shadow/threatlens.dvc`. Configure HTTP basic authentication in ignored `.dvc/config.local` or through an approved runtime secret setup. Track raw, processed, split, model, and OCR directories by DVC pointers. `dvc push` uploads their bytes to private DagsHub storage; commit only pointer files and configuration. MLflow and DVC have separate purposes: run evidence and reproducible data/artifact retrieval.
 
