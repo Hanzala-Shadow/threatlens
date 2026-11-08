@@ -153,10 +153,10 @@ def verify(model_path, data, output):
         else "failed_numerical_targets",
         "report_sha256": {name: sha256(output / f"{name}.json") for name in reports},
         "notes": [
-            "No currently reserved external examples enter fitting, features or threshold selection.",
+            "No reserved external examples enter fitting, features or threshold selection.",
             "Financial holdout comes from a separate file of the same author as added training.",
             "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
-            "Roman Urdu benchmark is retired into training/development when reclassification is set."
+            "Roman Urdu is retired into training/development when reclassification is set."
             if reclassified
             else "Old Roman Urdu remains excluded from fitting.",
             "Source rights, independent human labels and genuine device captures remain pending.",

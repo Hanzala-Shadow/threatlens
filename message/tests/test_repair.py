@@ -1,3 +1,5 @@
+import pytest
+
 from message.broader import record
 from message.repair import cap_groups
 from message.selection import select_threshold
@@ -38,6 +40,3 @@ def test_repeated_financial_templates_are_capped_without_truncating_other_source
     assert sum(r["source"] == "fintech_safe" for r in retained) == 10
     assert sum(r["source"] == "enron_legitimate" for r in retained) == 30
     assert retained == cap_groups(rows)
-
-
-import pytest
