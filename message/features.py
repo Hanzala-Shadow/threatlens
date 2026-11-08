@@ -25,9 +25,15 @@ def canonicalize(text):
     return " ".join(text.split())
 
 
+def contact_canonicalize(text):
+    """Share destination context across web, telephone, and email contact methods."""
+    return re.sub(r"\b(?:urltoken|phonetoken|emailtoken)\b", "contacttoken", canonicalize(text))
+
+
 def vectorizer(kind):
+    preprocessor = contact_canonicalize if kind == "word_char_contact" else canonicalize
     word = TfidfVectorizer(
-        preprocessor=canonicalize,
+        preprocessor=preprocessor,
         lowercase=False,
         analyzer="word",
         ngram_range=(1, 2),
@@ -37,7 +43,7 @@ def vectorizer(kind):
     )
     if kind == "word":
         return word
-    if kind != "word_char":
+    if kind not in {"word_char", "word_char_contact"}:
         raise ValueError("Unknown feature configuration")
     return FeatureUnion(
         [
@@ -45,7 +51,7 @@ def vectorizer(kind):
             (
                 "character",
                 TfidfVectorizer(
-                    preprocessor=canonicalize,
+                    preprocessor=preprocessor,
                     lowercase=False,
                     analyzer="char_wb",
                     ngram_range=(3, 5),

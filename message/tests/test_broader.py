@@ -2,7 +2,7 @@ import numpy as np
 
 from message.broader import conversation_split, deduplicate, gateway_records, quarantine, record
 from message.evaluate import metrics
-from message.features import canonicalize
+from message.features import canonicalize, contact_canonicalize
 from message.selection import select_threshold, threshold_counts
 
 
@@ -24,6 +24,15 @@ def test_bare_domains_share_url_features_without_losing_normal_sentence_words():
         canonicalize("Thanks.See you tomorrow e.g. at noon")
         == "thanks.see you tomorrow e.g. at noon"
     )
+
+
+def test_shared_contact_features_preserve_the_call_to_action_across_destinations():
+    assert (
+        contact_canonicalize("Claim at https://example.com")
+        == contact_canonicalize("Claim at 07700900123")
+        == contact_canonicalize("Claim at person@example.com")
+    )
+    assert canonicalize("Claim at https://example.com") != canonicalize("Claim at 07700900123")
 
 
 def test_gateway_parser_preserves_quoted_body_and_discards_sender_metadata():

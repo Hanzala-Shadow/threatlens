@@ -58,7 +58,13 @@ def train(data, output, version, track=False, broader=False):
     if broader:
         configurations = [
             (f, c, w)
-            for f, c in [("word", 1.0), ("word_char", 1.0), ("word_char", 4.0)]
+            for f, c in [
+                ("word", 1.0),
+                ("word_char", 1.0),
+                ("word_char", 4.0),
+                ("word_char_contact", 1.0),
+                ("word_char_contact", 4.0),
+            ]
             for w in [None, "balanced"]
         ]
     for weak_negatives in [False, True] if broader else [True]:
