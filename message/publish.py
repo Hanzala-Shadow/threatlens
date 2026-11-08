@@ -59,7 +59,7 @@ def publish(model):
             destination = Path(directory)
             with Repo.init(destination, no_scm=True):
                 pass
-            pointer = model.with_suffix(".dvc")
+            pointer = Path(str(model) + ".dvc")
             shutil.copy2(pointer, destination / pointer.name)
             with authenticated_storage(destination, username, password):
                 with Repo(destination) as fresh:
