@@ -49,10 +49,10 @@ def provision(output):
     return manifest
 
 
-def token_windows(tokens, capacity=126):
-    if len(tokens) <= capacity:
-        return [tokens]
-    return [tokens[:capacity], tokens[-capacity:]]
+def window_plan(lengths, capacity=126):
+    result = [("right", list(range(len(lengths))))]
+    tails = [i for i, length in enumerate(lengths) if length > capacity]
+    return result + [("left", tails)] if tails else result
 
 
 def semantic_text(text):
@@ -75,19 +75,21 @@ class SemanticFeatures(TransformerMixin, BaseEstimator):
         self.batch_size = batch_size
         self._encoder = None
         self._tokenizer = None
+        self._tail_tokenizer = None
 
     def __getstate__(self):
         return {
             **self.__dict__,
             "_encoder": None,
             "_tokenizer": None,
+            "_tail_tokenizer": None,
             "encoder_dir": None,
             "device": "cpu",
         }
 
     def configure(self, directory, device="cpu"):
         self.encoder_dir, self.device = str(directory), device
-        self._encoder = self._tokenizer = None
+        self._encoder = self._tokenizer = self._tail_tokenizer = None
 
     def _load(self):
         if self._encoder is None:
@@ -98,7 +100,16 @@ class SemanticFeatures(TransformerMixin, BaseEstimator):
                 raise ValueError("Configure the checksum-verified local encoder directory")
             torch.set_num_threads(2)
             self._tokenizer = AutoTokenizer.from_pretrained(
-                self.encoder_dir, local_files_only=True, trust_remote_code=False
+                self.encoder_dir,
+                local_files_only=True,
+                trust_remote_code=False,
+                truncation_side="right",
+            )
+            self._tail_tokenizer = AutoTokenizer.from_pretrained(
+                self.encoder_dir,
+                local_files_only=True,
+                trust_remote_code=False,
+                truncation_side="left",
             )
             self._encoder = (
                 AutoModel.from_pretrained(
@@ -122,35 +133,32 @@ class SemanticFeatures(TransformerMixin, BaseEstimator):
         results = []
         for start in range(0, len(texts), self.batch_size):
             batch = texts[start : start + self.batch_size]
+            clean = [semantic_text(text) for text in batch]
             ids = self._tokenizer(
-                [semantic_text(text) for text in batch],
+                clean,
                 add_special_tokens=False,
                 truncation=False,
                 verbose=False,
             )["input_ids"]
-            windows, owners = [], []
-            for index, tokens in enumerate(ids):
-                for window in token_windows(tokens):
-                    windows.append(
-                        self._tokenizer.prepare_for_model(
-                            window,
-                            add_special_tokens=True,
-                            return_attention_mask=True,
-                        )
-                    )
-                    owners.append(index)
-            inputs = self._tokenizer.pad(windows, padding=True, return_tensors="pt")
-            inputs = {key: value.to(self.device) for key, value in inputs.items()}
-            with torch.inference_mode():
-                hidden = self._encoder(**inputs).last_hidden_state
-                mask = inputs["attention_mask"].unsqueeze(-1).to(hidden.dtype)
-                pooled = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1)
-            values = pooled.float().cpu().numpy()
-            combined = np.zeros((len(batch), values.shape[1]), dtype=np.float32)
+            combined = np.zeros((len(batch), self._encoder.config.hidden_size), dtype=np.float32)
             counts = np.zeros(len(batch), dtype=np.float32)
-            for owner, value in zip(owners, values, strict=True):
-                combined[owner] += value
-                counts[owner] += 1
+            for side, owners in window_plan([len(tokens) for tokens in ids]):
+                tokenizer = self._tokenizer if side == "right" else self._tail_tokenizer
+                inputs = tokenizer(
+                    [clean[i] for i in owners],
+                    padding=True,
+                    truncation=True,
+                    max_length=128,
+                    return_tensors="pt",
+                )
+                inputs = {key: value.to(self.device) for key, value in inputs.items()}
+                with torch.inference_mode():
+                    hidden = self._encoder(**inputs).last_hidden_state
+                    mask = inputs["attention_mask"].unsqueeze(-1).to(hidden.dtype)
+                    pooled = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1)
+                for owner, value in zip(owners, pooled.float().cpu().numpy(), strict=True):
+                    combined[owner] += value
+                    counts[owner] += 1
             combined /= counts[:, None]
             combined /= np.maximum(np.linalg.norm(combined, axis=1, keepdims=True), 1e-9)
             results.append(combined)
