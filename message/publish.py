@@ -66,8 +66,8 @@ def publish(model, data=Path("data"), validation_report=None, publication_output
     with authenticated_storage(root, username, password):
         with Repo(root) as repo:
             repo.add(targets)
-            uploaded = repo.push(remote="dagshub", jobs=2)
-            if repo.status(cloud=True, remote="dagshub"):
+            uploaded = repo.push(targets=targets, remote="dagshub", jobs=2)
+            if repo.status(targets=targets, cloud=True, remote="dagshub"):
                 raise RuntimeError("Remote storage is not synchronized")
         with tempfile.TemporaryDirectory(prefix="threatlens-retrieval-") as directory:
             destination = Path(directory)
