@@ -1,0 +1,6 @@
+outs:
+- md5: fe1898a10cc69683e83010449fd5491d.dir
+  size: 102851814
+  nfiles: 12
+  hash: md5
+  path: broader-0.4.0

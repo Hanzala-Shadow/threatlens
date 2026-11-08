@@ -64,6 +64,7 @@ The original Mendeley benchmark retains its frozen labels and predictions as obs
 To test the already fitted model on the additional Roman Urdu/English source, restore its recorded data and artifact with DVC in Colab, then run:
 
 ```bash
+dvc pull artifacts/message-0.6.0.dvc artifacts/ocr.dvc data/broader-0.6.0.dvc data/broader-0.4.0.dvc data/processed.dvc data/independent.dvc data/pakistan.dvc
 python -m message.external prepare
 python -m message.validation evaluate --root data/roman-urdu-external --model artifacts/message-0.6.0 --training-data data/broader-0.6.0 --output artifacts/roman-urdu-validation-0.6.0.json
 python -m message.external summarize

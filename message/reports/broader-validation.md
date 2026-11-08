@@ -1,6 +1,6 @@
 # Broader message and image validation
 
-`message-0.6.0` completed training and verification in Google Colab on 8 November 2026. It meets the provisional numerical targets on the newly frozen source-reviewed regional text and controlled OCR cohorts. Historical SMS recall remains below target; that result is retained. Integration and deployment remain pending source/rights review, human handoff review, and genuine device screenshot validation.
+`message-0.6.0` completed training and verification in Google Colab on 8 November 2026. It meets the provisional numerical targets on the earlier source-reviewed regional text and controlled OCR cohorts. A subsequent, previously unseen Roman Urdu/English source exposes a severe generalization failure: text precision 10.33%, recall 11.60%, and false-positive rate 68.57%. See [the additional external test](external-validation.md). Historical SMS recall also remains below target. Integration and deployment remain pending model improvement, fresh external validation, source/rights review, human handoff review, and genuine device screenshot validation.
 
 ## Frozen model and selection
 
