@@ -108,6 +108,7 @@ def publish(
                 for key in ["precision", "recall", "f1", "false_positive_rate"]:
                     if report.get(key) is not None:
                         client.log_metric(run_id, "email_regression_" + key, report[key])
+    targets = list(dict.fromkeys(targets))
     with authenticated_storage(root, username, password):
         with Repo(root) as repo:
             repo.add(targets)

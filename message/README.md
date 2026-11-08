@@ -73,6 +73,19 @@ python -m message.external publish
 
 Preparation and evaluation refuse to overwrite a frozen cohort or predictions. Evaluation recomputes overlap from checksum-verified sources and verifies the fitted model's training manifest. No vectorizer, classifier, or threshold fitting occurs. The summary reports all rows, fixed group representatives, and source-category diagnostics. Publication requires the same temporary runtime credentials as the existing private publication flow. It stores the new cohort and preceding overlap-reference pool, logs a separate evaluation run linked to the existing model run, and removes temporary DVC credentials. See `data/README.md` for source limitations. Reproducing this now-observed test does not make it a fresh blind test.
 
+## Financial-message coverage repair
+
+In Colab, restore the recorded `message-0.6.0` reference data, including `data/splits`, `data/broader-0.6.0`, `data/broader-0.4.0`, `data/processed`, `data/independent`, `data/pakistan`, `data/roman-urdu-external`, and the OCR checkpoints. Then prepare a new directory and train a new artifact:
+
+```bash
+python -m message.repair --root data/repair-0.7.0
+python -m message.train --broader --data data/repair-0.7.0 --output artifacts/message-0.7.0 --version message-0.7.0
+python -m message.verify_repair --model artifacts/message-0.7.0 --data data/repair-0.7.0 --output artifacts/verification-message-0.7.0
+python -m message.proof --model artifacts/message-0.7.0 --ocr artifacts/ocr --output artifacts/proof-message-0.7.0
+```
+
+Development gates must pass before external verification. The financial population has its own gate and repeated added templates are capped before splitting. The old Roman Urdu messages remain excluded from fitting and their original manifest and predictions stay unchanged. Verification creates a separate regression copy with the original cohort hash and protects its messages through the new model's recorded training references. Fresh financial text/OCR, old regression populations, and the ExAIS negative-only check are reported separately. Preserve failed trials and distinguish code-test success from model acceptance. Source and label limitations are documented in `data/README.md`.
+
 ## Private tracking and storage
 
 MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiments: `message-baseline`, `message-broader-training`, and `message-validation`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The Colab publication cell requests the token through a hidden prompt, logs the completed run, pushes DVC data, and retrieves the model into an empty temporary cache to verify its checksum and inference. It removes temporary credential configuration afterward. No raw email bodies are logged to MLflow.

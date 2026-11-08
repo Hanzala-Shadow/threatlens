@@ -1,0 +1,147 @@
+"""Verify the selected repair on frozen new cohorts and preserved regressions."""
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+from message.data import read_csv, write_json
+from message.evaluate import metrics
+from message.model import MessageModel, sha256
+from message.validation import evaluate, passes
+
+
+def regression_copy(source, destination):
+    source, destination = Path(source), Path(destination)
+    if destination.exists():
+        raise ValueError("Use a new regression directory to preserve its first predictions")
+    manifest = json.loads((source / "manifest.json").read_text())
+    for name, key in [
+        ("messages.csv", "messages_sha256"),
+        ("ordinary-spam.csv", "ordinary_spam_sha256"),
+        ("screenshots.json", "screenshots_sha256"),
+    ]:
+        if sha256(source / name) != manifest[key]:
+            raise ValueError("Original regression cohort changed")
+        (destination / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / name, destination / name)
+    for image in json.loads((source / "screenshots.json").read_text()):
+        path = source / image["path"]
+        if sha256(path) != image["sha256"]:
+            raise ValueError("Original regression image changed")
+        target = destination / image["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+    # Preserve the original manifest. This new evaluation uses the new model's protected references.
+    manifest["original_manifest_sha256"] = sha256(source / "manifest.json")
+    manifest["original_post_fit_evaluation"] = manifest.pop("post_fit_evaluation")
+    manifest["benchmark_role"] = "observed Roman Urdu regression set; excluded from fitting"
+    manifest["use"] = "Preserved source messages and images; no relabelling or selection changes."
+    write_json(destination / "manifest.json", manifest)
+
+
+def text_report(model, data, predictions, report_path):
+    rows = read_csv(data)
+    scores = [model.score(row["text"]).score for row in rows]
+    result = metrics([int(r["label"]) for r in rows], scores, model.manifest["threshold"])
+    result.update(
+        {
+            "model_version": model.manifest["model_version"],
+            "model_sha256": model.manifest["model_sha256"],
+            "threshold": model.manifest["threshold"],
+            "dataset_sha256": sha256(data),
+        }
+    )
+    write_json(
+        predictions,
+        [
+            {"message_id": r["message_id"], "label": int(r["label"]), "score": score}
+            for r, score in zip(rows, scores, strict=True)
+        ],
+    )
+    write_json(report_path, result)
+    return result
+
+
+def verify(model_path, data, output):
+    data, output = Path(data), Path(output)
+    if output.exists():
+        raise ValueError("Use a new verification directory to preserve evaluation history")
+    model = MessageModel(model_path)
+    manifest = json.loads((data / "splits/manifest.json").read_text())
+    if (
+        sha256(data / "splits/manifest.json") != model.manifest["split_manifest_sha256"]
+        or sha256(data / "processed/messages.csv") != model.manifest["dataset_sha256"]
+        or manifest["group_overlap"] != 0
+    ):
+        raise ValueError("Repair data does not match the selected model")
+    for name, expected in manifest["evaluation_references"].items():
+        if sha256(name) != expected:
+            raise ValueError("Protected evaluation reference changed")
+    regression_copy("data/roman-urdu-external", data / "roman-regression")
+    output.mkdir(parents=True)
+    reports = {}
+    for name, root in [("financial", data / "evaluation"), ("roman", data / "roman-regression")]:
+        reports[name] = evaluate(root, model_path, "artifacts/ocr", output / f"{name}.json", data)
+        print(
+            json.dumps(
+                {
+                    "completed": name,
+                    "text": reports[name]["text"],
+                    "screenshots": reports[name]["screenshots"],
+                }
+            ),
+            flush=True,
+        )
+    predictions = data / "regression-predictions" / model.manifest["model_version"]
+    for name, path in [
+        ("email", Path("data/splits/test.csv")),
+        ("sms", Path("data/independent/messages.csv")),
+        ("regional", Path("data/pakistan/evaluation/messages.csv")),
+        ("previous_internal", Path("data/broader-0.6.0/splits/test.csv")),
+        ("exais", data / "exais/messages.csv"),
+    ]:
+        reports[name] = text_report(
+            model, path, predictions / f"{name}.json", output / f"{name}.json"
+        )
+        print(json.dumps({"completed": name, "metrics": reports[name]}), flush=True)
+    targets = json.loads(Path("message/acceptance.json").read_text())
+    checks = {}
+    for name in ["financial", "roman"]:
+        checks[name + "_text"] = passes(reports[name]["text"], targets)
+        checks[name + "_screenshots"] = reports[name]["screenshot_targets_met"]
+    for name in ["email", "sms", "regional", "previous_internal"]:
+        checks[name] = passes(reports[name], targets)
+    checks["exais_false_positives"] = (
+        reports["exais"]["false_positive_rate"] is not None
+        and reports["exais"]["false_positive_rate"] <= targets["false_positive_rate_maximum"]
+    )
+    summary = {
+        "model_version": model.manifest["model_version"],
+        "model_sha256": model.manifest["model_sha256"],
+        "threshold": model.manifest["threshold"],
+        "checks": checks,
+        "numerical_targets_met": all(checks.values()),
+        "release_status": "pending_independent_review"
+        if all(checks.values())
+        else "failed_numerical_targets",
+        "report_sha256": {name: sha256(output / f"{name}.json") for name in reports},
+        "notes": [
+            "No external evaluation examples were used to fit features, classifier or threshold.",
+            "Financial holdout comes from a separate file of the same author as added training.",
+            "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
+            "Old Roman Urdu and other previously observed cohorts remain regression evidence.",
+            "Source rights, independent human labels and genuine device captures remain pending.",
+        ],
+    }
+    write_json(output / "summary.json", summary)
+    return summary
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", type=Path, default=Path("artifacts/message-0.7.0"))
+    parser.add_argument("--data", type=Path, default=Path("data/repair-0.7.0"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/verification-message-0.7.0"))
+    args = parser.parse_args()
+    print(json.dumps(verify(args.model, args.data, args.output), indent=2))
