@@ -12,7 +12,8 @@ def canonicalize(text):
     text = re.sub(r"<\s*url\s*>|https?://\S+|www\.\S+", " urltoken ", text)
     text = re.sub(r"<\s*email(?:_address)?\s*>|[\w.+-]+@[\w.-]+", " emailtoken ", text)
     text = re.sub(r"<\s*phone(?:_number)?\s*>|\+?\b\d[\d ().-]{5,}\d\b", " phonetoken ", text)
-    text = re.sub(r"<\s*named_entity\s*>", " entitytoken ", text)
+    # Corpus annotation tags must not become phishing features.
+    text = re.sub(r"<\s*[a-z_]+\s*>", " ", text)
     text = re.sub(r"\b\d+(?:[.,]\d+)*\b", " numbertoken ", text)
     return " ".join(text.split())
 

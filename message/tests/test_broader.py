@@ -12,6 +12,12 @@ def test_redacted_and_original_entities_share_features():
     )
 
 
+def test_corpus_annotation_markers_are_removed():
+    assert canonicalize("Dear <NAMED_ENTITY>, call on <DATE_TIME> at <LOCATION>") == (
+        "dear , call on at"
+    )
+
+
 def test_weak_duplicates_never_replace_explicit_labels():
     rows, conflicts = deduplicate(
         [
