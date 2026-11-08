@@ -138,3 +138,14 @@ Exclude groups touching earlier observed data before freezing the cohort. Its co
 
 
 The 0.12.0 English source retained 284 messages (171 benign, 113 phishing) after source-format exclusions and exact deduplication. No overlap was detected against 285,842 prior reference rows. Its first evaluation passed the provisional numbers, while the overall trial failed three other gates. Preserve its original snapshot and predictions; subsequent uses are observed regression evidence. The next contact-format/encoder experiment must continue protecting that entire cohort and every earlier reserved source.
+
+
+### Contact-format and encoder correction
+
+Version 0.13.0 starts from the immutable 0.12.0 input. It preserves every gold validation/test byte and every external cohort. Each of the 20,000 weak FinEE parents receives one fixed content-hash-selected format: 20% plain, 40% with an inert URL, 20% with a fictitious information-desk number, 10% with an inert email, and 10% with a long reference ID. The original body, amounts, and dates stay intact. These are authored weak training variations, not newly collected or independently labelled messages. Their confidence remains 0.5. The normalized URL representation is shared across destinations.
+
+Link each variation to its original parent group before grouping. Quarantine components touching any protected evaluation/development reference or any old non-FinEE row, including NUS development groups. Repartition complete retained weak components into fitting/development by the existing hash rule. Store private parent lineage and its hash; preserve the old 0.12.0 weak diagnostic and all first predictions separately. Every current weak-source kind has its own development false-positive gate.
+
+Adapt the pinned local encoder using training rows only: two epochs, batch size 32, seed 43, AdamW (encoder 2e-5, label head 5e-3, weight decay 0.01), 10% warmup followed by linear decay, CUDA float16 autocast/gradient scaling, and float32 saved weights. Confidence weights apply before weighted class balancing. The lowest gold-development label-head cross-entropy chooses the checkpoint; test and external sets are never scored by adaptation. The adapted encoder is frozen for the subsequent four sparse/six encoder candidate comparison. Its manifest must bind the exact processed, split-manifest, and training CSV hashes.
+
+The English source is now observed regression evidence. A new version-specific copy preserves its original messages, publisher workbook, original manifest hash, and explicit pre-fit protection under the new training manifest. The original 0.12.0 predictions remain unchanged. Adapted encoder training and data changes do not make any observed external set fresh again.

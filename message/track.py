@@ -53,11 +53,25 @@ def track(directory):
                 "latency_p95_ms": report["latency"]["p95_ms"],
             }
         )
+        adaptation = (report.get("candidate_encoder") or {}).get("supervised_training")
+        if adaptation:
+            mlflow.log_params(
+                {
+                    "candidate_encoder_epochs": adaptation["epochs"],
+                    "candidate_encoder_selected_epoch": adaptation["selected_epoch"],
+                    "candidate_encoder_source": adaptation["source_commit"],
+                    "candidate_encoder_learning_rate": adaptation["encoder_learning_rate"],
+                }
+            )
+            for epoch in adaptation["history"]:
+                for name in ["training_loss", "development_loss"]:
+                    mlflow.log_metric("candidate_encoder_" + name, epoch[name], step=epoch["epoch"])
         if manifest.get("encoder"):
             mlflow.log_params(
                 {
                     "encoder": manifest["encoder"]["repository"],
                     "encoder_revision": manifest["encoder"]["revision"],
+                    "encoder_weights_sha256": manifest["encoder"]["files"]["model.safetensors"],
                     "semantic_scale": 3.0,
                     "encoder_storage": "Private DVC model directory",
                 }

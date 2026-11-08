@@ -18,7 +18,11 @@ from message.data import read_csv, write_json
 from message.evaluate import benchmark, choose_threshold, metrics
 from message.model import sha256
 
-WEAK_SOURCES = {"nus_weak_negative", "finee_weak_negative"}
+WEAK_SOURCES = {
+    "nus_weak_negative",
+    "finee_weak_negative",
+    *["finee_weak_negative_" + kind for kind in ["url", "phone", "email", "number"]],
+}
 
 
 def sample_weight(row, policy):
@@ -33,6 +37,8 @@ def train(data, output, version, track=False, broader=False, encoder=None):
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory to preserve earlier run evidence")
     manifest = json.loads((data / "splits/manifest.json").read_text())
+    if sha256(data / "processed/messages.csv") != manifest["dataset_sha256"]:
+        raise ValueError("Processed dataset checksum mismatch")
     parts = {
         name: read_csv(data / f"splits/{name}.csv") for name in ["train", "validation", "test"]
     }
@@ -88,8 +94,16 @@ def train(data, output, version, track=False, broader=False, encoder=None):
             raise ValueError("Semantic features require the broader development gates")
         encoder = Path(encoder)
         encoder_manifest = json.loads((encoder / "manifest.json").read_text())
+        if encoder_manifest.get("supervised_training"):
+            from message.finetune import verify_encoder_training
+
+            verify_encoder_training(encoder_manifest["supervised_training"], data, manifest)
         for name, expected in encoder_manifest["files"].items():
-            if sha256(encoder / name) != expected:
+            if (
+                Path(name).name != name
+                or (encoder / name).is_symlink()
+                or sha256(encoder / name) != expected
+            ):
                 raise ValueError("Encoder checksum mismatch")
         configurations += [
             ("semantic_lexical", c, w) for c in [0.1, 1.0, 4.0] for w in [None, "balanced"]
@@ -273,13 +287,23 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         report["candidate_encoder"] = encoder_manifest
         report["candidate_encoder_code_sha256"] = sha256(Path(__file__).with_name("semantic.py"))
         report["candidate_compute"] = "Colab Tesla T4 frozen features; CPU classifiers"
+        if encoder_manifest.get("supervised_training"):
+            report["candidate_compute"] = (
+                "Colab GPU encoder adaptation and frozen features; CPU classifiers"
+            )
+            if uses_encoder:
+                report["compute"] = (
+                    "Colab GPU encoder adaptation and features; CPU classifier and inference"
+                )
     if broader:
         from message.selection import by_channel
 
         report["test_channels"] = by_channel(test, test_scores, threshold)
     output.mkdir(parents=True, exist_ok=True)
     if uses_encoder:
-        shutil.copytree(encoder, output / "encoder")
+        (output / "encoder").mkdir()
+        for name in [*encoder_manifest["files"], "manifest.json"]:
+            shutil.copy2(encoder / name, output / "encoder" / name)
     joblib.dump(pipeline, output / "pipeline.joblib", compress=3)
     lock = Path(
         "message/requirements-semantic.lock" if encoder else "message/requirements-training.lock"

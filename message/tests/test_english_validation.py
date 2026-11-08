@@ -53,3 +53,79 @@ def test_english_split_message_is_quarantined_before_scoring():
         workbook([("First fragment", "continued body\tPhishing")], fragmented=True)
     )
     assert rows == [] and counts == {"phishing": 1} and fragmented == 1
+
+
+def english_snapshot(tmp_path, protect=True):
+    from message.data import write_json
+    from message.model import sha256
+
+    original, training, model = (tmp_path / name for name in ["original", "training", "model"])
+    for path in [original, training / "processed", training / "splits", model]:
+        path.mkdir(parents=True)
+    (original / "messages.csv").write_text("frozen English messages")
+    (original / "source.xlsx").write_bytes(b"original publisher workbook")
+    (original / "predictions.json").write_text("preserved first predictions")
+    write_json(
+        original / "manifest.json",
+        {
+            "messages_sha256": sha256(original / "messages.csv"),
+            "source_sha256": sha256(original / "source.xlsx"),
+            "references": {},
+        },
+    )
+    (training / "processed/messages.csv").write_text("new protected training snapshot")
+    write_json(
+        training / "splits/manifest.json",
+        {
+            "group_overlap": 0,
+            "evaluation_references": {
+                str(original / "messages.csv"): sha256(original / "messages.csv")
+            }
+            if protect
+            else {},
+        },
+    )
+    (model / "pipeline.joblib").write_bytes(b"trusted fitted pipeline")
+    write_json(
+        model / "manifest.json",
+        {
+            "model_sha256": sha256(model / "pipeline.joblib"),
+            "dataset_sha256": sha256(training / "processed/messages.csv"),
+            "split_manifest_sha256": sha256(training / "splits/manifest.json"),
+        },
+    )
+    return original, training, model
+
+
+def test_english_regression_requires_explicit_protection_by_the_new_training(tmp_path):
+    from message.english_validation import regression_copy
+
+    original, training, model = english_snapshot(tmp_path, protect=False)
+    with pytest.raises(ValueError, match="explicitly protected"):
+        regression_copy(original, tmp_path / "next", model, training)
+    assert not (tmp_path / "next").exists()
+
+
+def test_english_regression_keeps_original_messages_and_predictions(tmp_path):
+    from message.english_validation import regression_copy
+
+    original, training, model = english_snapshot(tmp_path)
+    destination = tmp_path / "next"
+    manifest = regression_copy(original, destination, model, training)
+    assert (destination / "messages.csv").read_bytes() == (original / "messages.csv").read_bytes()
+    assert manifest["protected_reference_path"] == str(original / "messages.csv")
+    assert "Observed" in manifest["role"]
+    assert not (destination / "predictions.json").exists()
+    assert (original / "predictions.json").read_text() == "preserved first predictions"
+    with pytest.raises(ValueError, match="first predictions"):
+        regression_copy(original, destination, model, training)
+
+
+def test_english_regression_rejects_changed_original_messages(tmp_path):
+    from message.english_validation import regression_copy
+
+    original, training, model = english_snapshot(tmp_path)
+    (original / "messages.csv").write_text("changed cohort")
+    with pytest.raises(ValueError, match="changed"):
+        regression_copy(original, tmp_path / "next", model, training)
+    assert not (tmp_path / "next").exists()

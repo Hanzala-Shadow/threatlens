@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -168,24 +169,30 @@ def evaluate(root, model, training_data, output, suite):
         raise ValueError("Preserve the first English predictions")
     manifest = json.loads((root / "manifest.json").read_text())
     fitted = MessageModel(model)
+    if (
+        manifest.get("frozen_model_sha256", fitted.manifest["model_sha256"])
+        != fitted.manifest["model_sha256"]
+    ):
+        raise ValueError("English regression copy belongs to another model")
     training = Path(training_data) / "splits/manifest.json"
     if sha256(training) != fitted.manifest["split_manifest_sha256"]:
         raise ValueError("English evaluation training manifest mismatch")
     if sha256(root / "messages.csv") != manifest["messages_sha256"]:
         raise ValueError("Reserved English cohort changed")
     protection = json.loads(training.read_text())["evaluation_references"]
-    if protection.get(str(root / "messages.csv")) != manifest["messages_sha256"]:
+    protected_path = manifest.get("protected_reference_path", str(root / "messages.csv"))
+    if protection.get(protected_path) != manifest["messages_sha256"]:
         raise ValueError("English cohort was not protected before fitting")
     for path, expected in manifest["references"].items():
         if sha256(path) != expected:
             raise ValueError("Prior English-cohort reference changed")
+    summary = json.loads(suite.read_text())
+    if summary["model_sha256"] != fitted.manifest["model_sha256"] or "english" in summary["checks"]:
+        raise ValueError("English suite model mismatch or result already included")
     report = text_report(fitted, root / "messages.csv", root / "predictions.json", output)
     report.update({k: manifest[k] for k in ["role", "record", "class_counts", "limitations"]})
     report["cohort_manifest_sha256"] = sha256(root / "manifest.json")
     write_json(output, report)
-    summary = json.loads(suite.read_text())
-    if summary["model_sha256"] != report["model_sha256"] or "english" in summary["checks"]:
-        raise ValueError("English suite model mismatch or result already included")
     targets = json.loads(Path("message/acceptance.json").read_text())
     summary["checks"]["english"] = passes(report, targets)
     summary["report_sha256"]["english"] = sha256(output)
@@ -199,6 +206,57 @@ def evaluate(root, model, training_data, output, suite):
     return report
 
 
+def regression_copy(source, destination, model, training_data):
+    source, destination = Path(source), Path(destination)
+    model, training_data = Path(model), Path(training_data)
+    if destination.exists():
+        raise ValueError("Preserve the English regression's first predictions")
+    original = json.loads((source / "manifest.json").read_text())
+    fitted = json.loads((model / "manifest.json").read_text())
+    if sha256(model / "pipeline.joblib") != fitted["model_sha256"]:
+        raise ValueError("English regression model changed")
+    split = training_data / "splits/manifest.json"
+    training = json.loads(split.read_text())
+    if (
+        sha256(split) != fitted["split_manifest_sha256"]
+        or sha256(training_data / "processed/messages.csv") != fitted["dataset_sha256"]
+        or training["group_overlap"] != 0
+    ):
+        raise ValueError("English regression training proof mismatch")
+    protected = str(source / "messages.csv")
+    if training["evaluation_references"].get(protected) != original["messages_sha256"]:
+        raise ValueError("Original English cohort was not explicitly protected")
+    for path, expected in original["references"].items():
+        if sha256(path) != expected:
+            raise ValueError("Original English reference changed")
+    for path, expected in training["evaluation_references"].items():
+        if sha256(path) != expected:
+            raise ValueError("Current English regression reference changed")
+    for name, expected in [
+        ("messages.csv", original["messages_sha256"]),
+        ("source.xlsx", original["source_sha256"]),
+    ]:
+        if sha256(source / name) != expected:
+            raise ValueError("Original English cohort changed")
+    destination.mkdir(parents=True)
+    for name in ["messages.csv", "source.xlsx"]:
+        shutil.copy2(source / name, destination / name)
+    result = {
+        **original,
+        "original_manifest_sha256": sha256(source / "manifest.json"),
+        "protected_reference_path": protected,
+        "frozen_model_sha256": fitted["model_sha256"],
+        "role": "Observed separate-source English regression; unchanged and never fitted.",
+        "references": {
+            **original["references"],
+            str(split): sha256(split),
+            str(training_data / "processed/messages.csv"): fitted["dataset_sha256"],
+        },
+    }
+    write_json(destination / "manifest.json", result)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -208,10 +266,14 @@ if __name__ == "__main__":
     score = commands.add_parser("evaluate")
     for option in ["root", "model", "training-data", "output", "suite"]:
         score.add_argument("--" + option, type=Path, required=True)
+    regression = commands.add_parser("regression")
+    for option in ["from-root", "root", "model", "training-data"]:
+        regression.add_argument("--" + option, type=Path, required=True)
     args = parser.parse_args()
-    result = (
-        prepare(args.root, args.base)
-        if args.command == "prepare"
-        else evaluate(args.root, args.model, args.training_data, args.output, args.suite)
-    )
+    if args.command == "prepare":
+        result = prepare(args.root, args.base)
+    elif args.command == "regression":
+        result = regression_copy(args.from_root, args.root, args.model, args.training_data)
+    else:
+        result = evaluate(args.root, args.model, args.training_data, args.output, args.suite)
     print(json.dumps(result, indent=2))

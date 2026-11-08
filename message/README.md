@@ -38,20 +38,21 @@ git bundle create /tmp/threatlens-source.bundle feature/message-image
 
 Upload that bundle to Colab as instructed by the notebook. The notebook clones a clean checkout, creates an isolated Python 3.11 environment, restores explicit private DVC snapshots, and runs long jobs in active cells. It limits installation concurrency to reduce temporary disk usage. Keep raw data, captures, predictions, caches, and weights in Colab/private DagsHub. Export only the notebook's small aggregate-metadata archive to this checkout.
 
-GPU use is for extracting frozen multilingual representations. Logistic Regression fitting and verified service inference use CPU. The encoder is not fine-tuned. Its pinned revision, licence, file checksums, preprocessing checksums, and dependency versions are recorded in the model manifest. Inference loads verified local files only.
+GPU use covers supervised encoder adaptation and subsequent feature extraction. Logistic Regression fitting and verified service inference use CPU. The adapted encoder is frozen during the downstream candidate comparison. Its pinned revision, licence, file checksums, preprocessing checksums, and dependency versions are recorded in the model manifest. Inference loads verified local files only.
 
-The 0.12.0 workflow restores the immutable 0.9.0 input, Indian test snapshot, preceding overlap references, OCR checkpoints, and `artifacts/multilingual-encoder.dvc`. It also restores `data/paired-0.11.0.dvc`. Its principal commands are:
+The 0.13.0 workflow restores the immutable 0.9.0 input, Indian test snapshot, preceding overlap references, OCR checkpoints, and `artifacts/multilingual-encoder.dvc`. It also restores `data/paired-0.11.0.dvc`, `data/coverage-0.12.0.dvc`, and the frozen `data/english-external-0.12.0.dvc`. Its principal commands are:
 
 ```bash
-python -m message.english_validation prepare --root data/english-external-0.12.0 --base data/paired-0.11.0
-python -m message.financial_coverage --root data/coverage-0.12.0 --base data/paired-0.11.0 --source-root data/finee-0.12.0
-python -m message.train --broader --data data/coverage-0.12.0 --encoder artifacts/multilingual-encoder --output artifacts/message-0.12.0 --version message-0.12.0
-python -c "import shutil; shutil.copytree('data/coverage-0.12.0', 'data/verification-0.12.0')"
-python -m message.verify_repair --model artifacts/message-0.12.0 --data data/verification-0.12.0 --output artifacts/verification-message-0.12.0
-python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.12.0 --model artifacts/message-0.12.0 --training-data data/coverage-0.12.0
-python -m message.additional_validation evaluate --root data/indian-external-0.12.0 --model artifacts/message-0.12.0 --output artifacts/verification-message-0.12.0/indian.json --suite artifacts/verification-message-0.12.0/summary.json
-python -m message.english_validation evaluate --root data/english-external-0.12.0 --model artifacts/message-0.12.0 --training-data data/coverage-0.12.0 --output artifacts/verification-message-0.12.0/english.json --suite artifacts/verification-message-0.12.0/summary.json
-python -m message.proof --model artifacts/message-0.12.0 --ocr artifacts/ocr --output artifacts/proof-message-0.12.0
+python -m message.contact_coverage --root data/contact-0.13.0 --base data/coverage-0.12.0
+python -m message.finetune --data data/contact-0.13.0 --base artifacts/multilingual-encoder --output artifacts/adapted-encoder-0.13.0 --epochs 2 --batch-size 32
+python -m message.train --broader --data data/contact-0.13.0 --encoder artifacts/adapted-encoder-0.13.0 --output artifacts/message-0.13.0 --version message-0.13.0
+python -c "import shutil; shutil.copytree('data/contact-0.13.0', 'data/verification-0.13.0')"
+python -m message.verify_repair --model artifacts/message-0.13.0 --data data/verification-0.13.0 --output artifacts/verification-message-0.13.0
+python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
+python -m message.additional_validation evaluate --root data/indian-external-0.13.0 --model artifacts/message-0.13.0 --output artifacts/verification-message-0.13.0/indian.json --suite artifacts/verification-message-0.13.0/summary.json
+python -m message.english_validation regression --from-root data/english-external-0.12.0 --root data/english-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
+python -m message.english_validation evaluate --root data/english-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0 --output artifacts/verification-message-0.13.0/english.json --suite artifacts/verification-message-0.13.0/summary.json
+python -m message.proof --model artifacts/message-0.13.0 --ocr artifacts/ocr --output artifacts/proof-message-0.13.0
 ```
 
 Use a fresh directory and version for each experiment. Preparation and evaluation refuse to overwrite previous cohorts or predictions. Training requires a committed working tree and records its exact commit. The original input snapshot remains unchanged; verification writes into a separate copy. The notebook also checks GPU/CPU encoder agreement, retention of long-message tail requests, and CPU batch-order equivalence.
@@ -65,6 +66,20 @@ The declared grid compares four sparse word/character configurations (C=1 or 4, 
 NUS conversations and FinEE transaction notifications use assumed-benign training labels with weight 0.5. Each source has a separate development false-positive gate; neither enters gold validation/test. Version 0.12.0 preserves the paired-family gold splits and adds only unoverlapped weak training/development groups. Source labels and weighting are documented in [data provenance](../data/README.md). The previously observed Roman Urdu benchmark was explicitly retired into training/development in 0.8.0. Its full-corpus fitting score is not acceptance evidence. All other reserved external cohorts and the entire 0.9.0 test remain excluded from fitting and threshold selection.
 
 The selected model combines full-message word/character features with frozen multilingual head/tail embeddings when that candidate wins. Semantic windows cover the first and last 126 wordpieces; lexical features retain the full message. Semantic coverage of long-message middles is limited. Sparse winners carry no encoder assets.
+
+### Encoder adaptation and contact formats
+
+The 0.12.0 diagnosis exposed URL/contact shortcuts and errors on generic receipt wording. Version 0.13.0 keeps the gold splits unchanged and applies one deterministic format variation to each weak FinEE parent. The original body stays intact: 20% retain their plain format, 40% receive an inert URL, 20% an information-desk number, 10% an email, and 10% a long reference ID. Parent links survive regrouping and quarantine. Whole weak groups are split again; their earlier development role was never independent acceptance. Each resulting weak source has a separate false-positive gate.
+
+Encoder adaptation uses only the checksum-verified training split, source confidence weights, and weighted class balancing. Settings are fixed before scoring: two epochs, batch size 32, AdamW, encoder learning rate 2e-5, head rate 5e-3, weight decay 0.01, 10% linear warmup then linear decay, seed 43, and CUDA float16 autocast with gradient scaling. Saved parameters are float32. The lowest gold-development head cross-entropy chooses between the two checkpoints. No test or external predictions enter adaptation or checkpoint selection. Downstream Logistic Regression still uses the declared ten-candidate development grid.
+
+The training-only label head and its history stay in the separately tracked encoder-provider directory. The inference bundle contains the required encoder files and manifest. Adapted weights must prove the same processed, split-manifest, and training-file hashes as downstream fitting. Differentiable pooling is checked against the unchanged inference implementation, followed by GPU/CPU parity on the saved assets.
+
+The frozen 0.12.0 contact diagnosis can be reproduced without changing its predictions:
+
+```bash
+python -m message.contact_diagnostics --model artifacts/message-0.12.0 --verification artifacts/verification-message-0.12.0 --data data/verification-0.12.0 --indian data/indian-external-0.12.0 --output artifacts/contact-diagnosis-reproduction.json
+```
 
 ### Verification and acceptance
 
@@ -89,7 +104,7 @@ The notebook requests the approved DagsHub token through a hidden prompt, passes
 Run in the verified Colab environment after restoring the trusted model and OCR assets. A semantic model needs `requirements-semantic.lock`; the smaller sparse-model lock is insufficient. These commands do not approve the artifact for integration or deployment:
 
 ```bash
-export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.12.0"
+export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.13.0"
 export JOBS_ROOT="$PWD/jobs"
 export OCR_DET_DIR="$PWD/artifacts/ocr/PP-OCRv5_mobile_det"
 export OCR_REC_DIR="$PWD/artifacts/ocr/en_PP-OCRv5_mobile_rec"
