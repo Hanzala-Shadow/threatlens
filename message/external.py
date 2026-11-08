@@ -98,9 +98,9 @@ def workbook_records(raw):
     return rows, categories
 
 
-def exclude_reference(reference, candidates):
+def exclude_reference(reference, candidates, normalizer=contact_canonicalize):
     """Join supplied groups and contact-normalized templates before excluding overlaps."""
-    combined = [dict(row, text=contact_canonicalize(row["text"])) for row in reference + candidates]
+    combined = [dict(row, text=normalizer(row["text"])) for row in reference + candidates]
     group_rows(combined)
     known = {r["group_id"] for r in combined[: len(reference)]}
     grouped = combined[len(reference) :]

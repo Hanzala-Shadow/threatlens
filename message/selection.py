@@ -65,6 +65,7 @@ def select_threshold(rows, scores, targets, conversation_scores=None):
             ("reviewed_regional_sms", "pakistan_"),
             ("financial_sms", "fintech_"),
             ("roman_sms", "roman_training"),
+            ("notification_examples", "notification_synthetic"),
         ]
     }
     for mask in populations.values():

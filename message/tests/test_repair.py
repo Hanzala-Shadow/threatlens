@@ -5,8 +5,15 @@ from message.repair import cap_groups
 from message.selection import select_threshold
 
 
-@pytest.mark.parametrize("prefix", ["fintech_", "roman_training_"])
-def test_new_population_errors_cannot_be_hidden_by_other_sources(prefix):
+@pytest.mark.parametrize(
+    ("prefix", "gate"),
+    [
+        ("fintech_", "financial_sms"),
+        ("roman_training_", "roman_sms"),
+        ("notification_synthetic", "notification_examples"),
+    ],
+)
+def test_new_population_errors_cannot_be_hidden_by_other_sources(prefix, gate):
     rows, scores = [], []
     for source, label, score, count in [
         ("enron_legitimate", 0, 0.1, 200),
@@ -28,7 +35,7 @@ def test_new_population_errors_cannot_be_hidden_by_other_sources(prefix):
         },
     )
     assert not result["targets_met"]
-    assert ("financial_sms" if prefix == "fintech_" else "roman_sms") in result
+    assert gate in result
 
 
 def test_repeated_financial_templates_are_capped_without_truncating_other_sources():

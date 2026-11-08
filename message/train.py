@@ -74,6 +74,10 @@ def train(data, output, version, track=False, broader=False):
             ]
             for w in [None, "balanced"]
         ]
+        if manifest.get("financial_feature_candidates"):
+            configurations = [
+                ("financial_word_char", c, w) for c in [1.0, 4.0] for w in [None, "balanced"]
+            ]
     for weak_negatives in [False, True] if broader else [True]:
         fitting_rows = [r for r in training if weak_negatives or r["source"] != "nus_weak_negative"]
         feature_cache = {}
@@ -84,7 +88,12 @@ def train(data, output, version, track=False, broader=False):
             if broader:
                 from message.features import vectorizer
 
-                features = vectorizer(feature_set)
+                if feature_set == "financial_word_char":
+                    from message.financial_features import financial_vectorizer
+
+                    features = financial_vectorizer()
+                else:
+                    features = vectorizer(feature_set)
             pipeline = Pipeline(
                 [
                     ("tfidf", features),
@@ -252,6 +261,9 @@ def train(data, output, version, track=False, broader=False):
         "weak_negative_training": broader and selected_weak,
         "preprocessing_sha256": sha256(Path(__file__).with_name("features.py"))
         if broader
+        else None,
+        "financial_preprocessing_sha256": sha256(Path(__file__).with_name("financial_features.py"))
+        if feature_set == "financial_word_char"
         else None,
     }
     write_json(
