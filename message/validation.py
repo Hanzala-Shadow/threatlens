@@ -340,7 +340,8 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
         "dataset_manifest_sha256": sha256(root / "manifest.json"),
         "training_overlap_manifest_sha256": overlap_manifest,
         "dataset_id": manifest.get("dataset_id", "mendeley_sms_v1"),
-        "benchmark_role": (
+        "benchmark_role": manifest.get("benchmark_role")
+        or (
             "additional post-fit external source"
             if "post_fit_evaluation" in manifest
             else "new source-reviewed group holdout"

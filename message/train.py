@@ -92,7 +92,10 @@ def train(data, output, version, track=False, broader=False):
             fit_options = (
                 {
                     "classifier__sample_weight": [
-                        0.5 if r["source"] == "nus_weak_negative" else 1.0 for r in fitting_rows
+                        manifest.get("training_weight_policy", {}).get("fintech_", 1.0)
+                        if r["source"].startswith("fintech_")
+                        else (0.5 if r["source"] == "nus_weak_negative" else 1.0)
+                        for r in fitting_rows
                     ]
                 }
                 if broader
@@ -208,6 +211,7 @@ def train(data, output, version, track=False, broader=False):
         "selected_C": regularization,
         "weak_negative_training": broader and selected_weak,
         "training_source_counts": dict(Counter(r["source"] for r in fitting_rows)),
+        "training_weight_policy": manifest.get("training_weight_policy", {}),
         "test": test_metrics,
         "majority_baseline": metrics(test_labels, [majority] * len(test), 0.5),
         "latency": benchmark(pipeline, [r["text"] for r in test]),
