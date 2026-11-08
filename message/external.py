@@ -262,7 +262,7 @@ def summarize(root, report_path):
 
 
 def publish(root, model_path, report_path):
-    """Store only the new cohort and link its run to the existing fitted model."""
+    """Store the new cohort and audit reference; link the existing fitted model."""
     import mlflow
     from dvc.repo import Repo
     from mlflow.tracking import MlflowClient
@@ -299,11 +299,12 @@ def publish(root, model_path, report_path):
     client.set_tag(model_run, "additional_external_status", report["acceptance_status"])
     client.set_tag(model_run, "additional_external_run_id", run_id)
     client.log_artifact(model_run, str(report_path), artifact_path="verification")
+    targets = [str(root), "data/broader-0.4.0"]
     with authenticated_storage(Path.cwd(), username, password):
         with Repo(Path.cwd()) as repo:
-            repo.add(str(root))
-            uploaded = repo.push(targets=[str(root)], remote="dagshub", jobs=2)
-            if repo.status(targets=[str(root)], cloud=True, remote="dagshub"):
+            repo.add(targets)
+            uploaded = repo.push(targets=targets, remote="dagshub", jobs=2)
+            if repo.status(targets=targets, cloud=True, remote="dagshub"):
                 raise RuntimeError("External dataset storage is not synchronized")
     publication = {
         "dataset_id": SOURCE["dataset_id"],
@@ -312,6 +313,7 @@ def publish(root, model_path, report_path):
         "model_run_id": model_run,
         "validation_run_id": run_id,
         "uploaded_objects": uploaded,
+        "synchronized_targets": targets,
         "dvc_synchronization": "passed",
         "runtime_credentials_removed": not Path(".dvc/config.local").exists(),
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),

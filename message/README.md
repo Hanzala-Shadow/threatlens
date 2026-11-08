@@ -70,7 +70,7 @@ python -m message.external summarize
 python -m message.external publish
 ```
 
-Preparation and evaluation refuse to overwrite a frozen cohort or predictions. Evaluation recomputes overlap from checksum-verified sources and verifies the fitted model's training manifest. No vectorizer, classifier, or threshold fitting occurs. The summary reports all rows, fixed group representatives, and source-category diagnostics. Publication requires the same temporary runtime credentials as the existing private publication flow. It stores only the new cohort, logs a separate evaluation run linked to the existing model run, and removes temporary DVC credentials. See `data/README.md` for source limitations. Reproducing this now-observed test does not make it a fresh blind test.
+Preparation and evaluation refuse to overwrite a frozen cohort or predictions. Evaluation recomputes overlap from checksum-verified sources and verifies the fitted model's training manifest. No vectorizer, classifier, or threshold fitting occurs. The summary reports all rows, fixed group representatives, and source-category diagnostics. Publication requires the same temporary runtime credentials as the existing private publication flow. It stores the new cohort and preceding overlap-reference pool, logs a separate evaluation run linked to the existing model run, and removes temporary DVC credentials. See `data/README.md` for source limitations. Reproducing this now-observed test does not make it a fresh blind test.
 
 ## Private tracking and storage
 
