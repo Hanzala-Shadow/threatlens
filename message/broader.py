@@ -164,7 +164,13 @@ def gateway_records(raw, limit):
 
 
 def prepare(
-    root, base, weak_limit, conversation_development=False, gateway=False, gateway_limit=10000
+    root,
+    base,
+    weak_limit,
+    conversation_development=False,
+    gateway=False,
+    gateway_limit=10000,
+    reviewed=None,
 ):
     import pyarrow.parquet as pq
 
@@ -184,6 +190,20 @@ def prepare(
     raw = root / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     sources = SOURCES + ([GATEWAY_SOURCE] if gateway else [])
+    reviewed_manifest = None
+    if reviewed:
+        from message.pakistan import SOURCE as REVIEWED_SOURCE
+
+        reviewed = Path(reviewed)
+        reviewed_manifest = json.loads((reviewed / "manifest.json").read_text())
+        if (
+            reviewed_manifest["source"]["sha256"] != REVIEWED_SOURCE["sha256"]
+            or sha256(reviewed / "training.csv") != reviewed_manifest["training_sha256"]
+            or sha256(reviewed / "evaluation/manifest.json")
+            != reviewed_manifest["evaluation_manifest_sha256"]
+        ):
+            raise ValueError("Reviewed source or frozen pool checksum mismatch")
+        sources += [REVIEWED_SOURCE]
     for source in sources:
         path = raw / source["name"]
         if not path.exists():
@@ -216,6 +236,12 @@ def prepare(
         rows.append(record(row["text"], int(row["label"] == "smish"), "smishdetect_english"))
     if gateway:
         rows += gateway_records((raw / GATEWAY_SOURCE["name"]).read_bytes(), gateway_limit)
+    if reviewed:
+        extra = read_csv(reviewed / "training.csv")
+        labels = {"pakistan_normal": "0", "pakistan_promotional": "0", "pakistan_fraud": "1"}
+        if any(labels.get(row["source"]) != row["label"] for row in extra):
+            raise ValueError("Unexpected reviewed training labels")
+        rows += extra
     with zipfile.ZipFile(raw / "nus.zip") as archive:
         item = archive.getinfo("smsCorpus_en_2015.03.09_all.xml")
         if item.file_size > 64 * 1024 * 1024:
@@ -239,6 +265,11 @@ def prepare(
         base / "independent/messages.csv",
         base / "independent/ordinary-spam.csv",
     ]
+    if reviewed:
+        reference_paths += [
+            reviewed / "evaluation/messages.csv",
+            reviewed / "evaluation/ordinary-spam.csv",
+        ]
     reference = [r for path in reference_paths for r in read_csv(path)]
     rows, removed = quarantine(reference, rows)
     explicit = [r for r in rows if r["source"] != "nus_weak_negative"]
@@ -257,6 +288,13 @@ def prepare(
         "dataset_sha256": sha256(root / "processed/messages.csv"),
         "sources": sources,
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "reviewed_sms": {
+            "source": reviewed_manifest["source"],
+            "training_sha256": reviewed_manifest["training_sha256"],
+            "evaluation_manifest_sha256": reviewed_manifest["evaluation_manifest_sha256"],
+        }
+        if reviewed_manifest
+        else None,
         "excluded_imc_categories": ["spam", "wrong number", "empty/unknown"],
         "exact_label_conflicts_removed": conflicts,
         "quarantined_rows": removed,
@@ -310,6 +348,7 @@ if __name__ == "__main__":
     parser.add_argument("--conversation-development", action="store_true")
     parser.add_argument("--gateway", action="store_true")
     parser.add_argument("--gateway-limit", type=int, default=10000)
+    parser.add_argument("--reviewed", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -320,6 +359,7 @@ if __name__ == "__main__":
                 args.conversation_development,
                 args.gateway,
                 args.gateway_limit,
+                args.reviewed,
             ),
             indent=2,
         )

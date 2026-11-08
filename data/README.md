@@ -57,3 +57,11 @@ The optional `--gateway` source is Nahapetyan et al., *On SMS Phishing Tactics a
 After exact deduplication, up to 10,000 predominantly ASCII bodies of 15–1,000 characters are selected by content hash before scoring. Language is not manually verified. Combined campaign grouping and frozen-reference quarantine apply to these rows too. Author/source labels remain subject to review. This is training/development coverage, not new independent acceptance evidence.
 
 PhishNet Dataset 2 was considered but excluded because its augmentation lineage relative to the preserved Mendeley benchmark was not established. Smishtank's public download and Sting9's advertised repository were unavailable during this research attempt. No source was substituted silently.
+
+## Reviewed regional SMS cohort
+
+Zaman et al. (2026), [doi:10.1155/acis/4685873](https://doi.org/10.1155/acis/4685873), link their [5,617-message dataset](https://github.com/rafiyz/Spam-SMS). It separates 2,999 Normal, 1,499 Promotional, and 1,119 Fraud messages. The paper reports two independent annotators, adjudication, contributor consent, and kappa 0.91. These are publisher claims, without a new ThreatLens annotation audit. The repository provides no explicit redistribution licence; collection dates are unestablished.
+
+`message.pakistan` pins the source, checks schema and class counts, removes conflicts and groups touching any previous training or evaluation corpus, and reserves one of five group folds before fitting. Normal/Fraud form the frozen binary cohort; Promotional remains a separate challenge. The remaining source groups enter broader training, with Normal/Promotional mapped to non-phishing and Fraud to phishing. Training and evaluation hashes and group separation are recorded. The regional development observations must pass the targets separately. Controlled Latin-script screenshot pairs retain the original sampling rules.
+
+This new cohort supplements the unchanged Mendeley benchmark. Questionable historical source labels are preserved for adjudication; no examples are silently relabelled or removed to improve its reported score.

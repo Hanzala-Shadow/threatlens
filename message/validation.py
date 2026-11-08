@@ -333,7 +333,12 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "dataset_manifest_sha256": sha256(root / "manifest.json"),
         "training_overlap_manifest_sha256": overlap_manifest,
-        "benchmark_role": "observed regression set" if training_data else "external evaluation",
+        "dataset_id": manifest.get("dataset_id", "mendeley_sms_v1"),
+        "benchmark_role": (
+            "new source-reviewed group holdout"
+            if manifest.get("frozen_for_model_version") == model.manifest["model_version"]
+            else ("observed regression set" if training_data else "external evaluation")
+        ),
         "dataset": manifest,
         "text": text_metrics,
         "screenshots": screenshot_metrics,
@@ -374,7 +379,8 @@ def track_evaluation(path, model_run_id):
         return report["mlflow_run_id"]
     mlflow.set_tracking_uri("https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
     mlflow.set_experiment("message-validation")
-    with mlflow.start_run(run_name=f"{report['model_version']}-external-sms-v1") as run:
+    dataset_id = report.get("dataset_id", "mendeley_sms_v1")
+    with mlflow.start_run(run_name=f"{report['model_version']}-{dataset_id}") as run:
         report["mlflow_run_id"] = run.info.run_id
         mlflow.log_params(
             {
@@ -383,6 +389,8 @@ def track_evaluation(path, model_run_id):
                 "threshold": report["threshold"],
                 "source_commit": report["source_commit"],
                 "dataset_manifest_sha256": report["dataset_manifest_sha256"],
+                "dataset_id": dataset_id,
+                "benchmark_role": report.get("benchmark_role", "external evaluation"),
             }
         )
         for channel in ["text", "screenshots"]:

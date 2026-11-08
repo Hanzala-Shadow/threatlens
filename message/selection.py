@@ -59,6 +59,16 @@ def select_threshold(rows, scores, targets, conversation_scores=None):
             fpr <= targets["false_positive_rate_maximum"]
         )
         worst_f1 = np.minimum(worst_f1, f1)
+    reviewed_mask = np.array([row["source"].startswith("pakistan_") for row in rows])
+    if reviewed_mask.any():
+        precision, recall, fpr, f1, both = threshold_counts(
+            np.asarray(labels)[reviewed_mask], scores[reviewed_mask], thresholds
+        )
+        valid &= both & (precision >= targets["precision_minimum"])
+        valid &= (recall >= targets["recall_minimum"]) & (
+            fpr <= targets["false_positive_rate_maximum"]
+        )
+        worst_f1 = np.minimum(worst_f1, f1)
     # Weak negatives supplement the diagnostic; they cannot dilute explicit SMS failures.
     if len(conversation_scores):
         weak = threshold_counts([0] * len(conversation_scores), conversation_scores, thresholds)
@@ -79,6 +89,10 @@ def select_threshold(rows, scores, targets, conversation_scores=None):
         "worst_channel_f1": float(worst_f1[index]),
         "channels": by_channel(rows, scores, threshold),
     }
+    if reviewed_mask.any():
+        report["reviewed_regional_sms"] = metrics(
+            np.asarray(labels)[reviewed_mask], scores[reviewed_mask], threshold
+        )
     if len(conversation_scores):
         report["conversation_diagnostic"] = metrics(
             [0] * len(conversation_scores), conversation_scores, threshold

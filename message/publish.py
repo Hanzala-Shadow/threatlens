@@ -41,7 +41,12 @@ def authenticated_storage(root, username, password):
 
 
 def publish(
-    model, data=Path("data"), validation_report=None, publication_output=None, evidence=None
+    model,
+    data=Path("data"),
+    validation_report=None,
+    publication_output=None,
+    evidence=None,
+    validation_data=Path("data/independent"),
 ):
     import mlflow
 
@@ -77,7 +82,9 @@ def publish(
             "validation_run_id": validation_run_id,
         }.items():
             client.set_tag(run_id, key, value)
-        targets.append("data/independent")
+        targets.append(str(validation_data))
+        if Path(validation_data) != Path("data/independent"):
+            targets.append("data/independent")
     if evidence:
         from mlflow.tracking import MlflowClient
 
@@ -153,6 +160,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path, default=Path("artifacts/message-0.1.0"))
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--validation-report", type=Path)
+    parser.add_argument("--validation-data", type=Path, default=Path("data/independent"))
     parser.add_argument("--publication-output", type=Path)
     parser.add_argument("--evidence", type=Path, nargs="*", default=[])
     args = parser.parse_args()
@@ -164,6 +172,7 @@ if __name__ == "__main__":
                 args.validation_report,
                 args.publication_output,
                 args.evidence,
+                args.validation_data,
             ),
             indent=2,
         )
