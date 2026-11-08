@@ -37,7 +37,7 @@ def threshold_counts(labels, scores, thresholds):
     return precision, recall, fpr, f1, bool(positives[-1] and len(labels) - positives[-1])
 
 
-def select_threshold(rows, scores, targets, conversation_scores=None):
+def select_threshold(rows, scores, targets, conversation_scores=None, conversation_sources=None):
     scores = np.asarray(scores, dtype=float)
     conversation_scores = np.asarray(
         [] if conversation_scores is None else conversation_scores, dtype=float
@@ -91,6 +91,15 @@ def select_threshold(rows, scores, targets, conversation_scores=None):
         )
         valid &= mixed[0] >= targets["precision_minimum"]
         worst_f1 = np.minimum(worst_f1, mixed[3])
+    negative_populations = {}
+    if conversation_sources is not None:
+        if len(conversation_sources) != len(conversation_scores):
+            raise ValueError("Weak diagnostic sources and scores do not align")
+        for source in sorted(set(conversation_sources)):
+            values = conversation_scores[np.asarray(conversation_sources) == source]
+            negative_populations[source] = values
+            per_source = threshold_counts([0] * len(values), values, thresholds)
+            valid &= per_source[2] <= targets["false_positive_rate_maximum"]
     # Gate first; then protect the weakest channel before aggregate F1 and precision.
     index = np.lexsort((thresholds, overall[0], overall[3], worst_f1, valid))[-1]
     threshold = float(thresholds[index])
@@ -111,4 +120,9 @@ def select_threshold(rows, scores, targets, conversation_scores=None):
             np.r_[scores[sms_mask], conversation_scores],
             threshold,
         )
+    if negative_populations:
+        report["weak_source_diagnostics"] = {
+            source: metrics([0] * len(values), values, threshold)
+            for source, values in negative_populations.items()
+        }
     return threshold, report

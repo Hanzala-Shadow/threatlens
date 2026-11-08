@@ -1,0 +1,35 @@
+{
+  "mlflow_run_id": "56c49aedfc814a02afdcd84bbfc3d714",
+  "validation_mlflow_run_id": "c868738297f94e9faeca82921faadf80",
+  "dvc_remote": "s3://dvc",
+  "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
+  "uploaded_objects": 34,
+  "fresh_model_retrieval": "passed",
+  "retrieved_model_version": "message-0.11.0",
+  "model_sha256": "8c9470783811898ac65630e6e80f46812eb867c13786f2a289cd0a153e14f370",
+  "credentials_removed_from_runtime_config": true,
+  "verification_evidence": [
+    "artifacts/verification-message-0.11.0/current_internal.json",
+    "artifacts/verification-message-0.11.0/notification_internal.json",
+    "artifacts/verification-message-0.11.0/financial_internal.json",
+    "artifacts/verification-message-0.11.0/roman_internal.json",
+    "artifacts/verification-message-0.11.0/email.json",
+    "artifacts/verification-message-0.11.0/sms.json",
+    "artifacts/verification-message-0.11.0/regional.json",
+    "artifacts/verification-message-0.11.0/previous_internal.json",
+    "artifacts/verification-message-0.11.0/exais.json",
+    "artifacts/verification-message-0.11.0/indian.json",
+    "artifacts/verification-message-0.11.0/summary.json",
+    "artifacts/proof-message-0.11.0/service-proof.json",
+    "artifacts/semantic-smoke-message-0.11.0.json",
+    "artifacts/cpu-batching-message-0.11.0.json"
+  ],
+  "additional_data": [
+    "data/indian-external-0.11.0"
+  ],
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpus": 2,
+    "openblas_threads": "2"
+  }
+}

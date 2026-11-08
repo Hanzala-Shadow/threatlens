@@ -1,6 +1,6 @@
 # Message model repair validation
 
-Models through 0.9.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. The paired-family correction (0.11.0) is in progress. Integration and deployment remain pending.
+Models through 0.11.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. The paired-family correction (0.11.0) passed its internal controls but failed external checks. Broader financial coverage is the next experiment. Integration and deployment remain pending.
 
 Targets are phishing precision at least 90%, recall at least 85%, and legitimate-message false positives at most 5%. Publisher labels are provisional evidence; independent human review has not been completed.
 
@@ -48,3 +48,26 @@ See [data provenance and limitations](../../data/README.md), [the original addit
 The 0.10.0 experiment compared six frozen-encoder candidates. Every candidate failed the controlled notification gate (precision 85.07%, recall 100%, false positives 50% on 77 development examples). The trainer refused to create a model artifact or evaluate any test/external cohort. Its [failed development run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/a80a78eedbb44c3c95a8925599a06c71), selection JSON, encoder manifest, GPU/CPU parity check, and split diagnosis are preserved.
 
 The split audit found 16/20 authored receipt families crossing partitions. Later controls link ordinary receipts and their fraudulent-request variants into whole family groups, retain matched balanced pairs, and protect every earlier external cohort and the original 0.9.0 test. This corrects the training diagnostic; earlier internal scores from the flawed controls cannot establish generalization. External failures remain valid and unchanged.
+
+
+## Paired-family result
+
+Version 0.11.0 selected frozen multilingual features plus full-message word/character features, C=4 with unweighted classes, using development groups only. All ten declared candidates passed development gates. The saved artifact reproduced its internal test exactly and passed the service proof. Optional CPU length sorting preserved all 80 probe decisions; maximum score difference was 2.12e-9.
+
+| Cohort | Count | Precision | Recall | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Current internal group test | 4268 | 99.34% | 95.59% | 0.78% |
+| Financial text | 431 | 100.00% | 99.64% | 0.00% |
+| Controlled financial OCR captures | 120 | 100.00% | 100.00% | 0.00% |
+| Historical email | 2050 | 98.92% | 96.84% | 0.11% |
+| Historical SMS | 5349 | 94.91% | 79.61% | 0.46% |
+| Regional SMS | 685 | 100.00% | 95.81% | 0.00% |
+| Previous internal group test | 5201 | 99.43% | 94.14% | 0.82% |
+| ExAIS negatives | 2391 | 0.00% | undefined | 26.52% |
+| Indian financial | 2888 | 65.67% | 96.70% | 66.05% |
+
+The operating threshold is `0.7973622518846333`; pipeline SHA-256 is `8c9470783811898ac65630e6e80f46812eb867c13786f2a289cd0a153e14f370`; fitted source is `6d95186680516959d8dea5c84189987601cc4bf3`. Verification used source `66118330bf78dc814452d543ebf54635d7fac3ed` and passed 80 code tests. CPU single-message latency was median 60.61 ms and p95 226.88 ms in the recorded Colab runtime.
+
+The paired-family repair fixes the flawed diagnostic but does not resolve external generalization. In particular, Nigerian false positives worsened relative to 0.9.0. Preserve that regression. The next trial adds separately identified weak financial notifications with their own development gate and reserves a new English source before fitting. None of the failed external messages are training inputs; their labels and cohort membership stay fixed.
+
+The [0.11.0 model run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/56c49aedfc814a02afdcd84bbfc3d714) is tagged `failed_numerical_targets`. Its linked financial evaluation is run `c868738297f94e9faeca82921faadf80`. Private publication synchronized 34 objects and retrieved the complete model into an empty cache; checksum and CPU inference passed. Temporary runtime credential configuration was removed.

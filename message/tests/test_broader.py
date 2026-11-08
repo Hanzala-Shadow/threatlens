@@ -164,3 +164,22 @@ def test_selection_uses_the_agreed_metrics_without_an_assumed_prevalence():
     assert report["targets_met"]
     assert threshold == 0.6
     assert report["channels"]["sms"]["false_positive_rate"] == 0.05
+
+
+def test_each_weak_source_must_pass_without_dilution_by_another_source():
+    rows = [
+        record("Normal email", 0, "enron_legitimate"),
+        record("Phishing email", 1, "nazario_phishing"),
+        record("Normal SMS", 0, "smishdetect_english"),
+        record("Phishing SMS", 1, "imc25_smishing"),
+    ]
+    _, report = select_threshold(
+        rows,
+        [0.1, 0.8, 0.1, 0.8],
+        {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
+        conversation_scores=[0.1] * 1000 + [0.9] * 10,
+        conversation_sources=["nus_weak_negative"] * 1000 + ["finee_weak_negative"] * 10,
+    )
+    assert not report["targets_met"]
+    assert report["conversation_diagnostic"]["false_positive_rate"] < 0.05
+    assert report["weak_source_diagnostics"]["finee_weak_negative"]["false_positive_rate"] == 1

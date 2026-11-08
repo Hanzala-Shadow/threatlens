@@ -18,12 +18,14 @@ from message.data import read_csv, write_json
 from message.evaluate import benchmark, choose_threshold, metrics
 from message.model import sha256
 
+WEAK_SOURCES = {"nus_weak_negative", "finee_weak_negative"}
+
 
 def sample_weight(row, policy):
     for prefix, weight in sorted(policy.items(), key=lambda item: -len(item[0])):
         if row["source"].startswith(prefix):
             return float(weight)
-    return 0.5 if row["source"] == "nus_weak_negative" else 1.0
+    return 0.5 if row["source"] in WEAK_SOURCES else 1.0
 
 
 def train(data, output, version, track=False, broader=False, encoder=None):
@@ -47,6 +49,8 @@ def train(data, output, version, track=False, broader=False, encoder=None):
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True):
         raise ValueError("Commit code changes before training")
     training, validation, test = (parts[n] for n in ["train", "validation", "test"])
+    if any(r["source"] in WEAK_SOURCES for r in validation + test):
+        raise ValueError("Weak labels cannot enter the gold validation or test split")
     diagnostic = []
     diagnostic_info = manifest.get("conversation_development", {})
     if broader and diagnostic_info.get("rows"):
@@ -55,7 +59,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
             raise ValueError("Conversation diagnostic checksum mismatch")
         diagnostic = read_csv(path)
         if len(diagnostic) != diagnostic_info["rows"] or any(
-            r["source"] != "nus_weak_negative" or r["label"] != "0" for r in diagnostic
+            r["source"] not in WEAK_SOURCES or r["label"] != "0" for r in diagnostic
         ):
             raise ValueError("Invalid weak-label conversation diagnostic")
         for key in ["message_id", "group_id"]:
@@ -92,7 +96,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
         ]
     phases = [True] if encoder or not broader else [False, True]
     for weak_negatives in phases:
-        fitting_rows = [r for r in training if weak_negatives or r["source"] != "nus_weak_negative"]
+        fitting_rows = [r for r in training if weak_negatives or r["source"] not in WEAK_SOURCES]
         feature_cache = {}
         for feature_set, regularization, weight in configurations:
             features = TfidfVectorizer(
@@ -169,7 +173,11 @@ def train(data, output, version, track=False, broader=False, encoder=None):
 
                 targets = json.loads(Path("message/acceptance.json").read_text())
                 threshold, selection = select_threshold(
-                    validation, scores, targets, conversation_scores
+                    validation,
+                    scores,
+                    targets,
+                    conversation_scores,
+                    [r["source"] for r in diagnostic] if diagnostic else None,
                 )
                 if diagnostic:
                     selection["selection_label_policy"] = (
@@ -219,7 +227,7 @@ def train(data, output, version, track=False, broader=False, encoder=None):
             },
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
-    fitting_rows = [r for r in training if selected_weak or r["source"] != "nus_weak_negative"]
+    fitting_rows = [r for r in training if selected_weak or r["source"] not in WEAK_SOURCES]
     uses_encoder = feature_set == "semantic_lexical"
     if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")

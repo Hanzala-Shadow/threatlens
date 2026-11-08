@@ -1,0 +1,73 @@
+{
+  "precision": 0.9933862433862434,
+  "recall": 0.9558761137038608,
+  "f1": 0.9742702702702702,
+  "false_positive_rate": 0.007849293563579277,
+  "confusion_matrix": [
+    [
+      1896,
+      15
+    ],
+    [
+      104,
+      2253
+    ]
+  ],
+  "denominators": {
+    "precision": 2268,
+    "recall": 2357,
+    "false_positive_rate": 1911,
+    "sample_count": 4268
+  },
+  "model_version": "message-0.11.0",
+  "model_sha256": "8c9470783811898ac65630e6e80f46812eb867c13786f2a289cd0a153e14f370",
+  "threshold": 0.7973622518846333,
+  "dataset_sha256": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+  "channels": {
+    "email": {
+      "precision": 1.0,
+      "recall": 0.9734513274336283,
+      "f1": 0.9865470852017937,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          1128,
+          0
+        ],
+        [
+          3,
+          110
+        ]
+      ],
+      "denominators": {
+        "precision": 110,
+        "recall": 113,
+        "false_positive_rate": 1128,
+        "sample_count": 1241
+      }
+    },
+    "sms": {
+      "precision": 0.9930491195551436,
+      "recall": 0.9549910873440285,
+      "f1": 0.9736483416628805,
+      "false_positive_rate": 0.019157088122605363,
+      "confusion_matrix": [
+        [
+          768,
+          15
+        ],
+        [
+          101,
+          2143
+        ]
+      ],
+      "denominators": {
+        "precision": 2158,
+        "recall": 2244,
+        "false_positive_rate": 783,
+        "sample_count": 3027
+      }
+    }
+  },
+  "role": "Internal group test; reproduced from the saved artifact."
+}
