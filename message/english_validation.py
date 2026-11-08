@@ -27,10 +27,19 @@ SOURCE = {
     "licence": "CC-BY-4.0 (Zenodo metadata)",
     "bytes": 51291,
     "md5": "7213a3ee515a713f4eee2a6948f1756e",
+    "sha256": "651fb58e1a3ff7808aad12eb5a24a44dc0ba95a4f4da356640d17a830dd8bd32",
     "rows": 624,
 }
-LABELS = {"phishing": 1, "not-malicious": 0}
+LABELS = {"phishing": 1, "not-malicious general class": 0}
 OTHER_LABELS = {"malware", "scareware", "baiting", "pretexting"}
+CATEGORY_COUNTS = {
+    "phishing": 117,
+    "not-malicious general class": 171,
+    "scareware": 100,
+    "malware": 78,
+    "baiting": 80,
+    "pretexting": 78,
+}
 
 
 def workbook_rows(raw):
@@ -61,22 +70,28 @@ def workbook_rows(raw):
                     cells[re.sub(r"[0-9]", "", cell.get("r"))] = text
             if cells:
                 records.append(cells)
-    if not records or records[0] != {"A": "Corpus", "B": "Label"}:
+    if not records or records[0] != {"A": "Corpus", "B": "Labels"}:
         raise ValueError("Unexpected English source schema")
-    rows, counts = [], Counter()
+    rows, counts, fragmented = [], Counter(), 0
     for value in records[1:]:
-        if set(value) != {"A", "B"}:
+        if set(value) not in [{"A"}, {"A", "B"}]:
             raise ValueError("Unexpected English source cells")
-        label = value["B"].strip().casefold()
+        payload = value.get("B", value["A"]).rsplit("\t", 1)
+        if len(payload) != 2:
+            raise ValueError("Expected literal tab-delimited English text and label")
+        text, label = payload[0], payload[1].strip().casefold()
         if label not in LABELS.keys() | OTHER_LABELS:
             raise ValueError("Unexpected English category")
         counts[label] += 1
+        if "B" in value:
+            fragmented += 1
+            continue
         if label in LABELS:
-            item = record(value["A"], LABELS[label], "english_external")
+            item = record(text, LABELS[label], "english_external")
             if item is None:
                 raise ValueError("Empty or oversized English message")
             rows.append(item)
-    return rows, dict(counts)
+    return rows, dict(counts), fragmented
 
 
 def prepare(root, base):
@@ -98,10 +113,14 @@ def prepare(root, base):
     with urllib.request.urlopen(SOURCE["url"], timeout=60) as response:
         raw = response.read(SOURCE["bytes"] + 1)
     digest = hashlib.md5(raw, usedforsecurity=False).hexdigest()
-    if len(raw) != SOURCE["bytes"] or digest != SOURCE["md5"]:
+    if (
+        len(raw) != SOURCE["bytes"]
+        or digest != SOURCE["md5"]
+        or hashlib.sha256(raw).hexdigest() != SOURCE["sha256"]
+    ):
         raise ValueError("English workbook checksum or size mismatch")
-    candidates, counts = workbook_rows(raw)
-    if sum(counts.values()) != SOURCE["rows"] or set(counts) != LABELS.keys() | OTHER_LABELS:
+    candidates, counts, fragmented = workbook_rows(raw)
+    if counts != CATEGORY_COUNTS or fragmented != 3:
         raise ValueError("English publisher counts changed")
     candidates, conflicts = deduplicate(candidates)
     retained, overlap = exclude_reference(
@@ -118,6 +137,10 @@ def prepare(root, base):
         **SOURCE,
         "source_sha256": sha256(root / "source.xlsx"),
         "publisher_category_counts": counts,
+        "fragmented_rows_excluded_before_scoring": fragmented,
+        "workbook_layout": (
+            "Corpus/Labels header; tab-delimited payload in A; three A/B fragments excluded."
+        ),
         "exact_conflicts": conflicts,
         "overlap": overlap,
         "label_policy": (

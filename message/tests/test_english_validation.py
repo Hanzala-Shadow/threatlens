@@ -7,13 +7,14 @@ import pytest
 from message.english_validation import workbook_rows
 
 
-def workbook(records, formula=False):
+def workbook(records, formula=False, fragmented=False):
     ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
     sheet = ET.Element("{" + ns + "}worksheet")
     data = ET.SubElement(sheet, "{" + ns + "}sheetData")
-    for i, values in enumerate([("Corpus", "Label"), *records], 1):
+    for i, values in enumerate([("Corpus", "Labels"), *records], 1):
         row = ET.SubElement(data, "{" + ns + "}row")
-        for col, value in zip("AB", values, strict=True):
+        cells = values if i == 1 or fragmented else ("\t".join(values),)
+        for col, value in zip("AB", cells, strict=False):
             cell = ET.SubElement(row, "{" + ns + "}c", r=col + str(i), t="inlineStr")
             inline = ET.SubElement(cell, "{" + ns + "}is")
             ET.SubElement(inline, "{" + ns + "}t").text = value
@@ -26,17 +27,18 @@ def workbook(records, formula=False):
 
 
 def test_english_labels_preserve_only_declared_phishing_and_benign_classes():
-    rows, counts = workbook_rows(
+    rows, counts, fragmented = workbook_rows(
         workbook(
             [
-                ("Review your notes", "NOT-Malicious"),
+                ("Review your notes", "NOT-Malicious General Class"),
                 ("Supply your password at the fake website", "Phishing"),
                 ("Download executable", "Malware"),
             ]
         )
     )
     assert [r["label"] for r in rows] == ["0", "1"]
-    assert counts == {"not-malicious": 1, "phishing": 1, "malware": 1}
+    assert counts == {"not-malicious general class": 1, "phishing": 1, "malware": 1}
+    assert fragmented == 0
 
 
 def test_english_unknown_labels_and_formulas_fail_closed():
@@ -44,3 +46,10 @@ def test_english_unknown_labels_and_formulas_fail_closed():
         workbook_rows(workbook([("Example", "spam")]))
     with pytest.raises(ValueError, match="formula"):
         workbook_rows(workbook([("Example", "Phishing")], formula=True))
+
+
+def test_english_split_message_is_quarantined_before_scoring():
+    rows, counts, fragmented = workbook_rows(
+        workbook([("First fragment", "continued body\tPhishing")], fragmented=True)
+    )
+    assert rows == [] and counts == {"phishing": 1} and fragmented == 1
