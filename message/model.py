@@ -28,6 +28,12 @@ class MessageModel:
             raise ValueError("Model checksum mismatch")
         if self.manifest["sklearn_version"] != sklearn.__version__:
             raise ValueError("Incompatible scikit-learn version")
+        expected_preprocessing = self.manifest.get("preprocessing_sha256")
+        if (
+            expected_preprocessing
+            and sha256(Path(__file__).with_name("features.py")) != expected_preprocessing
+        ):
+            raise ValueError("Incompatible message preprocessing code")
         threshold = self.manifest["threshold"]
         if not isinstance(threshold, (int, float)) or not math.isfinite(threshold):
             raise ValueError("Invalid threshold")

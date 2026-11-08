@@ -5,6 +5,7 @@ import importlib.metadata
 import json
 import os
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 import joblib
@@ -47,65 +48,80 @@ def train(data, output, version, track=False, broader=False):
             for f, c in [("word", 1.0), ("word_char", 1.0), ("word_char", 4.0)]
             for w in [None, "balanced"]
         ]
-    for feature_set, regularization, weight in configurations:
-        features = TfidfVectorizer(
-            analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
-        )
-        if broader:
-            from message.features import vectorizer
+    for weak_negatives in [False, True] if broader else [True]:
+        fitting_rows = [r for r in training if weak_negatives or r["source"] != "nus_weak_negative"]
+        for feature_set, regularization, weight in configurations:
+            features = TfidfVectorizer(
+                analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
+            )
+            if broader:
+                from message.features import vectorizer
 
-            features = vectorizer(feature_set)
-        pipeline = Pipeline(
-            [
-                ("tfidf", features),
-                (
-                    "classifier",
-                    LogisticRegression(
-                        C=regularization, max_iter=1000, class_weight=weight, random_state=42
+                features = vectorizer(feature_set)
+            pipeline = Pipeline(
+                [
+                    ("tfidf", features),
+                    (
+                        "classifier",
+                        LogisticRegression(
+                            C=regularization, max_iter=1000, class_weight=weight, random_state=42
+                        ),
                     ),
-                ),
-            ]
-        )
-        fit_options = (
-            {
-                "classifier__sample_weight": [
-                    0.5 if r["source"] == "nus_weak_negative" else 1.0 for r in training
                 ]
-            }
-            if broader
-            else {}
-        )
-        pipeline.fit(
-            [r["text"] for r in training], [int(r["label"]) for r in training], **fit_options
-        )
-        scores = pipeline.predict_proba([r["text"] for r in validation])[:, 1]
-        labels = [int(r["label"]) for r in validation]
-        selection = {}
-        if broader:
-            from message.selection import select_threshold
+            )
+            fit_options = (
+                {
+                    "classifier__sample_weight": [
+                        0.5 if r["source"] == "nus_weak_negative" else 1.0 for r in fitting_rows
+                    ]
+                }
+                if broader
+                else {}
+            )
+            pipeline.fit(
+                [r["text"] for r in fitting_rows],
+                [int(r["label"]) for r in fitting_rows],
+                **fit_options,
+            )
+            scores = pipeline.predict_proba([r["text"] for r in validation])[:, 1]
+            labels = [int(r["label"]) for r in validation]
+            selection = {}
+            if broader:
+                from message.selection import select_threshold
 
-            targets = json.loads(Path("message/acceptance.json").read_text())
-            threshold, selection = select_threshold(validation, scores, targets)
-        else:
-            threshold = choose_threshold(labels, scores)
-        result = metrics(labels, scores, threshold)
-        candidates.append(
-            {
-                "feature_set": feature_set,
-                "C": regularization,
-                "class_weight": weight,
-                "threshold": threshold,
-                "validation": result,
-                **selection,
-            }
-        )
-        rank = (result["f1"] or 0, result["precision"] or 0)
-        if broader:
-            rank = (selection["targets_met"], selection["worst_channel_f1"], *rank)
-        if selected is None or rank > selected[0]:
-            selected = (rank, pipeline, threshold, weight, feature_set, regularization)
-        print(json.dumps({"completed_candidate": candidates[-1]}), flush=True)
-    rank, pipeline, threshold, weight, feature_set, regularization = selected
+                targets = json.loads(Path("message/acceptance.json").read_text())
+                threshold, selection = select_threshold(validation, scores, targets)
+            else:
+                threshold = choose_threshold(labels, scores)
+            result = metrics(labels, scores, threshold)
+            candidates.append(
+                {
+                    "feature_set": feature_set,
+                    "C": regularization,
+                    "class_weight": weight,
+                    "weak_negative_training": broader and weak_negatives,
+                    "threshold": threshold,
+                    "validation": result,
+                    **selection,
+                }
+            )
+            rank = (result["f1"] or 0, result["precision"] or 0)
+            if broader:
+                rank = (selection["targets_met"], selection["worst_channel_f1"], *rank)
+            if selected is None or rank > selected[0]:
+                selected = (
+                    rank,
+                    pipeline,
+                    threshold,
+                    weight,
+                    feature_set,
+                    regularization,
+                    weak_negatives,
+                )
+            print(json.dumps({"completed_candidate": candidates[-1]}), flush=True)
+        if not broader or selected[0][0]:
+            break
+    rank, pipeline, threshold, weight, feature_set, regularization, selected_weak = selected
     if broader and not rank[0]:
         write_json(
             output / "selection.json",
@@ -117,12 +133,13 @@ def train(data, output, version, track=False, broader=False):
             },
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
+    fitting_rows = [r for r in training if selected_weak or r["source"] != "nus_weak_negative"]
     test_scores = pipeline.predict_proba([r["text"] for r in test])[:, 1]
     test_labels = [int(r["label"]) for r in test]
     test_metrics = metrics(test_labels, test_scores, threshold)
     majority = max(
-        set(int(r["label"]) for r in training),
-        key=lambda label: sum(int(r["label"]) == label for r in training),
+        set(int(r["label"]) for r in fitting_rows),
+        key=lambda label: sum(int(r["label"]) == label for r in fitting_rows),
     )
     report = {
         "model_version": version,
@@ -138,6 +155,8 @@ def train(data, output, version, track=False, broader=False):
         "selected_class_weight": weight,
         "selected_feature_set": feature_set,
         "selected_C": regularization,
+        "weak_negative_training": broader and selected_weak,
+        "training_source_counts": dict(Counter(r["source"] for r in fitting_rows)),
         "test": test_metrics,
         "majority_baseline": metrics(test_labels, [majority] * len(test), 0.5),
         "latency": benchmark(pipeline, [r["text"] for r in test]),
@@ -170,6 +189,10 @@ def train(data, output, version, track=False, broader=False):
         "mlflow_run_id": None,
         "feature_set": feature_set,
         "training_scope": "broader" if broader else "historical_baseline",
+        "weak_negative_training": broader and selected_weak,
+        "preprocessing_sha256": sha256(Path(__file__).with_name("features.py"))
+        if broader
+        else None,
     }
     write_json(
         output / "signature.json",

@@ -41,6 +41,7 @@ def track(directory):
                 "class_weight": str(report["selected_class_weight"]),
                 "feature_set": report.get("selected_feature_set", "baseline_word"),
                 "C": report.get("selected_C", 1.0),
+                "weak_negative_training": report.get("weak_negative_training", False),
                 "compute": "Google Colab CPU",
             }
         )

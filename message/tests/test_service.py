@@ -59,6 +59,15 @@ def model(tmp_path):
     return MessageModel(directory)
 
 
+def test_changed_preprocessing_is_rejected_before_loading(model, tmp_path):
+    directory = tmp_path / "model"
+    manifest = json.loads((directory / "manifest.json").read_text())
+    manifest["preprocessing_sha256"] = "0" * 64
+    (directory / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="preprocessing"):
+        MessageModel(directory)
+
+
 class FixtureOCR:
     version = "fixture-ocr-1"
 

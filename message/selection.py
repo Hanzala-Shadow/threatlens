@@ -41,6 +41,7 @@ def select_threshold(rows, scores, targets):
     scores = np.asarray(scores, dtype=float)
     thresholds = np.unique(np.r_[scores[(scores > 0) & (scores < 1)], 0.5])
     valid = np.ones(len(thresholds), dtype=bool)
+    valid &= {channel(r) for r in rows} == {"email", "sms"}
     worst_f1 = np.ones(len(thresholds))
     labels = [int(r["label"]) for r in rows]
     overall = threshold_counts(labels, scores, thresholds)

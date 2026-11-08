@@ -66,3 +66,16 @@ def test_channel_gate_cannot_hide_failed_sms_in_email_average():
         {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
     )
     assert not report["targets_met"]
+
+
+def test_broader_selection_requires_both_channels():
+    rows = [
+        record("Normal email", 0, "enron_legitimate"),
+        record("Phishing email", 1, "nazario_phishing"),
+    ]
+    _, report = select_threshold(
+        rows,
+        [0.1, 0.9],
+        {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
+    )
+    assert not report["targets_met"]
