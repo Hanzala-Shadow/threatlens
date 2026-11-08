@@ -1,3 +1,6 @@
+import numpy as np
+
+from message.model import MessageModel
 from message.semantic import SemanticFeatures, semantic_text, window_plan
 
 
@@ -20,3 +23,18 @@ def test_serialized_features_do_not_store_devices_or_runtime_objects():
     assert state["_encoder"] is None and state["_tokenizer"] is None
     assert state["_tail_tokenizer"] is None
     assert state["encoder_dir"] is None and state["device"] == "cpu"
+
+
+def test_length_bucketing_restores_scores_to_original_message_order():
+    class Pipeline:
+        def predict_proba(self, texts):
+            self.seen = texts
+            scores = np.asarray([len(text) / 10 for text in texts])
+            return np.column_stack([1 - scores, scores])
+
+    model = MessageModel.__new__(MessageModel)
+    model.manifest = {"encoder": {"revision": "test"}}
+    model.pipeline, model.positive_index = Pipeline(), 1
+    assert model.scores(["dddd", "a", "ccc"], length_sorted=True) == [0.4, 0.1, 0.3]
+    assert model.pipeline.seen == ["a", "ccc", "dddd"]
+    assert model.scores([], length_sorted=True) == []

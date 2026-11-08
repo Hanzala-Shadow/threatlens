@@ -40,9 +40,9 @@ def regression_copy(source, destination):
     write_json(destination / "manifest.json", manifest)
 
 
-def text_report(model, data, predictions, report_path):
+def text_report(model, data, predictions, report_path, length_sorted=True):
     rows = read_csv(data)
-    scores = model.scores([row["text"] for row in rows])
+    scores = model.scores([row["text"] for row in rows], length_sorted=length_sorted)
     result = metrics([int(r["label"]) for r in rows], scores, model.manifest["threshold"])
     result.update(
         {
@@ -89,6 +89,7 @@ def verify(model_path, data, output):
         data / "splits/test.csv",
         predictions / "current_internal.json",
         output / "current_internal.json",
+        length_sorted=False,
     )
     training_metrics = json.loads((Path(model_path) / "metrics.json").read_text())
     if (

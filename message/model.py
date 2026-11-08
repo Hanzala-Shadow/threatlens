@@ -74,11 +74,18 @@ class MessageModel:
             label="suspicious" if score >= threshold else "low_risk",
         )
 
-    def scores(self, texts):
+    def scores(self, texts, length_sorted=False):
         if not texts:
             return []
-        values = self.pipeline.predict_proba(texts)[:, self.positive_index]
-        scores = [float(value) for value in values]
+        order = (
+            sorted(range(len(texts)), key=lambda i: len(texts[i]))
+            if length_sorted and self.manifest.get("encoder")
+            else list(range(len(texts)))
+        )
+        values = self.pipeline.predict_proba([texts[i] for i in order])[:, self.positive_index]
+        scores = [0.0] * len(texts)
+        for index, value in zip(order, values, strict=True):
+            scores[index] = float(value)
         if any(not math.isfinite(value) or not 0 <= value <= 1 for value in scores):
             raise ValueError("Invalid classifier output")
         return scores
