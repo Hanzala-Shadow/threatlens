@@ -69,14 +69,21 @@ def group_rows(rows):
     lsh, templates, supplied, sets = MinHashLSH(threshold=0.75, num_perm=128), {}, {}, []
     for i, row in enumerate(rows):
         key = template(row["text"])
-        if key in templates:
-            union(i, templates[key])
-        templates[key] = i
+        duplicate = templates.get(key)
+        if duplicate is not None:
+            union(i, duplicate)
+        else:
+            templates[key] = i
         if row.get("group_id"):
             group = row["group_id"]
             if group in supplied:
                 union(i, supplied[group])
             supplied[group] = i
+        if duplicate is not None:
+            # Equal templates have equal shingles; their first representative already links
+            # every possible MinHash neighbour. Keep supplied-group unions above intact.
+            sets.append(sets[duplicate])
+            continue
         tokens = shingles(row["text"])
         sets.append(tokens)
         signature = MinHash(num_perm=128, seed=42)

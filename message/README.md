@@ -86,6 +86,23 @@ python -m message.proof --model artifacts/message-0.7.0 --ocr artifacts/ocr --ou
 
 Development gates must pass before external verification. The financial population has its own gate and repeated added templates are capped before splitting. The old Roman Urdu messages remain excluded from fitting and their original manifest and predictions stay unchanged. Verification creates a separate regression copy with the original cohort hash and protects its messages through the new model's recorded training references. Fresh financial text/OCR, old regression populations, and the ExAIS negative-only check are reported separately. Preserve failed trials and distinguish code-test success from model acceptance. Source and label limitations are documented in `data/README.md`.
 
+### Retired benchmark and receipt repair
+
+The first financial repair (0.7.0) still failed the observed Roman Urdu source. Version 0.8.0 explicitly retired that benchmark into training/development. Its whole-corpus fitting score is never acceptance evidence; verification reports its internal group-held-out subset separately. Version 0.8.0 passed the financial text/OCR cohort but failed ExAIS false positives and historical SMS precision. Preserve all earlier manifests and reports.
+
+The 0.9.0 trial adds compact financial-field normalization and declared synthetic receipt/fraud contrasts. Restore the recorded 0.7.0 and 0.8.0 datasets and protected references, then run:
+
+```bash
+python -m message.augmentation --root data/repair-0.9.0 --base data/repair-0.8.0
+python -m message.train --broader --data data/repair-0.9.0 --output artifacts/message-0.9.0 --version message-0.9.0
+python -m message.verify_repair --model artifacts/message-0.9.0 --data data/repair-0.9.0 --output artifacts/verification-message-0.9.0
+python -m message.proof --model artifacts/message-0.9.0 --ocr artifacts/ocr --output artifacts/proof-message-0.9.0
+python -m message.additional_validation prepare --root data/indian-external-0.9.0 --model artifacts/message-0.9.0 --training-data data/repair-0.9.0
+python -m message.additional_validation evaluate --root data/indian-external-0.9.0 --model artifacts/message-0.9.0 --output artifacts/verification-message-0.9.0/indian.json --suite artifacts/verification-message-0.9.0/summary.json
+```
+
+Preparation, fitting, and evaluation refuse to overwrite their prior results. The additional source is frozen against the already selected artifact, screened against all recorded earlier data, and scored once. Its result joins the aggregate verification gates. The financial and ExAIS sets remain outside fitting but are now observed regressions. The Indian source is publisher-labelled and unaudited; a passing result would still require independent human review and genuine-device image testing.
+
 ## Private tracking and storage
 
 MLflow tracking URI: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiments: `message-baseline`, `message-broader-training`, and `message-validation`. Configure `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` at runtime with the owner's DagsHub username and existing access token. For a new run, add `--track` to the training command. The Colab publication cell requests the token through a hidden prompt, logs the completed run, pushes DVC data, and retrieves the model into an empty temporary cache to verify its checksum and inference. It removes temporary credential configuration afterward. No raw email bodies are logged to MLflow.
@@ -122,14 +139,3 @@ File fixtures belong at `JOBS_ROOT/<job_id>/<artifact_id>` using the IDs in `con
 PaddleOCR 3.3.2 uses `PP-OCRv5_mobile_det` and `en_PP-OCRv5_mobile_rec`, CPU, two threads, no automatic rotation, unwarping, or text-line orientation. Checkpoint file hashes are recorded during provisioning. Pixel coordinates refer to the original decoded raster, without applying EXIF rotation. OCR polygons become axis-aligned boxes, sorted top-to-bottom then left-to-right. The initial minimum confidence is 0.50; this is a baseline setting to validate against reviewed screenshots, not an optimized threshold.
 
 OCR and QR run independently. Non-HTTP(S) QR payloads produce a warning. Exact links are deduplicated in first occurrence order and capped at 20. Extracted text is capped at 256 KiB with a warning. The service never follows URLs or loads remote image content. Email attachments are skipped and reported. Multi-column reading order, rotated screenshots, multiple languages, and poor-quality images need further evaluation. Model scores are uncalibrated signals.
-
-The first repair candidate still failed the observed Roman Urdu regression. For the next version, the previously observed source is explicitly retired into training/development while the new financial and ExAIS holdouts remain untouched:
-
-```bash
-python -m message.repair --root data/repair-0.8.0 --from-repair data/repair-0.7.0
-python -m message.train --broader --data data/repair-0.8.0 --output artifacts/message-0.8.0 --version message-0.8.0
-python -m message.verify_repair --model artifacts/message-0.8.0 --data data/repair-0.8.0 --output artifacts/verification-message-0.8.0
-python -m message.proof --model artifacts/message-0.8.0 --ocr artifacts/ocr --output artifacts/proof-message-0.8.0
-```
-
-Verification never presents the retired source's full-corpus fitting scores as independent evidence. It reports its group-held-out internal subset separately. Existing failed reports remain unchanged. See the reclassification policy in data/README.md.

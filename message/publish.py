@@ -47,6 +47,7 @@ def publish(
     publication_output=None,
     evidence=None,
     validation_data=Path("data/independent"),
+    additional_data=None,
 ):
     import mlflow
 
@@ -64,6 +65,7 @@ def publish(
     if data != Path("data"):
         data_targets = [str(data)]
     targets = [*data_targets, str(model), "artifacts/ocr"]
+    targets.extend(str(path) for path in (additional_data or []))
     validation_run_id = None
     validation_report = Path(validation_report or "artifacts/independent-validation.json")
     if validation_report.is_file():
@@ -158,6 +160,7 @@ def publish(
         "model_sha256": manifest["model_sha256"],
         "credentials_removed_from_runtime_config": True,
         "verification_evidence": [str(path) for path in (evidence or [])],
+        "additional_data": [str(path) for path in (additional_data or [])],
         "hardware": {
             "cpu_model": next(
                 (
@@ -185,6 +188,7 @@ if __name__ == "__main__":
     parser.add_argument("--validation-data", type=Path, default=Path("data/independent"))
     parser.add_argument("--publication-output", type=Path)
     parser.add_argument("--evidence", type=Path, nargs="*", default=[])
+    parser.add_argument("--additional-data", type=Path, nargs="*", default=[])
     args = parser.parse_args()
     print(
         json.dumps(
@@ -195,6 +199,7 @@ if __name__ == "__main__":
                 args.publication_output,
                 args.evidence,
                 args.validation_data,
+                args.additional_data,
             ),
             indent=2,
         )

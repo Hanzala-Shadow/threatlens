@@ -44,6 +44,18 @@ def test_group_splits_are_disjoint_and_reproducible():
     assert not groups["train"] & groups["validation"]
 
 
+def test_duplicate_templates_bridge_supplied_groups_transitively():
+    rows = [
+        {"message_id": "a" * 64, "text": "Receipt amount 123 paid", "group_id": "one"},
+        {"message_id": "b" * 64, "text": "Receipt amount 999 paid", "group_id": "two"},
+        {"message_id": "c" * 64, "text": "Completely different wording", "group_id": "two"},
+        {"message_id": "d" * 64, "text": "A separate conversation", "group_id": "other"},
+    ]
+    group_rows(rows)
+    assert rows[0]["group_id"] == rows[1]["group_id"] == rows[2]["group_id"]
+    assert rows[3]["group_id"] != rows[0]["group_id"]
+
+
 def test_degenerate_dataset_is_rejected():
     rows = [{"message_id": str(i), "group_id": f"campaign-{i}", "label": "0"} for i in range(70)]
     with pytest.raises(ValueError, match="Both classes"):
