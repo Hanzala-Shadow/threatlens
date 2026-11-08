@@ -59,11 +59,22 @@ def publish(
     validation_run_id = None
     validation_report = Path(validation_report or "artifacts/independent-validation.json")
     if validation_report.is_file():
+        import mlflow
+
         from message.validation import track_evaluation
 
-        if json.loads(validation_report.read_text())["model_sha256"] != manifest["model_sha256"]:
+        evaluation = json.loads(validation_report.read_text())
+        if evaluation["model_sha256"] != manifest["model_sha256"]:
             raise ValueError("Validation report belongs to a different model")
         validation_run_id = track_evaluation(validation_report, run_id)
+        with mlflow.start_run(run_id=run_id):
+            mlflow.set_tags(
+                {
+                    "acceptance_status": evaluation["acceptance_status"],
+                    "benchmark_role": evaluation.get("benchmark_role", "external evaluation"),
+                    "validation_run_id": validation_run_id,
+                }
+            )
         targets.append("data/independent")
     if evidence:
         import mlflow

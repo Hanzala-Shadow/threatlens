@@ -3,7 +3,6 @@
 import argparse
 import importlib.metadata
 import json
-import os
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -247,31 +246,10 @@ def train(data, output, version, track=False, broader=False):
     write_json(output / "metrics.json", report)
     write_json(output / "manifest.json", artifact)
     if track:
-        import mlflow
+        from message.track import track as record_run
 
-        uri = os.environ.get("MLFLOW_TRACKING_URI", "")
-        if uri != "https://dagshub.com/Hanzala-Shadow/threatlens.mlflow":
-            raise ValueError("Configure the private ThreatLens MLflow endpoint")
-        mlflow.set_tracking_uri(uri)
-        mlflow.set_experiment("message-baseline")
-        with mlflow.start_run(run_name=version) as run:
-            artifact["mlflow_run_id"] = run.info.run_id
-            write_json(output / "manifest.json", artifact)
-            mlflow.log_params(
-                {
-                    "model_version": version,
-                    "source_commit": source_commit,
-                    "seed": 42,
-                    "threshold": threshold,
-                    "C": 1.0,
-                    "class_weight": str(weight),
-                    "dataset_hash": manifest["dataset_sha256"],
-                }
-            )
-            mlflow.log_metrics(
-                {k: v for k, v in test_metrics.items() if isinstance(v, (int, float))}
-            )
-            mlflow.log_artifacts(str(output), artifact_path="model")
+        record_run(output)
+        artifact = json.loads((output / "manifest.json").read_text())
     return {"manifest": artifact, "test": test_metrics, "release_status": report["release_status"]}
 
 
