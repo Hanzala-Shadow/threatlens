@@ -6,7 +6,7 @@ from message.financial_coverage import message_text, source_rows
 from message.train import sample_weight
 
 
-def example(body, prefix="Extract financial entities from:"):
+def example(body, prefix="Extract the financial entities from the following message:"):
     return {
         "messages": [
             {"role": "system", "content": "Extract entities"},
@@ -18,6 +18,7 @@ def example(body, prefix="Extract financial entities from:"):
 
 def test_weak_source_keeps_only_body_and_rejects_unknown_instructions():
     assert message_text(example("Card payment settled.")) == "Card payment settled."
+    assert message_text(example("Time 12:30; payment settled.")) == "Time 12:30; payment settled."
     with pytest.raises(ValueError, match="instruction"):
         message_text(example("Card payment settled.", prefix="Unknown instruction:"))
     with pytest.raises(ValueError, match="schema"):

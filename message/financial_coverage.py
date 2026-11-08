@@ -33,9 +33,14 @@ SOURCE = {
     ],
 }
 PREFIXES = (
-    "Extract financial entities from:",
-    "Extract financial entities from the following SMS:",
     "Extract the financial entities from the following message:",
+    "Extract structured data from this bank notification:",
+    "Identify transaction details in this message:",
+    "Identify and extract all transaction details:",
+    "Parse this banking SMS and extract entities:",
+    "Extract financial entities from this message:",
+    "Parse the financial information from this banking message:",
+    "Analyze this transaction message and extract details:",
 )
 
 
