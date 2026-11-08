@@ -184,7 +184,7 @@ def finetune(data, base, output, epochs=2, batch_size=32):
     train_cache = token_cache(features, [r["text"] for r in training])
     development_cache = token_cache(features, [r["text"] for r in development])
     # Verify that differentiable pooling reproduces the deployed head/tail representation.
-    probe = np.asarray([0, len(training) // 2, len(training) - 1])
+    probe = np.unique(np.r_[0, len(training) - 1, np.flatnonzero(train_cache["long"])[:1]])
     with torch.inference_mode():
         cached = cached_embeddings(features, train_cache, probe).cpu().numpy()
     reference = features.embeddings([training[i]["text"] for i in probe])
@@ -228,6 +228,8 @@ def finetune(data, base, output, epochs=2, batch_size=32):
         "warmup_steps": warmup_steps,
         "precision": "CUDA float16 autocast with gradient scaling; float32 saved parameters",
         "pooling_inference_max_difference": float(np.max(np.abs(cached - reference))),
+        "pooling_probe_count": len(probe),
+        "pooling_probe_long_messages": int(train_cache["long"][probe].sum()),
         "checkpoint_selection": "Lowest gold-development head cross-entropy over fixed epochs",
         "validation_threshold": 0.5,
         "test_evaluated": False,
