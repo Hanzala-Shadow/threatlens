@@ -1,6 +1,6 @@
 # Message model repair validation
 
-Models through 0.11.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. The paired-family correction (0.11.0) passed its internal controls but failed external checks. Broader financial coverage is the next experiment. Integration and deployment remain pending.
+Models through 0.12.0 remain rejected. Financial coverage and receipt normalization improved some cohorts but failed the full provisional targets. The first multilingual experiment (0.10.0) failed development gates without scoring test or external data. The paired-family correction (0.11.0) passed its internal controls but failed external checks. Broader financial coverage is the next experiment. Integration and deployment remain pending.
 
 Targets are phishing precision at least 90%, recall at least 85%, and legitimate-message false positives at most 5%. Publisher labels are provisional evidence; independent human review has not been completed.
 
@@ -71,3 +71,29 @@ The operating threshold is `0.7973622518846333`; pipeline SHA-256 is `8c94707838
 The paired-family repair fixes the flawed diagnostic but does not resolve external generalization. In particular, Nigerian false positives worsened relative to 0.9.0. Preserve that regression. The next trial adds separately identified weak financial notifications with their own development gate and reserves a new English source before fitting. None of the failed external messages are training inputs; their labels and cohort membership stay fixed.
 
 The [0.11.0 model run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/56c49aedfc814a02afdcd84bbfc3d714) is tagged `failed_numerical_targets`. Its linked financial evaluation is run `c868738297f94e9faeca82921faadf80`. Private publication synchronized 34 objects and retrieved the complete model into an empty cache; checksum and CPU inference passed. Temporary runtime credential configuration was removed.
+
+
+## Broader financial coverage result
+
+Version 0.12.0 added 15,306 assumed-benign financial notifications for fitting and reserved 4,694 whole-group weak development messages. Each weak source had a separate false-positive gate. The original paired-family gold validation/test files stayed unchanged. All ten declared candidates passed development; the sparse word/character model at C=4, unweighted classes, won by the declared ranking. It carries no encoder weights.
+
+| Cohort | Count | Precision | Recall | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Current internal group test | 4268 | 98.83% | 96.73% | 1.41% |
+| Financial text | 431 | 100.00% | 100.00% | 0.00% |
+| Controlled financial OCR captures | 120 | 100.00% | 100.00% | 0.00% |
+| Historical email | 2050 | 96.37% | 97.89% | 0.38% |
+| Historical SMS | 5349 | 92.32% | 84.08% | 0.74% |
+| Regional SMS | 685 | 100.00% | 97.67% | 0.00% |
+| Previous internal group test | 5201 | 99.21% | 96.27% | 1.16% |
+| ExAIS negatives | 2391 | 0.00% | undefined | 32.16% |
+| Indian financial | 2888 | 67.41% | 96.33% | 60.86% |
+| Reserved English source | 284 | 92.73% | 90.27% | 4.68% |
+
+The reserved English check passed, but the aggregate trial remains rejected. It is now observed regression evidence for subsequent work. That source retained 171 benign and 113 phishing messages after excluding three fragmented publisher rows, four other attack categories, and an exact duplicate. No overlap was detected against 285,842 earlier reference rows. Its labels and collection/generation remain unaudited.
+
+The selected threshold is `0.48621398132487315`; pipeline SHA-256 is `a8a55c16a73fc01d8c7daed7e9cb95d7adb2016db300366e4604a60b24ea2941`; fitted source is `b0b4e7a6c3d2e9760cf17668f7630bd3bf76b595`. Verification used source `9399151ca5cbfbcb35ecb14411d19ac493b61967`, whose CI passed 87 tests, lint, formatting, and contract checks. Single-message CPU latency was median 2.82 ms and p95 13.03 ms. The saved artifact reproduced its test and channel metrics exactly and passed the actual service proof.
+
+The [0.12.0 model run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/15f1fc5bf75b41b6aa87d88d41e163f7) is tagged `failed_numerical_targets`; linked financial evaluation is `9afcb0b64eb3414990371fe641229b9c`. Private publication synchronized 35 objects. A fresh empty-cache retrieval passed checksum and CPU inference checks, and temporary runtime credential configuration was removed. Only 162 KB of aggregate reports and DVC pointers were transferred to the laptop.
+
+The post-evaluation contact diagnosis found 312 false alarms among 313 legitimate Indian messages with URL tokens. Neutral-link insertion also flipped an authored benign subscription probe from low risk to suspicious. Generic receipt probes were frequently flagged even without contacts, exposing a broader language-coverage gap. Contact coefficients and these diagnostics do not establish the sole cause. The next correction varies benign contact/numeric formats and fine-tunes the encoder on training groups; held-out messages, original labels, and earlier results remain preserved.

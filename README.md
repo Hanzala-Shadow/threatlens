@@ -36,6 +36,6 @@ Git stores source, dependency locks, schemas, small examples, and sanitized eval
 
 ## Current stage
 
-The message branch contains the standalone text, email, OCR, and QR service. Models through `message-0.11.0` remain rejected. The paired-family correction passed its internal controls and financial text/OCR checks but failed historical SMS recall (79.61%), Nigerian false positives (26.52%), and the Indian source (65.67% precision; 66.05% false positives). The next coverage trial adds weak transaction-notification training and reserves another English source before fitting. No model is accepted for team integration or deployment.
+The message branch contains the standalone text, email, OCR, and QR service. Models through `message-0.12.0` remain rejected. The broader financial trial passed its new 284-message English check (92.73% precision, 90.27% recall, 4.68% false positives), but failed historical SMS recall (84.08%), Nigerian false positives (32.16%), and Indian false positives (60.86%). A correction to benign contact-format coverage and encoder training is in progress. No model is accepted for team integration or deployment.
 
 All failed trials, frozen dataset roles, and private DVC/MLflow retrieval checks are preserved in `message/reports/` on `feature/message-image`. The previously observed Roman Urdu benchmark was explicitly retired into training/development for version 0.8.0; its fitting scores are not independent acceptance evidence. See `data/README.md` for provenance, label limits, and the protected evaluation policy.
