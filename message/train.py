@@ -63,6 +63,7 @@ def train(data, output, version, track=False, broader=False):
         ]
     for weak_negatives in [False, True] if broader else [True]:
         fitting_rows = [r for r in training if weak_negatives or r["source"] != "nus_weak_negative"]
+        feature_cache = {}
         for feature_set, regularization, weight in configurations:
             features = TfidfVectorizer(
                 analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
@@ -91,33 +92,50 @@ def train(data, output, version, track=False, broader=False):
                 if broader
                 else {}
             )
-            pipeline.fit(
-                [r["text"] for r in fitting_rows],
-                [int(r["label"]) for r in fitting_rows],
-                **fit_options,
-            )
-            scores = pipeline.predict_proba([r["text"] for r in validation])[:, 1]
+            conversation_scores = None
+            if broader:
+                # Candidate classifiers share the same fitted features within each training phase.
+                if feature_set not in feature_cache:
+                    feature_cache[feature_set] = (
+                        features,
+                        features.fit_transform([r["text"] for r in fitting_rows]),
+                        features.transform([r["text"] for r in validation]),
+                        features.transform([r["text"] for r in diagnostic]) if diagnostic else None,
+                    )
+                features, fitting_matrix, validation_matrix, conversation_matrix = feature_cache[
+                    feature_set
+                ]
+                classifier = pipeline.named_steps["classifier"]
+                classifier.fit(
+                    fitting_matrix,
+                    [int(r["label"]) for r in fitting_rows],
+                    sample_weight=fit_options["classifier__sample_weight"],
+                )
+                pipeline = Pipeline([("tfidf", features), ("classifier", classifier)])
+                scores = classifier.predict_proba(validation_matrix)[:, 1]
+                if diagnostic:
+                    conversation_scores = classifier.predict_proba(conversation_matrix)[:, 1]
+            else:
+                pipeline.fit(
+                    [r["text"] for r in fitting_rows],
+                    [int(r["label"]) for r in fitting_rows],
+                    **fit_options,
+                )
+                scores = pipeline.predict_proba([r["text"] for r in validation])[:, 1]
             labels = [int(r["label"]) for r in validation]
             selection = {}
             if broader:
                 from message.selection import select_threshold
 
                 targets = json.loads(Path("message/acceptance.json").read_text())
-                selection_rows = validation + diagnostic
-                selection_scores = list(scores)
+                threshold, selection = select_threshold(
+                    validation, scores, targets, conversation_scores
+                )
                 if diagnostic:
-                    selection_scores += list(
-                        pipeline.predict_proba([r["text"] for r in diagnostic])[:, 1]
-                    )
-                threshold, selection = select_threshold(selection_rows, selection_scores, targets)
-                if diagnostic:
-                    selection["conversation_diagnostic"] = metrics(
-                        [0] * len(diagnostic), selection_scores[len(validation) :], threshold
-                    )
                     selection["selection_label_policy"] = (
-                        "Explicit development labels plus group-held-out conversations "
-                        "assumed benign. "
-                        "Weak-label diagnostics do not establish acceptance."
+                        "Explicit channel gates plus separate group-held-out conversations "
+                        "assumed benign. Weak labels cannot dilute explicit false positives "
+                        "and do not establish acceptance."
                     )
             else:
                 threshold = choose_threshold(labels, scores)

@@ -43,6 +43,9 @@ def authenticated_storage(root, username, password):
 def publish(
     model, data=Path("data"), validation_report=None, publication_output=None, evidence=None
 ):
+    import mlflow
+
+    mlflow.set_tracking_uri("https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
     root = Path.cwd()
     model = Path(model)
     data = Path(data)

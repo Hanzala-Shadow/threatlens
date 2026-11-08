@@ -37,9 +37,13 @@ def threshold_counts(labels, scores, thresholds):
     return precision, recall, fpr, f1, bool(positives[-1] and len(labels) - positives[-1])
 
 
-def select_threshold(rows, scores, targets):
+def select_threshold(rows, scores, targets, conversation_scores=None):
     scores = np.asarray(scores, dtype=float)
-    thresholds = np.unique(np.r_[scores[(scores > 0) & (scores < 1)], 0.5])
+    conversation_scores = np.asarray(
+        [] if conversation_scores is None else conversation_scores, dtype=float
+    )
+    all_scores = np.r_[scores, conversation_scores]
+    thresholds = np.unique(np.r_[all_scores[(all_scores > 0) & (all_scores < 1)], 0.5])
     valid = np.ones(len(thresholds), dtype=bool)
     valid &= {channel(r) for r in rows} == {"email", "sms"}
     worst_f1 = np.ones(len(thresholds))
@@ -55,11 +59,33 @@ def select_threshold(rows, scores, targets):
             fpr <= targets["false_positive_rate_maximum"]
         )
         worst_f1 = np.minimum(worst_f1, f1)
+    # Weak negatives supplement the diagnostic; they cannot dilute explicit SMS failures.
+    if len(conversation_scores):
+        weak = threshold_counts([0] * len(conversation_scores), conversation_scores, thresholds)
+        valid &= weak[2] <= targets["false_positive_rate_maximum"]
+        sms_mask = np.array([channel(r) == "sms" for r in rows])
+        mixed = threshold_counts(
+            np.r_[np.asarray(labels)[sms_mask], np.zeros(len(conversation_scores), dtype=int)],
+            np.r_[scores[sms_mask], conversation_scores],
+            thresholds,
+        )
+        valid &= mixed[0] >= targets["precision_minimum"]
+        worst_f1 = np.minimum(worst_f1, mixed[3])
     # Gate first; then protect the weakest channel before aggregate F1 and precision.
     index = np.lexsort((thresholds, overall[0], overall[3], worst_f1, valid))[-1]
     threshold = float(thresholds[index])
-    return threshold, {
+    report = {
         "targets_met": bool(valid[index]),
         "worst_channel_f1": float(worst_f1[index]),
         "channels": by_channel(rows, scores, threshold),
     }
+    if len(conversation_scores):
+        report["conversation_diagnostic"] = metrics(
+            [0] * len(conversation_scores), conversation_scores, threshold
+        )
+        report["sms_with_weak_conversations"] = metrics(
+            np.r_[np.asarray(labels)[sms_mask], np.zeros(len(conversation_scores), dtype=int)],
+            np.r_[scores[sms_mask], conversation_scores],
+            threshold,
+        )
+    return threshold, report

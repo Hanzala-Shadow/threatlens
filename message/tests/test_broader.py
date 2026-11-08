@@ -99,6 +99,22 @@ def test_broader_selection_requires_both_channels():
     assert not report["targets_met"]
 
 
+def test_weak_conversations_cannot_dilute_explicit_sms_false_positives():
+    rows = [
+        record("Normal email", 0, "enron_legitimate"),
+        record("Phishing email", 1, "nazario_phishing"),
+        record("Normal SMS", 0, "smishdetect_english"),
+        record("Phishing SMS", 1, "imc25_smishing"),
+    ]
+    _, report = select_threshold(
+        rows,
+        [0.1, 0.95, 0.9, 0.8],
+        {"precision_minimum": 0.9, "recall_minimum": 0.85, "false_positive_rate_maximum": 0.05},
+        conversation_scores=[0.1] * 1000,
+    )
+    assert not report["targets_met"]
+
+
 def test_selection_uses_the_agreed_metrics_without_an_assumed_prevalence():
     rows = []
     scores = []
