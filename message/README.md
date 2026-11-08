@@ -19,6 +19,8 @@ The dev lock includes service dependencies, grouping tests, pytest, fixture gene
 
 OpenCV uses the contrib distribution required by PaddleOCR's pinned PaddleX dependency. Install the operating system's `libgl1` and `libglib2.0-0` if OpenCV reports missing shared libraries. Do not install a second OpenCV wheel alongside it.
 
+DVC 3.64.0 requires `pathspec==0.12.1` in this environment; newer releases remove an internal symbol used by this DVC version. Keep that constraint when regenerating the training and Colab locks.
+
 ## Colab training and verification
 
 Open `message/train_colab.ipynb` in the primary Google account. The notebook receives a clean Git bundle of the source branch, creates an isolated Python 3.11 environment, installs the Colab lock, prepares data, trains the baseline, provisions the two official mobile OCR checkpoints, and runs service proof fixtures. It packages the handoff for private storage. It contains no credentials and is checked in with no outputs.

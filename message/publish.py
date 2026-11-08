@@ -1,0 +1,86 @@
+"""Publish a Colab run to private storage and verify a fresh model retrieval."""
+
+import argparse
+import json
+import os
+import shutil
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+from dvc.config import Config
+from dvc.repo import Repo
+
+from message.data import write_json
+from message.model import MessageModel
+from message.track import track
+
+REMOTE = "https://dagshub.com/Hanzala-Shadow/threatlens.dvc"
+
+
+@contextmanager
+def authenticated_storage(root, username, password):
+    local = root / ".dvc/config.local"
+    previous = local.read_bytes() if local.exists() else None
+    try:
+        with Config(dvc_dir=str(root / ".dvc")).edit("local") as config:
+            config.setdefault("remote", {})["dagshub"] = {
+                "url": REMOTE,
+                "auth": "basic",
+                "user": username,
+                "password": password,
+            }
+        local.chmod(0o600)
+        yield
+    finally:
+        if previous is None:
+            local.unlink(missing_ok=True)
+        else:
+            local.write_bytes(previous)
+
+
+def publish(model):
+    root = Path.cwd()
+    model = Path(model)
+    username = os.environ.get("MLFLOW_TRACKING_USERNAME")
+    password = os.environ.get("MLFLOW_TRACKING_PASSWORD")
+    if username != "Hanzala-Shadow" or not password:
+        raise ValueError("Configure the private project credentials at runtime")
+    manifest = json.loads((model / "manifest.json").read_text())
+    run_id = manifest.get("mlflow_run_id") or track(model)
+    targets = ["data/raw", "data/processed", "data/splits", str(model), "artifacts/ocr"]
+    with authenticated_storage(root, username, password):
+        with Repo(root) as repo:
+            repo.add(targets)
+            uploaded = repo.push(remote="dagshub", jobs=2)
+            if repo.status(cloud=True, remote="dagshub"):
+                raise RuntimeError("Remote storage is not synchronized")
+        with tempfile.TemporaryDirectory(prefix="threatlens-retrieval-") as directory:
+            destination = Path(directory)
+            with Repo.init(destination, no_scm=True):
+                pass
+            pointer = model.with_suffix(".dvc")
+            shutil.copy2(pointer, destination / pointer.name)
+            with authenticated_storage(destination, username, password):
+                with Repo(destination) as fresh:
+                    fresh.pull(targets=[pointer.name], remote="dagshub", jobs=2)
+                retrieved = MessageModel(destination / model.name)
+                check = retrieved.score("Team meeting at noon.")
+    result = {
+        "mlflow_run_id": run_id,
+        "dvc_remote": REMOTE,
+        "uploaded_objects": uploaded,
+        "fresh_model_retrieval": "passed",
+        "retrieved_model_version": check.model_version,
+        "model_sha256": manifest["model_sha256"],
+        "credentials_removed_from_runtime_config": True,
+    }
+    write_json("artifacts/publication.json", result)
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", type=Path, default=Path("artifacts/message-0.1.0"))
+    args = parser.parse_args()
+    print(json.dumps(publish(args.model), indent=2))

@@ -324,8 +324,9 @@ paddlex==3.3.13
     # via paddleocr
 pandas==3.1.1
     # via paddlex
-pathspec==1.1.1
+pathspec==0.12.1
     # via
+    #   -r message/requirements-training.in
     #   dvc
     #   scmrepo
 pillow==12.0.0
