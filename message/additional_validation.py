@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import json
+import shutil
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -157,17 +158,49 @@ def evaluate(root, model, output, suite=None):
     return result
 
 
+def regression_copy(source, destination, model):
+    source, destination, model = Path(source), Path(destination), Path(model)
+    if destination.exists():
+        raise ValueError("Preserve earlier additional-source predictions")
+    manifest = json.loads((source / "manifest.json").read_text())
+    fitted = json.loads((model / "manifest.json").read_text())
+    for key in ["dataset_sha256", "split_manifest_sha256"]:
+        if fitted[key] != manifest["frozen_model"][key]:
+            raise ValueError("Regression copy requires identical protected training groups")
+    if sha256(model / "pipeline.joblib") != fitted["model_sha256"]:
+        raise ValueError("Fitted model changed")
+    if sha256(source / "messages.csv") != manifest["messages_sha256"]:
+        raise ValueError("Original additional cohort changed")
+    for path, expected in manifest["references"].items():
+        if sha256(path) != expected:
+            raise ValueError("Prior observation reference changed")
+    destination.mkdir(parents=True)
+    shutil.copy2(source / "messages.csv", destination / "messages.csv")
+    manifest.update(
+        {
+            "original_manifest_sha256": sha256(source / "manifest.json"),
+            "frozen_model": fitted,
+            "role": "Observed separate-source Indian text regression; unchanged and never fitted.",
+        }
+    )
+    write_json(destination / "manifest.json", manifest)
+    return manifest
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["prepare", "evaluate"])
+    parser.add_argument("action", choices=["prepare", "evaluate", "regression"])
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--training-data", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--suite", type=Path)
+    parser.add_argument("--from-root", type=Path)
     args = parser.parse_args()
     if args.action == "prepare":
         result = prepare(args.root, args.model, args.training_data)
+    elif args.action == "regression":
+        result = regression_copy(args.from_root, args.root, args.model)
     else:
         result = evaluate(args.root, args.model, args.output, args.suite)
     print(json.dumps(result, indent=2, allow_nan=False))
