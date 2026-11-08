@@ -260,7 +260,13 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
             raise ValueError("Frozen evaluation data checksum mismatch")
     model = MessageModel(model_path)
     overlap_manifest = None
-    if model.manifest["dataset_sha256"] != manifest["reference_sha256"]:
+    if "post_fit_evaluation" in manifest:
+        from message.external import verify_postfit
+
+        if training_data is None:
+            raise ValueError("Post-fit evaluation requires the frozen training data")
+        overlap_manifest = verify_postfit(root, manifest, model.manifest, training_data)
+    elif model.manifest["dataset_sha256"] != manifest["reference_sha256"]:
         if training_data is None:
             raise ValueError("Overlap reference does not match this model's training corpus")
         training_data = Path(training_data)
@@ -335,7 +341,9 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
         "training_overlap_manifest_sha256": overlap_manifest,
         "dataset_id": manifest.get("dataset_id", "mendeley_sms_v1"),
         "benchmark_role": (
-            "new source-reviewed group holdout"
+            "additional post-fit external source"
+            if "post_fit_evaluation" in manifest
+            else "new source-reviewed group holdout"
             if manifest.get("frozen_for_model_version") == model.manifest["model_version"]
             else ("observed regression set" if training_data else "external evaluation")
         ),
