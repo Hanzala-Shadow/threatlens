@@ -36,4 +36,4 @@ Git stores source, dependency locks, schemas, small examples, and sanitized eval
 
 ## Current stage
 
-The standalone message, email, OCR, and QR implementation is on `feature/message-image`, with a trained baseline and private DVC/MLflow evidence. The separate SMS and rendered-screenshot evaluation fails the provisional acceptance targets; see `message/reports/validation.md` on that branch. Broader training coverage and independent label review are required before integration. No combined application or deployment is released.
+The message branch contains the standalone text, email, OCR, and QR service and the trained `message-0.6.0` artifact. The newly frozen source-reviewed regional text and controlled OCR cohorts pass the provisional numerical targets; historical SMS recall remains 84.66% and needs label adjudication. Private DVC/MLflow publication and fresh model retrieval are verified. See `message/reports/broader-validation.md` on `feature/message-image` for counts, provenance, and remaining handoff conditions. Team integration and deployment follow source/rights review and genuine device screenshot validation.

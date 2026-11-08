@@ -32,12 +32,20 @@ Manual equivalent in a clean checkout:
 ```bash
 python -m pip install -r message/requirements-colab.lock
 python -m message.data --root data
-python -m message.train --data data --output artifacts/message-0.1.0 --version message-0.1.0
+python -m message.validation prepare
+python -m message.broader --root data/broader-0.4.0 --weak-limit 40000 --conversation-development --gateway
+python -m message.pakistan --root data/pakistan --reference data/broader-0.4.0/processed/messages.csv --model-version message-0.6.0
+python -m message.broader --root data/broader-0.6.0 --weak-limit 40000 --conversation-development --gateway --reviewed data/pakistan
+python -m message.train --broader --data data/broader-0.6.0 --output artifacts/message-0.6.0 --version message-0.6.0
 python -m message.provision_ocr --output artifacts/ocr
-python -m message.proof --model artifacts/message-0.1.0 --ocr artifacts/ocr --output artifacts/proof
+python -m message.proof --model artifacts/message-0.6.0 --ocr artifacts/ocr --output artifacts/proof-message-0.6.0
+python -m message.validation evaluate --root data/pakistan/evaluation --training-data data/broader-0.6.0 --model artifacts/message-0.6.0 --output artifacts/independent-validation-0.6.0.json
+python -m message.evaluate --model artifacts/message-0.6.0 --data data/splits/test.csv --output artifacts/email-regression-0.6.0.json
 ```
 
-Use a new version and empty artifact directory for each run. `train.py` requires a committed working tree and records the exact source commit. Model selection and threshold selection use validation groups only. F1 breaks ties by precision, then higher threshold. The held-out test is evaluated after selection. The majority baseline, class counts, precision, recall, F1, false-positive rate, confusion matrix, denominators, and inference latency appear in `metrics.json`. Undefined ratios are null.
+The intermediate `data/broader-0.4.0` preparation supplies the complete prior-observation reference. The regional cohort excludes groups touching it or earlier evaluation data, then reserves its own group holdout before new fitting. Its remaining groups join the broader training pool. Promotional messages remain a separate evaluation challenge. The regional development subset must pass the targets separately from the larger email/SMS populations.
+
+Use a new version and empty artifact directory for each run. `train.py` requires a committed working tree and records the exact source commit. Model selection and threshold selection use validation groups only. The historical baseline maximizes aggregate F1; broader selection additionally protects each declared development population. Precision and then higher threshold break ties. The held-out test is evaluated after selection. The majority baseline, class counts, precision, recall, F1, false-positive rate, confusion matrix, denominators, and inference latency appear in `metrics.json`. Undefined ratios are null.
 
 Artifacts include the fitted pipeline, checksum, threshold, positive class, dataset and split hashes, dependency lock hash, environment versions, signature, failure IDs awaiting review, and metrics. Historical corpus scores alone do not release the model; see `data/README.md`.
 
@@ -45,11 +53,11 @@ The owner approved provisional independent-review targets in `acceptance.json`: 
 
 The historical baseline, service proof, technical failure observations, and private-storage verification are documented in `reports/validation.md`. Broader trials retain their own versioned reports.
 
-Broader research training prepares data with `python -m message.broader --root data/broader-0.4.0 --weak-limit 40000 --conversation-development --gateway`, then runs `python -m message.train --broader --data data/broader-0.4.0 --output artifacts/message-0.4.0 --version message-0.4.0`. It compares word features at C=1 and combined word/character features at C=1 and C=4, each with unweighted and balanced classes. Both explicit-only and weak-negative training phases are compared when the conversation diagnostic is enabled. NUS conversations have an assumed benign label and training weight 0.5. Whole groups selected by hash are reserved as a development diagnostic; they never enter the gold test. Diagnostic labels remain weak and do not establish independent acceptance.
+Broader training compares word features at C=1, word/character features at C=1 and C=4, and a variant sharing destination tokens across web, telephone, and email contact methods. Each uses unweighted and balanced classes. Both explicit-only and weak-negative phases are compared when conversation diagnostics are enabled. Feature matrices are fitted on training rows once per configuration and reused by candidate classifiers. NUS conversations have an assumed-benign training label and weight 0.5; whole groups reserved by hash provide a separate development diagnostic. These weak labels never enter the gold test.
 
-Canonical URL (including common bare domains), phone, email, and number tokens are applied identically during training and inference. Other corpus annotation tags are removed. Their source file checksum is checked when loading the model. Candidate and threshold selection use development observations only. Explicit email and SMS labels must each meet all three provisional targets separately. The weak-label conversation diagnostic adds its own false-positive check and combined SMS diagnostic; its size cannot dilute failures on explicit SMS labels. Selection maximizes the weakest channel's F1, aggregate F1, precision, then threshold. If no candidate meets development gates, only selection evidence is saved and the new test remains unscored. Source policies and limitations are in `data/README.md`.
+Canonical URL (including common bare domains), phone, email, and number features are applied identically during training and inference. Other corpus annotation tags are removed. Their source file checksum is checked when loading the model. Candidate and threshold selection use development observations only. Explicit email, SMS, and reviewed regional SMS must each meet all three targets separately. The conversation diagnostic adds its own false-positive check and combined SMS diagnostic; its size cannot dilute an explicit-source failure. Selection maximizes the weakest measured development population's F1, aggregate F1, precision, then threshold. Failed development gates save only selection evidence and leave the test unscored.
 
-For a frozen broader candidate, run `python -m message.validation evaluate --training-data data/broader-0.4.0 --model artifacts/message-0.4.0 --output artifacts/independent-validation-0.4.0.json`. It verifies the matching training/overlap manifest and keeps predictions under a model-version directory. These previously observed external messages are a regression benchmark; final independent acceptance still requires reviewed labels and genuine device screenshots. Original and failed-trial evidence is preserved.
+The original Mendeley benchmark retains its frozen labels and predictions as observed regression evidence. Reports identify the new regional holdout separately. Neither dataset is used to fit its evaluated model's features, coefficients, or threshold. Source policies and limitations are in `data/README.md`; final independent acceptance also requires source review and genuine device screenshots. Historical and failed-trial evidence is preserved.
 
 `python -m message.validation prepare` creates the separate, checksum-verified SMS set and controlled screenshot pairs in Colab. `python -m message.validation evaluate` measures the frozen model and threshold on message text and real PaddleOCR output. Provenance, sampling, label limitations, and overlap exclusions are documented in `data/README.md`. All source messages, screenshots, and per-message predictions stay in private DVC storage; Git receives aggregate reports only.
 
@@ -64,7 +72,7 @@ DVC remote name: `dagshub`, URL: `s3://dvc`, endpoint: `https://dagshub.com/Hanz
 Download the selected trusted artifact and OCR checkpoint directories from private storage. Do not accept uploaded model files. The pipeline checksum and exact scikit-learn version are checked before deserialization. A checksum detects corruption; the configured model directory itself must be trusted.
 
 ```bash
-export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.1.0"
+export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.6.0"
 export JOBS_ROOT="$PWD/jobs"
 export OCR_DET_DIR="$PWD/artifacts/ocr/PP-OCRv5_mobile_det"
 export OCR_REC_DIR="$PWD/artifacts/ocr/en_PP-OCRv5_mobile_rec"

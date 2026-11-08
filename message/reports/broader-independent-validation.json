@@ -1,0 +1,152 @@
+{
+  "model_version": "message-0.6.0",
+  "model_sha256": "8af84be84cfd1b9d9fd7e9eface95c226481d5e82c8a058ea91b9da5d6be3ab1",
+  "threshold": 0.5948973281925909,
+  "source_commit": "9a427a534f8f8a90479831d958335149958ed0fd",
+  "dataset_manifest_sha256": "12126127c89c21bd9ea28e161c8227cd7b710499503dd2e6a9525fec8a8dd727",
+  "training_overlap_manifest_sha256": "7c646a17f0b4da8ec7f8b8dd76536c209ab1015d44c568ac712c467a984b5365",
+  "dataset_id": "pakistan_reviewed_sms_v1",
+  "benchmark_role": "new source-reviewed group holdout",
+  "dataset": {
+    "source": {
+      "name": "pakistan-sms.csv",
+      "dataset_id": "pakistan_reviewed_sms_v1",
+      "url": "https://raw.githubusercontent.com/rafiyz/Spam-SMS/d3c4fda00b4b1a31d7ab9940a464189db28ba42e/sms.csv",
+      "sha256": "4c830e5f522cf232c10123af000a4d0db6f89767cdac3b04c176fd5a2c960770",
+      "record": "https://github.com/rafiyz/Spam-SMS",
+      "publication": "https://doi.org/10.1155/acis/4685873",
+      "authors": "Zaman et al. (2026)",
+      "licence": "Public academic research data; no explicit redistribution licence in repository.",
+      "annotation": "Paper reports two independent reviewers, adjudication, and Cohen kappa 0.91.",
+      "collection_dates": "Not established by the published data description."
+    },
+    "dataset_id": "pakistan_reviewed_sms_v1",
+    "conversion": {
+      "published_class_counts": {
+        "fraud": 1119,
+        "Promotional": 1499,
+        "Normal": 2999
+      },
+      "exact_label_conflicts": 2
+    },
+    "reference_sha256": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+    "overlap_references": {
+      "data/broader-0.4.0/processed/messages.csv": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+      "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+      "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+      "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45"
+    },
+    "excluded_reference_or_conflicting_rows": {
+      "frozen_evaluation_overlap": 305
+    },
+    "reference_group_overlap": 0,
+    "training_holdout_group_overlap": 0,
+    "split": "First of five stratified group folds; seed 42; frozen before new fitting.",
+    "frozen_for_model_version": "message-0.6.0",
+    "label_review": "Paper reports two independent reviewers, adjudication, and Cohen kappa 0.91. No new ThreatLens human reannotation claimed.",
+    "source_commit": "9a427a534f8f8a90479831d958335149958ed0fd",
+    "limitations": [
+      "Approximate campaign grouping can miss duplicates.",
+      "Publisher annotation and consent claims have not received a new independent audit.",
+      "Collection dates and repository redistribution licence remain unresolved.",
+      "Rendered screenshots are controlled Latin-script inputs, not genuine device captures.",
+      "Paired renderings share a message and are not independent observations.",
+      "The historical Mendeley benchmark remains unchanged with its original labels."
+    ],
+    "binary_class_counts": {
+      "0": 470,
+      "1": 215
+    },
+    "binary_groups": 633,
+    "ordinary_spam_rows": 238,
+    "messages_sha256": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "ordinary_spam_sha256": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "screenshots_sha256": "40edec82b2bd04f37ef9aab5eabecc723c4d47674443ca3d9053800c10001356",
+    "screenshots": {
+      "images": 120,
+      "unique_messages": 60,
+      "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    "use": "Frozen group holdout; never fit features, classifier, or threshold on these rows."
+  },
+  "text": {
+    "precision": 1.0,
+    "recall": 0.9674418604651163,
+    "f1": 0.983451536643026,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        470,
+        0
+      ],
+      [
+        7,
+        208
+      ]
+    ],
+    "denominators": {
+      "precision": 208,
+      "recall": 215,
+      "false_positive_rate": 470,
+      "sample_count": 685
+    }
+  },
+  "screenshots": {
+    "precision": 1.0,
+    "recall": 0.9333333333333333,
+    "f1": 0.9655172413793104,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        60,
+        0
+      ],
+      [
+        4,
+        56
+      ]
+    ],
+    "denominators": {
+      "precision": 56,
+      "recall": 60,
+      "false_positive_rate": 60,
+      "sample_count": 120
+    }
+  },
+  "ocr": {
+    "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+    "normalized_character_error_rate": 0.0009768560264502555,
+    "edit_errors": 13,
+    "reference_characters": 13308,
+    "unscored_images": 0,
+    "median_ms": 1788.0913035005506,
+    "p95_ms": 2713.4629136495273,
+    "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+  },
+  "ordinary_spam": {
+    "rows": 238,
+    "flagged": 10,
+    "note": "Challenge set only; no binary phishing ground truth assigned."
+  },
+  "targets": {
+    "precision_minimum": 0.9,
+    "recall_minimum": 0.85,
+    "false_positive_rate_maximum": 0.05,
+    "evaluation_population": "independent reviewed messages and screenshot text",
+    "approved_by": "project owner",
+    "approved_on": "2026-11-08",
+    "status": "provisional",
+    "release_requires": [
+      "Frozen model and threshold",
+      "Zero training/evaluation group overlap",
+      "Independent review set with both classes and documented provenance",
+      "All three metric targets met on that set with reported denominators",
+      "Two reviewed failure examples",
+      "Passing standalone text, email, OCR, QR, and failure-case proof"
+    ]
+  },
+  "text_targets_met": true,
+  "screenshot_targets_met": true,
+  "acceptance_status": "pending_independent_label_review",
+  "mlflow_run_id": "ea7eecf866a54a309b3e77c2ac1ca411"
+}

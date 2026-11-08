@@ -1,5 +1,7 @@
 # Message baseline validation
 
+Current broader candidate and retained regression results: [message-0.6.0 validation](broader-validation.md). This page preserves the original baseline evidence.
+
 `message-0.1.0` was trained and tested in Google Colab on 8 November 2026. The fitted model uses word TF-IDF unigrams and bigrams and Logistic Regression with C=1.0, max_iter=1000, and balanced class weights. Validation F1 selected the threshold 0.48449803848468975, with precision and then the higher threshold breaking ties. No test-set tuning was performed.
 
 | Split | Legitimate | Phishing | Groups |
