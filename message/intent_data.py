@@ -126,7 +126,7 @@ def regroup(reference, fitting, diagnostic):
     )
 
 
-def prepare(root, base, malawi):
+def prepare(root, base, malawi, reserved_references=None):
     root, base, malawi = Path(root), Path(base), Path(malawi)
     if root.exists():
         raise ValueError("Preserve the contact-independent trial snapshot")
@@ -153,7 +153,12 @@ def prepare(root, base, malawi):
     if any(row["source"] not in WEAK_SOURCES or row["label"] != "0" for row in weak_development):
         raise ValueError("Invalid weak diagnostic")
     references = dict(original["evaluation_references"])
-    for path in [malawi / "messages.csv", base / "splits/test.csv", base / "splits/validation.csv"]:
+    for path in [
+        malawi / "messages.csv",
+        base / "splits/test.csv",
+        base / "splits/validation.csv",
+        *(reserved_references or []),
+    ]:
         references[str(path)] = sha256(path)
     for path, expected in references.items():
         if sha256(path) != expected:
@@ -243,5 +248,6 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--malawi", type=Path, required=True)
+    parser.add_argument("--reserved-reference", type=Path, action="append", default=[])
     args = parser.parse_args()
-    print(json.dumps(prepare(args.root, args.base, args.malawi), indent=2))
+    print(json.dumps(prepare(args.root, args.base, args.malawi, args.reserved_reference), indent=2))

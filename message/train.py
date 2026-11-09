@@ -16,7 +16,7 @@ from sklearn.pipeline import Pipeline
 
 from message.data import read_csv, write_json
 from message.evaluate import benchmark, choose_threshold, metrics
-from message.model import sha256
+from message.model import MessageModel, sha256
 
 WEAK_SOURCES = {
     "nus_weak_negative",
@@ -33,11 +33,20 @@ def sample_weight(row, policy):
 
 
 def train(
-    data, output, version, track=False, broader=False, encoder=None, contact_independent=False
+    data,
+    output,
+    version,
+    track=False,
+    broader=False,
+    encoder=None,
+    contact_independent=False,
+    defer_evaluation=False,
 ):
     data, output = Path(data), Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory to preserve earlier run evidence")
+    if track and defer_evaluation:
+        raise ValueError("Complete internal evaluation before tracking the model")
     manifest = json.loads((data / "splits/manifest.json").read_text())
     if bool(manifest.get("contact_independent_features")) != contact_independent:
         raise ValueError("Choose the preprocessing declared by the training manifest")
@@ -266,13 +275,6 @@ def train(
     uses_encoder = feature_set in {"semantic_lexical", "intent_lexical"}
     if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
-    test_scores = pipeline.predict_proba([r["text"] for r in test])[:, 1]
-    test_labels = [int(r["label"]) for r in test]
-    test_metrics = metrics(test_labels, test_scores, threshold)
-    majority = max(
-        set(int(r["label"]) for r in fitting_rows),
-        key=lambda label: sum(int(r["label"]) == label for r in fitting_rows),
-    )
     report = {
         "model_version": version,
         "source_commit": source_commit,
@@ -290,11 +292,8 @@ def train(
         "training_source_counts": dict(Counter(r["source"] for r in fitting_rows)),
         "training_weight_policy": manifest.get("training_weight_policy", {}),
         "contact_independent_features": contact_independent,
-        "test": test_metrics,
-        "majority_baseline": metrics(test_labels, [majority] * len(test), 0.5),
-        "latency": benchmark(pipeline, [r["text"] for r in test]),
         "data": manifest,
-        "release_status": "pending_independent_review",
+        "release_status": "pending_internal_evaluation",
         "review_requirements": [
             "Two human-reviewed failure examples.",
             "Modern held-out messages and OCR-text validation.",
@@ -321,10 +320,6 @@ def train(
                 report["compute"] = (
                     "Colab GPU encoder adaptation and features; CPU classifier and inference"
                 )
-    if broader:
-        from message.selection import by_channel
-
-        report["test_channels"] = by_channel(test, test_scores, threshold)
     output.mkdir(parents=True, exist_ok=True)
     if uses_encoder:
         (output / "encoder").mkdir()
@@ -348,6 +343,7 @@ def train(
         "feature_set": feature_set,
         "training_scope": "broader" if broader else "historical_baseline",
         "weak_negative_training": broader and selected_weak,
+        "evaluation_stage": "pending_internal_evaluation",
         "preprocessing_sha256": sha256(Path(__file__).with_name("features.py"))
         if broader
         else None,
@@ -382,25 +378,101 @@ def train(
         output / "environment.json",
         dict(sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())),
     )
+    write_json(output / "fitting.json", report)
+    write_json(output / "manifest.json", artifact)
+    if defer_evaluation:
+        return {
+            "manifest": artifact,
+            "test_evaluated": False,
+            "release_status": "pending_internal_evaluation",
+        }
+    return complete_evaluation(data, output, track)
+
+
+def complete_evaluation(data, output, track=False):
+    data, output = Path(data), Path(output)
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True):
+        raise ValueError("Commit evaluation code before resuming the fitted checkpoint")
+    if (output / "metrics.json").exists() or (output / "failure_review.json").exists():
+        raise ValueError(
+            "Preserve the first internal evaluation; use verification for reproduction"
+        )
+    fitted = MessageModel(output, allow_pending_internal=True)
+    artifact = fitted.manifest
+    if artifact.get("evaluation_stage") != "pending_internal_evaluation":
+        raise ValueError("Model is not a fitted checkpoint awaiting internal evaluation")
+    report = json.loads((output / "fitting.json").read_text())
+    manifest = json.loads((data / "splits/manifest.json").read_text())
+    if (
+        sha256(data / "splits/manifest.json") != artifact["split_manifest_sha256"]
+        or sha256(data / "processed/messages.csv") != artifact["dataset_sha256"]
+        or report["data"] != manifest
+        or report["source_commit"] != artifact["source_commit"]
+        or report["model_version"] != artifact["model_version"]
+    ):
+        raise ValueError("Fitted checkpoint data or provenance changed")
+    for name in ["train", "validation", "test"]:
+        if sha256(data / f"splits/{name}.csv") != manifest["splits"][name]["sha256"]:
+            raise ValueError("Fitted checkpoint split changed")
+    weak = manifest.get("conversation_development", {})
+    if weak.get("rows") and sha256(data / "development-conversations.csv") != weak["sha256"]:
+        raise ValueError("Fitted checkpoint weak diagnostic changed")
+    for path, expected in manifest.get("evaluation_references", {}).items():
+        if sha256(path) != expected:
+            raise ValueError("Fitted checkpoint protected reference changed")
+    test = read_csv(data / "splits/test.csv")
+    scores = fitted.scores([row["text"] for row in test])
+    labels, threshold = [int(row["label"]) for row in test], artifact["threshold"]
+    fitting = [
+        row
+        for row in read_csv(data / "splits/train.csv")
+        if artifact["weak_negative_training"] or row["source"] not in WEAK_SOURCES
+    ]
+    majority = max(
+        set(int(row["label"]) for row in fitting),
+        key=lambda label: sum(int(row["label"]) == label for row in fitting),
+    )
+    report.update(
+        {
+            "test": metrics(labels, scores, threshold),
+            "majority_baseline": metrics(labels, [majority] * len(test), 0.5),
+            "latency": benchmark(fitted.pipeline, [row["text"] for row in test]),
+            "release_status": "pending_independent_review",
+            "internal_evaluation_source_commit": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], text=True
+            ).strip(),
+            "internal_evaluation_code_sha256": sha256(Path(__file__)),
+        }
+    )
+    if artifact["training_scope"] == "broader":
+        from message.selection import by_channel
+
+        report["test_channels"] = by_channel(test, scores, threshold)
     failures = [
         {
             "message_id": row["message_id"],
             "label": int(row["label"]),
-            "score": float(score),
+            "score": score,
             "reviewed": False,
         }
-        for row, score in zip(test, test_scores, strict=True)
+        for row, score in zip(test, scores, strict=True)
         if (score >= threshold) != bool(int(row["label"]))
     ]
     write_json(output / "failure_review.json", failures)
     write_json(output / "metrics.json", report)
+    artifact["evaluation_stage"] = "pending_external_verification"
     write_json(output / "manifest.json", artifact)
+    (output / "fitting.json").unlink()
     if track:
         from message.track import track as record_run
 
         record_run(output)
         artifact = json.loads((output / "manifest.json").read_text())
-    return {"manifest": artifact, "test": test_metrics, "release_status": report["release_status"]}
+    return {
+        "manifest": artifact,
+        "test": report["test"],
+        "release_status": report["release_status"],
+    }
 
 
 if __name__ == "__main__":
@@ -412,10 +484,15 @@ if __name__ == "__main__":
     parser.add_argument("--broader", action="store_true")
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--contact-independent", action="store_true")
+    stages = parser.add_mutually_exclusive_group()
+    stages.add_argument("--defer-evaluation", action="store_true")
+    stages.add_argument("--complete-evaluation", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            train(
+            complete_evaluation(args.data, args.output, args.track)
+            if args.complete_evaluation
+            else train(
                 args.data,
                 args.output,
                 args.version,
@@ -423,6 +500,7 @@ if __name__ == "__main__":
                 args.broader,
                 args.encoder,
                 args.contact_independent,
+                args.defer_evaluation,
             ),
             indent=2,
         )

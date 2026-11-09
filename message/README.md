@@ -40,22 +40,24 @@ Upload that bundle to Colab as instructed by the notebook. The notebook clones a
 
 GPU use covers supervised encoder adaptation and subsequent feature extraction. Logistic Regression fitting and verified service inference use CPU. The adapted encoder is frozen during the downstream candidate comparison. Its pinned revision, licence, file checksums, preprocessing checksums, and dependency versions are recorded in the model manifest. Inference loads verified local files only.
 
-The 0.14.0 workflow restores the preceding protected references, OCR checkpoints, pinned pretrained encoder, `data/contact-0.13.0.dvc`, and `data/malawi-external-0.13.0.dvc`. The notebook lists every required pointer explicitly. Its principal commands are:
+The notebook runs three explicit stages. Use CPU for `prepare`, a T4 for `fit`, and CPU for `verify`. Commit each printed checkpoint receipt and DVC pointer before switching runtimes, then upload a new source bundle and restart the notebook from its first cell. This avoids holding GPU allocation during long CPU verification and preserves fitted weights if a runtime disconnects.
+
+- `prepare` restores all earlier protected snapshots, reserves the unscored financial source, regroups the prior fitting pool, and backs up input data and the reserved cohort.
+- `fit` restores those inputs, adapts the pinned encoder, verifies GPU/CPU parity, and backs up the encoder. It then fits the declared classifier grid, saves the selected pipeline before test scoring, and backs up that fitted checkpoint. A stored encoder can be reused without repeating its GPU adaptation.
+- `verify` restores the fitted checkpoint and exact inputs, finishes internal evaluation without refitting, backs up the internal result, and runs every unchanged regression, the newly reserved source, OCR, and service proof. Full publication follows completed verification.
+
+The principal stage commands are:
 
 ```bash
-python -m message.intent_data --root data/intent-0.14.0 --base data/contact-0.13.0 --malawi data/malawi-external-0.13.0
+python -m message.bangladesh_validation prepare --root data/bangladesh-external-0.14.0 --base data/contact-0.13.0
+python -m message.intent_data --root data/intent-0.14.0 --base data/contact-0.13.0 --malawi data/malawi-external-0.13.0 --reserved-reference data/bangladesh-external-0.14.0/messages.csv
 python -m message.finetune --data data/intent-0.14.0 --base artifacts/multilingual-encoder --output artifacts/adapted-encoder-0.14.0 --epochs 2 --batch-size 32 --contact-independent
-python -m message.train --broader --contact-independent --data data/intent-0.14.0 --encoder artifacts/adapted-encoder-0.14.0 --output artifacts/message-0.14.0 --version message-0.14.0
-python -c "import shutil; shutil.copytree('data/intent-0.14.0', 'data/verification-0.14.0')"
+python -m message.train --broader --contact-independent --defer-evaluation --data data/intent-0.14.0 --encoder artifacts/adapted-encoder-0.14.0 --output artifacts/message-0.14.0 --version message-0.14.0
+python -m message.train --complete-evaluation --data data/intent-0.14.0 --output artifacts/message-0.14.0
 python -m message.verify_repair --model artifacts/message-0.14.0 --data data/verification-0.14.0 --output artifacts/verification-message-0.14.0
-python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0
-python -m message.additional_validation evaluate --root data/indian-external-0.14.0 --model artifacts/message-0.14.0 --output artifacts/verification-message-0.14.0/indian.json --suite artifacts/verification-message-0.14.0/summary.json
-python -m message.english_validation regression --from-root data/english-external-0.12.0 --root data/english-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0
-python -m message.english_validation evaluate --root data/english-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0 --output artifacts/verification-message-0.14.0/english.json --suite artifacts/verification-message-0.14.0/summary.json
-python -m message.malawi_validation regression --from-root data/malawi-external-0.13.0 --root data/malawi-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0
-python -m message.malawi_validation evaluate --root data/malawi-external-0.14.0 --model artifacts/message-0.14.0 --output artifacts/verification-message-0.14.0/malawi.json --suite artifacts/verification-message-0.14.0/summary.json
-python -m message.proof --model artifacts/message-0.14.0 --ocr artifacts/ocr --output artifacts/proof-message-0.14.0
 ```
+
+Use the notebook for the intervening checksum/parity checks, hidden credential prompts, `message.checkpoint` backups, separate verification copy, Indian/English/Malawian regression copies, fresh-source gate, actual OCR/service proof, and final publication. Pending internal checkpoints cannot be used for normal inference or published as completed model runs. Resuming internal evaluation verifies the original snapshot and preserves the selected pipeline and threshold; it refuses to replace the first metrics.
 
 Use a fresh directory and version for each experiment. Preparation and evaluation refuse to overwrite previous cohorts or predictions. Training requires a committed working tree and records its exact commit. The original input snapshot remains unchanged; verification writes into a separate copy. The notebook also checks GPU/CPU encoder agreement, retention of long-message tail requests, and CPU batch-order equivalence.
 
@@ -115,7 +117,7 @@ The notebook requests the approved DagsHub token through a hidden prompt, passes
 
 ## Run the experimental service
 
-Run in the verified Colab environment after restoring the trusted model and OCR assets. A semantic model needs `requirements-semantic.lock`; the smaller sparse-model lock is insufficient. These commands do not approve the artifact for integration or deployment:
+Run in the verified Colab environment after restoring a trusted model that has completed internal evaluation and the OCR assets. A semantic model needs `requirements-semantic.lock`; the smaller sparse-model lock is insufficient. These commands do not approve the artifact for integration or deployment:
 
 ```bash
 export MESSAGE_MODEL_DIR="$PWD/artifacts/message-0.13.0"

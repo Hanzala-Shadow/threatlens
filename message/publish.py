@@ -60,6 +60,8 @@ def publish(
     if username != "Hanzala-Shadow" or not password:
         raise ValueError("Configure the private project credentials at runtime")
     manifest = json.loads((model / "manifest.json").read_text())
+    if manifest.get("evaluation_stage") == "pending_internal_evaluation":
+        raise ValueError("Complete internal evaluation before publishing the model run")
     run_id = manifest.get("mlflow_run_id") or track(model)
     data_targets = [str(data / name) for name in ["raw", "processed", "splits"]]
     if data != Path("data"):

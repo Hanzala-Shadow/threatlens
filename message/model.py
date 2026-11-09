@@ -21,9 +21,14 @@ def sha256(path):
 
 
 class MessageModel:
-    def __init__(self, directory):
+    def __init__(self, directory, allow_pending_internal=False):
         directory = Path(directory)
         self.manifest = json.loads((directory / "manifest.json").read_text())
+        if (
+            self.manifest.get("evaluation_stage") == "pending_internal_evaluation"
+            and not allow_pending_internal
+        ):
+            raise ValueError("Complete internal evaluation before using the fitted checkpoint")
         model_path = directory / "pipeline.joblib"
         if model_path.is_symlink() or sha256(model_path) != self.manifest["model_sha256"]:
             raise ValueError("Model checksum mismatch")

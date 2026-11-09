@@ -1,0 +1,345 @@
+{
+  "status": "interrupted_before_model_publication",
+  "evidence_source": "Saved Colab cell output; runtime files are not independently verified after disconnect",
+  "source_commit": "0262e87d286314b57fe0f17cf9ed3a3714dce278",
+  "prepared_snapshot_observed": {
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "group_overlap": 0,
+    "splits": {
+      "train": {
+        "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "class_counts": {
+          "0": 49581,
+          "1": 7775
+        },
+        "source_class_counts": {
+          "imc25_smishing:1": 3982,
+          "fintech_safe:0": 988,
+          "pakistan_fraud:1": 245,
+          "enron_legitimate:0": 3768,
+          "smishdetect_english:1": 198,
+          "notification_synthetic_v2:0": 200,
+          "fintech_fraud:1": 509,
+          "ncsu_gateway_phishing:1": 2163,
+          "notification_synthetic_v2:1": 200,
+          "smishdetect_english:0": 278,
+          "nazario_phishing:1": 342,
+          "roman_training:1": 136,
+          "pakistan_normal:0": 536,
+          "pakistan_promotional:0": 225,
+          "roman_training:0": 153,
+          "nus_weak_negative:0": 29287,
+          "finee_weak_negative_phone:0": 2865,
+          "finee_weak_negative_number:0": 1355,
+          "finee_weak_negative_url:0": 5627,
+          "finee_weak_negative:0": 2857,
+          "finee_weak_negative_email:0": 1442
+        },
+        "groups": 43048
+      },
+      "validation": {
+        "sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+        "class_counts": {
+          "0": 1328,
+          "1": 3581
+        },
+        "source_class_counts": {
+          "ncsu_gateway_phishing:1": 2262,
+          "enron_legitimate:0": 829,
+          "nazario_phishing:1": 78,
+          "fintech_safe:0": 181,
+          "imc25_smishing:1": 931,
+          "fintech_fraud:1": 145,
+          "notification_synthetic_v2:0": 40,
+          "pakistan_fraud:1": 53,
+          "pakistan_normal:0": 114,
+          "pakistan_promotional:0": 62,
+          "notification_synthetic_v2:1": 40,
+          "smishdetect_english:1": 44,
+          "smishdetect_english:0": 56,
+          "roman_training:1": 28,
+          "roman_training:0": 46
+        },
+        "groups": 2368
+      },
+      "test": {
+        "sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+        "class_counts": {
+          "0": 1418,
+          "1": 1525
+        },
+        "source_class_counts": {
+          "fintech_safe:0": 254,
+          "pakistan_normal:0": 100,
+          "enron_legitimate:0": 844,
+          "ncsu_gateway_phishing:1": 368,
+          "imc25_smishing:1": 813,
+          "fintech_fraud:1": 109,
+          "nazario_phishing:1": 95,
+          "smishdetect_english:1": 38,
+          "roman_training:1": 33,
+          "smishdetect_english:0": 61,
+          "notification_synthetic_v2:1": 40,
+          "pakistan_promotional:0": 60,
+          "roman_training:0": 59,
+          "notification_synthetic_v2:0": 40,
+          "pakistan_fraud:1": 29
+        },
+        "groups": 2323
+      }
+    },
+    "conversation_development": {
+      "rows": 10930,
+      "sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+      "source_counts": {
+        "nus_weak_negative": 7361,
+        "finee_weak_negative_url": 1411,
+        "finee_weak_negative_number": 367,
+        "finee_weak_negative": 711,
+        "finee_weak_negative_phone": 741,
+        "finee_weak_negative_email": 339
+      }
+    },
+    "contact_independent_trial": {
+      "base_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+      "base_input": "data/contact-0.13.0",
+      "accounting": {
+        "reference_rows": 64781,
+        "fitting_rows_before": 68310,
+        "weak_development_rows_before": 10934,
+        "weak_development_rows_after": 10930,
+        "removed_fitting_rows": {
+          "protected_reference_overlap": 812,
+          "conflicting_projected_labels": 2,
+          "weak_development_overlap": 2288
+        },
+        "fitting_rows_after": 65208,
+        "method": "Contact-independent text; supplied family links; MinHash128/Jaccard >=0.85"
+      },
+      "original_partition_audit": {
+        "populations": {
+          "train": 68310,
+          "validation": 4255,
+          "test": 4268,
+          "weak": 10934
+        },
+        "empty_projected_messages": {
+          "train": 1,
+          "validation": 0,
+          "test": 1,
+          "weak": 0
+        },
+        "cross_partition": {
+          "train__validation": {
+            "groups": 30,
+            "rows": {
+              "train": 55,
+              "validation": 45
+            }
+          },
+          "train__test": {
+            "groups": 23,
+            "rows": {
+              "train": 450,
+              "test": 125
+            }
+          },
+          "validation__test": {
+            "groups": 3,
+            "rows": {
+              "validation": 3,
+              "test": 5
+            }
+          },
+          "train__weak": {
+            "groups": 226,
+            "rows": {
+              "train": 2288,
+              "weak": 1554
+            }
+          },
+          "validation__weak": {
+            "groups": 0,
+            "rows": {}
+          },
+          "test__weak": {
+            "groups": 0,
+            "rows": {}
+          }
+        },
+        "role": "Pre-fit projection audit; original predictions and cohort membership unchanged."
+      },
+      "group_lineage_sha256": "5ea4b9fc0e3ff27e7f74a4fcff0146c2f0e3bcd9eeb0a597a73aa868148063ec",
+      "pool_policy": "Only the previous fitting split; previous gold validation/test remain protected.",
+      "current_internal_role": "New group split from previously observed fitting corpus; not independent acceptance.",
+      "preserved_internal_test": "data/contact-0.13.0/splits/test.csv",
+      "feature_policy": "Remove normalized destination/numeric tokens; preserve action wording and extracted service destinations."
+    }
+  },
+  "encoder_training_observed": {
+    "completed": true,
+    "source_commit": "0262e87d286314b57fe0f17cf9ed3a3714dce278",
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "bd3f2f2ea39c15886c5891657ad1c26635189fb2cad64c40c27991d636132347",
+    "train_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+    "contact_independent_features": true,
+    "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "selected_epoch": 2,
+    "history": [
+      {
+        "epoch": 1,
+        "training_loss": 0.11219248960043146,
+        "development_loss": 0.05300716246501215,
+        "development_head": {
+          "precision": 0.9927109615923746,
+          "recall": 0.9888299357721307,
+          "f1": 0.9907666480134303,
+          "false_positive_rate": 0.01957831325301205,
+          "confusion_matrix": [
+            [
+              1302,
+              26
+            ],
+            [
+              40,
+              3541
+            ]
+          ],
+          "denominators": {
+            "precision": 3567,
+            "recall": 3581,
+            "false_positive_rate": 1328,
+            "sample_count": 4909
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "training_loss": 0.019563065636084596,
+        "development_loss": 0.04679667480619285,
+        "development_head": {
+          "precision": 0.9980253878702398,
+          "recall": 0.9879921809550405,
+          "f1": 0.9929834409205726,
+          "false_positive_rate": 0.005271084337349397,
+          "confusion_matrix": [
+            [
+              1321,
+              7
+            ],
+            [
+              43,
+              3538
+            ]
+          ],
+          "denominators": {
+            "precision": 3545,
+            "recall": 3581,
+            "false_positive_rate": 1328,
+            "sample_count": 4909
+          }
+        }
+      }
+    ],
+    "successful_optimizer_steps": 3583,
+    "gradient_scale_reductions": 3,
+    "seconds": 548.4555833189988
+  },
+  "development_candidates_observed": [
+    {
+      "feature_set": "intent_word_char",
+      "C": 1,
+      "class_weight": null,
+      "threshold": 0.5263774756697178,
+      "targets_met": true,
+      "worst_channel_f1": 0.9333333333333333
+    },
+    {
+      "feature_set": "intent_word_char",
+      "C": 1,
+      "class_weight": "balanced",
+      "threshold": 0.7085457210662031,
+      "targets_met": true,
+      "worst_channel_f1": 0.9333333333333333
+    },
+    {
+      "feature_set": "intent_word_char",
+      "C": 4,
+      "class_weight": null,
+      "threshold": 0.45044922465297593,
+      "targets_met": true,
+      "worst_channel_f1": 0.9433962264150944
+    },
+    {
+      "feature_set": "intent_word_char",
+      "C": 4,
+      "class_weight": "balanced",
+      "threshold": 0.6062893538881128,
+      "targets_met": true,
+      "worst_channel_f1": 0.9433962264150944
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 0.1,
+      "class_weight": null,
+      "threshold": 0.2408392560545211,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "threshold": 0.4739340981419612,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 1,
+      "class_weight": null,
+      "threshold": 0.23931669394030866,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 1,
+      "class_weight": "balanced",
+      "threshold": 0.49555662852516474,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 4,
+      "class_weight": null,
+      "threshold": 0.23866758580022493,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 4,
+      "class_weight": "balanced",
+      "threshold": 0.47184793272704023,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    }
+  ],
+  "frozen_model_output_captured": true,
+  "external_evaluation_completed": false,
+  "model_artifact_verified": false,
+  "encoder_checkpoint_durably_stored": false,
+  "reason": "Colab disconnected the active runtime; primary account GPU reconnection refused because of usage limits.",
+  "attempt": 1,
+  "runtime_recovery_check": {
+    "python": "3.13.18",
+    "project_exists": false,
+    "environment_exists": false,
+    "encoder_14_exists": false,
+    "model_14_exists": false
+  },
+  "release_status": "interrupted_unverified",
+  "next_step": "Retry from the pinned pretrained base after GPU access is authorized and available; use durable staged checkpoints."
+}
