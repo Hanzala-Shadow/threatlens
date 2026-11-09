@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "scope": "Fresh private DVC feature-cache recovery; no classifier fitting or accuracy evaluation.",
+  "source_commit": "d61b3bac36a95e0acf924eb770f377c91393963a",
+  "feature_preparation_run": "a010d0cd247a4402b31937f3272c7534",
+  "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+  "cache_dvc_pointer_sha256": "57e2f1e0e9970e30492abc1932b0ab883943a4ae1c2c74429931ae58984f7c9b",
+  "empty_dvc_cache_before_pull": true,
+  "recovered_files": 74,
+  "all_shard_checksums_verified": true,
+  "matrix_shapes": {
+    "train": [
+      57356,
+      40
+    ],
+    "validation": [
+      4909,
+      40
+    ],
+    "weak": [
+      10930,
+      40
+    ]
+  },
+  "fingerprint_and_matrix_checks": "Passed with unchanged data, frozen provider, CPU device and dependency versions.",
+  "test_or_external_embedded": false,
+  "classifier_fitted": false,
+  "credentials_removed_from_runtime_config": true
+}

@@ -312,3 +312,11 @@ The first 0.18.0 CPU fit completed from source `06c620e712310ee5d001443af088cca6
 On the 4,909 development messages it produced 99.91% precision, 95.53% recall and 0.23% false positives (1,325 true negatives, three false positives, 160 false negatives and 3,421 true positives). Both declared channels passed development gates. These scores selected the classifier and threshold; they cannot establish generalization.
 
 The [original fitting report](repair-0.18.0-fitting.json), [pre-test model manifest](repair-0.18.0-fit-model.json), environment and signature preserve the first selection. The [private checkpoint receipt](repair-0.18.0-checkpoint-fit.json) records successful storage synchronization and temporary credential removal. No test or external cohort was scored before this selection checkpoint. The separate 175-message manual-email cohort remains reserved and unscored. Internal testing, external regression, service verification and independent acceptance remain pending.
+
+## Completed private feature cache
+
+The separate 0.18.0 preparation run completed all 54,885 unique training, 4,518 unique gold development and 10,763 unique weak development inputs. The completed matrices restore every original row, including duplicates, with shapes 57,356 by 40, 4,909 by 40 and 10,930 by 40. The [final manifest](repair-0.18.0-cache-manifest.json) has SHA-256 `e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462`; the [private checkpoint](repair-0.18.0-cache-checkpoint.json) contains 74 files totalling 22,955,604 bytes.
+
+The [empty-cache recovery proof](repair-0.18.0-cache-recovery.json) verifies all 74 retrieved files, shard checksums, completed matrix shapes and the unchanged fingerprint in an isolated Colab checkout. Its first upload encountered a tracking-URI configuration error after recovery checks had passed. Setting the HTTP tracking URI uploaded the original proof unchanged; recovery was not repeated. The proof SHA-256 is `cdafd2ed8b570f8c90fa9778fce86b7b43708294a953936fc164cfce38860324`.
+
+The preparation MLflow run is finished with zero accuracy metrics. No labels, test/external embeddings or fitted classifier are stored in the cache. The original 0.18.0 fit did not consume this persistent cache. Cache completion and recovery establish reusable computation, not model accuracy or independent acceptance.
