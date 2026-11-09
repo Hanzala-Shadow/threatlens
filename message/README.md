@@ -134,6 +134,13 @@ The next provider comparison, 0.17.0, uses [multilingual mDeBERTa-v3-base MNLI/X
 
 NEST was first scored with 0.16.0 and failed. It is observed regression evidence for later trials. Its original 145 bodies, 80 renderings, labels and first predictions must remain preserved. No NEST examples enter the unchanged fitting snapshot. New independent acceptance requires a further reserved source. Provision the larger provider with `python -m message.nli_deberta --output artifacts/nli-encoder-0.17.0`, then use the existing deferred-fit command with that provider and version. Preserve a failed development selection without test/external scoring.
 
+The separately reserved PhishFuzzer check selects only publisher-marked manual, human-created English seeds. Its exact label and provenance policy is in [data provenance](../data/README.md). Preparation requires a frozen pipeline and the unchanged protected fitting/reference snapshots, including NEST. It rejects changed inputs and refuses to replace the first cohort or predictions. Keep its source JSON in Colab/private storage. Its results cannot select the classifier or threshold.
+
+```bash
+python -m message.phishfuzzer_validation prepare --root data/phishfuzzer-external-0.17.0 --model artifacts/message-0.17.0 --training-data data/intent-0.14.0 --source-file data/reserved-phishfuzzer-0.17.0/source.json
+python -m message.phishfuzzer_validation evaluate --root data/phishfuzzer-external-0.17.0 --model artifacts/message-0.17.0 --training-data data/intent-0.14.0 --output artifacts/verification-message-0.17.0/phishfuzzer.json --suite artifacts/verification-message-0.17.0/summary.json --device cuda
+```
+
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 
 ## Private storage and experiment tracking

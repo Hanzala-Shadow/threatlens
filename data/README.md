@@ -1,5 +1,15 @@
 # Message dataset
 
+## Reserved manual English email check
+
+The additional [PhishFuzzer source](https://github.com/DataPhish/PhishFuzzer), Toth, Gruschka and Bisztray ([2026 paper](https://arxiv.org/abs/2511.21448v5)), is pinned at `2dd52fdc47589b15d8e2a35a1aa6e9e8bd68aae5`. The publisher declares CC BY-NC 4.0 with upstream terms retained. Its 8,218,997-byte original-seed JSON has SHA-256 `394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765`. Actual labels differ from the README's balanced description: 3,300 seeds contain 1,126 Phishing, 1,074 Spam and 1,100 Valid; the 300 Manual seeds contain 103, 95 and 102 respectively. These counts were inspected without model predictions.
+
+`message.phishfuzzer_validation` admits only original seeds with exact metadata `Source=Manual`, `Language=en` and `Created by=Human`. Map Valid to 0 and Phishing to 1. Exclude ordinary spam, public aggregation, non-English rows, uncertain creator entries and all generated variants before predictions. This leaves 178 candidates before deduplication and overlap quarantine. Body text alone enters the classifier; sender, subject, URL metadata, motivations and labels do not. Preserve the original private JSON and seed lineage.
+
+Freeze against the saved model and threshold. Quarantine whole contact-independent groups touching every protected reference, all prior processed inputs, the unchanged fitting corpus and NEST. Preserve first predictions and report class denominators, campaign representatives and uncertainty intervals. The cohort remains unscored until its frozen artifact and manifest are backed up. Observed regression results do not become independent again. Publisher labels still require independent review, some labels need context outside the body, and genuine device screenshot evidence remains outstanding.
+
+## Historical email input
+
 The initial baseline uses Champa, Rabbi, and Zibran's **Phishing Email Curated Datasets**, Zenodo record 8339691, version 1, published 13 September 2023. The record declares CC BY 4.0. Attribute the authors and their 2024 ICMI paper, *Curated datasets and feature analysis for phishing email detection with machine learning*.
 
 Source record: <https://zenodo.org/records/8339691>. License: <https://creativecommons.org/licenses/by/4.0/>. Corpus collection spans historical email, approximately 1995–2022; per-message collection dates are not consistently available. Rights metadata was checked on 8 November 2026. The declared dataset license does not remove privacy concerns in original email content.
