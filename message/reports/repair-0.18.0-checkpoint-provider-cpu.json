@@ -1,0 +1,13 @@
+{
+  "status": "stored_cpu_verified_pending_gpu_parity",
+  "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+  "model_weights_sha256": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+  "cpu_smoke_sha256": "9de51b11ecd953176160c90d1aa62c9eb1b4fbe4b80261e88b707ab20723b941",
+  "uploaded_objects": 3,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "artifacts/nli-encoder-0.18.0.dvc": "outs:\n- md5: 645af64dd1a6bd77a219583021227b8c.dir\n  size: 450160315\n  nfiles: 9\n  hash: md5\n  path: nli-encoder-0.18.0\n"
+  },
+  "test_evaluated": false,
+  "external_evaluated": false
+}
