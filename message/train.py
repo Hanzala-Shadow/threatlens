@@ -150,6 +150,7 @@ def train(
     for weak_negatives in phases:
         fitting_rows = [r for r in training if weak_negatives or r["source"] not in WEAK_SOURCES]
         feature_cache = {}
+        cpu_feature_cache = {}
         for feature_set, regularization, weight in configurations:
             features = TfidfVectorizer(
                 analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
@@ -265,13 +266,27 @@ def train(
                 from message.selection import select_threshold
 
                 targets = json.loads(Path("message/acceptance.json").read_text())
-                threshold, selection = select_threshold(
-                    validation,
-                    scores,
-                    targets,
-                    conversation_scores,
-                    [r["source"] for r in diagnostic] if diagnostic else None,
-                )
+                if nli_encoder:
+                    from message.nli_selection import select
+
+                    threshold, selection, scores, conversation_scores = select(
+                        pipeline,
+                        validation,
+                        scores,
+                        diagnostic,
+                        conversation_scores,
+                        targets,
+                        encoder,
+                        cpu_feature_cache.setdefault(feature_set, {}),
+                    )
+                else:
+                    threshold, selection = select_threshold(
+                        validation,
+                        scores,
+                        targets,
+                        conversation_scores,
+                        [r["source"] for r in diagnostic] if diagnostic else None,
+                    )
                 if diagnostic:
                     selection["selection_label_policy"] = (
                         "Explicit channel gates plus separate group-held-out conversations "

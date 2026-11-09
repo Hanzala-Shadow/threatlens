@@ -37,13 +37,18 @@ def threshold_counts(labels, scores, thresholds):
     return precision, recall, fpr, f1, bool(positives[-1] and len(labels) - positives[-1])
 
 
-def select_threshold(rows, scores, targets, conversation_scores=None, conversation_sources=None):
+def select_threshold(
+    rows, scores, targets, conversation_scores=None, conversation_sources=None, midpoints=False
+):
     scores = np.asarray(scores, dtype=float)
     conversation_scores = np.asarray(
         [] if conversation_scores is None else conversation_scores, dtype=float
     )
     all_scores = np.r_[scores, conversation_scores]
     thresholds = np.unique(np.r_[all_scores[(all_scores > 0) & (all_scores < 1)], 0.5])
+    if midpoints:
+        unique = np.unique(np.r_[0, all_scores, 1])
+        thresholds = (unique[:-1] + unique[1:]) / 2
     valid = np.ones(len(thresholds), dtype=bool)
     valid &= {channel(r) for r in rows} == {"email", "sms"}
     worst_f1 = np.ones(len(thresholds))

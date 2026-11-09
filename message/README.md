@@ -117,6 +117,8 @@ The 0.16.0 experiment keeps the complete 0.14.0 training, development, test, wea
 
 Compare twelve declared downstream candidates: inference features alone or with the unchanged contact-independent word/character features, C in 0.1/1/4, and unweighted/balanced classes. Both families share the same cached GPU features. Only training labels fit the classifier; only the existing gold and weak development gates choose the candidate and threshold. The agreed acceptance targets and selection ranking remain unchanged. If no candidate passes, preserve the failed selection without a model or test/external scoring. Freeze the selected pipeline and privately back it up before internal evaluation.
 
+Threshold candidates lie between distinct development scores. Before freezing each candidate, rescore development/diagnostic cases within 0.0002 of its threshold on the deployment CPU and repeat selection until all boundary cases are checked. Refuse excessive boundary sets or GPU/CPU score differences above 0.0002. This numerical check uses no test or external labels and cannot change the acceptance targets.
+
 The provider is [MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli), revision `0a71e92a985b6e1ad1828cf67ce9c459639c1dca`, publisher MIT licence. Download only the declared Safetensors/tokenizer/configuration/card files in Colab. Runtime inference uses checksum-verified local files and disables remote code. Provider pretraining, multilingual performance and label reliability remain limitations to verify. All earlier independent sources, including Bangladesh, remain observed regression evidence; a later independent check must use an additional frozen source.
 
 ```bash
