@@ -40,8 +40,73 @@ def regression_copy(source, destination):
     write_json(destination / "manifest.json", manifest)
 
 
-def text_report(model, data, predictions, report_path, length_sorted=True):
+def completed_text_report(model, data, predictions, report_path):
+    """Validate saved first predictions without invoking inference or rewriting evidence."""
+    result = json.loads(Path(report_path).read_text())
     rows = read_csv(data)
+    saved = json.loads(Path(predictions).read_text())
+    if (
+        any(
+            result.get(key) != model.manifest[key]
+            for key in ["model_version", "model_sha256", "threshold"]
+        )
+        or result.get("dataset_sha256") != sha256(data)
+        or [(r["message_id"], int(r["label"])) for r in rows]
+        != [(r["message_id"], r["label"]) for r in saved]
+    ):
+        raise ValueError("Completed report does not match the model, inputs or predictions")
+    recorded = metrics(
+        [int(r["label"]) for r in rows],
+        [r["score"] for r in saved],
+        model.manifest["threshold"],
+    )
+    if any(result.get(key) != value for key, value in recorded.items()):
+        raise ValueError("Completed report metrics differ from the first saved predictions")
+    return result
+
+
+def validate_resume(evidence, model, data, output):
+    audit = json.loads(Path(evidence).read_text())
+    if any(
+        audit.get(key) != model.manifest[key]
+        for key in ["model_version", "model_sha256", "threshold"]
+    ):
+        raise ValueError("Resume evidence belongs to another model")
+    for directory, key in [
+        (Path(output), "original_reports"),
+        (
+            Path(data) / "regression-predictions" / model.manifest["model_version"],
+            "prediction_file_inventory_only",
+        ),
+    ]:
+        for name, expected in audit[key].items():
+            path = directory / name
+            if (
+                Path(name).name != name
+                or not path.is_file()
+                or path.stat().st_size != expected["bytes"]
+                or sha256(path) != expected["sha256"]
+            ):
+                raise ValueError("Original completed evidence changed before continuation")
+    if (Path(output) / "summary.json").exists():
+        raise ValueError(
+            "Base suite already has a summary; continue its publication or later stages"
+        )
+    if {p.name for p in Path(output).glob("*.json")} != set(audit["original_reports"]):
+        raise ValueError(
+            "Additional first reports require checkpoint reconciliation before continuation"
+        )
+
+
+def text_report(model, data, predictions, report_path, length_sorted=True, resume=False):
+    if Path(report_path).exists() or Path(predictions).exists():
+        if resume and Path(report_path).is_file() and Path(predictions).is_file():
+            return completed_text_report(model, data, predictions, report_path)
+        raise ValueError(
+            "Preserve existing first evidence; repair incomplete publication separately"
+        )
+    rows = read_csv(data)
+    print(json.dumps({"scoring": Path(report_path).stem, "rows": len(rows)}), flush=True)
     scores = model.scores([row["text"] for row in rows], length_sorted=length_sorted)
     result = metrics([int(r["label"]) for r in rows], scores, model.manifest["threshold"])
     result.update(
@@ -81,11 +146,15 @@ def checkpoint_stage(model, data, output, name):
     )
 
 
-def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
+def verify(model_path, data, output, device="cpu", checkpoint_stages=False, resume_evidence=None):
     data, output = Path(data), Path(output)
-    if output.exists():
+    resume = resume_evidence is not None
+    if output.exists() and not resume:
         raise ValueError("Use a new verification directory to preserve evaluation history")
     model = MessageModel(model_path, device=device)
+    if resume:
+        validate_resume(resume_evidence, model, data, output)
+    reused = {p.stem for p in output.glob("*.json")} if resume else set()
     manifest = json.loads((data / "splits/manifest.json").read_text())
     if (
         sha256(data / "splits/manifest.json") != model.manifest["split_manifest_sha256"]
@@ -97,9 +166,9 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
         if sha256(name) != expected:
             raise ValueError("Protected evaluation reference changed")
     reclassified = bool(manifest.get("observed_source_reclassified"))
-    if not reclassified:
+    if not reclassified and not resume:
         regression_copy("data/roman-urdu-external", data / "roman-regression")
-    output.mkdir(parents=True)
+    output.mkdir(parents=True, exist_ok=resume)
     reports = {}
     predictions = data / "regression-predictions" / model.manifest["model_version"]
     reports["current_internal"] = text_report(
@@ -108,6 +177,7 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
         predictions / "current_internal.json",
         output / "current_internal.json",
         length_sorted=False,
+        resume=resume,
     )
     training_metrics = json.loads((Path(model_path) / "metrics.json").read_text())
     if (
@@ -138,17 +208,33 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
             ),
         }
     )
-    write_json(output / "current_internal.json", reports["current_internal"])
+    if "current_internal" not in reused:
+        write_json(output / "current_internal.json", reports["current_internal"])
     print(
         json.dumps({"completed": "current_internal", "metrics": reports["current_internal"]}),
         flush=True,
     )
-    if checkpoint_stages:
+    if checkpoint_stages and "current_internal" not in reused:
         checkpoint_stage(model_path, data, output, "current_internal")
     image_cohorts = [("financial", data / "evaluation")]
     if not reclassified:
         image_cohorts.append(("roman", data / "roman-regression"))
     for name, root in image_cohorts:
+        if name in reused:
+            reference = Path("message/reports") / (
+                f"repair-{model.manifest['model_version'].removeprefix('message-')}-{name}.json"
+            )
+            if not reference.is_file() or sha256(reference) != sha256(output / f"{name}.json"):
+                raise ValueError(
+                    "Completed image evidence has no matching committed original report"
+                )
+            reports[name] = json.loads(reference.read_text())
+            if any(
+                reports[name].get(key) != model.manifest[key]
+                for key in ["model_version", "model_sha256", "threshold"]
+            ):
+                raise ValueError("Completed image report belongs to another model")
+            continue
         reports[name] = evaluate(
             root, model_path, "artifacts/ocr", output / f"{name}.json", data, device=device
         )
@@ -175,13 +261,15 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
         if not subset:
             continue
         path = data / name.replace("_", "-") / "messages.csv"
-        write_csv(path, subset)
+        if name not in reused:
+            write_csv(path, subset)
         reports[name] = text_report(
-            model, path, predictions / f"{name}.json", output / f"{name}.json"
+            model, path, predictions / f"{name}.json", output / f"{name}.json", resume=resume
         )
         reports[name]["role"] = "Group-held-out internal subset; not independent acceptance."
-        write_json(output / f"{name}.json", reports[name])
-        if checkpoint_stages:
+        if name not in reused:
+            write_json(output / f"{name}.json", reports[name])
+        if checkpoint_stages and name not in reused:
             checkpoint_stage(model_path, data, output, name)
     text_cohorts = [
         ("email", Path("data/splits/test.csv")),
@@ -199,7 +287,7 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
         text_cohorts.append(("contact_internal", Path(prior_contact_test)))
     for name, path in text_cohorts:
         reports[name] = text_report(
-            model, path, predictions / f"{name}.json", output / f"{name}.json"
+            model, path, predictions / f"{name}.json", output / f"{name}.json", resume=resume
         )
         reports[name]["role"] = (
             "Observed external negative-only false-positive check."
@@ -208,9 +296,10 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
             if name in {"previous_internal", "contact_internal"}
             else "Observed external regression; excluded from fitting."
         )
-        write_json(output / f"{name}.json", reports[name])
+        if name not in reused:
+            write_json(output / f"{name}.json", reports[name])
         print(json.dumps({"completed": name, "metrics": reports[name]}), flush=True)
-        if checkpoint_stages:
+        if checkpoint_stages and name not in reused:
             checkpoint_stage(model_path, data, output, name)
     targets = json.loads(Path("message/acceptance.json").read_text())
     checks = {}
@@ -252,6 +341,12 @@ def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
             "Source rights, independent human labels and genuine device captures remain pending.",
         ],
     }
+    if resume:
+        summary["continuation"] = {
+            "evidence_sha256": sha256(resume_evidence),
+            "completed_reports_reused_without_inference": sorted(reused),
+            "original_files_rewritten": False,
+        }
     write_json(output / "summary.json", summary)
     if checkpoint_stages:
         checkpoint_stage(model_path, data, output, "summary")
@@ -265,10 +360,18 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("artifacts/verification-message-0.7.0"))
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--checkpoint-stages", action="store_true")
+    parser.add_argument("--resume-evidence", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
-            verify(args.model, args.data, args.output, args.device, args.checkpoint_stages),
+            verify(
+                args.model,
+                args.data,
+                args.output,
+                args.device,
+                args.checkpoint_stages,
+                args.resume_evidence,
+            ),
             indent=2,
         )
     )
