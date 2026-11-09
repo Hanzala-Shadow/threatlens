@@ -16,6 +16,7 @@ from message.nli_deberta import (
     DebertaNliFeatures,
     validate_provider,
 )
+from message.nli_features import NliFeatures
 from message.tests.test_nli_features import research_data
 from message.train import train
 
@@ -58,6 +59,28 @@ def test_larger_provider_checks_assets_both_code_versions_and_float32_protocol(t
     (root / "spm.model").write_bytes(b"changed")
     with pytest.raises(ValueError, match="asset changed"):
         validate_provider(root)
+
+
+def test_neural_cache_restores_original_rows_duplicates_and_order(monkeypatch):
+    features = DebertaNliFeatures("fixture")
+    monkeypatch.setattr(DebertaNliFeatures, "_load", lambda self: None)
+    features._tokenizer = lambda values, **kwargs: {
+        "input_ids": [list(range(len(value.split()))) for value in values]
+    }
+    calls = []
+
+    def extract(self, texts):
+        calls.append(list(texts))
+        return np.repeat([[0.1], [0.9]], 30, axis=1)
+
+    monkeypatch.setattr(NliFeatures, "embeddings", extract)
+    values = features.embeddings(
+        ["Several ordinary project meeting notes", "Hello 12", "Hello 24", "Hello 12"]
+    )
+    assert calls == [["Hello 12", "Several ordinary project meeting notes"]]
+    np.testing.assert_allclose(values[:, 0], [0.9, 0.1, 0.1, 0.1])
+    assert values.shape == (4, 30)
+    assert features.embeddings([]).shape == (0, 30)
 
 
 def test_deberta_fitting_preserves_shared_protocol_and_guards_code_before_deserialization(

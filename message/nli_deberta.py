@@ -5,7 +5,10 @@ import json
 import shutil
 from pathlib import Path
 
+import numpy as np
+
 from message.data import write_json
+from message.intent_features import contact_independent_text
 from message.model import sha256
 from message.nli_features import HYPOTHESES, LABELS, NliFeatures
 
@@ -71,6 +74,9 @@ def provision(output):
         "pair_batch_size": 16,
         "window_policy": "Unchanged 256-token pairs; head/tail above 192 premise tokens.",
         "aggregation": "Unchanged mean relation probabilities, max entailment, min contradiction.",
+        "feature_cache": (
+            "Score unique contact-independent inputs in token-length order; restore every row."
+        ),
         "use": "Frozen provider; only training labels fit the downstream classifier.",
         "limitations": [
             "Provider pretraining overlap and multilingual transfer are not independently audited.",
@@ -114,6 +120,28 @@ class DebertaNliFeatures(NliFeatures):
                 .to(self.device)
                 .eval()
             )
+
+    def embeddings(self, texts):
+        if not len(texts):
+            return np.empty((0, 5 * len(HYPOTHESES)), dtype=np.float32)
+        self._load()
+        projected = [contact_independent_text(text) for text in texts]
+        first = {}
+        for index, text in enumerate(projected):
+            first.setdefault(text, index)
+        unique = list(first)
+        tokens = self._tokenizer(unique, add_special_tokens=False, truncation=False, verbose=False)[
+            "input_ids"
+        ]
+        order = sorted(range(len(unique)), key=lambda index: len(tokens[index]))
+        if self.device == "cuda":
+            print(
+                json.dumps({"nli_input_rows": len(texts), "unique_projected_inputs": len(unique)}),
+                flush=True,
+            )
+        values = super().embeddings([texts[first[unique[index]]] for index in order])
+        by_text = {unique[index]: value for index, value in zip(order, values, strict=True)}
+        return np.asarray([by_text[text] for text in projected], dtype=np.float32)
 
 
 if __name__ == "__main__":
