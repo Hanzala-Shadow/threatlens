@@ -170,6 +170,18 @@ The completed [base summary](reports/repair-0.18.0-base-summary.json) preserves 
 
 The completed [first regression suite](reports/repair-0.18.0-summary.json) rejects 0.18.0. Malawian, Bangladeshi and NEST text/OCR checks also fail, with all subgroup results retained in [repair validation](reports/repair-validation.md). The final private checkpoint preserves all original reports and predictions. Verification did not change the model or threshold, and the 175 reserved manual-email bodies remain unscored. Further fitting uses training/development data; integration and deployment remain pending.
 
+### Nonlinear classifier trial
+
+The [0.19.0 protocol](nli_histogram_policy.json) compares twelve shallow histogram classifiers on the unchanged forty cached NLI features. It retains the original fitting/development snapshots, source weights, development gates and unscored-source exclusions. Fixed tree depth, regularization and class-weight choices replace the previous linear classifier. Random-row early stopping is disabled. This is a new experiment with no acceptance result.
+
+After restoring the verified private cache and unchanged provider in Colab CPU, run from its clean committed checkout:
+
+```bash
+python -m message.train --broader --contact-independent --defer-evaluation --fitting-device cpu --nli-histogram --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.18.0 --nli-cache artifacts/nli-cache-0.18.0 --reserved-cohort data/phishfuzzer-external-0.17.0 --output artifacts/message-0.19.0 --version message-0.19.0
+```
+
+This mode requires the verified cache, reserved-source evidence and deferred evaluation. A failed development grid writes selection evidence without creating a model or scoring held-out data. Commit and privately back up any selected pipeline before internal evaluation. Its manifest binds the classifier implementation, fixed parameters and protocol. Earlier artifacts and their first evaluation files remain unchanged.
+
 Both Google accounts exhausted GPU quota after 0.17.0. CPU fitting is authorized in Colab. `--fitting-device cpu` is supported for the short-statement NLI provider; its reports explicitly record CPU feature extraction, classifiers and development scoring. It retains the same midpoint threshold search and acceptance gates. Other historical provider workflows keep their existing CUDA behavior. The first 0.17.0 summary and fourteen original report files were recovered with matching hashes after runtime termination; the publication notice records missing evidence without rerunning evaluations.
 
 For later CPU trials, `message.nli_cache` can persist the same frozen features in private storage. It validates the original data and provider, scores only training, gold development and weak development messages, and writes checksummed shards in global token-length order. Chunk boundaries preserve the fixed 32-pair batching. Resume requires identical inputs, code, device and chunk size; completed matrices restore duplicates and original row order. No test or external messages are embedded. The cache stores neither labels nor fitted classifiers, and does not establish model accuracy.

@@ -95,7 +95,9 @@ def diagnose(model_path, verification, data, indian, output):
     report["authored_neutral_contact_probes"] = probes
     features = model.pipeline.named_steps["tfidf"]
     report["contact_feature_weights"] = {}
-    if hasattr(features, "get_feature_names_out"):
+    if hasattr(features, "get_feature_names_out") and hasattr(
+        model.pipeline.named_steps["classifier"], "coef_"
+    ):
         names = features.get_feature_names_out()
         coefs = model.pipeline.named_steps["classifier"].coef_[0]
         allowed = {

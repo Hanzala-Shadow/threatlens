@@ -85,6 +85,15 @@ class MessageModel:
             and sha256(Path(__file__).with_name("nli_deberta.py")) != expected_deberta
         ):
             raise ValueError("Incompatible DeBERTa NLI provider code")
+        histogram = self.manifest.get("classifier_family") == "histogram_gradient_boosting"
+        if histogram or self.manifest.get("feature_set", "").startswith("nli_histogram_depth"):
+            expected_histogram = self.manifest.get("histogram_classifier_sha256")
+            if not histogram or not statement_provider or not expected_histogram:
+                raise ValueError("Missing histogram classifier code binding")
+            if sha256(Path(__file__).with_name("nli_histogram.py")) != expected_histogram:
+                raise ValueError("Incompatible histogram classifier code")
+            if device != "cpu":
+                raise ValueError("Histogram trial requires CPU scoring")
         threshold = self.manifest["threshold"]
         if not isinstance(threshold, (int, float)) or not math.isfinite(threshold):
             raise ValueError("Invalid threshold")
@@ -104,6 +113,14 @@ class MessageModel:
                 if Path(name).name != name or path.is_symlink() or sha256(path) != expected:
                     raise ValueError("Encoder checksum mismatch")
         self.pipeline = joblib.load(model_path)
+        if histogram:
+            from message.nli_histogram import NliHistogramClassifier
+
+            classifier = self.pipeline.named_steps["classifier"]
+            if not isinstance(classifier, NliHistogramClassifier) or (
+                classifier.configuration() != self.manifest.get("histogram_parameters")
+            ):
+                raise ValueError("Histogram classifier parameters changed")
         if device == "cuda":
             if not self.manifest.get("encoder"):
                 raise ValueError("GPU scoring requires a verified neural encoder")

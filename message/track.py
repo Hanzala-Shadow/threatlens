@@ -38,15 +38,27 @@ def track(directory):
                 "source_commit": manifest["source_commit"],
                 "dataset_hash": manifest["dataset_sha256"],
                 "threshold": manifest["threshold"],
-                "seed": 42,
+                "seed": report.get("seed", 42),
                 "class_weight": str(report["selected_class_weight"]),
                 "feature_set": report.get("selected_feature_set", "baseline_word"),
-                "C": report.get("selected_C", 1.0),
+                **(
+                    {"C": report.get("selected_C", 1.0)}
+                    if not report.get("selected_histogram_parameters")
+                    else {}
+                ),
                 "weak_negative_training": report.get("weak_negative_training", False),
                 "training_weight_policy": json.dumps(report.get("training_weight_policy", {})),
                 "compute": report.get("compute", "Google Colab CPU"),
             }
         )
+        if report.get("selected_histogram_parameters"):
+            mlflow.log_params(
+                {
+                    "classifier_family": "histogram_gradient_boosting",
+                    "histogram_parameters": json.dumps(report["selected_histogram_parameters"]),
+                    "experiment_protocol_sha256": report["experiment_protocol_sha256"],
+                }
+            )
         mlflow.log_metrics({k: v for k, v in report["test"].items() if isinstance(v, (int, float))})
         mlflow.log_metrics(
             {

@@ -79,7 +79,24 @@ def train(
     reserved_cohorts=(),
     fitting_device="cuda",
     nli_cache_dir=None,
+    nli_histogram=False,
 ):
+    histogram_policy = None
+    if nli_histogram:
+        if (
+            not nli_encoder
+            or fitting_device != "cpu"
+            or not nli_cache_dir
+            or not broader
+            or not contact_independent
+            or not defer_evaluation
+            or track
+            or not reserved_cohorts
+        ):
+            raise ValueError("Histogram fitting requires the CPU cache and deferred evaluation")
+        from message.nli_histogram import POLICY_PATH, load_policy
+
+        histogram_policy = load_policy(version)
     if fitting_device not in {"cpu", "cuda"}:
         raise ValueError("Choose CPU or CUDA for frozen-feature fitting")
     if nli_cache_dir and (not nli_encoder or fitting_device != "cpu"):
@@ -202,6 +219,13 @@ def train(
             for c in [0.1, 1.0, 4.0]
             for weight in [None, "balanced"]
         ]
+    if nli_histogram:
+        configurations = [
+            (f"nli_histogram_depth{depth}", regularization, weight)
+            for depth in histogram_policy["max_depth"]
+            for regularization in histogram_policy["l2_regularization"]
+            for weight in histogram_policy["class_weight"]
+        ]
     persisted_features, cache_evidence = None, None
     if nli_cache_dir:
         from message.nli_cache import load
@@ -241,17 +265,19 @@ def train(
                     features = financial_vectorizer()
                 else:
                     features = vectorizer(feature_set)
-            pipeline = Pipeline(
-                [
-                    ("tfidf", features),
-                    (
-                        "classifier",
-                        LogisticRegression(
-                            C=regularization, max_iter=1000, class_weight=weight, random_state=42
-                        ),
-                    ),
-                ]
-            )
+            if nli_histogram:
+                from message.nli_histogram import NliHistogramClassifier
+
+                classifier = NliHistogramClassifier(
+                    max_depth=int(feature_set.removeprefix("nli_histogram_depth")),
+                    l2_regularization=regularization,
+                    class_weight=weight,
+                )
+            else:
+                classifier = LogisticRegression(
+                    C=regularization, max_iter=1000, class_weight=weight, random_state=42
+                )
+            pipeline = Pipeline([("tfidf", features), ("classifier", classifier)])
             fit_options = (
                 {
                     "classifier__sample_weight": [
@@ -409,7 +435,11 @@ def train(
             candidates.append(
                 {
                     "feature_set": feature_set,
-                    "C": regularization,
+                    **(
+                        {"l2_regularization": regularization, "max_depth": classifier.max_depth}
+                        if nli_histogram
+                        else {"C": regularization}
+                    ),
                     "class_weight": weight,
                     "weak_negative_training": broader and weak_negatives,
                     "threshold": threshold,
@@ -450,11 +480,23 @@ def train(
                 "status": "failed_development_targets",
                 "test_evaluated": False,
                 "external_evaluated": False,
+                **(
+                    {
+                        "classifier_family": "histogram_gradient_boosting",
+                        "experiment_protocol": histogram_policy,
+                        "experiment_protocol_sha256": sha256(POLICY_PATH),
+                        "histogram_classifier_sha256": sha256(
+                            Path(__file__).with_name("nli_histogram.py")
+                        ),
+                    }
+                    if nli_histogram
+                    else {}
+                ),
             },
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] not in WEAK_SOURCES]
-    uses_encoder = feature_set in {
+    uses_encoder = nli_histogram or feature_set in {
         "semantic_lexical",
         "intent_lexical",
         "nli_intent",
@@ -474,7 +516,7 @@ def train(
         "candidates": candidates,
         "selected_class_weight": weight,
         "selected_feature_set": feature_set,
-        "selected_C": regularization,
+        "selected_C": None if nli_histogram else regularization,
         "weak_negative_training": broader and selected_weak,
         "training_source_counts": dict(Counter(r["source"] for r in fitting_rows)),
         "training_weight_policy": manifest.get("training_weight_policy", {}),
@@ -490,7 +532,9 @@ def train(
         ],
         "score_note": "Uncalibrated phishing class score; does not establish safety.",
         "compute": (
-            "Colab CPU frozen-encoder features, Logistic Regression and inference"
+            "Colab CPU cached frozen features, histogram classifier and inference"
+            if nli_histogram
+            else "Colab CPU frozen-encoder features, Logistic Regression and inference"
             if uses_encoder and fitting_device == "cpu"
             else "Colab GPU frozen-encoder features; CPU Logistic Regression and inference"
             if uses_encoder
@@ -544,19 +588,32 @@ def train(
         if broader
         else None,
         "financial_preprocessing_sha256": sha256(Path(__file__).with_name("financial_features.py"))
-        if feature_set
-        in {
-            "financial_word_char",
-            "semantic_lexical",
-            "intent_word_char",
-            "intent_lexical",
-            "nli_intent",
-            "nli_lexical",
-        }
+        if uses_encoder or feature_set in {"financial_word_char", "intent_word_char"}
         else None,
     }
     if cache_evidence:
         artifact["training_feature_cache"] = cache_evidence
+    if nli_histogram:
+        from message.nli_histogram import POLICY_PATH
+
+        parameters = pipeline.named_steps["classifier"].configuration()
+        report.update(
+            {
+                "classifier_family": "histogram_gradient_boosting",
+                "selected_histogram_parameters": parameters,
+                "experiment_protocol": histogram_policy,
+                "experiment_protocol_sha256": sha256(POLICY_PATH),
+                "seed": 43,
+            }
+        )
+        artifact.update(
+            {
+                "classifier_family": "histogram_gradient_boosting",
+                "histogram_parameters": parameters,
+                "histogram_classifier_sha256": sha256(Path(__file__).with_name("nli_histogram.py")),
+                "experiment_protocol_sha256": sha256(POLICY_PATH),
+            }
+        )
     if contact_independent:
         artifact["intent_preprocessing_sha256"] = sha256(
             Path(__file__).with_name("intent_features.py")
@@ -719,6 +776,7 @@ if __name__ == "__main__":
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--nli-encoder", type=Path)
     parser.add_argument("--nli-cache", type=Path)
+    parser.add_argument("--nli-histogram", action="store_true")
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
@@ -744,6 +802,7 @@ if __name__ == "__main__":
                 args.reserved_cohort,
                 args.fitting_device,
                 args.nli_cache,
+                args.nli_histogram,
             ),
             indent=2,
         )
