@@ -164,6 +164,8 @@ python -m message.nli_cache --data data/intent-0.14.0 --encoder artifacts/nli-en
 
 Pass `--nli-cache artifacts/nli-cache-0.18.0` to a later CPU statement-provider fit with a fresh model output directory. Loading verifies every matrix and binds the cache manifest in the fitting report; the twelve candidates, training weights, development thresholds and acceptance gates stay unchanged. Cache preparation runs separately from active fitting. Keep matrices and partial shards in Colab/private DVC, with checkpoint receipts in a separate MLflow preparation run. Never log them as validation results or alter the source of an active fit.
 
+The [real CPU parity check](reports/repair-0.18.0-cache-parity.json) compared three training shards containing 66 distinct inputs, two gold development inputs and four weak development inputs with ordinary embeddings. Every feature agreed exactly. Fixture tests also verify identical candidate scores and threshold selection, resume after interruption, changed-input rejection and corrupted-array rejection. These checks validate cache mechanics, not model accuracy.
+
 After internal evaluation, track the frozen model once. Back up each completed verification stage before continuing to another source. `--additional-data` includes the stage's private inputs, predictions and aggregate reports; `--log-receipt` saves its DVC pointers in the existing model run after storage synchronization and credential cleanup. It checks the model version, fitted source, dataset and threshold against that run. New runs also record the pipeline hash. A tracking outage leaves the uploaded stage and local receipt available, and the receipt is printed before the tracking call.
 
 ```sh
