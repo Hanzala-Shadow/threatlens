@@ -156,6 +156,14 @@ Save the first selection before internal scoring. Complete the existing regressi
 
 Both Google accounts exhausted GPU quota after 0.17.0. CPU fitting is authorized in Colab. `--fitting-device cpu` is supported for the short-statement NLI provider; its reports explicitly record CPU feature extraction, classifiers and development scoring. It retains the same midpoint threshold search and acceptance gates. Other historical provider workflows keep their existing CUDA behavior. The first 0.17.0 summary and fourteen original report files were recovered with matching hashes after runtime termination; the publication notice records missing evidence without rerunning evaluations.
 
+For later CPU trials, `message.nli_cache` can persist the same frozen features in private storage. It validates the original data and provider, scores only training, gold development and weak development messages, and writes checksummed shards in global token-length order. Chunk boundaries preserve the fixed 32-pair batching. Resume requires identical inputs, code, device and chunk size; completed matrices restore duplicates and original row order. No test or external messages are embedded. The cache stores neither labels nor fitted classifiers, and does not establish model accuracy.
+
+```sh
+python -m message.nli_cache --data data/intent-0.14.0 --encoder artifacts/nli-encoder-0.18.0 --output artifacts/nli-cache-0.18.0 --device cpu
+```
+
+Pass `--nli-cache artifacts/nli-cache-0.18.0` to a later CPU statement-provider fit with a fresh model output directory. Loading verifies every matrix and binds the cache manifest in the fitting report; the twelve candidates, training weights, development thresholds and acceptance gates stay unchanged. Cache preparation runs separately from active fitting. Keep matrices and partial shards in Colab/private DVC, with checkpoint receipts in a separate MLflow preparation run. Never log them as validation results or alter the source of an active fit.
+
 After internal evaluation, track the frozen model once. Back up each completed verification stage before continuing to another source. `--additional-data` includes the stage's private inputs, predictions and aggregate reports; `--log-receipt` saves its DVC pointers in the existing model run after storage synchronization and credential cleanup. It checks the model version, fitted source, dataset and threshold against that run. New runs also record the pipeline hash. A tracking outage leaves the uploaded stage and local receipt available, and the receipt is printed before the tracking call.
 
 ```sh

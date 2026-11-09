@@ -78,9 +78,12 @@ def train(
     nli_encoder=None,
     reserved_cohorts=(),
     fitting_device="cuda",
+    nli_cache_dir=None,
 ):
     if fitting_device not in {"cpu", "cuda"}:
         raise ValueError("Choose CPU or CUDA for frozen-feature fitting")
+    if nli_cache_dir and (not nli_encoder or fitting_device != "cpu"):
+        raise ValueError("A persisted NLI cache requires explicit CPU statement fitting")
     if nli_encoder:
         if encoder or not broader or not contact_independent:
             raise ValueError("NLI features require the broader contact-independent trial alone")
@@ -199,6 +202,11 @@ def train(
             for c in [0.1, 1.0, 4.0]
             for weight in [None, "balanced"]
         ]
+    persisted_features, cache_evidence = None, None
+    if nli_cache_dir:
+        from message.nli_cache import load
+
+        persisted_features, cache_evidence = load(nli_cache_dir, data, encoder, fitting_device)
     phases = [True] if encoder or not broader else [False, True]
     for weak_negatives in phases:
         fitting_rows = [r for r in training if weak_negatives or r["source"] not in WEAK_SOURCES]
@@ -278,6 +286,21 @@ def train(
                                 for rows, matrix in zip(
                                     [fitting_rows, validation, diagnostic],
                                     nli_cached[1:],
+                                    strict=True,
+                                )
+                            ],
+                        )
+                    elif persisted_features is not None:
+                        from scipy import sparse
+
+                        features.fit([r["text"] for r in fitting_rows])
+                        feature_cache[feature_set] = (
+                            features,
+                            *[
+                                sparse.csr_matrix(persisted_features[name] * 3) if rows else None
+                                for name, rows in zip(
+                                    ["train", "validation", "weak"],
+                                    [fitting_rows, validation, diagnostic],
                                     strict=True,
                                 )
                             ],
@@ -422,6 +445,7 @@ def train(
                 "candidate_encoder": encoder_manifest if encoder else None,
                 "reserved_cohorts": reservations,
                 "fitting_device": fitting_device if nli_encoder else None,
+                "training_feature_cache": cache_evidence,
                 "candidates": candidates,
                 "status": "failed_development_targets",
                 "test_evaluated": False,
@@ -457,6 +481,7 @@ def train(
         "contact_independent_features": contact_independent,
         "data": manifest,
         "reserved_cohorts": reservations,
+        "training_feature_cache": cache_evidence,
         "release_status": "pending_internal_evaluation",
         "review_requirements": [
             "Two human-reviewed failure examples.",
@@ -530,6 +555,8 @@ def train(
         }
         else None,
     }
+    if cache_evidence:
+        artifact["training_feature_cache"] = cache_evidence
     if contact_independent:
         artifact["intent_preprocessing_sha256"] = sha256(
             Path(__file__).with_name("intent_features.py")
@@ -691,6 +718,7 @@ if __name__ == "__main__":
     parser.add_argument("--broader", action="store_true")
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--nli-encoder", type=Path)
+    parser.add_argument("--nli-cache", type=Path)
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
@@ -715,6 +743,7 @@ if __name__ == "__main__":
                 args.nli_encoder,
                 args.reserved_cohort,
                 args.fitting_device,
+                args.nli_cache,
             ),
             indent=2,
         )
