@@ -4645,7 +4645,7 @@
       "feature_policy": "Remove normalized destination/numeric tokens; preserve action wording and extracted service destinations."
     }
   },
-  "release_status": "pending_independent_review",
+  "release_status": "failed_numerical_targets",
   "review_requirements": [
     "Two human-reviewed failure examples.",
     "Modern held-out messages and OCR-text validation.",
@@ -4809,5 +4809,7 @@
         "sample_count": 2004
       }
     }
-  }
+  },
+  "first_verification_summary_sha256": "54f254ccdb2c02bdbe5bb41a87897d58bc6f3bb754589730a754c69b606b488c",
+  "interrupted_publication_notice_sha256": "3a96a2fdbd9226a0935f49d7573b007a2a3815a54899d29bbce3691eec39782d"
 }
