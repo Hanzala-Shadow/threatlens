@@ -107,6 +107,23 @@ def test_frozen_cohort_rejects_changed_references_without_overwriting_first_resu
     assert not (cohort / "predictions.json").exists()
     with pytest.raises(ValueError, match="first NEST cohort"):
         validation.prepare(cohort, model, training, source)
+    monkeypatch.setattr(
+        validation,
+        "MessageModel",
+        lambda _: SimpleNamespace(manifest={**fitted, "mlflow_run_id": "published"}),
+    )
+    monkeypatch.setattr(
+        validation,
+        "evaluate_images",
+        lambda *args, **kwargs: pytest.fail("Reference checks must precede predictions"),
+    )
+    (tmp_path / "past.csv").write_text("changed")
+    with pytest.raises(ValueError, match="prior reference changed"):
+        validation.evaluate(
+            cohort, model, training, tmp_path / "report.json", tmp_path / "suite.json"
+        )
+    assert not (cohort / "predictions.json").exists()
+    write_csv(tmp_path / "past.csv", old)
     original_manifest = (cohort / "manifest.json").read_bytes()
     write_json(cohort / "predictions/fixture/text.json", [{"score": 0.8}])
     next_model = tmp_path / "next-model"
@@ -132,22 +149,6 @@ def test_frozen_cohort_rejects_changed_references_without_overwriting_first_resu
     with pytest.raises(ValueError, match="input changed"):
         validation.regression(copied, tmp_path / "changed", next_model, training)
     assert not (tmp_path / "changed").exists()
-    monkeypatch.setattr(
-        validation,
-        "MessageModel",
-        lambda _: SimpleNamespace(manifest={**fitted, "mlflow_run_id": "published"}),
-    )
-    monkeypatch.setattr(
-        validation,
-        "evaluate_images",
-        lambda *args, **kwargs: pytest.fail("Reference checks must precede predictions"),
-    )
-    (tmp_path / "past.csv").write_text("changed")
-    with pytest.raises(ValueError, match="prior reference changed"):
-        validation.evaluate(
-            cohort, model, training, tmp_path / "report.json", tmp_path / "suite.json"
-        )
-    assert not (cohort / "predictions.json").exists()
 
 
 def test_small_sample_intervals_are_reported_without_replacing_acceptance_targets():
