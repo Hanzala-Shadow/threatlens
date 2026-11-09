@@ -364,18 +364,22 @@ The owner subsequently authorized continuation and unattended progress checks. T
 
 After Colab provisioning recovered, a fresh CPU runtime restored the frozen model, private verification snapshot and original evidence at source `9e9069cd02adaafd4bdec518da81edeccea07176`. The [recovery proof](repair-0.18.0-resume-recovery.json) verifies all five original reports and private prediction hashes through the stop audit, plus all 30 protected evaluation references. It also confirms unchanged reserved manual-email membership. No accuracy inference was repeated. The original 755-byte proof was logged in the existing model run, retrieved unchanged and verified by SHA-256 `c08d5426c8c890c58d839869957fbbc9d9cf02b1f5c0c76fd2b486e3300d4374`. Credentials were removed from temporary storage configuration. Raw inputs, predictions, features and model weights stayed in Colab/private storage. Continuation resumes the unfinished email stage and later regressions without repeating completed tests; independent acceptance remains pending.
 
-## Resumed 0.18.0 email and SMS results
+## Resumed 0.18.0 regression results
 
 The resumed verifier retains source `9e9069cd02adaafd4bdec518da81edeccea07176`, the original fitted pipeline and threshold. It reused the first five reports and private scores without inference. The interrupted email stage had no saved result and was restarted explicitly; the following results are its first completed email and SMS reports for this model.
 
-| Observed regression | Messages | Precision | Recall | False positives |
+| Population | Messages | Precision | Recall | False positives |
 | --- | ---: | ---: | ---: | ---: |
 | Legacy email | 2050 | 97.75% | 91.58% | 0.22% |
 | Legacy SMS | 5349 | 97.12% | 72.04% | 0.23% |
 | Regional SMS | 685 | 100.00% | 94.42% | 0.00% |
+| Previous internal group test | 5201 | 99.64% | 88.18% | 0.48% |
+| ExAIS negatives | 2391 | 0.00% | undefined | 18.28% |
 
 Email passes all three numerical targets. SMS fails the 85% recall target, missing 144 of 515 phishing messages; its confusion matrix is 4,823 true negatives, 11 false positives, 144 false negatives and 371 true positives. The current model therefore fails the agreed cohort requirements even though its internal test passed. These previously observed external sources stayed excluded from fitting; passing them would not establish fresh independent acceptance.
 
 The original aggregate files are [email](repair-0.18.0-email.json) and [SMS](repair-0.18.0-sms.json). Their separate [email](repair-0.18.0-checkpoint-base-email.json) and [SMS](repair-0.18.0-checkpoint-base-sms.json) receipts record private DVC synchronization before the next cohort and receipt logging in the existing model run. The aggregate bytes were retrieved through committed DVC pointers and verified against their original file hashes; row-level predictions remain private. Remaining diagnostics continue with the frozen artifact. The separate 175-message manual-email set remains unscored, and subsequent repairs must use training/development data. No release is approved.
 
 The following [regional report](repair-0.18.0-regional.json) passes its numerical gates with no false positives among 470 legitimate messages and 12 missed phishing messages among 215. Its [private checkpoint receipt](repair-0.18.0-checkpoint-base-regional.json) preserves the first report and predictions before the previous-internal cohort starts. The original 640-byte aggregate was retrieved through the committed DVC pointer and verified against its file hash. This result does not remedy the separate legacy-SMS recall failure.
+
+The [previous internal report](repair-0.18.0-previous_internal.json) passes its numerical gates; it remains a historical internal regression. Its [checkpoint](repair-0.18.0-checkpoint-base-previous_internal.json) preserves the first aggregate and private predictions. The following [ExAIS report](repair-0.18.0-exais.json) fails the applicable false-positive gate: 437 of 2,391 publisher-labelled legitimate messages were flagged, against a maximum rate of 5%. This negative-only source cannot establish phishing recall. Its [checkpoint](repair-0.18.0-checkpoint-base-exais.json) preserves that failure before contact-internal scoring. Both original aggregate files were retrieved through committed private DVC pointers and verified against their file hashes. No scores, labels, threshold or model weights were changed.
