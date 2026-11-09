@@ -162,8 +162,9 @@ def test_reserved_sources_reject_prior_scoring_and_changed_exclusion_evidence(tm
         reserved_cohort_evidence(data, manifest, [folder])
 
 
+@pytest.mark.parametrize("device", ["cpu", "cuda"])
 def test_statement_fit_uses_only_training_development_and_binds_code_before_loading(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, device
 ):
     data = research_data(tmp_path / "data")
     encoder = tmp_path / "statements"
@@ -174,6 +175,7 @@ def test_statement_fit_uses_only_training_development_and_binds_code_before_load
 
     def embeddings(self, texts):
         assert self.batch_size == 32
+        assert self.device == device
         assert not any("test-only" in text or "reserved-only" in text for text in texts)
         calls.append(len(texts))
         return np.repeat([[0.9 if "request secret" in text else 0.1] for text in texts], 40, axis=1)
@@ -199,6 +201,7 @@ def test_statement_fit_uses_only_training_development_and_binds_code_before_load
         defer_evaluation=True,
         nli_encoder=encoder,
         reserved_cohorts=[reserved],
+        fitting_device=device,
     )
     assert result["test_evaluated"] is False and calls == [32, 16, 1]
     fitted = result["manifest"]
@@ -206,6 +209,17 @@ def test_statement_fit_uses_only_training_development_and_binds_code_before_load
     assert "nli_deberta_preprocessing_sha256" not in fitted
     report = json.loads((output / "fitting.json").read_text())
     assert len(report["candidates"]) == 12
+    assert report["fitting_device"] == fitted["fitting_device"] == device
+    if device == "cpu":
+        assert report["compute"] == (
+            "Colab CPU frozen-encoder features, Logistic Regression and inference"
+        )
+        assert report["candidate_compute"] == "Colab CPU frozen features and classifiers"
+        assert all(
+            row["development_scoring"] == "CPU features and threshold selection"
+            and row["gpu_cpu_max_score_difference"] is None
+            for row in report["candidates"]
+        )
     assert fitted["reserved_cohorts"] == report["reserved_cohorts"]
     assert str(reserved) in fitted["reserved_cohorts"]
     monkeypatch.setattr(

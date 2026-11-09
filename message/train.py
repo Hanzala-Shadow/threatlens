@@ -77,7 +77,10 @@ def train(
     defer_evaluation=False,
     nli_encoder=None,
     reserved_cohorts=(),
+    fitting_device="cuda",
 ):
+    if fitting_device not in {"cpu", "cuda"}:
+        raise ValueError("Choose CPU or CUDA for frozen-feature fitting")
     if nli_encoder:
         if encoder or not broader or not contact_independent:
             raise ValueError("NLI features require the broader contact-independent trial alone")
@@ -152,6 +155,10 @@ def train(
             raise ValueError("Semantic features require the broader development gates")
         encoder = Path(encoder)
         encoder_manifest = json.loads((encoder / "manifest.json").read_text())
+        if fitting_device == "cpu" and (
+            not nli_encoder or encoder_manifest.get("kind") != "frozen_statement_nli_message_intent"
+        ):
+            raise ValueError("CPU frozen-feature fitting requires the statement NLI provider")
         if nli_encoder:
             from message.nli_deberta import ENCODER as DEBERTA
 
@@ -206,7 +213,7 @@ def train(
 
                 if feature_set.startswith("nli_"):
                     features = nli_class(
-                        str(encoder), lexical=feature_set == "nli_lexical", device="cuda"
+                        str(encoder), lexical=feature_set == "nli_lexical", device=fitting_device
                     )
                 elif feature_set == "intent_lexical":
                     from message.intent_features import IntentSemanticFeatures
@@ -275,6 +282,33 @@ def train(
                                 )
                             ],
                         )
+                    elif nli_encoder and fitting_device == "cpu":
+                        features.fit([r["text"] for r in fitting_rows])
+                        matrices = []
+                        for stage, rows in [
+                            ("training", fitting_rows),
+                            ("development", validation),
+                            ("weak_diagnostic", diagnostic),
+                        ]:
+                            print(
+                                json.dumps(
+                                    {
+                                        "feature_stage": stage,
+                                        "rows": len(rows),
+                                        "device": "cpu",
+                                        "status": "started",
+                                    }
+                                ),
+                                flush=True,
+                            )
+                            matrices.append(
+                                features.transform([r["text"] for r in rows]) if rows else None
+                            )
+                            print(
+                                json.dumps({"feature_stage": stage, "status": "completed"}),
+                                flush=True,
+                            )
+                        feature_cache[feature_set] = (features, *matrices)
                     else:
                         feature_cache[feature_set] = (
                             features,
@@ -310,7 +344,7 @@ def train(
                 from message.selection import select_threshold
 
                 targets = json.loads(Path("message/acceptance.json").read_text())
-                if nli_encoder:
+                if nli_encoder and fitting_device == "cuda":
                     from message.nli_selection import select
 
                     threshold, selection, scores, conversation_scores = select(
@@ -330,7 +364,16 @@ def train(
                         targets,
                         conversation_scores,
                         [r["source"] for r in diagnostic] if diagnostic else None,
+                        midpoints=bool(nli_encoder),
                     )
+                    if nli_encoder:
+                        selection.update(
+                            {
+                                "development_scoring": "CPU features and threshold selection",
+                                "cpu_boundary_cases": 0,
+                                "gpu_cpu_max_score_difference": None,
+                            }
+                        )
                 if diagnostic:
                     selection["selection_label_policy"] = (
                         "Explicit channel gates plus separate group-held-out conversations "
@@ -378,6 +421,7 @@ def train(
                 "split_manifest_sha256": sha256(data / "splits/manifest.json"),
                 "candidate_encoder": encoder_manifest if encoder else None,
                 "reserved_cohorts": reservations,
+                "fitting_device": fitting_device if nli_encoder else None,
                 "candidates": candidates,
                 "status": "failed_development_targets",
                 "test_evaluated": False,
@@ -420,14 +464,20 @@ def train(
             "Team agreement on acceptable false positives and missed phishing.",
         ],
         "score_note": "Uncalibrated phishing class score; does not establish safety.",
-        "compute": "Colab GPU frozen-encoder features; CPU Logistic Regression and inference"
-        if uses_encoder
-        else "Google Colab CPU",
+        "compute": (
+            "Colab CPU frozen-encoder features, Logistic Regression and inference"
+            if uses_encoder and fitting_device == "cpu"
+            else "Colab GPU frozen-encoder features; CPU Logistic Regression and inference"
+            if uses_encoder
+            else "Google Colab CPU"
+        ),
     }
     if encoder:
         report["candidate_encoder"] = encoder_manifest
         report["candidate_encoder_code_sha256"] = sha256(Path(__file__).with_name("semantic.py"))
         report["candidate_compute"] = "Colab Tesla T4 frozen features; CPU classifiers"
+        if fitting_device == "cpu":
+            report["candidate_compute"] = "Colab CPU frozen features and classifiers"
         if contact_independent:
             report["candidate_intent_code_sha256"] = sha256(
                 Path(__file__).with_name("intent_features.py")
@@ -485,6 +535,7 @@ def train(
             Path(__file__).with_name("intent_features.py")
         )
     if nli_encoder:
+        artifact["fitting_device"] = report["fitting_device"] = fitting_device
         artifact["nli_preprocessing_sha256"] = sha256(Path(__file__).with_name("nli_features.py"))
         report["candidate_nli_code_sha256"] = artifact["nli_preprocessing_sha256"]
         report["hypotheses"] = encoder_manifest["hypotheses"]
@@ -641,6 +692,7 @@ if __name__ == "__main__":
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--nli-encoder", type=Path)
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
+    parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--contact-independent", action="store_true")
     stages = parser.add_mutually_exclusive_group()
@@ -662,6 +714,7 @@ if __name__ == "__main__":
                 args.defer_evaluation,
                 args.nli_encoder,
                 args.reserved_cohort,
+                args.fitting_device,
             ),
             indent=2,
         )

@@ -1,0 +1,147 @@
+{
+  "precision": 0.6521739130434783,
+  "recall": 0.6521739130434783,
+  "f1": 0.6521739130434783,
+  "false_positive_rate": 0.3157894736842105,
+  "confusion_matrix": [
+    [
+      52,
+      24
+    ],
+    [
+      24,
+      45
+    ]
+  ],
+  "denominators": {
+    "precision": 69,
+    "recall": 69,
+    "false_positive_rate": 76,
+    "sample_count": 145
+  },
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "source_commit": "45942d63ef4045d23d5e7e3281c734c613bf56fd",
+  "text": {
+    "precision": 0.6521739130434783,
+    "recall": 0.6521739130434783,
+    "f1": 0.6521739130434783,
+    "false_positive_rate": 0.3157894736842105,
+    "confusion_matrix": [
+      [
+        52,
+        24
+      ],
+      [
+        24,
+        45
+      ]
+    ],
+    "denominators": {
+      "precision": 69,
+      "recall": 69,
+      "false_positive_rate": 76,
+      "sample_count": 145
+    }
+  },
+  "screenshots": {
+    "precision": 0.6842105263157895,
+    "recall": 0.65,
+    "f1": 0.6666666666666666,
+    "false_positive_rate": 0.3,
+    "confusion_matrix": [
+      [
+        28,
+        12
+      ],
+      [
+        14,
+        26
+      ]
+    ],
+    "denominators": {
+      "precision": 38,
+      "recall": 40,
+      "false_positive_rate": 40,
+      "sample_count": 80
+    }
+  },
+  "ocr": {
+    "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+    "normalized_character_error_rate": 0.005162955792191029,
+    "edit_errors": 96,
+    "reference_characters": 18594,
+    "unscored_images": 0,
+    "median_ms": 3273.705997000434,
+    "p95_ms": 5361.340370550261,
+    "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+  },
+  "screenshot_targets_met": false,
+  "acceptance_status": "failed_numerical_targets",
+  "dataset_sha256": "fff53fb4a75d327dd3926866287b6d1975950627489b2f0bb8f57098bb5dfc06",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 0,
+    "gpu_cpu_max_score_difference": 0.0,
+    "boundary_margin": 0.0002
+  },
+  "group_representatives": {
+    "precision": 0.6521739130434783,
+    "recall": 0.6521739130434783,
+    "f1": 0.6521739130434783,
+    "false_positive_rate": 0.3157894736842105,
+    "confusion_matrix": [
+      [
+        52,
+        24
+      ],
+      [
+        24,
+        45
+      ]
+    ],
+    "denominators": {
+      "precision": 69,
+      "recall": 69,
+      "false_positive_rate": 76,
+      "sample_count": 145
+    }
+  },
+  "role": "Observed NEST email and controlled OCR regression; never fitted.",
+  "record": "https://www.kaggle.com/datasets/emilywinokur/synthetic-email-corpus",
+  "limitations": [
+    "Messages are synthetic examples from a fictitious enterprise.",
+    "Publisher reports human review; ThreatLens has not adjudicated its labels.",
+    "Some labels require sender, URL or attachment context beyond a body-only score.",
+    "Small theme populations and related templates limit statistical generalization.",
+    "Encoder pretraining contamination and missed related campaigns remain possible.",
+    "Light/dark pairs are controlled OCR tests of 40 messages, not device captures."
+  ],
+  "input_policy": "Literal body only; subject, sender, labels, themes and cue annotations are not classifier inputs.",
+  "retained_class_counts": {
+    "1": 69,
+    "0": 76
+  },
+  "class_group_counts": {
+    "1": 69,
+    "0": 76
+  },
+  "cohort_manifest_sha256": "80b09364b9efebe97a6993e8baaca6035697870bdff81bb06827093967c8de3b",
+  "wilson_95_intervals": {
+    "precision": [
+      0.5344787754895757,
+      0.7538185807137565
+    ],
+    "recall": [
+      0.5344787754895757,
+      0.7538185807137565
+    ],
+    "false_positive_rate": [
+      0.22230854157063415,
+      0.42699646345336384
+    ]
+  },
+  "interval_note": "Uncertainty diagnostic only; agreed point-estimate targets remain unchanged.",
+  "representative_policy": "First content hash per campaign and label, selected independently of scores."
+}

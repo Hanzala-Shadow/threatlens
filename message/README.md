@@ -145,14 +145,16 @@ The 0.17.0 SMS regression failed recall at 75.73%; the separate negative-only co
 
 The 0.18.0 repair returns to the original pinned MiniLM NLI weights and replaces the six compound hypotheses with eight short statements in `nli_statements.py`. Their wording was studied on authored diagnostics before the 0.17.0 external results. It retains contact-independent preprocessing, 256-token head/tail inference, float32, a fixed pair batch of 32, relation aggregation, training weights, the twelve development candidates and all numerical gates. The fitting snapshot stays byte-identical to 0.14.0. Shorter statements are a feature experiment; they do not establish accuracy.
 
-The provider and base feature code are bound to the model before deserialization. Provision from the verified 0.16.0 provider, check actual CPU/GPU parity and cache/order parity, and back up its pointer before fitting. The reserved-cohort argument verifies the unchanged fitting and reference hashes and rejects a cohort with existing predictions. Its evidence is stored in the fit manifest. Never add reserved messages to fitting or threshold selection.
+The provider and base feature code are bound to the model before deserialization. Provision from the verified 0.16.0 provider, verify cache/order parity and back up its pointer before fitting. CUDA fitting requires actual CPU/GPU parity; the explicitly selected CPU path uses CPU features and development scores throughout. The reserved-cohort argument verifies the unchanged fitting and reference hashes and rejects a cohort with existing predictions. Its evidence is stored in the fit manifest. Never add reserved messages to fitting or threshold selection.
 
 ```sh
 python -m message.nli_statements --base artifacts/nli-encoder-0.16.0 --output artifacts/nli-encoder-0.18.0
-python -m message.train --broader --contact-independent --defer-evaluation --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.18.0 --reserved-cohort data/phishfuzzer-external-0.17.0 --output artifacts/message-0.18.0 --version message-0.18.0
+python -m message.train --broader --contact-independent --defer-evaluation --fitting-device cpu --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.18.0 --reserved-cohort data/phishfuzzer-external-0.17.0 --output artifacts/message-0.18.0 --version message-0.18.0
 ```
 
 Save the first selection before internal scoring. Complete the existing regression suite before binding and scoring the reserved manual-email cohort for a candidate that passes those checks. Independent human review and genuine device screenshots remain outstanding.
+
+Both Google accounts exhausted GPU quota after 0.17.0. CPU fitting is authorized in Colab. `--fitting-device cpu` is supported for the short-statement NLI provider; its reports explicitly record CPU feature extraction, classifiers and development scoring. It retains the same midpoint threshold search and acceptance gates. Other historical provider workflows keep their existing CUDA behavior. The first 0.17.0 summary and fourteen original report files were recovered with matching hashes after runtime termination; the publication notice records missing evidence without rerunning evaluations.
 
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 

@@ -266,3 +266,27 @@ The 0.18.0 experiment uses the original pinned MiniLM weights with the eight fix
 All 181 implementation checks passed in the primary Colab CPU environment from a clean committed checkout. New checks cover unchanged provider assets, protocol/code guards, tail aggregation, input deduplication with original-row restoration, serialization, and pre-fit reserved-source exclusion. The mocked deferred fit scores only training/development/weak-diagnostic rows, records reservation evidence and rejects missing or changed statement code before model deserialization. This verifies implementation; it supplies no 0.18.0 accuracy result.
 
 The [actual CPU provider check](repair-0.18.0-cpu-provider-smoke.json) passed at source `edd230114578d5cd349abf0ca369097543e20654`: forty relation features, exact cached/uncached and reordered-duplicate agreement, retained tail request and float32 inference. The [provider manifest](repair-0.18.0-encoder.json) has SHA-256 `29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87`; original pretrained weight hashes are unchanged. The [CPU checkpoint](repair-0.18.0-checkpoint-provider-cpu.json) synchronized three new private objects under pointer `645af64dd1a6bd77a219583021227b8c.dir`. Temporary credentials were removed. Only 4,515 bytes of metadata and its pointer were transferred locally. GPU parity remains required before fitting.
+
+### Completed 0.17.0 regressions and interrupted publication
+
+The complete first [suite summary](repair-0.17.0-summary.json) rejects the larger provider. Its threshold and fitted pipeline remain unchanged.
+
+| Cohort | Rows/images | Precision | Recall | Legitimate false positives |
+| --- | ---: | ---: | ---: | ---: |
+| Legacy email | 2,050 | 97.28% | 94.21% | 0.27% |
+| Legacy SMS | 5,349 | 96.30% | 75.73% | 0.31% |
+| Regional SMS | 685 | 100% | 95.35% | 0% |
+| Negative-only ExAIS | 2,391 | — | — | 20.87% |
+| Indian regression | 2,888 | 75.53% | 80.56% | 34.11% |
+| English regression | 284 | 96.77% | 79.65% | 1.75% |
+| Malawian regression | 728 | 67.19% | 51.52% | 20.85% |
+| Bangladesh regression | 415 | 72.27% | 93.55% | 53.29% |
+| NEST email bodies | 145 | 65.22% | 65.22% | 31.58% |
+
+The saved notebook output retained the first reports and their original summary hashes. Fourteen complete first report files were recovered byte-for-byte, including the NEST text/OCR report; each matches its original SHA-256. MLflow retained eight aggregate artifacts and the fitted-model manifest before the student runtime was terminated. The [interrupted-publication notice](repair-0.17.0-interrupted-publication.json) records the two unavailable internal subset reports and the lost final row-level predictions. Their original checks and hashes remain in the first summary. No evaluations were rerun, thresholds changed, or missing evidence represented as recovered. Original model, input, provider and CPU proof checkpoints remain backed up privately. The 175 reserved manual-email bodies remain unscored.
+
+### CPU fitting after GPU quota exhaustion
+
+Both Google accounts subsequently reported exhausted GPU quota. The approved 0.18.0 continuation uses Colab CPU; no laptop training is required. The explicit CPU fitting option retains the same frozen provider, split bytes, twelve candidates, weighting, midpoint threshold search and numerical gates. CPU scores supply all development decisions, so GPU boundary rescoring is unnecessary for this path. Reports record the actual CPU compute. The provider's successful CPU parity checks remain applicable; GPU parity is required only when running the CUDA path.
+
+All 182 checks passed in a clean Colab CPU checkout, including both CPU and CUDA dispatch, compute reporting, training-only feature extraction and reserved-source guards. CPU fitting is prepared; no 0.18.0 accuracy results exist yet.

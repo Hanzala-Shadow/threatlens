@@ -1,0 +1,49 @@
+{
+  "precision": 0.7553008595988538,
+  "recall": 0.8056234718826406,
+  "f1": 0.7796509908311151,
+  "false_positive_rate": 0.34105431309904155,
+  "confusion_matrix": [
+    [
+      825,
+      427
+    ],
+    [
+      318,
+      1318
+    ]
+  ],
+  "denominators": {
+    "precision": 1745,
+    "recall": 1636,
+    "false_positive_rate": 1252,
+    "sample_count": 2888
+  },
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "dataset_sha256": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 0,
+    "gpu_cpu_max_score_difference": 0.0,
+    "boundary_margin": 0.0002
+  },
+  "role": "Observed separate-source Indian text regression; unchanged and never fitted.",
+  "source": "https://github.com/iritikrajput/smisdroid",
+  "cohort_manifest_sha256": "31ab24caab54ccf89d93994ebb6dbd16ff0ef18e346f2f409db8a3097e18d9c1",
+  "class_counts": {
+    "1": 1636,
+    "0": 1252
+  },
+  "group_counts": {
+    "1": 500,
+    "0": 415
+  },
+  "limitations": [
+    "Publisher describes curated financial messages; collection/generation are unaudited.",
+    "No independent human annotation review or explicit data redistribution licence found.",
+    "Private research evaluation only; no claim of representative real-world accuracy.",
+    "Approximate grouping can miss related campaigns."
+  ]
+}

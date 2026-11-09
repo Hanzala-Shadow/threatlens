@@ -1,0 +1,140 @@
+{
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "source_commit": "45942d63ef4045d23d5e7e3281c734c613bf56fd",
+  "role": "Post-evaluation contact-feature diagnosis; no fitting or accuracy-result changes.",
+  "cohorts": {
+    "indian": {
+      "dataset_sha256": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+      "predictions_sha256": "795dc619445306aef4d3e313ec1c9ddac8f278cbbfb170e2c521245d45f3fbf5",
+      "contact_strata": {
+        "phonetoken": {
+          "legitimate_count": 513,
+          "false_positives": 190
+        },
+        "urltoken+phonetoken": {
+          "legitimate_count": 71,
+          "false_positives": 6
+        },
+        "none": {
+          "legitimate_count": 426,
+          "false_positives": 109
+        },
+        "urltoken": {
+          "legitimate_count": 242,
+          "false_positives": 122
+        }
+      }
+    },
+    "exais": {
+      "dataset_sha256": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "predictions_sha256": "eb9613dd248299a6685c35267bd2d69b7c93e2e4438cd0eb35b1c8ceb42aea1f",
+      "contact_strata": {
+        "none": {
+          "legitimate_count": 1917,
+          "false_positives": 281
+        },
+        "phonetoken": {
+          "legitimate_count": 349,
+          "false_positives": 183
+        },
+        "urltoken+phonetoken": {
+          "legitimate_count": 48,
+          "false_positives": 19
+        },
+        "urltoken": {
+          "legitimate_count": 60,
+          "false_positives": 16
+        },
+        "phonetoken+emailtoken": {
+          "legitimate_count": 4,
+          "false_positives": 0
+        },
+        "emailtoken": {
+          "legitimate_count": 12,
+          "false_positives": 0
+        },
+        "urltoken+emailtoken": {
+          "legitimate_count": 1,
+          "false_positives": 0
+        }
+      }
+    }
+  },
+  "authored_neutral_contact_probes": [
+    {
+      "authored_probe": 0,
+      "scores": {
+        "plain": 0.8684846113550666,
+        "url": 0.8684846113550666,
+        "phone": 0.553255456067861,
+        "email": 0.601187936574747,
+        "long_number": 0.8684846113550666
+      },
+      "decisions": {
+        "plain": true,
+        "url": true,
+        "phone": false,
+        "email": false,
+        "long_number": true
+      }
+    },
+    {
+      "authored_probe": 1,
+      "scores": {
+        "plain": 0.9528409748644556,
+        "url": 0.9528409748644556,
+        "phone": 0.8523403060724474,
+        "email": 0.8718902765435499,
+        "long_number": 0.9528409748644556
+      },
+      "decisions": {
+        "plain": true,
+        "url": true,
+        "phone": true,
+        "email": true,
+        "long_number": true
+      }
+    },
+    {
+      "authored_probe": 2,
+      "scores": {
+        "plain": 0.9198308203924034,
+        "url": 0.9198308203924034,
+        "phone": 0.6532745844780792,
+        "email": 0.6860884206942478,
+        "long_number": 0.9198308203924034
+      },
+      "decisions": {
+        "plain": true,
+        "url": true,
+        "phone": false,
+        "email": false,
+        "long_number": true
+      }
+    },
+    {
+      "authored_probe": 3,
+      "scores": {
+        "plain": 0.4085760170337021,
+        "url": 0.4085760170337021,
+        "phone": 0.19455457677203214,
+        "email": 0.21895259823373395,
+        "long_number": 0.4085760170337021
+      },
+      "decisions": {
+        "plain": false,
+        "url": false,
+        "phone": false,
+        "email": false,
+        "long_number": false
+      }
+    }
+  ],
+  "contact_feature_weights": {},
+  "limitations": [
+    "Authored probes are diagnostics, not independent acceptance data.",
+    "Feature coefficients and strata do not establish the sole cause of errors."
+  ]
+}
