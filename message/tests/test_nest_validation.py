@@ -107,6 +107,31 @@ def test_frozen_cohort_rejects_changed_references_without_overwriting_first_resu
     assert not (cohort / "predictions.json").exists()
     with pytest.raises(ValueError, match="first NEST cohort"):
         validation.prepare(cohort, model, training, source)
+    original_manifest = (cohort / "manifest.json").read_bytes()
+    write_json(cohort / "predictions/fixture/text.json", [{"score": 0.8}])
+    next_model = tmp_path / "next-model"
+    next_model.mkdir()
+    (next_model / "pipeline.joblib").write_bytes(b"next frozen fixture")
+    write_json(
+        next_model / "manifest.json",
+        {**fitted, "model_version": "next", "model_sha256": sha256(next_model / "pipeline.joblib")},
+    )
+    copied = tmp_path / "regression"
+    repeated = validation.regression(cohort, copied, next_model, training)
+    assert repeated["frozen_model"]["model_version"] == "next"
+    assert repeated["original_frozen_model"] == fitted
+    assert repeated["role"].startswith("Observed")
+    assert (cohort / "manifest.json").read_bytes() == original_manifest
+    assert (cohort / "predictions/fixture/text.json").exists()
+    assert not (copied / "predictions").exists()
+    assert (copied / "messages.csv").read_bytes() == (cohort / "messages.csv").read_bytes()
+    with pytest.raises(ValueError, match="first NEST regression"):
+        validation.regression(cohort, copied, next_model, training)
+    frozen_source = copied / "source.csv"
+    frozen_source.write_text("changed")
+    with pytest.raises(ValueError, match="input changed"):
+        validation.regression(copied, tmp_path / "changed", next_model, training)
+    assert not (tmp_path / "changed").exists()
     monkeypatch.setattr(
         validation,
         "MessageModel",

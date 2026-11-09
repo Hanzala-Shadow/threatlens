@@ -190,6 +190,61 @@ def wilson(successes, trials):
     return [max(0.0, middle - width), min(1.0, middle + width)]
 
 
+def regression(from_root, root, model, training_data):
+    source, root, model, training_data = map(Path, [from_root, root, model, training_data])
+    if root.exists():
+        raise ValueError("Preserve the first NEST regression copy")
+    cohort = json.loads((source / "manifest.json").read_text())
+    fitted = json.loads((model / "manifest.json").read_text())
+    if (
+        sha256(model / "pipeline.joblib") != fitted["model_sha256"]
+        or sha256(training_data / "processed/messages.csv") != fitted["dataset_sha256"]
+        or sha256(training_data / "splits/manifest.json") != fitted["split_manifest_sha256"]
+        or any(
+            fitted[key] != cohort["frozen_model"][key]
+            for key in ["dataset_sha256", "split_manifest_sha256"]
+        )
+    ):
+        raise ValueError("NEST regression requires the unchanged quarantined fitting snapshot")
+    files = {
+        "source.csv": SOURCE["sha256"],
+        "messages.csv": cohort["messages_sha256"],
+        "source-records.json": cohort["lineage_sha256"],
+        "ordinary-spam.csv": cohort["ordinary_spam_sha256"],
+        "screenshots.json": cohort["screenshots_sha256"],
+    }
+    for item in json.loads((source / "screenshots.json").read_text()):
+        files[item["path"]] = item["sha256"]
+    for name, expected in files.items():
+        path = source / name
+        if (
+            path.is_symlink()
+            or not path.resolve().is_relative_to(source.resolve())
+            or sha256(path) != expected
+        ):
+            raise ValueError("Original NEST regression input changed")
+    for path, expected in cohort["references"].items():
+        if sha256(path) != expected:
+            raise ValueError("NEST prior reference changed")
+    for name in files:
+        destination = root / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / name, destination)
+    result = {
+        **cohort,
+        "original_manifest_sha256": sha256(source / "manifest.json"),
+        "original_frozen_model": cohort["frozen_model"],
+        "frozen_model": fitted,
+        "preparation_source_commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip(),
+        "role": "Observed NEST email and controlled OCR regression; never fitted.",
+        "benchmark_role": "Preserved separate-publisher synthetic regression.",
+    }
+    write_json(root / "manifest.json", result)
+    return result
+
+
 def evaluate(root, model, training_data, output, suite, device="cpu", ocr=Path("artifacts/ocr")):
     root, model, training_data, output, suite = map(
         Path, [root, model, training_data, output, suite]
@@ -210,6 +265,7 @@ def evaluate(root, model, training_data, output, suite, device="cpu", ocr=Path("
                 "split_manifest_sha256",
                 "intent_preprocessing_sha256",
                 "nli_preprocessing_sha256",
+                "nli_deberta_preprocessing_sha256",
                 "encoder",
             ]
         )
@@ -331,6 +387,9 @@ if __name__ == "__main__":
     prep.add_argument(
         "--font", type=Path, default=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
     )
+    repeat = commands.add_parser("regression")
+    for name in ["from-root", "root", "model", "training-data"]:
+        repeat.add_argument("--" + name, type=Path, required=True)
     score = commands.add_parser("evaluate")
     for name in ["root", "model", "training-data", "output", "suite"]:
         score.add_argument("--" + name, type=Path, required=True)
@@ -338,4 +397,5 @@ if __name__ == "__main__":
     score.add_argument("--ocr", type=Path, default=Path("artifacts/ocr"))
     args = vars(parser.parse_args())
     command = args.pop("command")
-    print(json.dumps((prepare if command == "prepare" else evaluate)(**args), indent=2))
+    function = {"prepare": prepare, "regression": regression, "evaluate": evaluate}[command]
+    print(json.dumps(function(**args), indent=2))
