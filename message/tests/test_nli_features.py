@@ -1,3 +1,4 @@
+import importlib.metadata
 import json
 from pathlib import Path
 
@@ -151,6 +152,13 @@ def test_declared_candidates_share_features_and_never_score_test_before_backup(
         return np.repeat([[0.9 if "request secret" in text else 0.1] for text in texts], 30, axis=1)
 
     monkeypatch.setattr(NliFeatures, "embeddings", embeddings)
+    real_version = importlib.metadata.version
+    monkeypatch.setattr(
+        "message.train.importlib.metadata.version",
+        lambda name: "fixture-version"
+        if name in {"torch", "transformers", "huggingface-hub", "safetensors"}
+        else real_version(name),
+    )
     monkeypatch.setattr(
         "message.train.subprocess.check_output",
         lambda args, **kwargs: "fixture-source\n" if args[1] == "rev-parse" else "",
