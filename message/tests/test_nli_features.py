@@ -171,6 +171,7 @@ def test_declared_candidates_share_features_and_never_score_test_before_backup(
             return threshold, {**report, "targets_met": False}
 
         monkeypatch.setattr("message.selection.select_threshold", reject)
+        monkeypatch.setattr("message.nli_selection.select_threshold", reject)
     result = train(
         data,
         output,
