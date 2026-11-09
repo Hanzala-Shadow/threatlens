@@ -1,8 +1,39 @@
 import pytest
 
 from message.broader import record
+from message.data import write_json
 from message.repair import cap_groups
 from message.selection import select_threshold
+from message.verify_repair import checkpoint_stage
+
+
+def test_completed_stage_receipt_covers_private_predictions_and_stays_outside_its_snapshot(
+    tmp_path, monkeypatch
+):
+    model, data, output = (tmp_path / name for name in ["model", "private-data", "reports"])
+    write_json(model / "manifest.json", {"model_version": "message-0.18.0"})
+    calls = []
+
+    def save(source, receipt, **kwargs):
+        assert source == data and kwargs["model"] == model
+        assert kwargs["additional_data"] == [output] and kwargs["log_receipt"] is True
+        assert not receipt.is_relative_to(output) and not receipt.is_relative_to(data)
+        calls.append(receipt.name)
+        return {"stored": True}
+
+    monkeypatch.setattr("message.checkpoint.save", save)
+    assert checkpoint_stage(model, data, output, "sms") == {"stored": True}
+    assert calls == ["checkpoint-base-sms-message-0.18.0.json"]
+
+
+@pytest.mark.parametrize("version,stage", [("../other", "sms"), ("message-0.18.0", "../other")])
+def test_stage_receipt_rejects_paths_in_model_or_stage_names(tmp_path, monkeypatch, version, stage):
+    write_json(tmp_path / "model/manifest.json", {"model_version": version})
+    monkeypatch.setattr(
+        "message.checkpoint.save", lambda *args, **kwargs: pytest.fail("Invalid receipt uploaded")
+    )
+    with pytest.raises(ValueError, match="checkpoint name"):
+        checkpoint_stage(tmp_path / "model", tmp_path / "data", tmp_path / "reports", stage)
 
 
 @pytest.mark.parametrize(

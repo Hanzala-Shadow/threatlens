@@ -1,11 +1,3 @@
 /*
 !/.gitignore
 !/*.dvc
-/contact-diagnostic-message-0.16.0.json
-/cpu-batching-message-0.16.0.json
-/message-0.16.0
-/nli-authored-diagnosis-message-0.16.0.json
-/nli-encoder-0.16.0
-/proof-message-0.16.0
-/verification-message-0.16.0
-/nli-encoder-0.17.0

@@ -164,6 +164,12 @@ python -m message.checkpoint --data data/intent-0.14.0 --model artifacts/message
 
 Use a new receipt name for every completed stage and keep credentials in temporary hidden runtime prompts. Checkpointing preserves evidence; it does not approve numerical accuracy or release.
 
+For the base regression suite, `--checkpoint-stages` snapshots each completed cohort and its private predictions before continuing. Use a fresh verification copy of the fitting data and a model already recorded in MLflow. A failed checkpoint stops the run, preserving the first reports; do not overwrite them on retry.
+
+```sh
+python -m message.verify_repair --model artifacts/message-0.18.0 --data data/verification-0.18.0 --output artifacts/verification-message-0.18.0 --device cpu --checkpoint-stages
+```
+
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 
 ## Private storage and experiment tracking

@@ -65,7 +65,23 @@ def text_report(model, data, predictions, report_path, length_sorted=True):
     return result
 
 
-def verify(model_path, data, output, device="cpu"):
+def checkpoint_stage(model, data, output, name):
+    from message.checkpoint import save
+
+    output = Path(output)
+    version = json.loads((Path(model) / "manifest.json").read_text())["model_version"]
+    if not version or not name or Path(version).name != version or Path(name).name != name:
+        raise ValueError("Invalid verification checkpoint name")
+    return save(
+        data,
+        output.parent / f"checkpoint-base-{name}-{version}.json",
+        model=model,
+        additional_data=[output],
+        log_receipt=True,
+    )
+
+
+def verify(model_path, data, output, device="cpu", checkpoint_stages=False):
     data, output = Path(data), Path(output)
     if output.exists():
         raise ValueError("Use a new verification directory to preserve evaluation history")
@@ -127,6 +143,8 @@ def verify(model_path, data, output, device="cpu"):
         json.dumps({"completed": "current_internal", "metrics": reports["current_internal"]}),
         flush=True,
     )
+    if checkpoint_stages:
+        checkpoint_stage(model_path, data, output, "current_internal")
     image_cohorts = [("financial", data / "evaluation")]
     if not reclassified:
         image_cohorts.append(("roman", data / "roman-regression"))
@@ -144,6 +162,8 @@ def verify(model_path, data, output, device="cpu"):
             ),
             flush=True,
         )
+        if checkpoint_stages:
+            checkpoint_stage(model_path, data, output, name)
     from message.data import write_csv
 
     for name, prefix in [
@@ -161,6 +181,8 @@ def verify(model_path, data, output, device="cpu"):
         )
         reports[name]["role"] = "Group-held-out internal subset; not independent acceptance."
         write_json(output / f"{name}.json", reports[name])
+        if checkpoint_stages:
+            checkpoint_stage(model_path, data, output, name)
     text_cohorts = [
         ("email", Path("data/splits/test.csv")),
         ("sms", Path("data/independent/messages.csv")),
@@ -188,6 +210,8 @@ def verify(model_path, data, output, device="cpu"):
         )
         write_json(output / f"{name}.json", reports[name])
         print(json.dumps({"completed": name, "metrics": reports[name]}), flush=True)
+        if checkpoint_stages:
+            checkpoint_stage(model_path, data, output, name)
     targets = json.loads(Path("message/acceptance.json").read_text())
     checks = {}
     for name, _ in image_cohorts:
@@ -229,6 +253,8 @@ def verify(model_path, data, output, device="cpu"):
         ],
     }
     write_json(output / "summary.json", summary)
+    if checkpoint_stages:
+        checkpoint_stage(model_path, data, output, "summary")
     return summary
 
 
@@ -238,5 +264,11 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path, default=Path("data/repair-0.7.0"))
     parser.add_argument("--output", type=Path, default=Path("artifacts/verification-message-0.7.0"))
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--checkpoint-stages", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(verify(args.model, args.data, args.output, args.device), indent=2))
+    print(
+        json.dumps(
+            verify(args.model, args.data, args.output, args.device, args.checkpoint_stages),
+            indent=2,
+        )
+    )
