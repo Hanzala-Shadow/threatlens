@@ -1,0 +1,5 @@
+outs:
+- md5: 1fcadd872e3094028eed0bc3e58fd839
+  size: 412
+  hash: md5
+  path: cpu-batching-message-0.17.0.json
