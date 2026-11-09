@@ -1,0 +1,33 @@
+{
+  "precision": 0.886,
+  "recall": 0.8601941747572815,
+  "f1": 0.8729064039408867,
+  "false_positive_rate": 0.011791477037649978,
+  "confusion_matrix": [
+    [
+      4777,
+      57
+    ],
+    [
+      72,
+      443
+    ]
+  ],
+  "denominators": {
+    "precision": 500,
+    "recall": 515,
+    "false_positive_rate": 4834,
+    "sample_count": 5349
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "dataset_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 1,
+    "gpu_cpu_max_score_difference": 7.75104959438444e-07,
+    "boundary_margin": 0.0002
+  },
+  "role": "Observed external regression; excluded from fitting."
+}

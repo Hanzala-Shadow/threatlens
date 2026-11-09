@@ -191,4 +191,32 @@ Version 0.16.0 tests frozen multilingual MNLI/XNLI inference features instead of
 
 The FAST student T4 restored 57,356 training and 4,909 gold development rows and passed all 141 code tests before fitting. The pinned provider is `MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli`, revision `0a71e92a985b6e1ad1828cf67ce9c459639c1dca`. Its weights SHA-256 is `91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b`; feature code SHA-256 is `638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb`. Three authored GPU/CPU feature checks passed with maximum difference 1.13e-6, including retention of a long-message tail request. This checks implementation, not model accuracy.
 
-The [provider checkpoint](repair-0.16.0-checkpoint-provider.json) synchronized nine private objects before classifier fitting and removed temporary credential configuration. Only 3,518 bytes of provider metadata, parity evidence and a DVC pointer were transferred to the laptop. Classifier fitting and verification are pending; this checkpoint does not accept a model for integration or deployment.
+The [provider checkpoint](repair-0.16.0-checkpoint-provider.json) synchronized nine private objects before classifier fitting and removed temporary credential configuration. Only 3,518 bytes of provider metadata, parity evidence and a DVC pointer were transferred to the laptop. The completed classifier and verification are reported below; the provider checkpoint does not approve a release.
+
+## Completed inference-feature result
+
+Four of the twelve 0.16.0 candidates passed development gates. The selected combined inference/lexical classifier uses C=4, balanced classes, threshold `0.5470898012926098`, and pipeline SHA-256 `949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932`. Development precision was 99.63%, recall 98.52%, and legitimate false positives 0.98%. Its fit and internal checkpoint pointers were committed before later evaluation.
+
+The saved model reproduced the internal test and both channels. Actual CPU service checks passed text, email, OCR/QR, QR-only partial results, blank images and missing files. All 80 authored CPU batch-order probe decisions agreed, with maximum score difference 6.47e-10. Single-message CPU latency over 500 observations was median 101.66 ms and p95 768.41 ms. This is slower than the preceding trial and requires performance review before any handoff.
+
+| Cohort | Count | Precision | Recall | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Current internal group test | 2943 | 98.92% | 95.80% | 1.13% |
+| Financial text | 431 | 100.00% | 100.00% | 0.00% |
+| Controlled financial OCR | 120 | 100.00% | 100.00% | 0.00% |
+| Historical email | 2050 | 89.52% | 98.95% | 1.18% |
+| Historical SMS | 5349 | 88.60% | 86.02% | 1.18% |
+| Regional SMS | 685 | 100.00% | 99.07% | 0.00% |
+| Previous internal test | 5201 | 98.88% | 95.22% | 1.65% |
+| Preserved contact internal test | 4268 | 98.12% | 95.29% | 2.25% |
+| ExAIS negatives | 2391 | 0.00% | undefined | 28.44% |
+| Indian financial regression | 2888 | 67.53% | 97.37% | 61.18% |
+| English regression | 284 | 90.99% | 89.38% | 5.85% |
+| Malawian regression | 728 | 62.53% | 76.36% | 37.94% |
+| Bangladesh regression | 415 | 65.05% | 97.58% | 77.84% |
+| New NEST email bodies | 145 | 58.00% | 84.06% | 55.26% |
+| New controlled NEST OCR | 80 | 58.33% | 70.00% | 50.00% |
+
+The new NEST source was frozen and privately backed up before scoring. Of 146 publisher rows, deduplication retained 145 bodies (76 legitimate, 69 phishing), with no detected prior overlap among those retained bodies. Forty messages supply 80 light/dark renderings. NEST is synthetic enterprise email with publisher labels; it is not a representative inbox sample or independent ThreatLens human adjudication. Text counts were 58 true positives, 42 false positives, 11 false negatives and 34 true negatives. OCR produced usable text for every image, with normalized character error rate 0.52%; the classification failures remain with nearly correct extraction. Its original text, images, labels and first predictions remain preserved. NEST is observed regression evidence for later trials.
+
+The larger provider comparison uses the same training/development/test bytes, hypotheses, candidate grid and targets. Authored diagnostic examples in the completed 0.16.0 trial include high-scoring routine confirmations and security warnings; they motivate a stronger provider comparison but do not establish the sole cause of errors. No external labels or scores select the next classifier or threshold. Independent human review and genuine device captures remain outstanding. No trial is accepted for integration or deployment.

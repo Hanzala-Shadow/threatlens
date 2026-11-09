@@ -1,0 +1,79 @@
+{
+  "precision": 0.989167230873392,
+  "recall": 0.9580327868852458,
+  "f1": 0.9733510992671552,
+  "false_positive_rate": 0.011283497884344146,
+  "confusion_matrix": [
+    [
+      1402,
+      16
+    ],
+    [
+      64,
+      1461
+    ]
+  ],
+  "denominators": {
+    "precision": 1477,
+    "recall": 1525,
+    "false_positive_rate": 1418,
+    "sample_count": 2943
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "dataset_sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 0,
+    "gpu_cpu_max_score_difference": 0.0,
+    "boundary_margin": 0.0002
+  },
+  "channels": {
+    "email": {
+      "precision": 0.9215686274509803,
+      "recall": 0.9894736842105263,
+      "f1": 0.9543147208121827,
+      "false_positive_rate": 0.009478672985781991,
+      "confusion_matrix": [
+        [
+          836,
+          8
+        ],
+        [
+          1,
+          94
+        ]
+      ],
+      "denominators": {
+        "precision": 102,
+        "recall": 95,
+        "false_positive_rate": 844,
+        "sample_count": 939
+      }
+    },
+    "sms": {
+      "precision": 0.9941818181818182,
+      "recall": 0.955944055944056,
+      "f1": 0.9746880570409983,
+      "false_positive_rate": 0.013937282229965157,
+      "confusion_matrix": [
+        [
+          566,
+          8
+        ],
+        [
+          63,
+          1367
+        ]
+      ],
+      "denominators": {
+        "precision": 1375,
+        "recall": 1430,
+        "false_positive_rate": 574,
+        "sample_count": 2004
+      }
+    }
+  },
+  "role": "New group split from previously observed fitting corpus; not independent acceptance."
+}
