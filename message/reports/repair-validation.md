@@ -372,7 +372,10 @@ The resumed verifier retains source `9e9069cd02adaafd4bdec518da81edeccea07176`, 
 | --- | ---: | ---: | ---: | ---: |
 | Legacy email | 2050 | 97.75% | 91.58% | 0.22% |
 | Legacy SMS | 5349 | 97.12% | 72.04% | 0.23% |
+| Regional SMS | 685 | 100.00% | 94.42% | 0.00% |
 
 Email passes all three numerical targets. SMS fails the 85% recall target, missing 144 of 515 phishing messages; its confusion matrix is 4,823 true negatives, 11 false positives, 144 false negatives and 371 true positives. The current model therefore fails the agreed cohort requirements even though its internal test passed. These previously observed external sources stayed excluded from fitting; passing them would not establish fresh independent acceptance.
 
 The original aggregate files are [email](repair-0.18.0-email.json) and [SMS](repair-0.18.0-sms.json). Their separate [email](repair-0.18.0-checkpoint-base-email.json) and [SMS](repair-0.18.0-checkpoint-base-sms.json) receipts record private DVC synchronization before the next cohort and receipt logging in the existing model run. The aggregate bytes were retrieved through committed DVC pointers and verified against their original file hashes; row-level predictions remain private. Remaining diagnostics continue with the frozen artifact. The separate 175-message manual-email set remains unscored, and subsequent repairs must use training/development data. No release is approved.
+
+The following [regional report](repair-0.18.0-regional.json) passes its numerical gates with no false positives among 470 legitimate messages and 12 missed phishing messages among 215. Its [private checkpoint receipt](repair-0.18.0-checkpoint-base-regional.json) preserves the first report and predictions before the previous-internal cohort starts. The original 640-byte aggregate was retrieved through the committed DVC pointer and verified against its file hash. This result does not remedy the separate legacy-SMS recall failure.
