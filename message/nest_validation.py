@@ -15,8 +15,8 @@ from message.data import read_csv, write_csv, write_json
 from message.evaluate import metrics
 from message.intent_data import regroup
 from message.model import MessageModel, sha256
-from message.validation import passes
-from message.verify_repair import text_report
+from message.validation import evaluate as evaluate_images
+from message.validation import passes, render_screenshots
 
 SOURCE = {
     "record": "https://www.kaggle.com/datasets/emilywinokur/synthetic-email-corpus",
@@ -81,7 +81,13 @@ def source_rows(raw):
     )
 
 
-def prepare(root, model, training_data, source_file):
+def prepare(
+    root,
+    model,
+    training_data,
+    source_file,
+    font=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+):
     root, model, training_data, source_file = map(Path, [root, model, training_data, source_file])
     if root.exists():
         raise ValueError("Preserve the first NEST cohort snapshot")
@@ -130,6 +136,8 @@ def prepare(root, model, training_data, source_file):
         root / "source-records.json",
         {row["message_id"]: lineage[row["message_id"]] for row in retained},
     )
+    write_csv(root / "ordinary-spam.csv", [])
+    images = render_screenshots(root, retained, 20, font)
     result = {
         **SOURCE,
         "source_counts": counts,
@@ -139,6 +147,12 @@ def prepare(root, model, training_data, source_file):
         "class_group_counts": groups,
         "messages_sha256": sha256(root / "messages.csv"),
         "lineage_sha256": sha256(root / "source-records.json"),
+        "ordinary_spam_sha256": sha256(root / "ordinary-spam.csv"),
+        "screenshots_sha256": sha256(root / "screenshots.json"),
+        "screenshots": images,
+        "reference_sha256": fitted["dataset_sha256"],
+        "dataset_id": "nest_phish_v4",
+        "benchmark_role": "Separate-publisher synthetic email and controlled OCR stress check.",
         "references": references,
         "frozen_model": fitted,
         "preparation_source_commit": subprocess.check_output(
@@ -158,6 +172,7 @@ def prepare(root, model, training_data, source_file):
             "Some labels require sender, URL or attachment context beyond a body-only score.",
             "Small theme populations and related templates limit statistical generalization.",
             "Encoder pretraining contamination and missed related campaigns remain possible.",
+            "Light/dark pairs are controlled OCR tests of 40 messages, not device captures.",
         ],
     }
     write_json(root / "manifest.json", result)
@@ -175,11 +190,11 @@ def wilson(successes, trials):
     return [max(0.0, middle - width), min(1.0, middle + width)]
 
 
-def evaluate(root, model, training_data, output, suite, device="cpu"):
+def evaluate(root, model, training_data, output, suite, device="cpu", ocr=Path("artifacts/ocr")):
     root, model, training_data, output, suite = map(
         Path, [root, model, training_data, output, suite]
     )
-    if output.exists() or (root / "predictions.json").exists():
+    if output.exists() or (root / "predictions").exists():
         raise ValueError("Preserve the first NEST predictions")
     cohort = json.loads((root / "manifest.json").read_text())
     fitted = MessageModel(model) if device == "cpu" else MessageModel(model, device=device)
@@ -204,18 +219,50 @@ def evaluate(root, model, training_data, output, suite, device="cpu"):
         or sha256(root / "source.csv") != SOURCE["sha256"]
         or sha256(root / "messages.csv") != cohort["messages_sha256"]
         or sha256(root / "source-records.json") != cohort["lineage_sha256"]
+        or sha256(root / "screenshots.json") != cohort["screenshots_sha256"]
+        or sha256(root / "ordinary-spam.csv") != cohort["ordinary_spam_sha256"]
     ):
         raise ValueError("NEST frozen input or model changed")
     for path, expected in cohort["references"].items():
         if sha256(path) != expected:
             raise ValueError("NEST prior reference changed")
+    for item in json.loads((root / "screenshots.json").read_text()):
+        path = root / item["path"]
+        if (
+            path.is_symlink()
+            or not path.resolve().is_relative_to(root.resolve())
+            or sha256(path) != item["sha256"]
+        ):
+            raise ValueError("NEST frozen screenshot changed")
     summary = json.loads(suite.read_text())
     if summary["model_sha256"] != fitted.manifest["model_sha256"] or "nest" in summary["checks"]:
         raise ValueError("NEST suite mismatch or first result already included")
-    report = text_report(fitted, root / "messages.csv", root / "predictions.json", output)
+    image_report = evaluate_images(root, model, ocr, output, training_data, device=device)
+    report = {
+        **image_report["text"],
+        **{
+            key: image_report[key]
+            for key in [
+                "model_version",
+                "model_sha256",
+                "threshold",
+                "source_commit",
+                "text",
+                "screenshots",
+                "ocr",
+                "screenshot_targets_met",
+                "acceptance_status",
+            ]
+        },
+        "dataset_sha256": cohort["messages_sha256"],
+    }
+    if "scoring_compute" in image_report:
+        report["scoring_compute"] = image_report["scoring_compute"]
     rows, predictions = (
         read_csv(root / "messages.csv"),
-        json.loads((root / "predictions.json").read_text()),
+        json.loads(
+            (root / "predictions" / fitted.manifest["model_version"] / "text.json").read_text()
+        ),
     )
     chosen = {}
     for i, row in enumerate(rows):
@@ -262,6 +309,7 @@ def evaluate(root, model, training_data, output, suite, device="cpu"):
     summary["checks"]["nest_group_representatives"] = passes(
         report["group_representatives"], targets
     )
+    summary["checks"]["nest_screenshots"] = report["screenshot_targets_met"]
     summary["report_sha256"]["nest"] = sha256(output)
     summary["numerical_targets_met"] = all(summary["checks"].values())
     summary["release_status"] = (
@@ -280,10 +328,14 @@ if __name__ == "__main__":
     prep = commands.add_parser("prepare")
     for name in ["root", "model", "training-data", "source-file"]:
         prep.add_argument("--" + name, type=Path, required=True)
+    prep.add_argument(
+        "--font", type=Path, default=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    )
     score = commands.add_parser("evaluate")
     for name in ["root", "model", "training-data", "output", "suite"]:
         score.add_argument("--" + name, type=Path, required=True)
     score.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    score.add_argument("--ocr", type=Path, default=Path("artifacts/ocr"))
     args = vars(parser.parse_args())
     command = args.pop("command")
     print(json.dumps((prepare if command == "prepare" else evaluate)(**args), indent=2))

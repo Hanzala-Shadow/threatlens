@@ -114,7 +114,7 @@ def test_frozen_cohort_rejects_changed_references_without_overwriting_first_resu
     )
     monkeypatch.setattr(
         validation,
-        "text_report",
+        "evaluate_images",
         lambda *args, **kwargs: pytest.fail("Reference checks must precede predictions"),
     )
     (tmp_path / "past.csv").write_text("changed")
