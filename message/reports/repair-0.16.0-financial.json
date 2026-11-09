@@ -148,5 +148,6 @@
     "cpu_boundary_cases": 0,
     "gpu_cpu_max_score_difference": 0.0,
     "boundary_margin": 0.0002
-  }
+  },
+  "mlflow_run_id": "cd49062d405b48918e8b0256987253d5"
 }

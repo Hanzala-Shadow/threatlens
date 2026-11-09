@@ -2,3 +2,9 @@
 !/.gitignore
 !/README.md
 !/*.dvc
+/bangladesh-external-0.16.0
+/english-external-0.16.0
+/indian-external-0.16.0
+/malawi-external-0.16.0
+/nest-external-0.16.0
+/verification-0.16.0

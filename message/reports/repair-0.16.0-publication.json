@@ -1,0 +1,53 @@
+{
+  "mlflow_run_id": "8319e3a7ffd74d278f33938f8f7275d5",
+  "validation_mlflow_run_id": "cd49062d405b48918e8b0256987253d5",
+  "dvc_remote": "s3://dvc",
+  "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
+  "uploaded_objects": 50,
+  "fresh_model_retrieval": "passed",
+  "retrieved_model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "credentials_removed_from_runtime_config": true,
+  "verification_evidence": [
+    "artifacts/verification-message-0.16.0/current_internal.json",
+    "artifacts/verification-message-0.16.0/financial.json",
+    "artifacts/verification-message-0.16.0/notification_internal.json",
+    "artifacts/verification-message-0.16.0/financial_internal.json",
+    "artifacts/verification-message-0.16.0/roman_internal.json",
+    "artifacts/verification-message-0.16.0/email.json",
+    "artifacts/verification-message-0.16.0/sms.json",
+    "artifacts/verification-message-0.16.0/regional.json",
+    "artifacts/verification-message-0.16.0/previous_internal.json",
+    "artifacts/verification-message-0.16.0/contact_internal.json",
+    "artifacts/verification-message-0.16.0/exais.json",
+    "artifacts/verification-message-0.16.0/indian.json",
+    "artifacts/verification-message-0.16.0/english.json",
+    "artifacts/verification-message-0.16.0/malawi.json",
+    "artifacts/verification-message-0.16.0/bangladesh.json",
+    "artifacts/verification-message-0.16.0/nest.json",
+    "artifacts/verification-message-0.16.0/summary.json",
+    "artifacts/proof-message-0.16.0/service-proof.json",
+    "artifacts/cpu-batching-message-0.16.0.json",
+    "artifacts/nli-authored-diagnosis-message-0.16.0.json",
+    "artifacts/contact-diagnostic-message-0.16.0.json",
+    "artifacts/nli-encoder-0.16.0/semantic-smoke.json"
+  ],
+  "additional_data": [
+    "data/indian-external-0.16.0",
+    "data/english-external-0.16.0",
+    "data/malawi-external-0.16.0",
+    "data/bangladesh-external-0.16.0",
+    "data/nest-external-0.16.0",
+    "artifacts/nli-encoder-0.16.0",
+    "artifacts/verification-message-0.16.0",
+    "artifacts/proof-message-0.16.0",
+    "artifacts/cpu-batching-message-0.16.0.json",
+    "artifacts/nli-authored-diagnosis-message-0.16.0.json",
+    "artifacts/contact-diagnostic-message-0.16.0.json"
+  ],
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpus": 2,
+    "openblas_threads": "2"
+  }
+}
