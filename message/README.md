@@ -30,7 +30,7 @@ Each `.in` declares direct versions and each `.lock` pins the resolved environme
 
 ## Training in Colab
 
-Use the output-free [training notebook](train_colab.ipynb) in the primary Google account with a T4 runtime. Create a source-only bundle from the committed feature branch:
+Keep the output-free [training notebook](train_colab.ipynb) in the primary Google account. The approved FAST student account can run a private working copy for the T4 fit stage; CPU verification can run in the primary account. Create a source-only bundle from the committed feature branch:
 
 ```bash
 git bundle create /tmp/threatlens-source.bundle feature/message-image
