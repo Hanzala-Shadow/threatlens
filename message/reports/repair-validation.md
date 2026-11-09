@@ -126,6 +126,8 @@ The Malawian source was frozen after this model was saved and before any of its 
 
 The frozen contact diagnosis still found a neutral URL flipping a benign authored receipt from 0.0394 to 0.9295. Plain financial statements and ordinary telecom messages also failed, so destination shortcuts are not the sole coverage problem. No failed evaluation examples are relabelled or consumed as training data.
 
+The [0.13.0 model run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/0f1d2b22321e410ca533b94ee47d8589) is tagged `failed_numerical_targets`; linked financial evaluation is `50e59f4785c34e938dda26c4be18ca59`. Private publication synchronized 42 objects and passed complete fresh-cache retrieval, checksum, and CPU inference. Temporary runtime credentials were removed. Only 200 KB of report/pointer contents were transferred to the laptop. GPU/CPU encoder parity differed by at most 1.05e-7; all 80 CPU batch-order probes kept the same decisions (maximum score difference 5.18e-10). Code at fitted source passed 97 tests; the separately committed fresh-source validator passed 102 tests before its first evaluation.
+
 ## Contact-independent experiment protocol
 
 Version 0.14.0 removes normalized URL, telephone, email, and numeric tokens before both lexical and encoder representations. Requested actions and negation remain. Destination extraction and downstream service fields stay available. Earlier feature modules remain immutable; a separately checksummed implementation is used for the new model.

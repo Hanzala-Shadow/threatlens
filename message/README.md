@@ -40,21 +40,21 @@ Upload that bundle to Colab as instructed by the notebook. The notebook clones a
 
 GPU use covers supervised encoder adaptation and subsequent feature extraction. Logistic Regression fitting and verified service inference use CPU. The adapted encoder is frozen during the downstream candidate comparison. Its pinned revision, licence, file checksums, preprocessing checksums, and dependency versions are recorded in the model manifest. Inference loads verified local files only.
 
-The 0.13.0 workflow restores the immutable 0.9.0 input, Indian test snapshot, preceding overlap references, OCR checkpoints, and `artifacts/multilingual-encoder.dvc`. It also restores `data/paired-0.11.0.dvc`, `data/coverage-0.12.0.dvc`, and the frozen `data/english-external-0.12.0.dvc`. Its principal commands are:
+The 0.14.0 workflow restores the preceding protected references, OCR checkpoints, pinned pretrained encoder, `data/contact-0.13.0.dvc`, and `data/malawi-external-0.13.0.dvc`. The notebook lists every required pointer explicitly. Its principal commands are:
 
 ```bash
-python -m message.contact_coverage --root data/contact-0.13.0 --base data/coverage-0.12.0
-python -m message.finetune --data data/contact-0.13.0 --base artifacts/multilingual-encoder --output artifacts/adapted-encoder-0.13.0 --epochs 2 --batch-size 32
-python -m message.train --broader --data data/contact-0.13.0 --encoder artifacts/adapted-encoder-0.13.0 --output artifacts/message-0.13.0 --version message-0.13.0
-python -c "import shutil; shutil.copytree('data/contact-0.13.0', 'data/verification-0.13.0')"
-python -m message.verify_repair --model artifacts/message-0.13.0 --data data/verification-0.13.0 --output artifacts/verification-message-0.13.0
-python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
-python -m message.additional_validation evaluate --root data/indian-external-0.13.0 --model artifacts/message-0.13.0 --output artifacts/verification-message-0.13.0/indian.json --suite artifacts/verification-message-0.13.0/summary.json
-python -m message.english_validation regression --from-root data/english-external-0.12.0 --root data/english-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
-python -m message.english_validation evaluate --root data/english-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0 --output artifacts/verification-message-0.13.0/english.json --suite artifacts/verification-message-0.13.0/summary.json
-python -m message.malawi_validation prepare --root data/malawi-external-0.13.0 --model artifacts/message-0.13.0 --training-data data/contact-0.13.0
-python -m message.malawi_validation evaluate --root data/malawi-external-0.13.0 --model artifacts/message-0.13.0 --output artifacts/verification-message-0.13.0/malawi.json --suite artifacts/verification-message-0.13.0/summary.json
-python -m message.proof --model artifacts/message-0.13.0 --ocr artifacts/ocr --output artifacts/proof-message-0.13.0
+python -m message.intent_data --root data/intent-0.14.0 --base data/contact-0.13.0 --malawi data/malawi-external-0.13.0
+python -m message.finetune --data data/intent-0.14.0 --base artifacts/multilingual-encoder --output artifacts/adapted-encoder-0.14.0 --epochs 2 --batch-size 32 --contact-independent
+python -m message.train --broader --contact-independent --data data/intent-0.14.0 --encoder artifacts/adapted-encoder-0.14.0 --output artifacts/message-0.14.0 --version message-0.14.0
+python -c "import shutil; shutil.copytree('data/intent-0.14.0', 'data/verification-0.14.0')"
+python -m message.verify_repair --model artifacts/message-0.14.0 --data data/verification-0.14.0 --output artifacts/verification-message-0.14.0
+python -m message.additional_validation regression --from-root data/indian-external-0.9.0 --root data/indian-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0
+python -m message.additional_validation evaluate --root data/indian-external-0.14.0 --model artifacts/message-0.14.0 --output artifacts/verification-message-0.14.0/indian.json --suite artifacts/verification-message-0.14.0/summary.json
+python -m message.english_validation regression --from-root data/english-external-0.12.0 --root data/english-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0
+python -m message.english_validation evaluate --root data/english-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0 --output artifacts/verification-message-0.14.0/english.json --suite artifacts/verification-message-0.14.0/summary.json
+python -m message.malawi_validation regression --from-root data/malawi-external-0.13.0 --root data/malawi-external-0.14.0 --model artifacts/message-0.14.0 --training-data data/intent-0.14.0
+python -m message.malawi_validation evaluate --root data/malawi-external-0.14.0 --model artifacts/message-0.14.0 --output artifacts/verification-message-0.14.0/malawi.json --suite artifacts/verification-message-0.14.0/summary.json
+python -m message.proof --model artifacts/message-0.14.0 --ocr artifacts/ocr --output artifacts/proof-message-0.14.0
 ```
 
 Use a fresh directory and version for each experiment. Preparation and evaluation refuse to overwrite previous cohorts or predictions. Training requires a committed working tree and records its exact commit. The original input snapshot remains unchanged; verification writes into a separate copy. The notebook also checks GPU/CPU encoder agreement, retention of long-message tail requests, and CPU batch-order equivalence.

@@ -1,0 +1,39 @@
+{
+  "precision": 0.8412698412698413,
+  "recall": 0.9380530973451328,
+  "f1": 0.8870292887029289,
+  "false_positive_rate": 0.11695906432748537,
+  "confusion_matrix": [
+    [
+      151,
+      20
+    ],
+    [
+      7,
+      106
+    ]
+  ],
+  "denominators": {
+    "precision": 126,
+    "recall": 113,
+    "false_positive_rate": 171,
+    "sample_count": 284
+  },
+  "model_version": "message-0.13.0",
+  "model_sha256": "83c4fbb962aaf3fac507a93f1571536f83d0bf8a61f83e68a800e8bd81f4720d",
+  "threshold": 0.7142851096330088,
+  "dataset_sha256": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5",
+  "role": "Observed separate-source English regression; unchanged and never fitted.",
+  "record": "https://zenodo.org/records/15235123",
+  "class_counts": {
+    "0": 171,
+    "1": 113
+  },
+  "limitations": [
+    "Collection/generation and independent annotation have not been audited.",
+    "Mixed email/SMS-like text does not establish channel-specific device accuracy.",
+    "Publisher labels are not independent ThreatLens human review.",
+    "Encoder pretraining contamination and missed related templates remain possible."
+  ],
+  "cohort_manifest_sha256": "f08f7453acb1f0198e51fb91660a6b25b1b82e211f41a80ab91d736ca468060f"
+}

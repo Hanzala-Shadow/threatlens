@@ -1,0 +1,219 @@
+{
+  "dataset_id": "smisdroid_indian_test_v1",
+  "source": "https://github.com/iritikrajput/smisdroid",
+  "source_revision": "c74137dbd620f01428aee9649a6f3d4237a075f5",
+  "source_url": "https://raw.githubusercontent.com/iritikrajput/smisdroid/c74137dbd620f01428aee9649a6f3d4237a075f5/model_training/testcase/test.csv",
+  "source_sha256": "9d7dfcb0df188309700f942956b373e5cb9ce9a5c37dc1ee16893756e08ef84a",
+  "publisher_category_counts": {
+    "benign": 1364,
+    "phishing_link": 383,
+    "account_block_scam": 154,
+    "fake_payment_portal": 311,
+    "impersonation": 390,
+    "kyc_scam": 398
+  },
+  "labels": "benign=0; five explicitly named financial fraud categories=1",
+  "exact_conflicts": 0,
+  "exclusions": {
+    "reference_rows": 342731,
+    "reference_overlap_rows_removed": 0,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "retained_rows": 2888,
+  "class_counts": {
+    "1": 1636,
+    "0": 1252
+  },
+  "group_counts": {
+    "1": 500,
+    "0": 415
+  },
+  "messages_sha256": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+  "frozen_model": {
+    "model_version": "message-0.13.0",
+    "model_sha256": "83c4fbb962aaf3fac507a93f1571536f83d0bf8a61f83e68a800e8bd81f4720d",
+    "threshold": 0.7142851096330088,
+    "positive_class": 1,
+    "sklearn_version": "1.7.2",
+    "source_commit": "e03c6fa073f025ce60b8d39fcf114796ef0c6aee",
+    "dataset_sha256": "c7897f129c4c593a2894f798ea6bc2a7b1a7823bed674691714de5c6f437e886",
+    "split_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+    "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+    "mlflow_run_id": null,
+    "feature_set": "semantic_lexical",
+    "training_scope": "broader",
+    "weak_negative_training": true,
+    "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "semantic_preprocessing_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+    "encoder": {
+      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "licence": "Apache-2.0",
+      "files": {
+        "config.json": "808081fc16d1fde2504536a154d39f57ab8b058b443b77cd361c695323780c47",
+        "model.safetensors": "205abd6c772e6657716a856bd6b62e2522b909a898ee6e51c57900ebea8339fe",
+        "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+        "tokenizer_config.json": "5036ea374ffedd706e3bef33e2e0d6953cb868ef8a490e76e32ba0faa37a6b9b",
+        "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "README.md": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23"
+      },
+      "use": "Adapted on recorded training groups; frozen during downstream model selection.",
+      "pooling": "Attention-mask mean, head/tail window mean, L2 normalization",
+      "window_policy": "First and last 126 wordpieces; lexical features retain the full text.",
+      "supervised_training": {
+        "completed": true,
+        "source_commit": "e03c6fa073f025ce60b8d39fcf114796ef0c6aee",
+        "training_code_sha256": "c736a8a17f8ec26d59c2d702bbffbe3abc2969001420eae07896836447ced528",
+        "dataset_sha256": "c7897f129c4c593a2894f798ea6bc2a7b1a7823bed674691714de5c6f437e886",
+        "split_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+        "train_sha256": "765402387b9ea4a66be395eb354df33373bd5cad0288008aa1f9f8e6d3269d27",
+        "base_manifest_sha256": "1629626002b1ffc575918122137e9bccc1823be1e06e0b14de15c10b68c0ea6a",
+        "epochs": 2,
+        "batch_size": 32,
+        "seed": 43,
+        "encoder_learning_rate": 2e-05,
+        "head_learning_rate": 0.005,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "schedule": "10 percent linear warmup, then linear decay",
+        "warmup_steps": 427,
+        "precision": "CUDA float16 autocast with gradient scaling; float32 saved parameters",
+        "pooling_inference_max_difference": 0.0,
+        "pooling_probe_count": 3,
+        "pooling_probe_long_messages": 1,
+        "checkpoint_selection": "Lowest gold-development head cross-entropy over fixed epochs",
+        "validation_threshold": 0.5,
+        "test_evaluated": false,
+        "external_evaluated": false,
+        "training_rows": 68310,
+        "development_rows": 4255,
+        "weak_labels": "Confidence-weighted training only; never gold validation/test",
+        "weighting": {
+          "confidence_weighted_class_totals": [
+            39630.0,
+            18616.0
+          ],
+          "class_multipliers": [
+            0.7348725712843805,
+            1.5644069617533305
+          ]
+        },
+        "gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "selected_epoch": 1,
+        "history": [
+          {
+            "epoch": 1,
+            "training_loss": 0.09137860797056523,
+            "development_loss": 0.039595427694177794,
+            "development_head": {
+              "precision": 0.9890254609306409,
+              "recall": 0.9890254609306409,
+              "f1": 0.9890254609306409,
+              "false_positive_rate": 0.012645422357106728,
+              "confusion_matrix": [
+                [
+                  1952,
+                  25
+                ],
+                [
+                  25,
+                  2253
+                ]
+              ],
+              "denominators": {
+                "precision": 2278,
+                "recall": 2278,
+                "false_positive_rate": 1977,
+                "sample_count": 4255
+              }
+            }
+          },
+          {
+            "epoch": 2,
+            "training_loss": 0.014198741005569709,
+            "development_loss": 0.042213196045862454,
+            "development_head": {
+              "precision": 0.9959928762243989,
+              "recall": 0.982001755926251,
+              "f1": 0.98894783377542,
+              "false_positive_rate": 0.004552352048558422,
+              "confusion_matrix": [
+                [
+                  1968,
+                  9
+                ],
+                [
+                  41,
+                  2237
+                ]
+              ],
+              "denominators": {
+                "precision": 2246,
+                "recall": 2278,
+                "false_positive_rate": 1977,
+                "sample_count": 4255
+              }
+            }
+          }
+        ],
+        "gradient_scale_reductions": 2,
+        "successful_optimizer_steps": 4268,
+        "seconds": 653.7728552900007,
+        "training_head_sha256": "18fdd4474bcd1727cda00e81849d43a27ae3d4f12da6e8127bc4c6f390ec482c"
+      }
+    },
+    "semantic_dependency_versions": {
+      "torch": "2.10.0",
+      "transformers": "5.22.2",
+      "huggingface-hub": "2.4.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "references": {
+    "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+    "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+    "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/broader-0.6.0/processed/messages.csv": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "data/repair-0.7.0/processed/messages.csv": "f11789540e5dec9cb4def6e08ad78c228f61eacf00ee2c98ccaff0c41961ae1e",
+    "data/repair-0.8.0/processed/messages.csv": "06e016c0e8558d8847b43171397ac47fccac4f748b6cbfb50429385c9300bb31",
+    "data/repair-0.9.0/processed/messages.csv": "1ada3435e44f2d6954c172181d24f86509188634141bab29f42585cd2b47377c",
+    "data/repair-0.9.0/splits/test.csv": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+    "data/indian-external-0.9.0/messages.csv": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+    "data/paired-0.11.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/paired-0.11.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/paired-0.11.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/paired-0.11.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/english-external-0.12.0/messages.csv": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5",
+    "data/coverage-0.12.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+    "data/coverage-0.12.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/contact-0.13.0/splits/manifest.json": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+    "data/contact-0.13.0/processed/messages.csv": "c7897f129c4c593a2894f798ea6bc2a7b1a7823bed674691714de5c6f437e886"
+  },
+  "role": "Observed separate-source Indian text regression; unchanged and never fitted.",
+  "limitations": [
+    "Publisher describes curated financial messages; collection/generation are unaudited.",
+    "No independent human annotation review or explicit data redistribution licence found.",
+    "Private research evaluation only; no claim of representative real-world accuracy.",
+    "Approximate grouping can miss related campaigns."
+  ],
+  "original_manifest_sha256": "9febe9db939afe048b1e88a6d2ce81810acb17f7398b6a6072be22a61f881fd5"
+}
