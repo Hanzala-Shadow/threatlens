@@ -192,6 +192,8 @@ For the base regression suite, `--checkpoint-stages` snapshots each completed co
 python -m message.verify_repair --model artifacts/message-0.18.0 --data data/verification-0.18.0 --output artifacts/verification-message-0.18.0 --device cpu --checkpoint-stages
 ```
 
+For the interrupted 0.18.0 run, restore its committed verification pointers and use `--resume-evidence message/reports/repair-0.18.0-pause.json` with that command. The [fresh CPU recovery proof](reports/repair-0.18.0-resume-recovery.json) confirms the original five report files, private predictions and 30 protected references were recovered unchanged. Continuation validates stored scores without repeating completed inference. Partial or unexpected first evidence requires checkpoint reconciliation before any further scoring.
+
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 
 ## Private storage and experiment tracking
