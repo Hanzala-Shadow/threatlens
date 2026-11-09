@@ -34,6 +34,7 @@ def track(directory):
         mlflow.log_params(
             {
                 "model_version": manifest["model_version"],
+                "model_sha256": manifest["model_sha256"],
                 "source_commit": manifest["source_commit"],
                 "dataset_hash": manifest["dataset_sha256"],
                 "threshold": manifest["threshold"],

@@ -1,4 +1,4 @@
-"""Back up unverified fitting stages to private DVC storage before CPU evaluation."""
+"""Back up model stages and keep recovery receipts in private storage."""
 
 import argparse
 import json
@@ -75,7 +75,15 @@ def validate(data, encoder=None, model=None):
     return result
 
 
-def save(data, output, encoder=None, model=None, reserved_data=None):
+def save(
+    data,
+    output,
+    encoder=None,
+    model=None,
+    reserved_data=None,
+    additional_data=None,
+    log_receipt=False,
+):
     root, output = Path.cwd(), Path(output)
     if output.exists():
         raise ValueError("Preserve the previous checkpoint receipt")
@@ -89,13 +97,43 @@ def save(data, output, encoder=None, model=None, reserved_data=None):
     targets = list(
         dict.fromkeys(
             str(Path(path))
-            for path in [data, encoder, model, *(reserved_data or [])]
+            for path in [data, encoder, model, *(reserved_data or []), *(additional_data or [])]
             if path is not None
         )
     )
     if any(output.resolve().is_relative_to(Path(path).resolve()) for path in targets):
         raise ValueError("Store the checkpoint receipt outside its tracked target directories")
     result = validate(data, encoder, model)
+    client, run_id = None, None
+    if log_receipt:
+        if not model:
+            raise ValueError("Receipt logging requires a completed tracked model")
+        fitted = json.loads((Path(model) / "manifest.json").read_text())
+        run_id = fitted.get("mlflow_run_id")
+        if not run_id or fitted.get("evaluation_stage") == "pending_internal_evaluation":
+            raise ValueError("Receipt logging requires a completed tracked model")
+        import mlflow
+        from mlflow.tracking import MlflowClient
+
+        from message.publish import ENDPOINT
+
+        uri = ENDPOINT.removesuffix(".s3") + ".mlflow"
+        mlflow.set_tracking_uri(uri)
+        client = MlflowClient(tracking_uri=uri)
+        recorded = client.get_run(run_id).data.params
+        if (
+            any(
+                recorded.get(key) != str(fitted[field])
+                for key, field in [
+                    ("model_version", "model_version"),
+                    ("source_commit", "source_commit"),
+                    ("dataset_hash", "dataset_sha256"),
+                    ("threshold", "threshold"),
+                ]
+            )
+            or recorded.get("model_sha256", fitted["model_sha256"]) != fitted["model_sha256"]
+        ):
+            raise ValueError("Checkpoint receipt belongs to another MLflow run")
     protected = json.loads((Path(data) / "splits/manifest.json").read_text())[
         "evaluation_references"
     ]
@@ -136,7 +174,16 @@ def save(data, output, encoder=None, model=None, reserved_data=None):
             ),
         }
     )
+    if additional_data:
+        result["additional_data"] = [str(Path(path)) for path in additional_data]
+    if log_receipt:
+        result["mlflow_run_id"] = run_id
+        result["mlflow_receipt_artifact"] = "checkpoints/" + output.name
     write_json(output, result)
+    if log_receipt:
+        # Store the recoverable pointer before making slower experiment-tracking calls.
+        print(json.dumps(result), flush=True)
+        client.log_artifact(run_id, str(output), artifact_path="checkpoints")
     return result
 
 
@@ -147,9 +194,20 @@ if __name__ == "__main__":
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--model", type=Path)
     parser.add_argument("--reserved-data", type=Path, nargs="*", default=[])
+    parser.add_argument("--additional-data", type=Path, nargs="*", default=[])
+    parser.add_argument("--log-receipt", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
-            save(args.data, args.output, args.encoder, args.model, args.reserved_data), indent=2
+            save(
+                args.data,
+                args.output,
+                args.encoder,
+                args.model,
+                args.reserved_data,
+                args.additional_data,
+                args.log_receipt,
+            ),
+            indent=2,
         )
     )

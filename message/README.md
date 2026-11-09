@@ -156,6 +156,14 @@ Save the first selection before internal scoring. Complete the existing regressi
 
 Both Google accounts exhausted GPU quota after 0.17.0. CPU fitting is authorized in Colab. `--fitting-device cpu` is supported for the short-statement NLI provider; its reports explicitly record CPU feature extraction, classifiers and development scoring. It retains the same midpoint threshold search and acceptance gates. Other historical provider workflows keep their existing CUDA behavior. The first 0.17.0 summary and fourteen original report files were recovered with matching hashes after runtime termination; the publication notice records missing evidence without rerunning evaluations.
 
+After internal evaluation, track the frozen model once. Back up each completed verification stage before continuing to another source. `--additional-data` includes the stage's private inputs, predictions and aggregate reports; `--log-receipt` saves its DVC pointers in the existing model run after storage synchronization and credential cleanup. It checks the model version, fitted source, dataset and threshold against that run. New runs also record the pipeline hash. A tracking outage leaves the uploaded stage and local receipt available, and the receipt is printed before the tracking call.
+
+```sh
+python -m message.checkpoint --data data/intent-0.14.0 --model artifacts/message-0.18.0 --additional-data data/verification-0.18.0 artifacts/verification-message-0.18.0 --output artifacts/checkpoint-regression-base-message-0.18.0.json --log-receipt
+```
+
+Use a new receipt name for every completed stage and keep credentials in temporary hidden runtime prompts. Checkpointing preserves evidence; it does not approve numerical accuracy or release.
+
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 
 ## Private storage and experiment tracking
