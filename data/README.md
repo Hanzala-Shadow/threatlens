@@ -68,6 +68,8 @@ After exact deduplication, up to 10,000 predominantly ASCII bodies of 15–1,000
 
 PhishNet Dataset 2 was considered but excluded because its augmentation lineage relative to the preserved Mendeley benchmark was not established. Smishtank's public download and Sting9's advertised repository were unavailable during this research attempt. No source was substituted silently.
 
+The [SmishX release](https://github.com/yizhu-joy/SmishX) is a possible annotation reference. Its [authors' paper](https://nicholas.wang/smishx-soups25.pdf), section 4.1, describes two researchers independently labelling 1,200 messages and resolving disagreements: 259 phishing, 319 spam and 622 legitimate. It samples existing public corpora and 22 researchers' archived messages, with URL availability influencing selection. Re-labelled public messages are not automatically independent of ThreatLens inputs. Before any use, pin the release, establish underlying data rights, and check complete campaign overlap against all prior sources. Keep the original ThreatLens labels and first predictions intact; use disagreements for documented review, never silent benchmark replacement. This source has not been downloaded or scored by ThreatLens.
+
 ## Reviewed regional SMS cohort
 
 Zaman et al. (2026), [doi:10.1155/acis/4685873](https://doi.org/10.1155/acis/4685873), link their [5,617-message dataset](https://github.com/rafiyz/Spam-SMS). It separates 2,999 Normal, 1,499 Promotional, and 1,119 Fraud messages. The paper reports two independent annotators, adjudication, contributor consent, and kappa 0.91. These are publisher claims, without a new ThreatLens annotation audit. The repository provides no explicit redistribution licence; collection dates are unestablished.

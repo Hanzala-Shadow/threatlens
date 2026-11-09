@@ -166,6 +166,8 @@ Pass `--nli-cache artifacts/nli-cache-0.18.0` to a later CPU statement-provider 
 
 The [real CPU parity check](reports/repair-0.18.0-cache-parity.json) compared three training shards containing 66 distinct inputs, two gold development inputs and four weak development inputs with ordinary embeddings. Every feature agreed exactly. Fixture tests also verify identical candidate scores and threshold selection, resume after interruption, changed-input rejection and corrupted-array rejection. These checks validate cache mechanics, not model accuracy.
 
+The [initial preparation checkpoint](reports/repair-0.18.0-cache-checkpoint-initial.json) stores 8,192 training inputs under the private cache pointer. It is incomplete and cannot be loaded for classifier fitting. The separate [MLflow preparation run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/3/runs/a010d0cd247a4402b31937f3272c7534) records resumable stage receipts without accuracy metrics. Each receipt follows successful DVC synchronization and temporary storage-credential removal. Restore the same inputs, provider and source to resume; use the cache for fitting only after all three populations are complete.
+
 After internal evaluation, track the frozen model once. Back up each completed verification stage before continuing to another source. `--additional-data` includes the stage's private inputs, predictions and aggregate reports; `--log-receipt` saves its DVC pointers in the existing model run after storage synchronization and credential cleanup. It checks the model version, fitted source, dataset and threshold against that run. New runs also record the pipeline hash. A tracking outage leaves the uploaded stage and local receipt available, and the receipt is printed before the tracking call.
 
 ```sh
@@ -184,7 +186,7 @@ The new threshold must be frozen before observing the reserved Bangladesh source
 
 ## Private storage and experiment tracking
 
-MLflow: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiments: `message-baseline`, `message-broader-training`, and `message-validation`.
+MLflow: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Model experiments: `message-baseline`, `message-broader-training`, and `message-validation`. The separate `message-feature-preparation` experiment stores cache preparation and recovery evidence without model accuracy metrics.
 
 DVC remote: `dagshub`; URL: `s3://dvc`; endpoint: `https://dagshub.com/Hanzala-Shadow/threatlens.s3`. Git contains pointers and aggregate reports. DVC contains private data, predictions, captures, model and OCR assets. MLflow contains run metadata and sanitized evidence; encoder weights remain in DVC to avoid duplicate uploads.
 
