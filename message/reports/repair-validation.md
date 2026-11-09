@@ -336,3 +336,16 @@ All three populations pass the provisional numerical targets. The full confusion
 The [original metrics](repair-0.18.0-metrics.json) also record 500 actual single-message CPU calls: median 204.33 ms and p95 2,433.88 ms. The [internal model manifest](repair-0.18.0-internal-model.json) retains pipeline SHA-256 `0a12a62e4328007ad3e55f70069b5c532851521b05c36f4fd5f8150e35f10283` and threshold `0.7956291762774095`. The [checkpoint receipt](repair-0.18.0-checkpoint-internal.json) records four uploaded objects, synchronized private storage and temporary credential removal. The first failure-review rows remain inside the private model directory. External regressions, the reserved manual-email check, real service proof and fresh model recovery remain outstanding.
 
 The [model MLflow run](https://dagshub.com/Hanzala-Shadow/threatlens.mlflow/#/experiments/2/runs/40325eb23b40489ab2f98308335f4495) was created once after the internal evidence was committed to both private repositories. Its acceptance and release tags are `pending_external_verification`. The [tracked model manifest](repair-0.18.0-model.json) differs from the internal manifest only by that run ID. The [tracked checkpoint](repair-0.18.0-checkpoint-tracked.json) synchronized two objects and logged its receipt in the model run after temporary storage-credential removal. No external cohort had been scored at this checkpoint.
+
+## Initial 0.18.0 regression checkpoints
+
+Verification source `4b2b3dfc8840c7e20fcdf55d09d21b0d79871161` reloaded the frozen artifact and reproduced every recorded internal metric and both channel results exactly. The [reproduction checkpoint](repair-0.18.0-checkpoint-base-current_internal.json) stores its original aggregate report and row-level predictions privately.
+
+| Financial population | Messages/captures | Precision | Recall | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Financial text holdout | 431 | 100.00% | 100.00% | 0.00% |
+| Controlled financial OCR screenshots | 120 | 100.00% | 100.00% | 0.00% |
+
+The [financial checkpoint](repair-0.18.0-checkpoint-base-financial.json) synchronized five objects and logged its original receipt in the existing model run. This holdout comes from a separate file by the same author as added training; its rendered captures are controlled OCR checks. It does not establish fresh independent generalization or genuine-device performance.
+
+Separate receipts preserve the completed Roman, notification and financial internal subsets. The current private verification-directory pointer contains all five completed aggregate files; the private data pointer includes their first row-level predictions. Only small original receipts and pointers were fetched locally. Remaining external regressions, service verification, fresh model recovery and the reserved manual-email acceptance check remain pending. The active CPU job continues without refitting or changing its threshold.
