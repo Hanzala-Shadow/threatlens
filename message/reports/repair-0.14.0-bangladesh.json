@@ -1,0 +1,66 @@
+{
+  "precision": 0.6779661016949152,
+  "recall": 0.967741935483871,
+  "f1": 0.7973421926910299,
+  "false_positive_rate": 0.6826347305389222,
+  "confusion_matrix": [
+    [
+      53,
+      114
+    ],
+    [
+      8,
+      240
+    ]
+  ],
+  "denominators": {
+    "precision": 354,
+    "recall": 248,
+    "false_positive_rate": 167,
+    "sample_count": 415
+  },
+  "model_version": "message-0.14.0",
+  "model_sha256": "d32598f4301c322f0d47b5aac4b822cc5b84bdd1da3656ebc698519120d7739d",
+  "threshold": 0.47184793272704023,
+  "dataset_sha256": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1",
+  "role": "Separate publisher Latin-script financial messages, reserved before 0.14.0 retry fitting.",
+  "record": "https://data.mendeley.com/datasets/znsk27yk3h/2",
+  "limitations": [
+    "Latin script is not manual verification of English language.",
+    "Publisher describes consented, anonymized, manually labelled financial messages; collection and annotation are unaudited here.",
+    "Scam labels cover financial fraud beyond credential phishing.",
+    "Encoder pretraining contamination and missed related campaigns remain possible."
+  ],
+  "retained_class_counts": {
+    "0": 167,
+    "1": 248
+  },
+  "class_group_counts": {
+    "0": 165,
+    "1": 247
+  },
+  "group_representatives": {
+    "precision": 0.6789772727272727,
+    "recall": 0.9676113360323887,
+    "f1": 0.7979966611018364,
+    "false_positive_rate": 0.6848484848484848,
+    "confusion_matrix": [
+      [
+        52,
+        113
+      ],
+      [
+        8,
+        239
+      ]
+    ],
+    "denominators": {
+      "precision": 352,
+      "recall": 247,
+      "false_positive_rate": 165,
+      "sample_count": 412
+    }
+  },
+  "representative_policy": "First content hash per campaign and label, selected independently of scores.",
+  "cohort_manifest_sha256": "2e39057b9958cc561ba33ea6a1f54a603e5bafc49f903596f75f38f1e65209e8"
+}

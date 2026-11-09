@@ -1,0 +1,90 @@
+{
+  "record": "https://zenodo.org/records/14607454",
+  "url": "https://zenodo.org/api/records/14607454/files/SMS_Fraud_Chichewa_Dataset_SM.xlsx/content",
+  "authors": "Amelia Taylor and Amoss Robert (2025)",
+  "title": "SMS Fraud Classification dataset for Chichewa",
+  "licence": "CC-BY-4.0 (Zenodo API metadata)",
+  "bytes": 144191,
+  "md5": "f3199e0d0ac120cf128b714ee686caa4",
+  "sha256": "4f83cfaab196f8fab3bdbf9c89e15313ddaa889da066335fcc2f35cc6b3f487a",
+  "frozen_model": {
+    "model_version": "message-0.14.0",
+    "model_sha256": "d32598f4301c322f0d47b5aac4b822cc5b84bdd1da3656ebc698519120d7739d",
+    "threshold": 0.47184793272704023,
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c"
+  },
+  "preparation_source_commit": "97e0dc963eff82ccc9d9b033906e5d6d8dfae7f6",
+  "publisher_counts": {
+    "D_HT": {
+      "fraud": 338,
+      "normal": 338
+    },
+    "telcoSMS_HT": {
+      "normal": 148
+    }
+  },
+  "label_policy": "fraud=1; normal=0; human translations only; retain telecom negatives.",
+  "exact_conflicts": 0,
+  "overlap": {
+    "reference_rows": 318917,
+    "reference_overlap_rows_removed": 1,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "retained_rows": 728,
+  "class_counts": {
+    "1": 330,
+    "0": 398
+  },
+  "source_counts": {
+    "malawi_human": 654,
+    "malawi_telco": 74
+  },
+  "messages_sha256": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229",
+  "references": {
+    "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+    "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+    "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.9.0/splits/test.csv": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+    "data/indian-external-0.9.0/messages.csv": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+    "data/paired-0.11.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/paired-0.11.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/paired-0.11.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/paired-0.11.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/english-external-0.12.0/messages.csv": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5",
+    "data/coverage-0.12.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+    "data/coverage-0.12.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/contact-0.13.0/processed/messages.csv": "c7897f129c4c593a2894f798ea6bc2a7b1a7823bed674691714de5c6f437e886",
+    "data/processed/messages.csv": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+    "data/broader-0.4.0/processed/messages.csv": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+    "data/broader-0.6.0/processed/messages.csv": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "data/intent-0.14.0/splits/manifest.json": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "data/intent-0.14.0/processed/messages.csv": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c"
+  },
+  "training_manifest_path": "data/intent-0.14.0/splits/manifest.json",
+  "role": "Observed separate-source Malawian human-translated regression; never fitted.",
+  "limitations": [
+    "Human translation changes the original Chichewa language distribution.",
+    "Publisher fraud labels cover financial scams beyond credential phishing.",
+    "Publisher collection/annotation are not an independent ThreatLens label audit.",
+    "Related campaigns and public encoder-pretraining contamination may remain."
+  ],
+  "original_manifest_sha256": "0c8160f5f5454b2b2d3ab8a75fc58fdfb0fcfd5890382617669dea156f27c57d",
+  "protected_reference_path": "data/malawi-external-0.13.0/messages.csv"
+}

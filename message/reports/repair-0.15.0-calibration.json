@@ -1,0 +1,372 @@
+{
+  "kind": "development_false_positive_budget",
+  "parent_model_version": "message-0.14.0",
+  "parent_model_sha256": "d32598f4301c322f0d47b5aac4b822cc5b84bdd1da3656ebc698519120d7739d",
+  "parent_fitted_source_commit": "07d4ab1e5ff6d3b0fa154e144cc6078cc23c1050",
+  "parent_threshold": 0.47184793272704023,
+  "policy": {
+    "parent_model_version": "message-0.14.0",
+    "parent_model_sha256": "d32598f4301c322f0d47b5aac4b822cc5b84bdd1da3656ebc698519120d7739d",
+    "model_version": "message-0.15.0",
+    "development_false_positive_maximum": 0.005,
+    "stress_prevalences": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "ranking": "Pass original development gates and the stricter explicit-negative budget; maximize weakest-population recall, overall recall, overall precision, then threshold.",
+    "use": "Reuse frozen weights. Select on development only. Prevalence values are sensitivity scenarios, not estimated deployment frequencies or acceptance criteria."
+  },
+  "policy_sha256": "db7368327e5b498ea063a3af2a47a5b2cdd863b0cdb87dd9de39ef8bea42a364",
+  "code_sha256": "5295a821427c3547ada861245a9f582f28238c8826b803d7f587cb3d6a97cd42",
+  "source_commit": "266d6951afdd2a5418b7f610cc98b23c6ef53ca5",
+  "frozen_at_utc": "2026-11-09T05:17:53.446682+00:00",
+  "validation_sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+  "weak_development_sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+  "pipeline_unchanged": true,
+  "scoring_device": "cuda",
+  "cpu_boundary_cases": 0,
+  "gpu_cpu_max_difference": 0.0,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "selection": {
+    "targets_met": false,
+    "threshold": 5.7095788909947184e-05,
+    "threshold_candidates": 15435,
+    "valid_thresholds": 0,
+    "worst_population_recall": 1.0,
+    "populations": {
+      "all": {
+        "precision": 0.8877045116509668,
+        "recall": 1.0,
+        "f1": 0.9405121470781352,
+        "false_positive_rate": 0.3411144578313253,
+        "confusion_matrix": [
+          [
+            875,
+            453
+          ],
+          [
+            0,
+            3581
+          ]
+        ],
+        "denominators": {
+          "precision": 4034,
+          "recall": 3581,
+          "false_positive_rate": 1328,
+          "sample_count": 4909
+        },
+        "observed_phishing_fraction": 0.7294764717865145,
+        "precision_sensitivity": {
+          "0.01": 0.028760151597184622,
+          "0.05": 0.13366884750880725,
+          "0.1": 0.24569842738205366
+        }
+      },
+      "email": {
+        "precision": 0.46153846153846156,
+        "recall": 1.0,
+        "f1": 0.631578947368421,
+        "false_positive_rate": 0.1097708082026538,
+        "confusion_matrix": [
+          [
+            738,
+            91
+          ],
+          [
+            0,
+            78
+          ]
+        ],
+        "denominators": {
+          "precision": 169,
+          "recall": 78,
+          "false_positive_rate": 829,
+          "sample_count": 907
+        },
+        "observed_phishing_fraction": 0.08599779492833518,
+        "precision_sensitivity": {
+          "0.01": 0.08426509453140883,
+          "0.05": 0.32408131352619235,
+          "0.1": 0.5030339805825242
+        }
+      },
+      "sms": {
+        "precision": 0.9063389391979302,
+        "recall": 1.0,
+        "f1": 0.9508686210640608,
+        "false_positive_rate": 0.7254509018036072,
+        "confusion_matrix": [
+          [
+            137,
+            362
+          ],
+          [
+            0,
+            3503
+          ]
+        ],
+        "denominators": {
+          "precision": 3865,
+          "recall": 3503,
+          "false_positive_rate": 499,
+          "sample_count": 4002
+        },
+        "observed_phishing_fraction": 0.875312343828086,
+        "precision_sensitivity": {
+          "0.01": 0.013732559099540414,
+          "0.05": 0.06764267317337672,
+          "0.1": 0.13281873835507055
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.2420091324200913,
+        "recall": 1.0,
+        "f1": 0.3897058823529412,
+        "false_positive_rate": 0.9431818181818182,
+        "confusion_matrix": [
+          [
+            10,
+            166
+          ],
+          [
+            0,
+            53
+          ]
+        ],
+        "denominators": {
+          "precision": 219,
+          "recall": 53,
+          "false_positive_rate": 176,
+          "sample_count": 229
+        },
+        "observed_phishing_fraction": 0.2314410480349345,
+        "precision_sensitivity": {
+          "0.01": 0.010596026490066225,
+          "0.05": 0.05285285285285286,
+          "0.1": 0.10538922155688624
+        }
+      },
+      "financial_sms": {
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692307692307693,
+        "false_positive_rate": 0.48066298342541436,
+        "confusion_matrix": [
+          [
+            94,
+            87
+          ],
+          [
+            0,
+            145
+          ]
+        ],
+        "denominators": {
+          "precision": 232,
+          "recall": 145,
+          "false_positive_rate": 181,
+          "sample_count": 326
+        },
+        "observed_phishing_fraction": 0.4447852760736196,
+        "precision_sensitivity": {
+          "0.01": 0.020582215146690928,
+          "0.05": 0.09869138495092694,
+          "0.1": 0.18775933609958506
+        }
+      },
+      "roman_sms": {
+        "precision": 0.5384615384615384,
+        "recall": 1.0,
+        "f1": 0.7,
+        "false_positive_rate": 0.5217391304347826,
+        "confusion_matrix": [
+          [
+            22,
+            24
+          ],
+          [
+            0,
+            28
+          ]
+        ],
+        "denominators": {
+          "precision": 52,
+          "recall": 28,
+          "false_positive_rate": 46,
+          "sample_count": 74
+        },
+        "observed_phishing_fraction": 0.3783783783783784,
+        "precision_sensitivity": {
+          "0.01": 0.018992568125516102,
+          "0.05": 0.09163346613545818,
+          "0.1": 0.17557251908396945
+        }
+      },
+      "notification_examples": {
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1": 0.7142857142857143,
+        "false_positive_rate": 0.8,
+        "confusion_matrix": [
+          [
+            8,
+            32
+          ],
+          [
+            0,
+            40
+          ]
+        ],
+        "denominators": {
+          "precision": 72,
+          "recall": 40,
+          "false_positive_rate": 40,
+          "sample_count": 80
+        },
+        "observed_phishing_fraction": 0.5,
+        "precision_sensitivity": {
+          "0.01": 0.012468827930174562,
+          "0.05": 0.06172839506172839,
+          "0.1": 0.12195121951219512
+        }
+      }
+    },
+    "weak_source_diagnostics": {
+      "finee_weak_negative": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.07454289732770746,
+        "confusion_matrix": [
+          [
+            658,
+            53
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 53,
+          "recall": 0,
+          "false_positive_rate": 711,
+          "sample_count": 711
+        }
+      },
+      "finee_weak_negative_email": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.011799410029498525,
+        "confusion_matrix": [
+          [
+            335,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 4,
+          "recall": 0,
+          "false_positive_rate": 339,
+          "sample_count": 339
+        }
+      },
+      "finee_weak_negative_number": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.013623978201634877,
+        "confusion_matrix": [
+          [
+            362,
+            5
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 5,
+          "recall": 0,
+          "false_positive_rate": 367,
+          "sample_count": 367
+        }
+      },
+      "finee_weak_negative_phone": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            741,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 741,
+          "sample_count": 741
+        }
+      },
+      "finee_weak_negative_url": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.057406094968107724,
+        "confusion_matrix": [
+          [
+            1330,
+            81
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 81,
+          "recall": 0,
+          "false_positive_rate": 1411,
+          "sample_count": 1411
+        }
+      },
+      "nus_weak_negative": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.7546529004211384,
+        "confusion_matrix": [
+          [
+            1806,
+            5555
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 5555,
+          "recall": 0,
+          "false_positive_rate": 7361,
+          "sample_count": 7361
+        }
+      }
+    },
+    "stress_note": "Assumed frequency scenarios only; actual acceptance uses observed labels."
+  }
+}

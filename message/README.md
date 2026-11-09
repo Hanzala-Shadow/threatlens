@@ -42,7 +42,7 @@ GPU use covers supervised encoder adaptation and subsequent feature extraction. 
 
 The notebook runs three explicit stages. Use CPU for `prepare`, a T4 for `fit`, and CPU for `verify`. Commit each printed checkpoint receipt and DVC pointer before switching runtimes, then upload a new source bundle and restart the notebook from its first cell. This avoids holding GPU allocation during long CPU verification and preserves fitted weights if a runtime disconnects.
 
-- `prepare` restores all earlier protected snapshots, reserves the unscored financial source, regroups the prior fitting pool, and backs up input data and the reserved cohort.
+- `prepare` restores all earlier protected snapshots, reserves the then-unscored financial source, regroups the prior fitting pool, and backs up input data and the reserved cohort.
 - `fit` restores those inputs, adapts the pinned encoder, verifies GPU/CPU parity, and backs up the encoder. It then fits the declared classifier grid, saves the selected pipeline before test scoring, and backs up that fitted checkpoint. A stored encoder can be reused without repeating its GPU adaptation.
 - `verify` restores the fitted checkpoint and exact inputs, finishes internal evaluation without refitting, backs up the internal result, and runs every unchanged regression, the newly reserved source, OCR, and service proof. Full publication follows completed verification.
 
@@ -105,7 +105,7 @@ Observed external sets are regression evidence for later development. A passing 
 
 The 0.15.0 study reuses the frozen 0.14.0 pipeline and encoder bytes. It changes only the alert threshold, using gold development and the existing weak diagnostic; no test or external predictions enter selection. The fixed policy is [calibration-0.15.0.json](calibration-0.15.0.json). It retains the agreed precision/recall gates and uses a stricter 0.5% development false-positive budget for every explicit population. Weak-source gates remain separate. Rank feasible thresholds by weakest-population recall, overall recall, precision and threshold. If none passes, save the failed selection without a model or held-out evaluation.
 
-Precision at 1%, 5% and 10% phishing frequency is a sensitivity diagnostic only. These are not estimated deployment rates, selection objectives, or replacements for observed acceptance metrics. Near-boundary GPU development scores are checked on CPU before freezing the threshold. The parent model remains unchanged, and the new artifact records parent checksums, code/policy hashes, development hashes and freeze time. Its source still needs independent acceptance.
+Precision at 1%, 5% and 10% phishing frequency is a sensitivity diagnostic only. These are not estimated deployment rates, selection objectives, or replacements for observed acceptance metrics. Near-boundary GPU development scores are checked on CPU before freezing the threshold. The parent model remains unchanged, and the new artifact records parent checksums, code/policy hashes, development hashes and freeze time. This study failed development selection: zero feasible thresholds, no model created, and no test or external scoring. Its report and private archival receipt are preserved in `message/reports/`.
 
 ```bash
 python -m message.calibration --base artifacts/message-0.14.0 --data data/intent-0.14.0 --output artifacts/message-0.15.0 --policy message/calibration-0.15.0.json --device cuda

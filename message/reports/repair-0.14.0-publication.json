@@ -1,0 +1,46 @@
+{
+  "mlflow_run_id": "4ef793b0381d483eba476c453c720319",
+  "validation_mlflow_run_id": "55d72090dae944a68c4b9d5213ef8172",
+  "dvc_remote": "s3://dvc",
+  "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
+  "uploaded_objects": 29,
+  "fresh_model_retrieval": "passed",
+  "retrieved_model_version": "message-0.14.0",
+  "model_sha256": "d32598f4301c322f0d47b5aac4b822cc5b84bdd1da3656ebc698519120d7739d",
+  "credentials_removed_from_runtime_config": true,
+  "verification_evidence": [
+    "artifacts/verification-message-0.14.0/current_internal.json",
+    "artifacts/verification-message-0.14.0/financial.json",
+    "artifacts/verification-message-0.14.0/notification_internal.json",
+    "artifacts/verification-message-0.14.0/financial_internal.json",
+    "artifacts/verification-message-0.14.0/roman_internal.json",
+    "artifacts/verification-message-0.14.0/email.json",
+    "artifacts/verification-message-0.14.0/sms.json",
+    "artifacts/verification-message-0.14.0/regional.json",
+    "artifacts/verification-message-0.14.0/previous_internal.json",
+    "artifacts/verification-message-0.14.0/contact_internal.json",
+    "artifacts/verification-message-0.14.0/exais.json",
+    "artifacts/verification-message-0.14.0/indian.json",
+    "artifacts/verification-message-0.14.0/english.json",
+    "artifacts/verification-message-0.14.0/malawi.json",
+    "artifacts/verification-message-0.14.0/bangladesh.json",
+    "artifacts/verification-message-0.14.0/summary.json",
+    "artifacts/proof-message-0.14.0/service-proof.json",
+    "artifacts/adapted-encoder-0.14.0/semantic-smoke.json",
+    "artifacts/cpu-batching-message-0.14.0.json",
+    "artifacts/adapted-encoder-0.14.0/training.json",
+    "artifacts/contact-diagnostic-message-0.14.0.json"
+  ],
+  "additional_data": [
+    "data/indian-external-0.14.0",
+    "data/english-external-0.14.0",
+    "data/malawi-external-0.14.0",
+    "data/bangladesh-external-0.14.0",
+    "artifacts/adapted-encoder-0.14.0"
+  ],
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpus": 2,
+    "openblas_threads": "2"
+  }
+}
