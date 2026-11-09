@@ -117,7 +117,14 @@ def train(
         encoder = Path(encoder)
         encoder_manifest = json.loads((encoder / "manifest.json").read_text())
         if nli_encoder:
-            from message.nli_features import validate_provider
+            from message.nli_deberta import ENCODER as DEBERTA
+
+            if encoder_manifest.get("repository") == DEBERTA:
+                from message.nli_deberta import DebertaNliFeatures as nli_class
+                from message.nli_deberta import validate_provider
+            else:
+                from message.nli_features import NliFeatures as nli_class
+                from message.nli_features import validate_provider
 
             validate_provider(encoder)
         if encoder_manifest.get("supervised_training"):
@@ -159,9 +166,7 @@ def train(
                 from message.features import vectorizer
 
                 if feature_set.startswith("nli_"):
-                    from message.nli_features import NliFeatures
-
-                    features = NliFeatures(
+                    features = nli_class(
                         str(encoder), lexical=feature_set == "nli_lexical", device="cuda"
                     )
                 elif feature_set == "intent_lexical":
@@ -441,6 +446,11 @@ def train(
         artifact["nli_preprocessing_sha256"] = sha256(Path(__file__).with_name("nli_features.py"))
         report["candidate_nli_code_sha256"] = artifact["nli_preprocessing_sha256"]
         report["hypotheses"] = encoder_manifest["hypotheses"]
+        if encoder_manifest.get("provider_code_sha256"):
+            artifact["nli_deberta_preprocessing_sha256"] = encoder_manifest["provider_code_sha256"]
+            report["candidate_nli_deberta_code_sha256"] = artifact[
+                "nli_deberta_preprocessing_sha256"
+            ]
     if uses_encoder:
         artifact.update(
             {

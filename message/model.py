@@ -62,6 +62,16 @@ class MessageModel:
         expected_nli = self.manifest.get("nli_preprocessing_sha256")
         if expected_nli and sha256(Path(__file__).with_name("nli_features.py")) != expected_nli:
             raise ValueError("Incompatible NLI feature code")
+        expected_deberta = self.manifest.get("nli_deberta_preprocessing_sha256")
+        if (self.manifest.get("encoder") or {}).get(
+            "provider_code_sha256"
+        ) and not expected_deberta:
+            raise ValueError("Missing DeBERTa NLI provider code binding")
+        if (
+            expected_deberta
+            and sha256(Path(__file__).with_name("nli_deberta.py")) != expected_deberta
+        ):
+            raise ValueError("Incompatible DeBERTa NLI provider code")
         threshold = self.manifest["threshold"]
         if not isinstance(threshold, (int, float)) or not math.isfinite(threshold):
             raise ValueError("Invalid threshold")
