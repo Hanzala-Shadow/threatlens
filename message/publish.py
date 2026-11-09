@@ -8,9 +8,6 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from dvc.config import Config
-from dvc.repo import Repo
-
 from message.data import write_json
 from message.model import MessageModel, sha256
 from message.track import track
@@ -21,6 +18,8 @@ ENDPOINT = "https://dagshub.com/Hanzala-Shadow/threatlens.s3"
 
 @contextmanager
 def authenticated_storage(root, username, password):
+    from dvc.config import Config
+
     local = root / ".dvc/config.local"
     previous = local.read_bytes() if local.exists() else None
     try:
@@ -40,6 +39,18 @@ def authenticated_storage(root, username, password):
             local.write_bytes(previous)
 
 
+def evidence_versions(report):
+    cases = report.get("cases", {})
+    if type(cases) is int and cases >= 0:
+        return set()
+    if not isinstance(cases, dict):
+        raise ValueError("Evidence cases must be a service-case mapping or diagnostic count")
+    return {
+        ((case["response"].get("result") or {}).get("message_score") or {}).get("model_version")
+        for case in cases.values()
+    } - {None}
+
+
 def publish(
     model,
     data=Path("data"),
@@ -50,6 +61,7 @@ def publish(
     additional_data=None,
 ):
     import mlflow
+    from dvc.repo import Repo
 
     mlflow.set_tracking_uri("https://dagshub.com/Hanzala-Shadow/threatlens.mlflow")
     root = Path.cwd()
@@ -99,12 +111,10 @@ def publish(
             report = json.loads(path.read_text())
             if report.get("model_sha256", manifest["model_sha256"]) != manifest["model_sha256"]:
                 raise ValueError("Verification evidence belongs to a different model")
-            versions = {
-                ((case["response"].get("result") or {}).get("message_score") or {}).get(
-                    "model_version"
-                )
-                for case in report.get("cases", {}).values()
-            } - {None}
+            provider_hash = report.get("provider_manifest_sha256")
+            if provider_hash and provider_hash != sha256(model / "encoder/manifest.json"):
+                raise ValueError("Provider evidence belongs to a different model encoder")
+            versions = evidence_versions(report)
             if versions and versions != {manifest["model_version"]}:
                 raise ValueError("Service proof belongs to a different model version")
             if "checks" in report and "numerical_targets_met" in report:
