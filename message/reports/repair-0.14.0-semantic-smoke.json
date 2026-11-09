@@ -1,0 +1,12 @@
+{
+  "encoder_manifest_sha256": "8d7d07d7bc0a99598ae17488ce4c7ef401719e7ce20d4b93f3ec79259ae704c2",
+  "gpu": "Tesla T4",
+  "torch": "2.10.0+cu128",
+  "shape": [
+    3,
+    384
+  ],
+  "tail_request_preserved": true,
+  "status": "passed",
+  "gpu_cpu_max_absolute_difference": 1.2665987014770508e-07
+}
