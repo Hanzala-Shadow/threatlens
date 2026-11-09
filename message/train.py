@@ -32,6 +32,40 @@ def sample_weight(row, policy):
     return 0.5 if row["source"] in WEAK_SOURCES else 1.0
 
 
+def reserved_cohort_evidence(data, manifest, paths):
+    """Bind unscored, already quarantined cohorts to an unchanged fitting snapshot."""
+    evidence = {}
+    for folder in map(Path, paths):
+        cohort = json.loads((folder / "manifest.json").read_text())
+        frozen = cohort["frozen_model"]
+        if (
+            any(folder.glob("predictions*"))
+            or frozen["dataset_sha256"] != manifest["dataset_sha256"]
+            or frozen["split_manifest_sha256"] != sha256(data / "splits/manifest.json")
+            or sha256(folder / "messages.csv") != cohort["messages_sha256"]
+            or sha256(folder / "source-records.json") != cohort["lineage_sha256"]
+            or cohort["preprocessing_sha256"]
+            != sha256(Path(__file__).with_name("intent_features.py"))
+            or cohort["quarantine_code_sha256"]
+            != sha256(Path(__file__).with_name("intent_data.py"))
+        ):
+            raise ValueError("Reserved cohort was scored or its frozen exclusion evidence changed")
+        for path, expected in cohort["references"].items():
+            if sha256(path) != expected:
+                raise ValueError("Reserved cohort reference changed")
+        if manifest["dataset_sha256"] not in cohort["references"].values():
+            raise ValueError("Reserved cohort does not prove exclusion from the fitting corpus")
+        evidence[str(folder)] = {
+            "manifest_sha256": sha256(folder / "manifest.json"),
+            "messages_sha256": cohort["messages_sha256"],
+            "lineage_sha256": cohort["lineage_sha256"],
+            "dataset_sha256": manifest["dataset_sha256"],
+            "split_manifest_sha256": frozen["split_manifest_sha256"],
+            "role": "Frozen unscored cohort; excluded from fitting and threshold selection.",
+        }
+    return evidence
+
+
 def train(
     data,
     output,
@@ -42,6 +76,7 @@ def train(
     contact_independent=False,
     defer_evaluation=False,
     nli_encoder=None,
+    reserved_cohorts=(),
 ):
     if nli_encoder:
         if encoder or not broader or not contact_independent:
@@ -76,6 +111,7 @@ def train(
     source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True):
         raise ValueError("Commit code changes before training")
+    reservations = reserved_cohort_evidence(data, manifest, reserved_cohorts)
     training, validation, test = (parts[n] for n in ["train", "validation", "test"])
     if any(r["source"] in WEAK_SOURCES for r in validation + test):
         raise ValueError("Weak labels cannot enter the gold validation or test split")
@@ -119,7 +155,10 @@ def train(
         if nli_encoder:
             from message.nli_deberta import ENCODER as DEBERTA
 
-            if encoder_manifest.get("repository") == DEBERTA:
+            if encoder_manifest.get("kind") == "frozen_statement_nli_message_intent":
+                from message.nli_statements import StatementNliFeatures as nli_class
+                from message.nli_statements import validate_provider
+            elif encoder_manifest.get("repository") == DEBERTA:
                 from message.nli_deberta import DebertaNliFeatures as nli_class
                 from message.nli_deberta import validate_provider
             else:
@@ -338,6 +377,7 @@ def train(
                 "dataset_sha256": manifest["dataset_sha256"],
                 "split_manifest_sha256": sha256(data / "splits/manifest.json"),
                 "candidate_encoder": encoder_manifest if encoder else None,
+                "reserved_cohorts": reservations,
                 "candidates": candidates,
                 "status": "failed_development_targets",
                 "test_evaluated": False,
@@ -372,6 +412,7 @@ def train(
         "training_weight_policy": manifest.get("training_weight_policy", {}),
         "contact_independent_features": contact_independent,
         "data": manifest,
+        "reserved_cohorts": reservations,
         "release_status": "pending_internal_evaluation",
         "review_requirements": [
             "Two human-reviewed failure examples.",
@@ -423,6 +464,7 @@ def train(
         "training_scope": "broader" if broader else "historical_baseline",
         "weak_negative_training": broader and selected_weak,
         "evaluation_stage": "pending_internal_evaluation",
+        "reserved_cohorts": reservations,
         "preprocessing_sha256": sha256(Path(__file__).with_name("features.py"))
         if broader
         else None,
@@ -446,7 +488,14 @@ def train(
         artifact["nli_preprocessing_sha256"] = sha256(Path(__file__).with_name("nli_features.py"))
         report["candidate_nli_code_sha256"] = artifact["nli_preprocessing_sha256"]
         report["hypotheses"] = encoder_manifest["hypotheses"]
-        if encoder_manifest.get("provider_code_sha256"):
+        if encoder_manifest.get("kind") == "frozen_statement_nli_message_intent":
+            artifact["nli_statement_preprocessing_sha256"] = encoder_manifest[
+                "provider_code_sha256"
+            ]
+            report["candidate_nli_statement_code_sha256"] = artifact[
+                "nli_statement_preprocessing_sha256"
+            ]
+        elif encoder_manifest.get("provider_code_sha256"):
             artifact["nli_deberta_preprocessing_sha256"] = encoder_manifest["provider_code_sha256"]
             report["candidate_nli_deberta_code_sha256"] = artifact[
                 "nli_deberta_preprocessing_sha256"
@@ -515,12 +564,21 @@ def complete_evaluation(data, output, track=False, device="cpu"):
     for path, expected in manifest.get("evaluation_references", {}).items():
         if sha256(path) != expected:
             raise ValueError("Fitted checkpoint protected reference changed")
+    if reserved_cohort_evidence(
+        data, manifest, artifact.get("reserved_cohorts", {})
+    ) != artifact.get("reserved_cohorts", {}):
+        raise ValueError("Fitted checkpoint reserved cohort evidence changed")
     test = read_csv(data / "splits/test.csv")
     scores = fitted.scores([row["text"] for row in test])
     report["test_compute"] = fitted.scoring_compute()
     if device == "cuda":
         fitted.pipeline.named_steps["tfidf"].configure(output / "encoder", device="cpu")
     labels, threshold = [int(row["label"]) for row in test], artifact["threshold"]
+    test_result = metrics(labels, scores, threshold)
+    print(
+        json.dumps({"internal_test": test_result, "next_stage": "CPU single-message latency"}),
+        flush=True,
+    )
     fitting = [
         row
         for row in read_csv(data / "splits/train.csv")
@@ -532,7 +590,7 @@ def complete_evaluation(data, output, track=False, device="cpu"):
     )
     report.update(
         {
-            "test": metrics(labels, scores, threshold),
+            "test": test_result,
             "majority_baseline": metrics(labels, [majority] * len(test), 0.5),
             "latency": benchmark(fitted.pipeline, [row["text"] for row in test]),
             "release_status": "pending_independent_review",
@@ -582,6 +640,7 @@ if __name__ == "__main__":
     parser.add_argument("--broader", action="store_true")
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--nli-encoder", type=Path)
+    parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--contact-independent", action="store_true")
     stages = parser.add_mutually_exclusive_group()
@@ -602,6 +661,7 @@ if __name__ == "__main__":
                 args.contact_independent,
                 args.defer_evaluation,
                 args.nli_encoder,
+                args.reserved_cohort,
             ),
             indent=2,
         )

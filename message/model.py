@@ -63,9 +63,22 @@ class MessageModel:
         if expected_nli and sha256(Path(__file__).with_name("nli_features.py")) != expected_nli:
             raise ValueError("Incompatible NLI feature code")
         expected_deberta = self.manifest.get("nli_deberta_preprocessing_sha256")
-        if (self.manifest.get("encoder") or {}).get(
-            "provider_code_sha256"
-        ) and not expected_deberta:
+        statement_provider = (self.manifest.get("encoder") or {}).get("kind") == (
+            "frozen_statement_nli_message_intent"
+        )
+        expected_statements = self.manifest.get("nli_statement_preprocessing_sha256")
+        if statement_provider and not expected_statements:
+            raise ValueError("Missing statement NLI code binding")
+        if (
+            expected_statements
+            and sha256(Path(__file__).with_name("nli_statements.py")) != expected_statements
+        ):
+            raise ValueError("Incompatible statement NLI feature code")
+        if (
+            (self.manifest.get("encoder") or {}).get("provider_code_sha256")
+            and not expected_deberta
+            and not statement_provider
+        ):
             raise ValueError("Missing DeBERTa NLI provider code binding")
         if (
             expected_deberta

@@ -141,6 +141,19 @@ python -m message.phishfuzzer_validation prepare --root data/phishfuzzer-externa
 python -m message.phishfuzzer_validation evaluate --root data/phishfuzzer-external-0.17.0 --model artifacts/message-0.17.0 --training-data data/intent-0.14.0 --output artifacts/verification-message-0.17.0/phishfuzzer.json --suite artifacts/verification-message-0.17.0/summary.json --device cuda
 ```
 
+The 0.17.0 SMS regression failed recall at 75.73%; the separate negative-only corpus produced 20.87% false positives. This model is rejected regardless of later checks. Preserve its remaining first results and leave the manual-email source unscored.
+
+The 0.18.0 repair returns to the original pinned MiniLM NLI weights and replaces the six compound hypotheses with eight short statements in `nli_statements.py`. Their wording was studied on authored diagnostics before the 0.17.0 external results. It retains contact-independent preprocessing, 256-token head/tail inference, float32, a fixed pair batch of 32, relation aggregation, training weights, the twelve development candidates and all numerical gates. The fitting snapshot stays byte-identical to 0.14.0. Shorter statements are a feature experiment; they do not establish accuracy.
+
+The provider and base feature code are bound to the model before deserialization. Provision from the verified 0.16.0 provider, check actual CPU/GPU parity and cache/order parity, and back up its pointer before fitting. The reserved-cohort argument verifies the unchanged fitting and reference hashes and rejects a cohort with existing predictions. Its evidence is stored in the fit manifest. Never add reserved messages to fitting or threshold selection.
+
+```sh
+python -m message.nli_statements --base artifacts/nli-encoder-0.16.0 --output artifacts/nli-encoder-0.18.0
+python -m message.train --broader --contact-independent --defer-evaluation --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.18.0 --reserved-cohort data/phishfuzzer-external-0.17.0 --output artifacts/message-0.18.0 --version message-0.18.0
+```
+
+Save the first selection before internal scoring. Complete the existing regression suite before binding and scoring the reserved manual-email cohort for a candidate that passes those checks. Independent human review and genuine device screenshots remain outstanding.
+
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 
 ## Private storage and experiment tracking
