@@ -1,5 +1,6 @@
 """Load an explicitly configured, checksum-verified model from trusted storage."""
 
+import copy
 import hashlib
 import importlib.metadata
 import json
@@ -21,8 +22,14 @@ def sha256(path):
 
 
 class MessageModel:
-    def __init__(self, directory, allow_pending_internal=False):
+    def __init__(self, directory, allow_pending_internal=False, device="cpu"):
         directory = Path(directory)
+        if device not in {"cpu", "cuda"}:
+            raise ValueError("Choose cpu or cuda for model scoring")
+        self.device = device
+        self._cpu_pipeline = None
+        self.cpu_boundary_cases = 0
+        self.gpu_cpu_max_score_difference = 0.0
         self.manifest = json.loads((directory / "manifest.json").read_text())
         if (
             self.manifest.get("evaluation_stage") == "pending_internal_evaluation"
@@ -74,8 +81,16 @@ class MessageModel:
                 if Path(name).name != name or path.is_symlink() or sha256(path) != expected:
                     raise ValueError("Encoder checksum mismatch")
         self.pipeline = joblib.load(model_path)
+        if device == "cuda":
+            if not self.manifest.get("encoder"):
+                raise ValueError("GPU scoring requires a verified neural encoder")
+            import torch
+
+            if not torch.cuda.is_available():
+                raise ValueError("GPU scoring requires an available Colab GPU")
         if self.manifest.get("encoder"):
-            self.pipeline.named_steps["tfidf"].configure(directory / "encoder", device="cpu")
+            self.pipeline.named_steps["tfidf"].configure(directory / "encoder", device=device)
+        self._directory = directory
         self.positive_index = list(self.pipeline.classes_).index(1)
 
     def score(self, text):
@@ -100,6 +115,39 @@ class MessageModel:
         scores = [0.0] * len(texts)
         for index, value in zip(order, values, strict=True):
             scores[index] = float(value)
+        if getattr(self, "device", "cpu") == "cuda":
+            threshold = self.manifest["threshold"]
+            near = [i for i, value in enumerate(scores) if abs(value - threshold) <= 0.0002]
+            if len(near) > 512:
+                raise ValueError("Too many GPU scoring boundary cases; rerun this cohort on CPU")
+            if near:
+                if self._cpu_pipeline is None:
+                    self._cpu_pipeline = copy.deepcopy(self.pipeline)
+                    self._cpu_pipeline.named_steps["tfidf"].configure(
+                        self._directory / "encoder", device="cpu"
+                    )
+                cpu = self._cpu_pipeline.predict_proba([texts[i] for i in near])[
+                    :, self.positive_index
+                ]
+                difference = max(
+                    abs(float(value) - scores[i]) for i, value in zip(near, cpu, strict=True)
+                )
+                if difference > 0.0002:
+                    raise ValueError("GPU/CPU scoring agreement failed")
+                self.gpu_cpu_max_score_difference = max(
+                    self.gpu_cpu_max_score_difference, difference
+                )
+                self.cpu_boundary_cases += len(near)
+                for index, value in zip(near, cpu, strict=True):
+                    scores[index] = float(value)
         if any(not math.isfinite(value) or not 0 <= value <= 1 for value in scores):
             raise ValueError("Invalid classifier output")
         return scores
+
+    def scoring_compute(self):
+        return {
+            "device": self.device,
+            "cpu_boundary_cases": self.cpu_boundary_cases,
+            "gpu_cpu_max_score_difference": self.gpu_cpu_max_score_difference,
+            "boundary_margin": 0.0002 if self.device == "cuda" else None,
+        }

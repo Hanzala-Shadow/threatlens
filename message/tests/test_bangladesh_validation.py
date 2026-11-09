@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -50,3 +51,43 @@ def test_financial_cohort_requires_pre_fit_protection_before_any_predictions(tmp
             cohort, tmp_path / "model", training, tmp_path / "report.json", tmp_path / "suite.json"
         )
     assert not (cohort / "predictions.json").exists()
+
+
+def test_financial_regression_preserves_source_and_first_predictions(tmp_path, monkeypatch):
+    source, destination, model, training = [
+        tmp_path / name for name in ["source", "copy", "model", "training"]
+    ]
+    source.mkdir()
+    model.mkdir()
+    (training / "processed").mkdir(parents=True)
+    (source / "source.csv").write_bytes(b"publisher fixture")
+    (source / "messages.csv").write_bytes(b"retained fixture")
+    (source / "predictions.json").write_text("original predictions")
+    (model / "pipeline.joblib").write_bytes(b"fitted fixture")
+    (training / "processed/messages.csv").write_bytes(b"training fixture")
+    monkeypatch.setitem(validation.SOURCE, "sha256", sha256(source / "source.csv"))
+    original = {"messages_sha256": sha256(source / "messages.csv"), "references": {}}
+    write_json(source / "manifest.json", original)
+    split = {"evaluation_references": {str(source / "messages.csv"): original["messages_sha256"]}}
+    write_json(training / "splits/manifest.json", split)
+    fitted = {
+        "model_sha256": sha256(model / "pipeline.joblib"),
+        "dataset_sha256": sha256(training / "processed/messages.csv"),
+        "split_manifest_sha256": sha256(training / "splits/manifest.json"),
+    }
+    write_json(model / "manifest.json", fitted)
+    result = validation.regression_copy(source, destination, model, training)
+    assert result["protected_reference_path"] == str(source / "messages.csv")
+    assert result["frozen_model_sha256"] == fitted["model_sha256"]
+    assert (source / "predictions.json").read_text() == "original predictions"
+    assert not (destination / "predictions.json").exists()
+    assert (destination / "messages.csv").read_bytes() == (source / "messages.csv").read_bytes()
+    with pytest.raises(ValueError, match="first predictions"):
+        validation.regression_copy(source, destination, model, training)
+    split["evaluation_references"] = {}
+    write_json(training / "splits/manifest.json", split)
+    fitted["split_manifest_sha256"] = sha256(training / "splits/manifest.json")
+    write_json(model / "manifest.json", fitted)
+    with pytest.raises(ValueError, match="pre-fit protection"):
+        validation.regression_copy(source, tmp_path / "unprotected", model, training)
+    assert json.loads((source / "manifest.json").read_text()) == original

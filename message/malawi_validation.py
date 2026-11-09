@@ -183,7 +183,7 @@ def prepare(root, model, training_data):
     return manifest
 
 
-def evaluate(root, model, output, suite):
+def evaluate(root, model, output, suite, device="cpu"):
     root, output, suite = Path(root), Path(output), Path(suite)
     predictions = root / "predictions.json"
     if output.exists() or predictions.exists():
@@ -207,7 +207,7 @@ def evaluate(root, model, output, suite):
         or "malawi" in summary["checks"]
     ):
         raise ValueError("Malawi suite mismatch or result already included")
-    fitted = MessageModel(model)
+    fitted = MessageModel(model) if device == "cpu" else MessageModel(model, device=device)
     result = text_report(fitted, root / "messages.csv", predictions, output)
     from message.evaluate import metrics
 
@@ -298,6 +298,7 @@ if __name__ == "__main__":
     score = commands.add_parser("evaluate")
     for option in ["root", "model", "output", "suite"]:
         score.add_argument("--" + option, type=Path, required=True)
+    score.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     regression = commands.add_parser("regression")
     for option in ["from-root", "root", "model", "training-data"]:
         regression.add_argument("--" + option, type=Path, required=True)

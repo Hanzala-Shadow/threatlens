@@ -52,6 +52,8 @@ def text_report(model, data, predictions, report_path, length_sorted=True):
             "dataset_sha256": sha256(data),
         }
     )
+    if getattr(model, "device", "cpu") == "cuda":
+        result["scoring_compute"] = model.scoring_compute()
     write_json(
         predictions,
         [
@@ -63,11 +65,11 @@ def text_report(model, data, predictions, report_path, length_sorted=True):
     return result
 
 
-def verify(model_path, data, output):
+def verify(model_path, data, output, device="cpu"):
     data, output = Path(data), Path(output)
     if output.exists():
         raise ValueError("Use a new verification directory to preserve evaluation history")
-    model = MessageModel(model_path)
+    model = MessageModel(model_path, device=device)
     manifest = json.loads((data / "splits/manifest.json").read_text())
     if (
         sha256(data / "splits/manifest.json") != model.manifest["split_manifest_sha256"]
@@ -129,7 +131,9 @@ def verify(model_path, data, output):
     if not reclassified:
         image_cohorts.append(("roman", data / "roman-regression"))
     for name, root in image_cohorts:
-        reports[name] = evaluate(root, model_path, "artifacts/ocr", output / f"{name}.json", data)
+        reports[name] = evaluate(
+            root, model_path, "artifacts/ocr", output / f"{name}.json", data, device=device
+        )
         print(
             json.dumps(
                 {
@@ -233,5 +237,6 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path, default=Path("artifacts/message-0.7.0"))
     parser.add_argument("--data", type=Path, default=Path("data/repair-0.7.0"))
     parser.add_argument("--output", type=Path, default=Path("artifacts/verification-message-0.7.0"))
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
-    print(json.dumps(verify(args.model, args.data, args.output), indent=2))
+    print(json.dumps(verify(args.model, args.data, args.output, args.device), indent=2))

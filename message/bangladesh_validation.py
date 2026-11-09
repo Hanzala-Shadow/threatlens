@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import shutil
 import subprocess
 import urllib.request
 from collections import Counter
@@ -140,21 +141,27 @@ def prepare(root, base):
     return manifest
 
 
-def evaluate(root, model, training_data, output, suite):
+def evaluate(root, model, training_data, output, suite, device="cpu"):
     root, training_data, output, suite = map(Path, [root, training_data, output, suite])
     if output.exists() or (root / "predictions.json").exists():
         raise ValueError("Preserve the first financial cohort predictions")
     cohort = json.loads((root / "manifest.json").read_text())
-    fitted = MessageModel(model)
+    fitted = MessageModel(model) if device == "cpu" else MessageModel(model, device=device)
     training = json.loads((training_data / "splits/manifest.json").read_text())
     if (
         sha256(training_data / "splits/manifest.json") != fitted.manifest["split_manifest_sha256"]
         or sha256(training_data / "processed/messages.csv") != fitted.manifest["dataset_sha256"]
-        or training["evaluation_references"].get(str(root / "messages.csv"))
+        or training["evaluation_references"].get(
+            cohort.get("protected_reference_path", str(root / "messages.csv"))
+        )
         != cohort["messages_sha256"]
         or sha256(root / "messages.csv") != cohort["messages_sha256"]
         or sha256(root / "source.csv") != SOURCE["sha256"]
         or cohort["preprocessing_sha256"] != fitted.manifest.get("intent_preprocessing_sha256")
+        or (
+            cohort.get("frozen_model_sha256")
+            and cohort["frozen_model_sha256"] != fitted.manifest["model_sha256"]
+        )
     ):
         raise ValueError("Financial cohort or its pre-fit protection changed")
     for path, expected in cohort["references"].items():
@@ -218,6 +225,48 @@ def evaluate(root, model, training_data, output, suite):
     return result
 
 
+def regression_copy(source, destination, model, training_data):
+    source, destination, model, training_data = map(
+        Path, [source, destination, model, training_data]
+    )
+    if destination.exists():
+        raise ValueError("Preserve the financial regression's first predictions")
+    original = json.loads((source / "manifest.json").read_text())
+    fitted = json.loads((model / "manifest.json").read_text())
+    training = json.loads((training_data / "splits/manifest.json").read_text())
+    protected = str(source / "messages.csv")
+    if (
+        sha256(model / "pipeline.joblib") != fitted["model_sha256"]
+        or sha256(training_data / "splits/manifest.json") != fitted["split_manifest_sha256"]
+        or sha256(training_data / "processed/messages.csv") != fitted["dataset_sha256"]
+        or training["evaluation_references"].get(protected) != original["messages_sha256"]
+        or sha256(source / "messages.csv") != original["messages_sha256"]
+        or sha256(source / "source.csv") != SOURCE["sha256"]
+    ):
+        raise ValueError("Financial regression snapshot or pre-fit protection changed")
+    for path, expected in [
+        *original["references"].items(),
+        *training["evaluation_references"].items(),
+    ]:
+        if sha256(path) != expected:
+            raise ValueError("Financial regression protected reference changed")
+    destination.mkdir(parents=True)
+    for name in ["messages.csv", "source.csv"]:
+        shutil.copy2(source / name, destination / name)
+    result = {
+        **original,
+        "original_manifest_sha256": sha256(source / "manifest.json"),
+        "protected_reference_path": protected,
+        "frozen_model_sha256": fitted["model_sha256"],
+        "role": (
+            "Observed separate-source Bangladesh financial regression; unchanged and never fitted."
+        ),
+        "references": {**original["references"], **training["evaluation_references"]},
+    }
+    write_json(destination / "manifest.json", result)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -227,6 +276,19 @@ if __name__ == "__main__":
     score = commands.add_parser("evaluate")
     for option in ["root", "model", "training-data", "output", "suite"]:
         score.add_argument("--" + option, type=Path, required=True)
+    score.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    regression = commands.add_parser("regression")
+    for option in ["from-root", "root", "model", "training-data"]:
+        regression.add_argument("--" + option, type=Path, required=True)
     args = vars(parser.parse_args())
     command = args.pop("command")
-    print(json.dumps((prepare if command == "prepare" else evaluate)(**args), indent=2))
+    if command == "regression":
+        args["source"], args["destination"] = args.pop("from_root"), args.pop("root")
+    print(
+        json.dumps(
+            {"prepare": prepare, "evaluate": evaluate, "regression": regression_copy}[command](
+                **args
+            ),
+            indent=2,
+        )
+    )

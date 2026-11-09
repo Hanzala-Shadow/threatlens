@@ -246,7 +246,7 @@ def passes(result, targets):
     )
 
 
-def evaluate(root, model_path, ocr_path, output, training_data=None):
+def evaluate(root, model_path, ocr_path, output, training_data=None, device="cpu"):
     root, output = Path(root), Path(output)
     if output.exists():
         raise ValueError("Use a new report path to preserve evaluation history")
@@ -258,7 +258,7 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
     ]:
         if sha256(root / name) != manifest[key]:
             raise ValueError("Frozen evaluation data checksum mismatch")
-    model = MessageModel(model_path)
+    model = MessageModel(model_path) if device == "cpu" else MessageModel(model_path, device=device)
     overlap_manifest = None
     if "post_fit_evaluation" in manifest:
         from message.external import verify_postfit
@@ -377,6 +377,8 @@ def evaluate(root, model_path, ocr_path, output, training_data=None):
         if (passes(text_metrics, targets) and all_scored and passes(screenshot_metrics, targets))
         else "failed_numerical_targets",
     }
+    if device == "cuda":
+        report["scoring_compute"] = model.scoring_compute()
     write_json(output, report)
     return report
 
@@ -436,6 +438,7 @@ if __name__ == "__main__":
     evaluation.add_argument("--model", type=Path, default=Path("artifacts/message-0.1.0"))
     evaluation.add_argument("--ocr", type=Path, default=Path("artifacts/ocr"))
     evaluation.add_argument("--training-data", type=Path)
+    evaluation.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     evaluation.add_argument(
         "--output", type=Path, default=Path("artifacts/independent-validation.json")
     )
@@ -443,6 +446,8 @@ if __name__ == "__main__":
     result = (
         prepare(args.root, args.reference, args.per_class, args.font)
         if args.command == "prepare"
-        else (evaluate(args.root, args.model, args.ocr, args.output, args.training_data))
+        else (
+            evaluate(args.root, args.model, args.ocr, args.output, args.training_data, args.device)
+        )
     )
     print(json.dumps(result, indent=2, allow_nan=False))

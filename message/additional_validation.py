@@ -113,12 +113,12 @@ def prepare(root, model, training_data):
     return manifest
 
 
-def evaluate(root, model, output, suite=None):
+def evaluate(root, model, output, suite=None, device="cpu"):
     root, model, output = Path(root), Path(model), Path(output)
     if output.exists() or (root / "predictions.json").exists():
         raise ValueError("Preserve the additional cohort's first predictions")
     manifest = json.loads((root / "manifest.json").read_text())
-    fitted = MessageModel(model)
+    fitted = MessageModel(model) if device == "cpu" else MessageModel(model, device=device)
     for key in ["model_version", "model_sha256", "threshold", "split_manifest_sha256"]:
         if fitted.manifest[key] != manifest["frozen_model"][key]:
             raise ValueError("Model changed after cohort freeze")
@@ -218,11 +218,12 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path)
     parser.add_argument("--suite", type=Path)
     parser.add_argument("--from-root", type=Path)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
     if args.action == "prepare":
         result = prepare(args.root, args.model, args.training_data)
     elif args.action == "regression":
         result = regression_copy(args.from_root, args.root, args.model, args.training_data)
     else:
-        result = evaluate(args.root, args.model, args.output, args.suite)
+        result = evaluate(args.root, args.model, args.output, args.suite, args.device)
     print(json.dumps(result, indent=2, allow_nan=False))

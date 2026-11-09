@@ -474,7 +474,7 @@ def train(
     return complete_evaluation(data, output, track)
 
 
-def complete_evaluation(data, output, track=False):
+def complete_evaluation(data, output, track=False, device="cpu"):
     data, output = Path(data), Path(output)
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True):
         raise ValueError("Commit evaluation code before resuming the fitted checkpoint")
@@ -482,7 +482,7 @@ def complete_evaluation(data, output, track=False):
         raise ValueError(
             "Preserve the first internal evaluation; use verification for reproduction"
         )
-    fitted = MessageModel(output, allow_pending_internal=True)
+    fitted = MessageModel(output, allow_pending_internal=True, device=device)
     artifact = fitted.manifest
     if artifact.get("evaluation_stage") != "pending_internal_evaluation":
         raise ValueError("Model is not a fitted checkpoint awaiting internal evaluation")
@@ -507,6 +507,9 @@ def complete_evaluation(data, output, track=False):
             raise ValueError("Fitted checkpoint protected reference changed")
     test = read_csv(data / "splits/test.csv")
     scores = fitted.scores([row["text"] for row in test])
+    report["test_compute"] = fitted.scoring_compute()
+    if device == "cuda":
+        fitted.pipeline.named_steps["tfidf"].configure(output / "encoder", device="cpu")
     labels, threshold = [int(row["label"]) for row in test], artifact["threshold"]
     fitting = [
         row
@@ -569,6 +572,7 @@ if __name__ == "__main__":
     parser.add_argument("--broader", action="store_true")
     parser.add_argument("--encoder", type=Path)
     parser.add_argument("--nli-encoder", type=Path)
+    parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--contact-independent", action="store_true")
     stages = parser.add_mutually_exclusive_group()
     stages.add_argument("--defer-evaluation", action="store_true")
@@ -576,7 +580,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print(
         json.dumps(
-            complete_evaluation(args.data, args.output, args.track)
+            complete_evaluation(args.data, args.output, args.track, args.evaluation_device)
             if args.complete_evaluation
             else train(
                 args.data,

@@ -163,12 +163,12 @@ def prepare(root, base):
     return manifest
 
 
-def evaluate(root, model, training_data, output, suite):
+def evaluate(root, model, training_data, output, suite, device="cpu"):
     root, output, suite = Path(root), Path(output), Path(suite)
     if output.exists() or (root / "predictions.json").exists():
         raise ValueError("Preserve the first English predictions")
     manifest = json.loads((root / "manifest.json").read_text())
-    fitted = MessageModel(model)
+    fitted = MessageModel(model) if device == "cpu" else MessageModel(model, device=device)
     if (
         manifest.get("frozen_model_sha256", fitted.manifest["model_sha256"])
         != fitted.manifest["model_sha256"]
@@ -266,6 +266,7 @@ if __name__ == "__main__":
     score = commands.add_parser("evaluate")
     for option in ["root", "model", "training-data", "output", "suite"]:
         score.add_argument("--" + option, type=Path, required=True)
+    score.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     regression = commands.add_parser("regression")
     for option in ["from-root", "root", "model", "training-data"]:
         regression.add_argument("--" + option, type=Path, required=True)
@@ -275,5 +276,7 @@ if __name__ == "__main__":
     elif args.command == "regression":
         result = regression_copy(args.from_root, args.root, args.model, args.training_data)
     else:
-        result = evaluate(args.root, args.model, args.training_data, args.output, args.suite)
+        result = evaluate(
+            args.root, args.model, args.training_data, args.output, args.suite, args.device
+        )
     print(json.dumps(result, indent=2))
