@@ -348,4 +348,12 @@ Verification source `4b2b3dfc8840c7e20fcdf55d09d21b0d79871161` reloaded the froz
 
 The [financial checkpoint](repair-0.18.0-checkpoint-base-financial.json) synchronized five objects and logged its original receipt in the existing model run. This holdout comes from a separate file by the same author as added training; its rendered captures are controlled OCR checks. It does not establish fresh independent generalization or genuine-device performance.
 
-Separate receipts preserve the completed Roman, notification and financial internal subsets. The current private verification-directory pointer contains all five completed aggregate files; the private data pointer includes their first row-level predictions. Only small original receipts and pointers were fetched locally. Remaining external regressions, service verification, fresh model recovery and the reserved manual-email acceptance check remain pending. The active CPU job continues without refitting or changing its threshold.
+| Internal subset | Messages | Precision | Recall | False positives |
+| --- | ---: | ---: | ---: | ---: |
+| Roman | 92 | 100.00% | 100.00% | 0.00% |
+| Notifications | 80 | 100.00% | 100.00% | 0.00% |
+| Financial | 363 | 100.00% | 100.00% | 0.00% |
+
+Separate receipts preserve these internal subsets; their original aggregate files are [Roman](repair-0.18.0-roman_internal.json), [notifications](repair-0.18.0-notification_internal.json) and [financial](repair-0.18.0-financial_internal.json). They remain internal diagnostics, not independent acceptance.
+
+The private verification-directory pointer contains all five completed aggregate files; the private data pointer includes their first row-level predictions. After their pointers were committed at `3bfe5c1bc74f1bf33fe5e5352eb37e21ced90448`, the five original reports were retrieved through DagsHub's private content API and verified against their DVC file hashes. Their combined size is 9,127 bytes. Raw messages, captures, predictions and weights stayed in private storage. Remaining external regressions, service verification, fresh model recovery and the reserved manual-email acceptance check remain pending. The active CPU job continues without refitting or changing its threshold.
