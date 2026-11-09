@@ -111,6 +111,19 @@ Precision at 1%, 5% and 10% phishing frequency is a sensitivity diagnostic only.
 python -m message.calibration --base artifacts/message-0.14.0 --data data/intent-0.14.0 --output artifacts/message-0.15.0 --policy message/calibration-0.15.0.json --device cuda
 ```
 
+## Frozen inference-feature trial
+
+The 0.16.0 experiment keeps the complete 0.14.0 training, development, test, weak-diagnostic and protected external snapshots unchanged. It replaces the adapted sentence embedding with a pinned multilingual MNLI/XNLI classifier. Six fixed hypotheses describe sensitive-code requests, conditional payments, account threats, completed transactions, security warnings and ordinary communication. Head/tail inference features retain three-class probabilities and tail evidence. They are features for the fitted classifier, not phishing verdicts.
+
+Compare twelve declared downstream candidates: inference features alone or with the unchanged contact-independent word/character features, C in 0.1/1/4, and unweighted/balanced classes. Both families share the same cached GPU features. Only training labels fit the classifier; only the existing gold and weak development gates choose the candidate and threshold. The agreed acceptance targets and selection ranking remain unchanged. If no candidate passes, preserve the failed selection without a model or test/external scoring. Freeze the selected pipeline and privately back it up before internal evaluation.
+
+The provider is [MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli), revision `0a71e92a985b6e1ad1828cf67ce9c459639c1dca`, publisher MIT licence. Download only the declared Safetensors/tokenizer/configuration/card files in Colab. Runtime inference uses checksum-verified local files and disables remote code. Provider pretraining, multilingual performance and label reliability remain limitations to verify. All earlier independent sources, including Bangladesh, remain observed regression evidence; a later independent check must use an additional frozen source.
+
+```bash
+python -m message.nli_features --output artifacts/nli-encoder-0.16.0
+python -m message.train --broader --contact-independent --defer-evaluation --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.16.0 --output artifacts/message-0.16.0 --version message-0.16.0
+```
+
 The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
 
 ## Private storage and experiment tracking

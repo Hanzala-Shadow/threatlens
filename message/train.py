@@ -41,7 +41,12 @@ def train(
     encoder=None,
     contact_independent=False,
     defer_evaluation=False,
+    nli_encoder=None,
 ):
+    if nli_encoder:
+        if encoder or not broader or not contact_independent:
+            raise ValueError("NLI features require the broader contact-independent trial alone")
+        encoder = nli_encoder
     data, output = Path(data), Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty output directory to preserve earlier run evidence")
@@ -111,6 +116,10 @@ def train(
             raise ValueError("Semantic features require the broader development gates")
         encoder = Path(encoder)
         encoder_manifest = json.loads((encoder / "manifest.json").read_text())
+        if nli_encoder:
+            from message.nli_features import validate_provider
+
+            validate_provider(encoder)
         if encoder_manifest.get("supervised_training"):
             from message.finetune import verify_encoder_training
 
@@ -130,6 +139,13 @@ def train(
             ("intent_lexical" if f == "semantic_lexical" else "intent_word_char", c, w)
             for f, c, w in configurations
         ]
+    if nli_encoder:
+        configurations = [
+            (feature, c, weight)
+            for feature in ["nli_intent", "nli_lexical"]
+            for c in [0.1, 1.0, 4.0]
+            for weight in [None, "balanced"]
+        ]
     phases = [True] if encoder or not broader else [False, True]
     for weak_negatives in phases:
         fitting_rows = [r for r in training if weak_negatives or r["source"] not in WEAK_SOURCES]
@@ -141,7 +157,13 @@ def train(
             if broader:
                 from message.features import vectorizer
 
-                if feature_set == "intent_lexical":
+                if feature_set.startswith("nli_"):
+                    from message.nli_features import NliFeatures
+
+                    features = NliFeatures(
+                        str(encoder), lexical=feature_set == "nli_lexical", device="cuda"
+                    )
+                elif feature_set == "intent_lexical":
                     from message.intent_features import IntentSemanticFeatures
 
                     features = IntentSemanticFeatures(str(encoder), device="cuda")
@@ -184,12 +206,39 @@ def train(
             if broader:
                 # Candidate classifiers share the same fitted features within each training phase.
                 if feature_set not in feature_cache:
-                    feature_cache[feature_set] = (
-                        features,
-                        features.fit_transform([r["text"] for r in fitting_rows]),
-                        features.transform([r["text"] for r in validation]),
-                        features.transform([r["text"] for r in diagnostic]) if diagnostic else None,
-                    )
+                    nli_cached = feature_cache.get("nli_intent")
+                    if feature_set == "nli_lexical" and nli_cached is not None:
+                        from scipy import sparse
+
+                        features.fit([r["text"] for r in fitting_rows])
+                        feature_cache[feature_set] = (
+                            features,
+                            *[
+                                sparse.hstack(
+                                    [
+                                        features.lexical_.transform([r["text"] for r in rows]),
+                                        matrix,
+                                    ],
+                                    format="csr",
+                                )
+                                if rows
+                                else None
+                                for rows, matrix in zip(
+                                    [fitting_rows, validation, diagnostic],
+                                    nli_cached[1:],
+                                    strict=True,
+                                )
+                            ],
+                        )
+                    else:
+                        feature_cache[feature_set] = (
+                            features,
+                            features.fit_transform([r["text"] for r in fitting_rows]),
+                            features.transform([r["text"] for r in validation]),
+                            features.transform([r["text"] for r in diagnostic])
+                            if diagnostic
+                            else None,
+                        )
                 features, fitting_matrix, validation_matrix, conversation_matrix = feature_cache[
                     feature_set
                 ]
@@ -264,15 +313,25 @@ def train(
         write_json(
             output / "selection.json",
             {
+                "model_version": version,
                 "source_commit": source_commit,
+                "dataset_sha256": manifest["dataset_sha256"],
+                "split_manifest_sha256": sha256(data / "splits/manifest.json"),
+                "candidate_encoder": encoder_manifest if encoder else None,
                 "candidates": candidates,
                 "status": "failed_development_targets",
                 "test_evaluated": False,
+                "external_evaluated": False,
             },
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] not in WEAK_SOURCES]
-    uses_encoder = feature_set in {"semantic_lexical", "intent_lexical"}
+    uses_encoder = feature_set in {
+        "semantic_lexical",
+        "intent_lexical",
+        "nli_intent",
+        "nli_lexical",
+    }
     if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
     report = {
@@ -349,13 +408,24 @@ def train(
         else None,
         "financial_preprocessing_sha256": sha256(Path(__file__).with_name("financial_features.py"))
         if feature_set
-        in {"financial_word_char", "semantic_lexical", "intent_word_char", "intent_lexical"}
+        in {
+            "financial_word_char",
+            "semantic_lexical",
+            "intent_word_char",
+            "intent_lexical",
+            "nli_intent",
+            "nli_lexical",
+        }
         else None,
     }
     if contact_independent:
         artifact["intent_preprocessing_sha256"] = sha256(
             Path(__file__).with_name("intent_features.py")
         )
+    if nli_encoder:
+        artifact["nli_preprocessing_sha256"] = sha256(Path(__file__).with_name("nli_features.py"))
+        report["candidate_nli_code_sha256"] = artifact["nli_preprocessing_sha256"]
+        report["hypotheses"] = encoder_manifest["hypotheses"]
     if uses_encoder:
         artifact.update(
             {
@@ -483,6 +553,7 @@ if __name__ == "__main__":
     parser.add_argument("--track", action="store_true")
     parser.add_argument("--broader", action="store_true")
     parser.add_argument("--encoder", type=Path)
+    parser.add_argument("--nli-encoder", type=Path)
     parser.add_argument("--contact-independent", action="store_true")
     stages = parser.add_mutually_exclusive_group()
     stages.add_argument("--defer-evaluation", action="store_true")
@@ -501,6 +572,7 @@ if __name__ == "__main__":
                 args.encoder,
                 args.contact_independent,
                 args.defer_evaluation,
+                args.nli_encoder,
             ),
             indent=2,
         )
