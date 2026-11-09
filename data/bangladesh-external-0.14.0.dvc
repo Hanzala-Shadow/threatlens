@@ -1,0 +1,6 @@
+outs:
+- md5: b1d8f28d84e9aad72dbf0594344f5be2.dir
+  size: 129018
+  nfiles: 3
+  hash: md5
+  path: bangladesh-external-0.14.0

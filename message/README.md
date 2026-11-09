@@ -93,13 +93,7 @@ Verification reloads the saved artifact and reproduces its recorded internal tes
 
 The original English cohort is also preserved as an observed regression. A fresh post-fit check freezes human-translated English SMS from the separate Malawian source against the selected model and threshold. Group overlap quarantine precedes all predictions. The combined cohort, balanced-source population, and negative-only telecom population have separate gates. Its broader fraud labels and translation limitations are documented in the data provenance.
 
-The 0.13.0 Malawian check failed and is now observed regression evidence. The 0.14.0 experiment uses separately checksummed contact-independent features and new complete-group partitions of the prior fitting pool. Old gold validation/test and every external cohort remain protected; the 0.13.0 internal test also has a separate regression gate. Prepare, adapt, and fit using:
-
-```bash
-python -m message.intent_data --root data/intent-0.14.0 --base data/contact-0.13.0 --malawi data/malawi-external-0.13.0
-python -m message.finetune --data data/intent-0.14.0 --base artifacts/multilingual-encoder --output artifacts/adapted-encoder-0.14.0 --epochs 2 --batch-size 32 --contact-independent
-python -m message.train --broader --contact-independent --data data/intent-0.14.0 --encoder artifacts/adapted-encoder-0.14.0 --output artifacts/message-0.14.0 --version message-0.14.0
-```
+The 0.13.0 Malawian check failed and is now observed regression evidence. The 0.14.0 experiment uses separately checksummed contact-independent features and new complete-group partitions of the prior fitting pool. Old gold validation/test and every external cohort remain protected; the 0.13.0 internal test also has a separate regression gate. Use the three-stage notebook and commands above so the additional Bangladesh source is reserved before fitting and every fitting stage is backed up.
 
 Regrouping addresses new feature collisions before fitting. It does not remove failing evaluation messages or establish successful generalization. The encoder starts again from the immutable pretrained base; previous fitted weights are not reused for the newly partitioned corpus. Source-weight policies, development gates, and the ten-candidate comparison stay fixed.
 
