@@ -101,6 +101,18 @@ Model artifacts record the pipeline checksum, threshold, positive class, data/sp
 
 Observed external sets are regression evidence for later development. A passing regression does not establish absence of overfitting. Source rights, independent human label review, and genuine-device captures remain requirements before team handoff and deployment. Earlier failures and affected internal control results are preserved in [repair validation](reports/repair-validation.md), [additional-source validation](reports/external-validation.md), and the versioned JSON reports.
 
+### Conservative threshold study
+
+The 0.15.0 study reuses the frozen 0.14.0 pipeline and encoder bytes. It changes only the alert threshold, using gold development and the existing weak diagnostic; no test or external predictions enter selection. The fixed policy is [calibration-0.15.0.json](calibration-0.15.0.json). It retains the agreed precision/recall gates and uses a stricter 0.5% development false-positive budget for every explicit population. Weak-source gates remain separate. Rank feasible thresholds by weakest-population recall, overall recall, precision and threshold. If none passes, save the failed selection without a model or held-out evaluation.
+
+Precision at 1%, 5% and 10% phishing frequency is a sensitivity diagnostic only. These are not estimated deployment rates, selection objectives, or replacements for observed acceptance metrics. Near-boundary GPU development scores are checked on CPU before freezing the threshold. The parent model remains unchanged, and the new artifact records parent checksums, code/policy hashes, development hashes and freeze time. Its source still needs independent acceptance.
+
+```bash
+python -m message.calibration --base artifacts/message-0.14.0 --data data/intent-0.14.0 --output artifacts/message-0.15.0 --policy message/calibration-0.15.0.json --device cuda
+```
+
+The new threshold must be frozen before observing the reserved Bangladesh source. If that ordering cannot be established, treat its results as observed regression and reserve a further independent source. Reused pipeline scores may be assessed under the new threshold only with exact pipeline/encoder equality and matching cohort, label and prediction checksums. Reuse does not make an observed cohort independent again.
+
 ## Private storage and experiment tracking
 
 MLflow: `https://dagshub.com/Hanzala-Shadow/threatlens.mlflow`. Experiments: `message-baseline`, `message-broader-training`, and `message-validation`.
