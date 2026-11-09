@@ -9,9 +9,7 @@ def test_diagnostic_counts_and_actual_service_model_versions_are_distinct():
     assert evidence_versions(
         {
             "cases": {
-                "scored": {
-                    "response": {"result": {"message_score": {"model_version": "frozen"}}}
-                },
+                "scored": {"response": {"result": {"message_score": {"model_version": "frozen"}}}},
                 "partial": {"response": {"result": {"message_score": None}}},
                 "error": {"response": {"result": None}},
             }
