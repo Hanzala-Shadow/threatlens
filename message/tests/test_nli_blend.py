@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from message import nli_blend, nli_cache, nli_statements, selection
+from message import nli_blend, nli_cache, nli_statements, selection, source_balance
 from message.data import read_csv, write_csv, write_json
 from message.model import MessageModel, sha256
 from message.tests.test_nli_features import research_data
@@ -80,7 +80,10 @@ def test_blend_requires_fixed_protocol(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("reject", [False, True])
-def test_blend_cache_matches_inference_and_keeps_heldout_unscored(tmp_path, monkeypatch, reject):
+@pytest.mark.parametrize("source_balanced", [False, True])
+def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
+    tmp_path, monkeypatch, reject, source_balanced
+):
     data = research_data(tmp_path / "data")
     rows = read_csv(data / "splits/train.csv")
     training = [
@@ -163,7 +166,7 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(tmp_path, monk
     result = train(
         data,
         output,
-        "message-0.20.0",
+        "message-0.21.0" if source_balanced else "message-0.20.0",
         broader=True,
         contact_independent=True,
         defer_evaluation=True,
@@ -171,14 +174,20 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(tmp_path, monk
         nli_cache_dir=cache,
         reserved_cohorts=[reserved],
         fitting_device="cpu",
-        nli_blend=True,
+        nli_blend=not source_balanced,
+        nli_source_balanced=source_balanced,
     )
     assert result["test_evaluated"] is False and len(fits) == 1
     assert not (output / "metrics.json").exists()
     report = json.loads((output / ("selection.json" if reject else "fitting.json")).read_text())
     assert len(report["candidates"]) == 12
-    assert {c["histogram_weight"] for c in report["candidates"]} == {0.1, 0.25, 0.5}
-    assert report["experiment_protocol_sha256"] == sha256(nli_blend.POLICY_PATH)
+    assert {c["histogram_weight"] for c in report["candidates"]} == (
+        {0.1} if source_balanced else {0.1, 0.25, 0.5}
+    )
+    protocol = source_balance if source_balanced else nli_blend
+    assert report["experiment_protocol_sha256"] == sha256(protocol.POLICY_PATH)
+    if source_balanced:
+        assert {c["source_balance"]["power"] for c in report["candidates"]} == {0, 0.5, 1}
     if reject:
         assert not (output / "pipeline.joblib").exists() and report["external_evaluated"] is False
         return
@@ -194,6 +203,7 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(tmp_path, monk
         if c["feature_set"] == report["selected_feature_set"]
         and c["C"] == report["selected_C"]
         and c["class_weight"] == report["selected_class_weight"]
+        and (not source_balanced or c["source_balance"] == report["source_balance"])
     )
     from message.evaluate import metrics
 
@@ -204,6 +214,23 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(tmp_path, monk
     with pytest.raises(ValueError, match="requires CPU scoring"):
         MessageModel(output, allow_pending_internal=True, device="cuda")
     manifest = result["manifest"]
+    if source_balanced:
+        altered = json.loads(json.dumps(manifest))
+        altered["source_balance"]["power"] = 1 if manifest["source_balance"]["power"] == 0 else 0
+        write_json(output / "manifest.json", altered)
+        with pytest.raises(ValueError, match="Fitted source balance evidence changed"):
+            MessageModel(output, allow_pending_internal=True)
+        write_json(output / "manifest.json", manifest)
+        altered = json.loads(json.dumps(manifest))
+        altered["source_balance_code_sha256"] = "changed"
+        write_json(output / "manifest.json", altered)
+        with monkeypatch.context() as guard:
+            guard.setattr(
+                "message.model.joblib.load", lambda *args: pytest.fail("Guard ran after loading")
+            )
+            with pytest.raises(ValueError, match="source balance protocol binding"):
+                MessageModel(output, allow_pending_internal=True)
+        write_json(output / "manifest.json", manifest)
     manifest["blend_parameters"]["histogram_weight"] = 0.99
     write_json(output / "manifest.json", manifest)
     with pytest.raises(ValueError, match="parameters changed"):

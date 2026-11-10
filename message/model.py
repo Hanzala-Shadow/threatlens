@@ -86,6 +86,23 @@ class MessageModel:
         ):
             raise ValueError("Incompatible DeBERTa NLI provider code")
         blend = self.manifest.get("classifier_family") == "lexical_nli_convex_blend"
+        if self.manifest.get("model_version") == "message-0.21.0" or self.manifest.get(
+            "training_weight_experiment"
+        ):
+            from message.source_balance import POLICY_PATH, load_policy
+
+            policy = load_policy(self.manifest["model_version"])
+            evidence = self.manifest.get("source_balance", {})
+            if (
+                not blend
+                or self.manifest.get("training_weight_experiment") != "source_family_balance"
+                or self.manifest.get("source_balance_code_sha256")
+                != sha256(Path(__file__).with_name("source_balance.py"))
+                or self.manifest.get("experiment_protocol_sha256") != sha256(POLICY_PATH)
+                or evidence.get("power") not in policy["source_balance_power"]
+                or self.manifest.get("blend_parameters", {}).get("histogram_weight") != 0.1
+            ):
+                raise ValueError("Incompatible source balance protocol binding")
         if blend or self.manifest.get("feature_set", "").startswith("nli_blend_alpha"):
             if not blend or not statement_provider:
                 raise ValueError("Missing blend classifier code binding")
@@ -144,6 +161,11 @@ class MessageModel:
                 classifier, NliBlendClassifier
             ) or classifier.configuration() != self.manifest.get("blend_parameters"):
                 raise ValueError("Blend classifier parameters changed")
+            if (
+                self.manifest.get("training_weight_experiment")
+                and getattr(classifier, "source_balance_", None) != self.manifest["source_balance"]
+            ):
+                raise ValueError("Fitted source balance evidence changed")
         if device == "cuda":
             if not self.manifest.get("encoder"):
                 raise ValueError("GPU scoring requires a verified neural encoder")

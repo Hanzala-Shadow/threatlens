@@ -81,11 +81,13 @@ def train(
     nli_cache_dir=None,
     nli_histogram=False,
     nli_blend=False,
+    nli_source_balanced=False,
 ):
-    if nli_histogram and nli_blend:
+    if sum([nli_histogram, nli_blend, nli_source_balanced]) > 1:
         raise ValueError("Choose one classifier experiment")
     blend_policy = None
-    if nli_blend:
+    source_metadata = {}
+    if nli_blend or nli_source_balanced:
         if (
             not nli_encoder
             or fitting_device != "cpu"
@@ -97,9 +99,18 @@ def train(
             or not reserved_cohorts
         ):
             raise ValueError("Blend fitting requires the CPU cache and deferred evaluation")
-        from message.nli_blend import POLICY_PATH, load_policy
+        if nli_source_balanced:
+            from message.source_balance import POLICY_PATH, load_policy
+
+            source_metadata = {
+                "training_weight_experiment": "source_family_balance",
+                "source_balance_code_sha256": sha256(Path(__file__).with_name("source_balance.py")),
+            }
+        else:
+            from message.nli_blend import POLICY_PATH, load_policy
 
         blend_policy = load_policy(version)
+        nli_blend = True
     histogram_policy = None
     if nli_histogram:
         if (
@@ -252,6 +263,11 @@ def train(
             for c in blend_policy["linear_C"]
             for weight in blend_policy["class_weight"]
         ]
+    configurations = [
+        (*configuration, power)
+        for power in (blend_policy["source_balance_power"] if nli_source_balanced else [None])
+        for configuration in configurations
+    ]
     persisted_features, cache_evidence = None, None
     if nli_cache_dir:
         from message.nli_cache import load
@@ -262,7 +278,7 @@ def train(
         fitting_rows = [r for r in training if weak_negatives or r["source"] not in WEAK_SOURCES]
         feature_cache = {}
         cpu_feature_cache = {}
-        for feature_set, regularization, weight in configurations:
+        for feature_set, regularization, weight, source_power in configurations:
             features = TfidfVectorizer(
                 analyzer="word", ngram_range=(1, 2), max_features=100_000, sublinear_tf=True
             )
@@ -324,6 +340,13 @@ def train(
                 if broader
                 else {}
             )
+            source_weighting = None
+            if nli_source_balanced:
+                from message.source_balance import training_weights
+
+                fit_options["classifier__sample_weight"], source_weighting = training_weights(
+                    fitting_rows, fit_options["classifier__sample_weight"], source_power
+                )
             conversation_scores = None
             if broader:
                 # Candidate classifiers share the same fitted features within each training phase.
@@ -425,6 +448,8 @@ def train(
                     [int(r["label"]) for r in fitting_rows],
                     sample_weight=fit_options["classifier__sample_weight"],
                 )
+                if nli_source_balanced:
+                    classifier.source_balance_ = source_weighting
                 pipeline = Pipeline([("tfidf", features), ("classifier", classifier)])
                 scores = classifier.predict_proba(validation_matrix)[:, 1]
                 if diagnostic:
@@ -492,6 +517,7 @@ def train(
                     **({"histogram_weight": classifier.histogram_weight} if nli_blend else {}),
                     "class_weight": weight,
                     "weak_negative_training": broader and weak_negatives,
+                    **({"source_balance": source_weighting} if nli_source_balanced else {}),
                     "threshold": threshold,
                     "validation": result,
                     **selection,
@@ -509,11 +535,21 @@ def train(
                     feature_set,
                     regularization,
                     weak_negatives,
+                    source_weighting,
                 )
             print(json.dumps({"completed_candidate": candidates[-1]}), flush=True)
         if not broader or (selected[0][0] and not diagnostic):
             break
-    rank, pipeline, threshold, weight, feature_set, regularization, selected_weak = selected
+    (
+        rank,
+        pipeline,
+        threshold,
+        weight,
+        feature_set,
+        regularization,
+        selected_weak,
+        source_weighting,
+    ) = selected
     if broader and not rank[0]:
         write_json(
             output / "selection.json",
@@ -526,6 +562,7 @@ def train(
                 "reserved_cohorts": reservations,
                 "fitting_device": fitting_device if nli_encoder else None,
                 "training_feature_cache": cache_evidence,
+                **source_metadata,
                 "candidates": candidates,
                 "status": "failed_development_targets",
                 "test_evaluated": False,
@@ -701,6 +738,9 @@ def train(
                 "experiment_protocol_sha256": sha256(POLICY_PATH),
             }
         )
+    if nli_source_balanced:
+        report.update({**source_metadata, "source_balance": source_weighting})
+        artifact.update({**source_metadata, "source_balance": source_weighting})
     if contact_independent:
         artifact["intent_preprocessing_sha256"] = sha256(
             Path(__file__).with_name("intent_features.py")
@@ -865,6 +905,7 @@ if __name__ == "__main__":
     parser.add_argument("--nli-cache", type=Path)
     parser.add_argument("--nli-histogram", action="store_true")
     parser.add_argument("--nli-blend", action="store_true")
+    parser.add_argument("--nli-source-balanced", action="store_true")
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
@@ -892,6 +933,7 @@ if __name__ == "__main__":
                 args.nli_cache,
                 args.nli_histogram,
                 args.nli_blend,
+                args.nli_source_balanced,
             ),
             indent=2,
         )

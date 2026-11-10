@@ -1,0 +1,20 @@
+{
+  "model_version": "message-0.21.0",
+  "hypothesis": "Training source mass is highly unequal: the frozen training report records 29,287 NUS weak negatives and 342 Nazario phishing emails. A fixed source-family weighting experiment may reduce publisher-volume dominance without changing features or labels. This hypothesis uses training metadata only and does not establish improved generalization.",
+  "input_snapshot": "Unchanged data/intent-0.14.0, protected exclusions, original train/development groups and verified CPU NLI cache",
+  "classifier": "Unchanged NliBlendClassifier and NliHistogramClassifier; lexical basis fits training text only; histogram contribution fixed at 0.1",
+  "histogram_weight": [0.1],
+  "linear_C": [1.0, 4.0],
+  "class_weight": [null, "balanced"],
+  "source_balance_power": [0.0, 0.5, 1.0],
+  "family_prefixes": {"finee_weak_negative": "finee_weak_negative", "fintech_": "fintech", "pakistan_": "pakistan", "notification_synthetic": "notification"},
+  "unmatched_family": "Exact training source name",
+  "weight_rule": "For each training family g, compute M_g as the sum of original source-confidence weights and mean_M across families. Multiply each original weight by (mean_M/M_g)^power, then rescale all weights to preserve the original total mass. Power zero returns the original weights exactly. Family factors use training source names and original weights only, never labels, scores, development rows or regression outcomes.",
+  "candidate_count": 12,
+  "nli_columns": 40,
+  "tree_parameters": {"max_depth": 3, "l2_regularization": 10.0},
+  "fixed_parameters": "Original blend/tree implementation: linear max_iter1000 seed42; tree 200 iterations, learning rate0.1, minimum leaf30, 63 bins, no early stopping, seed43",
+  "selection": "Unchanged development gates, explicit channels and weak-source gates; rank by passing gates, weakest-channel F1, aggregate F1 and precision. Exact ties retain the first candidate. The four power-zero candidates are controls. No regression or blind labels determine weights, candidate choice or threshold.",
+  "evaluation": "CPU cached training/development only, deferred evaluation, no tracking during fitting. Preserve selection.json only if every candidate fails development. A power-zero winner is a control and does not advance to held-out scoring. Freeze and privately back up any selected model before first held-out scoring. Reserved175 remains unscored until all earlier gates pass and exact selected-model membership is committed.",
+  "unchanged": "No new data, feature/provider edits, encoder fitting, label changes, relaxed acceptance gates or changes to preserved first evidence. Prior rejected candidates remain rejected."
+}
