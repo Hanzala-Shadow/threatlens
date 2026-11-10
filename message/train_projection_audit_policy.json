@@ -1,0 +1,109 @@
+{
+  "stage": "train-projection-coherence-2026-11-11",
+  "hypothesis": "The preserved TRAIN cache has 57356 rows but 54885 distinct contact-independent projected texts. Because the frozen projection removes contacts and numeric markers, distinct training examples can share the same classifier wording. Before choosing another classifier, quantify exact TRAIN label coherence and duplication under the unchanged projection. This question comes from original TRAIN counts and code, not held-out outcomes.",
+  "motivation": {
+    "fit_report": "message/reports/repair-0.23.0-fit-fitting.json",
+    "fit_report_sha256": "8874cd22ad6d2157d780dae4b0cecadf6da4cab4e597287da21d260fcc9d6185",
+    "cache_manifest": "message/reports/repair-0.18.0-cache-manifest.json",
+    "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462"
+  },
+  "python_version": "3.11.14",
+  "dependency_lock": {
+    "path": "message/requirements-semantic.lock",
+    "sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "frozen_projection_code": {
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "financial_features.py": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "features.py": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f"
+  },
+  "training_pointer": {
+    "path": "data/intent-0.14.0.dvc",
+    "sha256": "c0f649d7acbb90cca15aa3e6b44cfdfcf6a18aa28b1bfd2a8f13c87b4e456f79",
+    "directory_md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir",
+    "directory_files": 140,
+    "directory_bytes": 71595658
+  },
+  "retrieval_allowlist": {
+    "splits/train.csv": {
+      "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+      "maximum_bytes": 67108864
+    },
+    "splits/manifest.json": {
+      "sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+      "maximum_bytes": 131072
+    }
+  },
+  "retrieval": "In a fresh isolated cloud checkout, fetch and MD5-verify the original training directory object (maximum262144bytes), then retrieve ONLY the two allowlisted object entries. Verify each individual ContentLength, MD5 and SHA before writing exclusively. Never pull the whole training directory or any processed/development/test/reference/reservation files. Original bytes stay cloud-only. Reuse the already pinned CPU environment without changing it.",
+  "training_rows": 57356,
+  "projected_unique_inputs": 54885,
+  "projection_order_sha256": "bb15b758182b82e3107f31a241c6a0b3dc3767b33bd9d07465da2c12fd188f85",
+  "training_source_counts": {
+    "imc25_smishing": 3982,
+    "fintech_safe": 988,
+    "pakistan_fraud": 245,
+    "enron_legitimate": 3768,
+    "smishdetect_english": 476,
+    "notification_synthetic_v2": 400,
+    "fintech_fraud": 509,
+    "ncsu_gateway_phishing": 2163,
+    "nazario_phishing": 342,
+    "roman_training": 289,
+    "pakistan_normal": 536,
+    "pakistan_promotional": 225,
+    "nus_weak_negative": 29287,
+    "finee_weak_negative_phone": 2865,
+    "finee_weak_negative_number": 1355,
+    "finee_weak_negative_url": 5627,
+    "finee_weak_negative": 2857,
+    "finee_weak_negative_email": 1442
+  },
+  "required_csv_fields": [
+    "message_id",
+    "text",
+    "label",
+    "source",
+    "group_id"
+  ],
+  "fixed_group_size_buckets": {
+    "1": [
+      1,
+      1
+    ],
+    "2_to_4": [
+      2,
+      4
+    ],
+    "5_to_9": [
+      5,
+      9
+    ],
+    "10_or_more": [
+      10,
+      null
+    ]
+  },
+  "diagnostics": [
+    "TRAIN row/label/source/group counts",
+    "Exact raw-text and frozen-projected-text group counts, duplicate rows/excess, size buckets, and groups/rows containing both TRAIN labels",
+    "For projected duplicate groups: groups spanning multiple raw texts, sources or original group_ids",
+    "Per original TRAIN source: label counts and rows belonging to raw/projection label-conflict groups"
+  ],
+  "output_policy": "Export aggregate counts and original input/code/protocol hashes only. No raw/projected text, example keys, individual message/group IDs, individual hashes, row labels/predictions, weights or matrices. Do not calculate classifier accuracy/P/R/FPR or an error-floor estimate.",
+  "execution_budget": {
+    "training_csv_reads": 1,
+    "classifier_candidates": 0,
+    "classifier_fits": 0,
+    "provider_feature_calls": 0,
+    "feature_matrix_reads": 0,
+    "development_csv_reads": 0,
+    "heldout_csv_reads": 0,
+    "accuracy_evaluations": 0,
+    "threshold_searches": 0,
+    "label_changes": 0,
+    "row_removals": 0,
+    "model_runs": 0
+  },
+  "stopping_rule": "One audit under this fixed scope. Preserve the first pass/failure aggregate once. Stop on input/code/lock/row/source/projection mismatch. Label conflicts are descriptive findings, not permission to relabel, drop rows, reweight, tune or fit. Any subsequent model or data repair requires a separately committed TRAIN/DEV-only protocol. Existing precision>=.90,recall>=.85,FPR<=.05 and independent acceptance requirements remain unchanged.",
+  "preservation": "Checkpoint the first original aggregate and retrieval audit privately; commit/sync original thin receipt and pointer to BOTH private mirrors before original aggregate reads. Memory/environment-only credentials, cleared at stage end. No MLflow model run. Repair only failed retrieval/publication, never repeat successful audit or recompute old caches."
+}
