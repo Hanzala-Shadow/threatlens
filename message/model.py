@@ -85,6 +85,17 @@ class MessageModel:
             and sha256(Path(__file__).with_name("nli_deberta.py")) != expected_deberta
         ):
             raise ValueError("Incompatible DeBERTa NLI provider code")
+        multiview = (
+            self.manifest.get("model_version") == "message-0.24.0"
+            or self.manifest.get("classifier_family") == "lexical_nli_multiview_blend"
+            or self.manifest.get("training_objective_experiment")
+        )
+        if multiview:
+            from message.multiview import validate_manifest
+
+            validate_manifest(self.manifest, device)
+            if not statement_provider:
+                raise ValueError("Multiview requires its frozen statement NLI provider")
         blend = self.manifest.get("classifier_family") == "lexical_nli_convex_blend"
         row_count = (
             self.manifest.get("model_version") == "message-0.23.0"
@@ -207,6 +218,10 @@ class MessageModel:
                 if Path(name).name != name or path.is_symlink() or sha256(path) != expected:
                     raise ValueError("Encoder checksum mismatch")
         self.pipeline = joblib.load(model_path)
+        if multiview:
+            from message.multiview import validate_fitted
+
+            validate_fitted(self.pipeline, self.manifest)
         if histogram:
             from message.nli_histogram import NliHistogramClassifier
 

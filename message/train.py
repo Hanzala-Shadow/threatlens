@@ -85,6 +85,10 @@ def train(
     nli_channel_stability=False,
     nli_row_count_balanced=False,
 ):
+    if version == "message-0.24.0":
+        raise ValueError(
+            "Multiview version requires its dedicated message.multiview_train entry point"
+        )
     if (
         sum(
             [
