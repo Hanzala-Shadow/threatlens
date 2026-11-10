@@ -1,0 +1,85 @@
+{
+  "precision": 0.6808510638297872,
+  "recall": 0.3878787878787879,
+  "f1": 0.4942084942084942,
+  "false_positive_rate": 0.1507537688442211,
+  "confusion_matrix": [
+    [
+      338,
+      60
+    ],
+    [
+      202,
+      128
+    ]
+  ],
+  "denominators": {
+    "precision": 188,
+    "recall": 330,
+    "false_positive_rate": 398,
+    "sample_count": 728
+  },
+  "model_version": "message-0.20.0",
+  "model_sha256": "97850e14c3903c183a28053e0894b3b9bc67bb9ed5de4427d1593074d03bafe7",
+  "threshold": 0.7749011605400795,
+  "dataset_sha256": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229",
+  "role": "Observed separate-source Malawian human-translated regression; never fitted.",
+  "record": "https://zenodo.org/records/14607454",
+  "limitations": [
+    "Human translation changes the original Chichewa language distribution.",
+    "Publisher fraud labels cover financial scams beyond credential phishing.",
+    "Publisher collection/annotation are not an independent ThreatLens label audit.",
+    "Related campaigns and public encoder-pretraining contamination may remain."
+  ],
+  "class_counts": {
+    "1": 330,
+    "0": 398
+  },
+  "cohort_manifest_sha256": "89e8f982f1049f177f48bb3fe7133927445519647612aa0f9667b6c9d132c56d",
+  "populations": {
+    "malawi_human": {
+      "precision": 0.8050314465408805,
+      "recall": 0.3878787878787879,
+      "f1": 0.523517382413088,
+      "false_positive_rate": 0.09567901234567901,
+      "confusion_matrix": [
+        [
+          293,
+          31
+        ],
+        [
+          202,
+          128
+        ]
+      ],
+      "denominators": {
+        "precision": 159,
+        "recall": 330,
+        "false_positive_rate": 324,
+        "sample_count": 654
+      }
+    },
+    "malawi_telco": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.3918918918918919,
+      "confusion_matrix": [
+        [
+          45,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "denominators": {
+        "precision": 29,
+        "recall": 0,
+        "false_positive_rate": 74,
+        "sample_count": 74
+      }
+    }
+  }
+}
