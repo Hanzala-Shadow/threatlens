@@ -82,9 +82,12 @@ def train(
     nli_histogram=False,
     nli_blend=False,
     nli_source_balanced=False,
+    nli_channel_stability=False,
 ):
-    if sum([nli_histogram, nli_blend, nli_source_balanced]) > 1:
+    if sum([nli_histogram, nli_blend, nli_source_balanced, nli_channel_stability]) > 1:
         raise ValueError("Choose one classifier experiment")
+    if nli_channel_stability:
+        nli_source_balanced = True
     blend_policy = None
     source_metadata = {}
     if nli_blend or nli_source_balanced:
@@ -100,12 +103,22 @@ def train(
         ):
             raise ValueError("Blend fitting requires the CPU cache and deferred evaluation")
         if nli_source_balanced:
-            from message.source_balance import POLICY_PATH, load_policy
+            if nli_channel_stability:
+                from message.channel_stability import POLICY_PATH, load_policy
+            else:
+                from message.source_balance import POLICY_PATH, load_policy
 
             source_metadata = {
                 "training_weight_experiment": "source_family_balance",
                 "source_balance_code_sha256": sha256(Path(__file__).with_name("source_balance.py")),
             }
+            if nli_channel_stability:
+                source_metadata.update(
+                    selection_experiment="channel_wilson_bounds",
+                    channel_stability_code_sha256=sha256(
+                        Path(__file__).with_name("channel_stability.py")
+                    ),
+                )
         else:
             from message.nli_blend import POLICY_PATH, load_policy
 
@@ -481,7 +494,10 @@ def train(
                         cpu_feature_cache.setdefault(feature_set, {}),
                     )
                 else:
-                    threshold, selection = select_threshold(
+                    selector = select_threshold
+                    if nli_channel_stability:
+                        from message.channel_stability import select as selector
+                    threshold, selection = selector(
                         validation,
                         scores,
                         targets,
@@ -505,6 +521,8 @@ def train(
                     )
             else:
                 threshold = choose_threshold(labels, scores)
+            if nli_channel_stability:
+                classifier.channel_stability_ = selection["channel_stability"]
             result = metrics(labels, scores, threshold)
             candidates.append(
                 {
@@ -741,6 +759,9 @@ def train(
     if nli_source_balanced:
         report.update({**source_metadata, "source_balance": source_weighting})
         artifact.update({**source_metadata, "source_balance": source_weighting})
+    if nli_channel_stability:
+        stability = pipeline.named_steps["classifier"].channel_stability_
+        report["channel_stability"] = artifact["channel_stability"] = stability
     if contact_independent:
         artifact["intent_preprocessing_sha256"] = sha256(
             Path(__file__).with_name("intent_features.py")
@@ -906,6 +927,7 @@ if __name__ == "__main__":
     parser.add_argument("--nli-histogram", action="store_true")
     parser.add_argument("--nli-blend", action="store_true")
     parser.add_argument("--nli-source-balanced", action="store_true")
+    parser.add_argument("--nli-channel-stability", action="store_true")
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
@@ -934,6 +956,7 @@ if __name__ == "__main__":
                 args.nli_histogram,
                 args.nli_blend,
                 args.nli_source_balanced,
+                args.nli_channel_stability,
             ),
             indent=2,
         )

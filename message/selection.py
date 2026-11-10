@@ -38,7 +38,13 @@ def threshold_counts(labels, scores, thresholds):
 
 
 def select_threshold(
-    rows, scores, targets, conversation_scores=None, conversation_sources=None, midpoints=False
+    rows,
+    scores,
+    targets,
+    conversation_scores=None,
+    conversation_sources=None,
+    midpoints=False,
+    threshold_filter=None,
 ):
     scores = np.asarray(scores, dtype=float)
     conversation_scores = np.asarray(
@@ -105,6 +111,8 @@ def select_threshold(
             negative_populations[source] = values
             per_source = threshold_counts([0] * len(values), values, thresholds)
             valid &= per_source[2] <= targets["false_positive_rate_maximum"]
+    if threshold_filter is not None:
+        valid &= threshold_filter(rows, scores, thresholds)
     # Gate first; then protect the weakest channel before aggregate F1 and precision.
     index = np.lexsort((thresholds, overall[0], overall[3], worst_f1, valid))[-1]
     threshold = float(thresholds[index])

@@ -6,7 +6,14 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from message import nli_blend, nli_cache, nli_statements, selection, source_balance
+from message import (
+    channel_stability,
+    nli_blend,
+    nli_cache,
+    nli_statements,
+    selection,
+    source_balance,
+)
 from message.data import read_csv, write_csv, write_json
 from message.model import MessageModel, sha256
 from message.tests.test_nli_features import research_data
@@ -80,11 +87,22 @@ def test_blend_requires_fixed_protocol(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("reject", [False, True])
-@pytest.mark.parametrize("source_balanced", [False, True])
+@pytest.mark.parametrize("mode", ["blend", "source", "stability"])
 def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
-    tmp_path, monkeypatch, reject, source_balanced
+    tmp_path, monkeypatch, reject, mode
 ):
+    source_balanced, stable = mode != "blend", mode == "stability"
     data = research_data(tmp_path / "data")
+    if stable:
+        development = read_csv(data / "splits/validation.csv")
+        write_csv(
+            data / "splits/validation.csv",
+            [
+                {**r, "message_id": r["message_id"] + str(i), "group_id": r["group_id"] + str(i)}
+                for i in range(25)
+                for r in development
+            ],
+        )
     rows = read_csv(data / "splits/train.csv")
     training = [
         {**row, "message_id": row["message_id"] + str(i), "group_id": row["group_id"] + str(i)}
@@ -102,6 +120,7 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     manifest = json.loads((data / "splits/manifest.json").read_text())
     manifest["dataset_sha256"] = sha256(data / "processed/messages.csv")
     manifest["splits"]["train"]["sha256"] = sha256(data / "splits/train.csv")
+    manifest["splits"]["validation"]["sha256"] = sha256(data / "splits/validation.csv")
     write_json(data / "splits/manifest.json", manifest)
     encoder, cache, output = [tmp_path / name for name in ["encoder", "cache", "model"]]
     nli_statements.provision(provider(tmp_path), encoder)
@@ -166,7 +185,7 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     result = train(
         data,
         output,
-        "message-0.21.0" if source_balanced else "message-0.20.0",
+        "message-0.22.0" if stable else "message-0.21.0" if source_balanced else "message-0.20.0",
         broader=True,
         contact_independent=True,
         defer_evaluation=True,
@@ -175,7 +194,8 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
         reserved_cohorts=[reserved],
         fitting_device="cpu",
         nli_blend=not source_balanced,
-        nli_source_balanced=source_balanced,
+        nli_source_balanced=mode == "source",
+        nli_channel_stability=stable,
     )
     assert result["test_evaluated"] is False and len(fits) == 1
     assert not (output / "metrics.json").exists()
@@ -184,10 +204,12 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     assert {c["histogram_weight"] for c in report["candidates"]} == (
         {0.1} if source_balanced else {0.1, 0.25, 0.5}
     )
-    protocol = source_balance if source_balanced else nli_blend
+    protocol = channel_stability if stable else source_balance if source_balanced else nli_blend
     assert report["experiment_protocol_sha256"] == sha256(protocol.POLICY_PATH)
     if source_balanced:
         assert {c["source_balance"]["power"] for c in report["candidates"]} == {0, 0.5, 1}
+    if stable:
+        assert all(c["channel_stability"]["targets_met"] for c in report["candidates"])
     if reject:
         assert not (output / "pipeline.joblib").exists() and report["external_evaluated"] is False
         return
@@ -214,6 +236,22 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     with pytest.raises(ValueError, match="requires CPU scoring"):
         MessageModel(output, allow_pending_internal=True, device="cuda")
     manifest = result["manifest"]
+    if stable:
+        altered = json.loads(json.dumps(manifest))
+        altered["channel_stability"]["populations"]["email"]["precision_lower"] -= 0.001
+        write_json(output / "manifest.json", altered)
+        with pytest.raises(ValueError, match="Fitted channel stability evidence changed"):
+            MessageModel(output, allow_pending_internal=True)
+        altered = json.loads(json.dumps(manifest))
+        altered["channel_stability_code_sha256"] = "changed"
+        write_json(output / "manifest.json", altered)
+        with monkeypatch.context() as guard:
+            guard.setattr(
+                "message.model.joblib.load", lambda *args: pytest.fail("Guard ran after loading")
+            )
+            with pytest.raises(ValueError, match="channel stability protocol binding"):
+                MessageModel(output, allow_pending_internal=True)
+        write_json(output / "manifest.json", manifest)
     if source_balanced:
         altered = json.loads(json.dumps(manifest))
         altered["source_balance"]["power"] = 1 if manifest["source_balance"]["power"] == 0 else 0

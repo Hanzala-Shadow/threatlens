@@ -86,10 +86,24 @@ class MessageModel:
         ):
             raise ValueError("Incompatible DeBERTa NLI provider code")
         blend = self.manifest.get("classifier_family") == "lexical_nli_convex_blend"
-        if self.manifest.get("model_version") == "message-0.21.0" or self.manifest.get(
-            "training_weight_experiment"
-        ):
-            from message.source_balance import POLICY_PATH, load_policy
+        if self.manifest.get("model_version") in {
+            "message-0.21.0",
+            "message-0.22.0",
+        } or self.manifest.get("training_weight_experiment"):
+            if self.manifest.get("model_version") == "message-0.22.0" or self.manifest.get(
+                "selection_experiment"
+            ):
+                from message.channel_stability import POLICY_PATH, load_policy
+
+                if (
+                    self.manifest.get("selection_experiment") != "channel_wilson_bounds"
+                    or self.manifest.get("channel_stability_code_sha256")
+                    != sha256(Path(__file__).with_name("channel_stability.py"))
+                    or self.manifest.get("channel_stability", {}).get("targets_met") is not True
+                ):
+                    raise ValueError("Incompatible channel stability protocol binding")
+            else:
+                from message.source_balance import POLICY_PATH, load_policy
 
             policy = load_policy(self.manifest["model_version"])
             evidence = self.manifest.get("source_balance", {})
@@ -166,6 +180,10 @@ class MessageModel:
                 and getattr(classifier, "source_balance_", None) != self.manifest["source_balance"]
             ):
                 raise ValueError("Fitted source balance evidence changed")
+            if self.manifest.get("selection_experiment") and getattr(
+                classifier, "channel_stability_", None
+            ) != self.manifest.get("channel_stability"):
+                raise ValueError("Fitted channel stability evidence changed")
         if device == "cuda":
             if not self.manifest.get("encoder"):
                 raise ValueError("GPU scoring requires a verified neural encoder")
