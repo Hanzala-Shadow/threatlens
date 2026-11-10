@@ -1,0 +1,28 @@
+{
+  "status": "original_internal_metadata_readback_verified",
+  "recorded_utc": "2026-11-10T13:33:34.267812+00:00",
+  "model_version": "message-0.23.0",
+  "mlflow_run_id": "04d6fb927f304bbb97800d5d40d8c11a",
+  "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "threshold": 0.7245554776806629,
+  "original_artifact_sha256": {
+    "model/metrics.json": "7eeec037190e61338c4b465a012eb472975799daec513124cc7b5ec924527d7c",
+    "model/manifest.json": "abbafd5b8a023ade777b4990e1a2aaa6a948570656446a1ce4a1ab69dbed219c",
+    "model/internal-first.json": "ec24cabbf5724b3db3a4a4e60a6f964cd9b89a8cf7af8b6ee9c10f1e863ac54d",
+    "checkpoints/checkpoint-first-internal-message-0.23.0.json": "af9dc73f2f684b0e8206db466ad0c57c2c8d42169fec869934e853c9e2d87180",
+    "checkpoints/checkpoint-internal-before-tracking-message-0.23.0.json": "ea89cdac1e8397185175e6b218d897eb01b171380ae4e498e7f168f49937a8f4",
+    "checkpoints/checkpoint-internal-message-0.23.0.json": "e9db0506f51a48d4066af1aa09ed392597b40c30690873d153465c6ea23f5cdc"
+  },
+  "internal_metrics_verified": 6,
+  "channel_checks": {
+    "all": true,
+    "email": true,
+    "sms": true
+  },
+  "all_original_bytes_read_back": true,
+  "new_model_runs": 0,
+  "accuracy_recomputed": false,
+  "external_evaluated": false,
+  "reserved_manual_email_scored": false,
+  "credentials_written_to_files": false
+}
