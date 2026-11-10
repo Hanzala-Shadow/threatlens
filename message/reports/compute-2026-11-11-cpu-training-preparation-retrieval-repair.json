@@ -1,0 +1,22 @@
+{
+  "stage": "cpu-training-preparation-2026-11-11",
+  "source_commit": "2d81aba5aa2992feaacd60ae09368fac17f517e8",
+  "policy_sha256": "80440ec6ec7cdae7b543e61270d4dd165e17297760376f3f25746ef46a968c4e",
+  "observed_at_utc": "2026-11-10T21:08:50.820804+00:00",
+  "original_launcher_sha256": "ea9dfe9fd51483ba2780f82e3d3478a65a43abc9a626acc22d802a89975e6e29",
+  "repair_launcher_sha256": "b5c65fd125550c592b58634a70983c1820586d252a26bb9dcc2d63eb47e9931e",
+  "original_retrieval_audit_sha256": "df031412f99adec708a1478680688b747019359e238f24d0d40216f52a612824",
+  "original_failure_observation": "The first launcher exited during DVC pull with HTTP 401 HeadObject errors for both requested directory objects. No integrity checker/report had executed.",
+  "repair_scope": "Correct DagsHub S3 credential mapping in temporary environment only and retry failed retrieval, then execute first integrity verification and private publication.",
+  "cache_files_before_repair": 0,
+  "environment_reinstalled": false,
+  "synthetic_tests_repeated": false,
+  "original_retrieval_audit_rewritten": false,
+  "integrity_output_existed_before_repair": false,
+  "dataset_csv_reads": 0,
+  "provider_feature_calls": 0,
+  "classifier_fits": 0,
+  "accuracy_evaluations": 0,
+  "threshold_searches": 0,
+  "model_runs": 0
+}
