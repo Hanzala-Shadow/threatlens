@@ -231,10 +231,15 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
             with pytest.raises(ValueError, match="source balance protocol binding"):
                 MessageModel(output, allow_pending_internal=True)
         write_json(output / "manifest.json", manifest)
+    original_histogram_weight = manifest["blend_parameters"]["histogram_weight"]
     manifest["blend_parameters"]["histogram_weight"] = 0.99
     write_json(output / "manifest.json", manifest)
-    with pytest.raises(ValueError, match="parameters changed"):
+    with pytest.raises(
+        ValueError,
+        match="source balance protocol binding" if source_balanced else "parameters changed",
+    ):
         MessageModel(output, allow_pending_internal=True)
+    manifest["blend_parameters"]["histogram_weight"] = original_histogram_weight
     manifest["blend_classifier_sha256"] = "changed"
     write_json(output / "manifest.json", manifest)
     monkeypatch.setattr(
