@@ -297,7 +297,7 @@ def test_input_hash_fails_before_any_csv_or_matrix_read(tmp_path, monkeypatch):
         multiview_train.load_inputs(data, tmp_path / "cache", tmp_path / "encoder", policy)
 
 
-def bounded_inputs(tmp_path, monkeypatch, overlap=False):
+def bounded_inputs(tmp_path, monkeypatch, overlap=False, long_text=False):
     policy = copy.deepcopy(multiview.load_policy())
     snapshot = policy["input_snapshot"]
     data, cache, encoder = [tmp_path / name for name in ("data", "cache", "encoder")]
@@ -335,6 +335,8 @@ def bounded_inputs(tmp_path, monkeypatch, overlap=False):
         ]
         if overlap and name == "validation":
             rows[0]["group_id"] = "train0"
+        if long_text:
+            rows[0]["text"] = "long original message " * 7000
         with (data / relative).open("w", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
@@ -396,6 +398,16 @@ def test_bounded_original_population_and_matrix_path(tmp_path, monkeypatch, chan
         _, rows, matrices, _ = multiview_train.load_inputs(data, cache, encoder, policy)
         assert len(reads) == 3 and all(len(r) == 4 for r in rows.values())
         assert all(m.shape == (4, 40) for m in matrices.values())
+
+
+def test_long_original_csv_fields_are_preserved(tmp_path, monkeypatch):
+    data, cache, encoder, policy = bounded_inputs(tmp_path, monkeypatch, long_text=True)
+    previous = csv.field_size_limit(131072)
+    try:
+        _, rows, _, _ = multiview_train.load_inputs(data, cache, encoder, policy)
+        assert all(r[0]["text"] == "long original message " * 7000 for r in rows.values())
+    finally:
+        csv.field_size_limit(previous)
 
 
 def test_positive_fit_freezes_before_any_heldout_use(tmp_path, monkeypatch):

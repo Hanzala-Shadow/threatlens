@@ -98,6 +98,8 @@ def load_inputs(data, cache, encoder, policy):
         or state["fingerprint"]["provider_manifest_sha256"] != snapshot["provider_manifest_sha256"]
     ):
         raise ValueError("Original fitting snapshot changed")
+    # Match the original dataset loader without truncating or excluding long texts.
+    csv.field_size_limit(16 * 1024 * 1024)
     rows, matrices = {}, {}
     for name, relative in FILES.items():
         limits = snapshot["populations"][name]
