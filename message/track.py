@@ -59,6 +59,14 @@ def track(directory):
                     "experiment_protocol_sha256": report["experiment_protocol_sha256"],
                 }
             )
+        if report.get("selected_blend_parameters"):
+            mlflow.log_params(
+                {
+                    "classifier_family": "lexical_nli_convex_blend",
+                    "blend_parameters": json.dumps(report["selected_blend_parameters"]),
+                    "experiment_protocol_sha256": report["experiment_protocol_sha256"],
+                }
+            )
         mlflow.log_metrics({k: v for k, v in report["test"].items() if isinstance(v, (int, float))})
         mlflow.log_metrics(
             {

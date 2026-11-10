@@ -172,7 +172,7 @@ The completed [first regression suite](reports/repair-0.18.0-summary.json) rejec
 
 ### Nonlinear classifier trial
 
-The [0.19.0 protocol](nli_histogram_policy.json) compares twelve shallow histogram classifiers on the unchanged forty cached NLI features. It retains the original fitting/development snapshots, source weights, development gates and unscored-source exclusions. Fixed tree depth, regularization and class-weight choices replace the previous linear classifier. Random-row early stopping is disabled. This is a new experiment with no acceptance result.
+The [0.19.0 protocol](nli_histogram_policy.json) compares twelve shallow histogram classifiers on the unchanged forty cached NLI features. It retains the original fitting/development snapshots, source weights, development gates and unscored-source exclusions. Fixed tree depth, regularization and class-weight choices replace the previous linear classifier. Random-row early stopping is disabled. All twelve candidates subsequently failed development gates; the [original selection](reports/repair-0.19.0-selection.json) and [private checkpoint](reports/repair-0.19.0-checkpoint-development.json) preserve that result. No 0.19.0 model was created and no held-out data were scored.
 
 After restoring the verified private cache and unchanged provider in Colab CPU, run from its clean committed checkout:
 
@@ -181,6 +181,16 @@ python -m message.train --broader --contact-independent --defer-evaluation --fit
 ```
 
 This mode requires the verified cache, reserved-source evidence and deferred evaluation. A failed development grid writes selection evidence without creating a model or scoring held-out data. Commit and privately back up any selected pipeline before internal evaluation. Its manifest binds the classifier implementation, fixed parameters and protocol. Earlier artifacts and their first evaluation files remain unchanged.
+
+### Lexical and NLI blend trial
+
+The [0.20.0 protocol](nli_blend_policy.json) retains lexical features alongside the same forty NLI columns. It compares twelve fixed convex blends: histogram weights 0.1, 0.25 or 0.5, linear C of 1 or 4, and unweighted or balanced classes. The histogram component has depth 3 and L2 regularization 10; both components receive unchanged source-confidence weights. There is no fitted meta-classifier. Only training/development data choose the candidate and threshold; observed regressions and the reserved source remain excluded.
+
+```bash
+python -m message.train --broader --contact-independent --defer-evaluation --fitting-device cpu --nli-blend --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.18.0 --nli-cache artifacts/nli-cache-0.18.0 --reserved-cohort data/phishfuzzer-external-0.17.0 --output artifacts/message-0.20.0 --version message-0.20.0
+```
+
+Fit only from a clean committed checkout in Colab CPU. Preserve and back up the selection before internal evaluation. A failed development grid creates no model. Cloud implementation checks also require the official Ubuntu `fonts-dejavu-core` package for the controlled image fixtures; install it before running those checks when the DejaVu font is absent.
 
 Both Google accounts exhausted GPU quota after 0.17.0. CPU fitting is authorized in Colab. `--fitting-device cpu` is supported for the short-statement NLI provider; its reports explicitly record CPU feature extraction, classifiers and development scoring. It retains the same midpoint threshold search and acceptance gates. Other historical provider workflows keep their existing CUDA behavior. The first 0.17.0 summary and fourteen original report files were recovered with matching hashes after runtime termination; the publication notice records missing evidence without rerunning evaluations.
 

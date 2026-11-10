@@ -1,0 +1,218 @@
+import importlib.metadata
+import json
+
+import joblib
+import numpy as np
+import pytest
+from scipy import sparse
+
+from message import nli_blend, nli_cache, nli_statements, selection
+from message.data import read_csv, write_csv, write_json
+from message.model import MessageModel, sha256
+from message.tests.test_nli_features import research_data
+from message.tests.test_nli_statements import provider, reserved_cohort
+from message.train import train
+
+
+def test_blend_averages_components_preserves_weights_and_serializes(tmp_path):
+    values = sparse.csr_matrix(np.full((100, 43), 0.5))
+    labels = np.repeat([0, 1], 50)
+    model = nli_blend.NliBlendClassifier(histogram_weight=0.25).fit(
+        values, labels, sample_weight=np.where(labels, 3.0, 1.0)
+    )
+    scores = model.predict_proba(values)
+    np.testing.assert_allclose(scores[:, 1], 0.75, atol=0.0002)
+    expected = 0.75 * model.linear_.predict_proba(values) + 0.25 * model.histogram_.predict_proba(
+        values[:, -40:]
+    )
+    np.testing.assert_array_equal(scores, expected)
+    np.testing.assert_allclose(scores.sum(axis=1), 1)
+    path = tmp_path / "classifier.joblib"
+    joblib.dump(model, path)
+    np.testing.assert_array_equal(joblib.load(path).predict_proba(values.toarray()), scores)
+    with pytest.raises(ValueError, match="dimensions changed"):
+        model.predict_proba(np.full((1, 44), 0.5))
+
+
+@pytest.mark.parametrize(
+    "values", [np.zeros((2, 40)), np.full((2, 41), np.nan), np.full((2, 41), 4)]
+)
+def test_blend_rejects_missing_lexical_or_invalid_nli(values):
+    with pytest.raises(ValueError, match="NLI"):
+        nli_blend.NliBlendClassifier().fit(values, [0, 1])
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"fitting_device": "cuda"},
+        {"nli_cache_dir": None},
+        {"defer_evaluation": False},
+        {"reserved_cohorts": []},
+        {"track": True},
+        {"nli_histogram": True},
+    ],
+)
+def test_blend_cannot_bypass_trial_isolation(change):
+    options = dict(
+        broader=True,
+        contact_independent=True,
+        defer_evaluation=True,
+        nli_encoder="provider",
+        nli_cache_dir="cache",
+        reserved_cohorts=["reserved"],
+        fitting_device="cpu",
+        nli_blend=True,
+    )
+    options.update(change)
+    with pytest.raises(ValueError, match="Blend fitting|one classifier experiment"):
+        train("unused", "unused", "message-0.20.0", **options)
+
+
+def test_blend_requires_fixed_protocol(tmp_path, monkeypatch):
+    policy = json.loads(nli_blend.POLICY_PATH.read_text())
+    policy["histogram_weight"] = [0.0]
+    path = tmp_path / "policy.json"
+    write_json(path, policy)
+    monkeypatch.setattr(nli_blend, "POLICY_PATH", path)
+    with pytest.raises(ValueError, match="committed protocol"):
+        nli_blend.load_policy("message-0.20.0")
+
+
+@pytest.mark.parametrize("reject", [False, True])
+def test_blend_cache_matches_inference_and_keeps_heldout_unscored(tmp_path, monkeypatch, reject):
+    data = research_data(tmp_path / "data")
+    rows = read_csv(data / "splits/train.csv")
+    training = [
+        {**row, "message_id": row["message_id"] + str(i), "group_id": row["group_id"] + str(i)}
+        for i in range(8)
+        for row in rows
+    ]
+    write_csv(data / "splits/train.csv", training)
+    write_csv(
+        data / "processed/messages.csv",
+        training
+        + read_csv(data / "splits/validation.csv")
+        + read_csv(data / "splits/test.csv")
+        + read_csv(data / "development-conversations.csv"),
+    )
+    manifest = json.loads((data / "splits/manifest.json").read_text())
+    manifest["dataset_sha256"] = sha256(data / "processed/messages.csv")
+    manifest["splits"]["train"]["sha256"] = sha256(data / "splits/train.csv")
+    write_json(data / "splits/manifest.json", manifest)
+    encoder, cache, output = [tmp_path / name for name in ["encoder", "cache", "model"]]
+    nli_statements.provision(provider(tmp_path), encoder)
+    reserved, _, _ = reserved_cohort(tmp_path, data)
+
+    def features(texts):
+        assert not any("test-only" in text or "reserved-only" in text for text in texts)
+        return np.asarray(
+            [
+                np.tile([p, (1 - p) / 2, (1 - p) / 2, p, (1 - p) / 2], 8)
+                for p in [0.9 if "request secret" in text else 0.1 for text in texts]
+            ],
+            dtype=np.float32,
+        )
+
+    monkeypatch.setattr(nli_cache, "runtime_versions", lambda: {"environment": "fixture"})
+    monkeypatch.setattr(
+        nli_statements.StatementNliFeatures,
+        "_load",
+        lambda self: setattr(
+            self, "_tokenizer", lambda texts, **kwargs: {"input_ids": [[0] * len(t) for t in texts]}
+        ),
+    )
+    monkeypatch.setattr(
+        nli_statements.StatementNliFeatures,
+        "_score_projected",
+        lambda self, texts, lengths: features(texts),
+    )
+    nli_cache.prepare(data, encoder, cache, chunk_size=32)
+    monkeypatch.setattr(
+        nli_statements.StatementNliFeatures,
+        "embeddings",
+        lambda *args: pytest.fail("Fitting recomputed cached features"),
+    )
+    actual_version = importlib.metadata.version
+    monkeypatch.setattr(
+        "message.train.importlib.metadata.version",
+        lambda name: "fixture-version"
+        if name in {"torch", "transformers", "huggingface-hub", "safetensors"}
+        else actual_version(name),
+    )
+    monkeypatch.setattr(
+        "message.train.subprocess.check_output",
+        lambda args, **kwargs: "fixture-source\n" if args[1] == "rev-parse" else "",
+    )
+    fits = []
+    original_fit = nli_statements.StatementNliFeatures.fit
+
+    def feature_fit(self, texts, *args):
+        fits.append(list(texts))
+        return original_fit(self, texts, *args)
+
+    monkeypatch.setattr(nli_statements.StatementNliFeatures, "fit", feature_fit)
+    if reject:
+        actual_select = selection.select_threshold
+
+        def refuse(*args, **kwargs):
+            threshold, result = actual_select(*args, **kwargs)
+            return threshold, {**result, "targets_met": False}
+
+        monkeypatch.setattr(selection, "select_threshold", refuse)
+    result = train(
+        data,
+        output,
+        "message-0.20.0",
+        broader=True,
+        contact_independent=True,
+        defer_evaluation=True,
+        nli_encoder=encoder,
+        nli_cache_dir=cache,
+        reserved_cohorts=[reserved],
+        fitting_device="cpu",
+        nli_blend=True,
+    )
+    assert result["test_evaluated"] is False and len(fits) == 1
+    assert not (output / "metrics.json").exists()
+    report = json.loads((output / ("selection.json" if reject else "fitting.json")).read_text())
+    assert len(report["candidates"]) == 12
+    assert {c["histogram_weight"] for c in report["candidates"]} == {0.1, 0.25, 0.5}
+    assert report["experiment_protocol_sha256"] == sha256(nli_blend.POLICY_PATH)
+    if reject:
+        assert not (output / "pipeline.joblib").exists() and report["external_evaluated"] is False
+        return
+    monkeypatch.setattr(
+        nli_statements.StatementNliFeatures, "embeddings", lambda self, texts: features(texts)
+    )
+    model = MessageModel(output, allow_pending_internal=True)
+    development = read_csv(data / "splits/validation.csv")
+    scores = model.scores([r["text"] for r in development])
+    expected = next(
+        c["validation"]
+        for c in report["candidates"]
+        if c["feature_set"] == report["selected_feature_set"]
+        and c["C"] == report["selected_C"]
+        and c["class_weight"] == report["selected_class_weight"]
+    )
+    from message.evaluate import metrics
+
+    assert (
+        metrics([int(r["label"]) for r in development], scores, model.manifest["threshold"])
+        == expected
+    )
+    with pytest.raises(ValueError, match="requires CPU scoring"):
+        MessageModel(output, allow_pending_internal=True, device="cuda")
+    manifest = result["manifest"]
+    manifest["blend_parameters"]["histogram_weight"] = 0.99
+    write_json(output / "manifest.json", manifest)
+    with pytest.raises(ValueError, match="parameters changed"):
+        MessageModel(output, allow_pending_internal=True)
+    manifest["blend_classifier_sha256"] = "changed"
+    write_json(output / "manifest.json", manifest)
+    monkeypatch.setattr(
+        "message.model.joblib.load",
+        lambda *args: pytest.fail("Code guard ran after deserialization"),
+    )
+    with pytest.raises(ValueError, match="Incompatible blend classifier code"):
+        MessageModel(output, allow_pending_internal=True)

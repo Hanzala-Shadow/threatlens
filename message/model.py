@@ -85,6 +85,21 @@ class MessageModel:
             and sha256(Path(__file__).with_name("nli_deberta.py")) != expected_deberta
         ):
             raise ValueError("Incompatible DeBERTa NLI provider code")
+        blend = self.manifest.get("classifier_family") == "lexical_nli_convex_blend"
+        if blend or self.manifest.get("feature_set", "").startswith("nli_blend_alpha"):
+            if not blend or not statement_provider:
+                raise ValueError("Missing blend classifier code binding")
+            for module, key in [
+                ("nli_blend.py", "blend_classifier_sha256"),
+                ("nli_histogram.py", "histogram_classifier_sha256"),
+            ]:
+                if (
+                    not self.manifest.get(key)
+                    or sha256(Path(__file__).with_name(module)) != self.manifest[key]
+                ):
+                    raise ValueError("Incompatible blend classifier code")
+            if device != "cpu":
+                raise ValueError("Blend trial requires CPU scoring")
         histogram = self.manifest.get("classifier_family") == "histogram_gradient_boosting"
         if histogram or self.manifest.get("feature_set", "").startswith("nli_histogram_depth"):
             expected_histogram = self.manifest.get("histogram_classifier_sha256")
@@ -121,6 +136,14 @@ class MessageModel:
                 classifier.configuration() != self.manifest.get("histogram_parameters")
             ):
                 raise ValueError("Histogram classifier parameters changed")
+        if blend:
+            from message.nli_blend import NliBlendClassifier
+
+            classifier = self.pipeline.named_steps["classifier"]
+            if not isinstance(
+                classifier, NliBlendClassifier
+            ) or classifier.configuration() != self.manifest.get("blend_parameters"):
+                raise ValueError("Blend classifier parameters changed")
         if device == "cuda":
             if not self.manifest.get("encoder"):
                 raise ValueError("GPU scoring requires a verified neural encoder")

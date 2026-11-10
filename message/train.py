@@ -80,7 +80,26 @@ def train(
     fitting_device="cuda",
     nli_cache_dir=None,
     nli_histogram=False,
+    nli_blend=False,
 ):
+    if nli_histogram and nli_blend:
+        raise ValueError("Choose one classifier experiment")
+    blend_policy = None
+    if nli_blend:
+        if (
+            not nli_encoder
+            or fitting_device != "cpu"
+            or not nli_cache_dir
+            or not broader
+            or not contact_independent
+            or not defer_evaluation
+            or track
+            or not reserved_cohorts
+        ):
+            raise ValueError("Blend fitting requires the CPU cache and deferred evaluation")
+        from message.nli_blend import POLICY_PATH, load_policy
+
+        blend_policy = load_policy(version)
     histogram_policy = None
     if nli_histogram:
         if (
@@ -226,6 +245,13 @@ def train(
             for regularization in histogram_policy["l2_regularization"]
             for weight in histogram_policy["class_weight"]
         ]
+    if nli_blend:
+        configurations = [
+            (f"nli_blend_alpha{alpha}", c, weight)
+            for alpha in blend_policy["histogram_weight"]
+            for c in blend_policy["linear_C"]
+            for weight in blend_policy["class_weight"]
+        ]
     persisted_features, cache_evidence = None, None
     if nli_cache_dir:
         from message.nli_cache import load
@@ -245,7 +271,9 @@ def train(
 
                 if feature_set.startswith("nli_"):
                     features = nli_class(
-                        str(encoder), lexical=feature_set == "nli_lexical", device=fitting_device
+                        str(encoder),
+                        lexical=feature_set == "nli_lexical" or nli_blend,
+                        device=fitting_device,
                     )
                 elif feature_set == "intent_lexical":
                     from message.intent_features import IntentSemanticFeatures
@@ -265,7 +293,15 @@ def train(
                     features = financial_vectorizer()
                 else:
                     features = vectorizer(feature_set)
-            if nli_histogram:
+            if nli_blend:
+                from message.nli_blend import NliBlendClassifier
+
+                classifier = NliBlendClassifier(
+                    C=regularization,
+                    histogram_weight=float(feature_set.removeprefix("nli_blend_alpha")),
+                    class_weight=weight,
+                )
+            elif nli_histogram:
                 from message.nli_histogram import NliHistogramClassifier
 
                 classifier = NliHistogramClassifier(
@@ -291,13 +327,14 @@ def train(
             conversation_scores = None
             if broader:
                 # Candidate classifiers share the same fitted features within each training phase.
-                if feature_set not in feature_cache:
+                cache_key = "nli_blend" if nli_blend else feature_set
+                if cache_key not in feature_cache:
                     nli_cached = feature_cache.get("nli_intent")
                     if feature_set == "nli_lexical" and nli_cached is not None:
                         from scipy import sparse
 
                         features.fit([r["text"] for r in fitting_rows])
-                        feature_cache[feature_set] = (
+                        feature_cache[cache_key] = (
                             features,
                             *[
                                 sparse.hstack(
@@ -320,10 +357,22 @@ def train(
                         from scipy import sparse
 
                         features.fit([r["text"] for r in fitting_rows])
-                        feature_cache[feature_set] = (
+                        feature_cache[cache_key] = (
                             features,
                             *[
-                                sparse.csr_matrix(persisted_features[name] * 3) if rows else None
+                                (
+                                    sparse.hstack(
+                                        [
+                                            features.lexical_.transform([r["text"] for r in rows]),
+                                            sparse.csr_matrix(persisted_features[name] * 3),
+                                        ],
+                                        format="csr",
+                                    )
+                                    if features.lexical
+                                    else sparse.csr_matrix(persisted_features[name] * 3)
+                                )
+                                if rows
+                                else None
                                 for name, rows in zip(
                                     ["train", "validation", "weak"],
                                     [fitting_rows, validation, diagnostic],
@@ -357,9 +406,9 @@ def train(
                                 json.dumps({"feature_stage": stage, "status": "completed"}),
                                 flush=True,
                             )
-                        feature_cache[feature_set] = (features, *matrices)
+                        feature_cache[cache_key] = (features, *matrices)
                     else:
-                        feature_cache[feature_set] = (
+                        feature_cache[cache_key] = (
                             features,
                             features.fit_transform([r["text"] for r in fitting_rows]),
                             features.transform([r["text"] for r in validation]),
@@ -368,7 +417,7 @@ def train(
                             else None,
                         )
                 features, fitting_matrix, validation_matrix, conversation_matrix = feature_cache[
-                    feature_set
+                    cache_key
                 ]
                 classifier = pipeline.named_steps["classifier"]
                 classifier.fit(
@@ -440,6 +489,7 @@ def train(
                         if nli_histogram
                         else {"C": regularization}
                     ),
+                    **({"histogram_weight": classifier.histogram_weight} if nli_blend else {}),
                     "class_weight": weight,
                     "weak_negative_training": broader and weak_negatives,
                     "threshold": threshold,
@@ -490,18 +540,33 @@ def train(
                         ),
                     }
                     if nli_histogram
+                    else {
+                        "classifier_family": "lexical_nli_convex_blend",
+                        "experiment_protocol": blend_policy,
+                        "experiment_protocol_sha256": sha256(POLICY_PATH),
+                        "blend_classifier_sha256": sha256(Path(__file__).with_name("nli_blend.py")),
+                        "histogram_classifier_sha256": sha256(
+                            Path(__file__).with_name("nli_histogram.py")
+                        ),
+                    }
+                    if nli_blend
                     else {}
                 ),
             },
         )
         return {"status": "failed_development_targets", "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] not in WEAK_SOURCES]
-    uses_encoder = nli_histogram or feature_set in {
-        "semantic_lexical",
-        "intent_lexical",
-        "nli_intent",
-        "nli_lexical",
-    }
+    uses_encoder = (
+        nli_histogram
+        or nli_blend
+        or feature_set
+        in {
+            "semantic_lexical",
+            "intent_lexical",
+            "nli_intent",
+            "nli_lexical",
+        }
+    )
     if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
     report = {
@@ -532,7 +597,9 @@ def train(
         ],
         "score_note": "Uncalibrated phishing class score; does not establish safety.",
         "compute": (
-            "Colab CPU cached frozen features, histogram classifier and inference"
+            "Colab CPU cached frozen NLI features, lexical blend and inference"
+            if nli_blend
+            else "Colab CPU cached frozen features, histogram classifier and inference"
             if nli_histogram
             else "Colab CPU frozen-encoder features, Logistic Regression and inference"
             if uses_encoder and fitting_device == "cpu"
@@ -610,6 +677,26 @@ def train(
             {
                 "classifier_family": "histogram_gradient_boosting",
                 "histogram_parameters": parameters,
+                "histogram_classifier_sha256": sha256(Path(__file__).with_name("nli_histogram.py")),
+                "experiment_protocol_sha256": sha256(POLICY_PATH),
+            }
+        )
+    if nli_blend:
+        parameters = pipeline.named_steps["classifier"].configuration()
+        report.update(
+            {
+                "classifier_family": "lexical_nli_convex_blend",
+                "selected_blend_parameters": parameters,
+                "experiment_protocol": blend_policy,
+                "experiment_protocol_sha256": sha256(POLICY_PATH),
+                "seed": 42,
+            }
+        )
+        artifact.update(
+            {
+                "classifier_family": "lexical_nli_convex_blend",
+                "blend_parameters": parameters,
+                "blend_classifier_sha256": sha256(Path(__file__).with_name("nli_blend.py")),
                 "histogram_classifier_sha256": sha256(Path(__file__).with_name("nli_histogram.py")),
                 "experiment_protocol_sha256": sha256(POLICY_PATH),
             }
@@ -777,6 +864,7 @@ if __name__ == "__main__":
     parser.add_argument("--nli-encoder", type=Path)
     parser.add_argument("--nli-cache", type=Path)
     parser.add_argument("--nli-histogram", action="store_true")
+    parser.add_argument("--nli-blend", action="store_true")
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
@@ -803,6 +891,7 @@ if __name__ == "__main__":
                 args.fitting_device,
                 args.nli_cache,
                 args.nli_histogram,
+                args.nli_blend,
             ),
             indent=2,
         )
