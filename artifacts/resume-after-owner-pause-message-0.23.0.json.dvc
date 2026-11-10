@@ -1,0 +1,5 @@
+outs:
+- md5: a3f8e17e3ce76f559b1a81d44d2d75e1
+  size: 4139
+  hash: md5
+  path: resume-after-owner-pause-message-0.23.0.json

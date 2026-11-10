@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "train_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+  "training_rows": 57356,
+  "development_rows": 4909,
+  "model_verified_for_release": false,
+  "model_version": "message-0.23.0",
+  "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "model_fitted_source_commit": "98f1c94c6e0b0153a742f7474007d491c00bd006",
+  "evaluation_stage": "pending_external_verification",
+  "status": "stored_pending_verification",
+  "uploaded_objects": 6,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "data/intent-0.14.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: intent-0.14.0\n",
+    "artifacts/message-0.23.0.dvc": "outs:\n- md5: 2ab5040e915a793f07b4eafdd1a4db9b.dir\n  size: 453965168\n  nfiles: 14\n  hash: md5\n  path: message-0.23.0\n",
+    "data/verification-0.23.0.dvc": "outs:\n- md5: cb05ddebb5ee688800200e3ee1bf27e2.dir\n  size: 75201846\n  nfiles: 155\n  hash: md5\n  path: verification-0.23.0\n",
+    "artifacts/verification-message-0.23.0.dvc": "outs:\n- md5: 824e13546bb36b630b0f4be6df60e34f.dir\n  size: 21078\n  nfiles: 15\n  hash: md5\n  path: verification-message-0.23.0\n",
+    "artifacts/resume-after-owner-pause-message-0.23.0.json.dvc": "outs:\n- md5: a3f8e17e3ce76f559b1a81d44d2d75e1\n  size: 4139\n  hash: md5\n  path: resume-after-owner-pause-message-0.23.0.json\n",
+    "artifacts/base-summary-message-0.23.0.json.dvc": "outs:\n- md5: e9ec4c74b0bf2ab0d09ccbe49d2a75d9\n  size: 2729\n  hash: md5\n  path: base-summary-message-0.23.0.json\n",
+    "data/indian-external-0.23.0.dvc": "outs:\n- md5: e216123f52262386a82146b4f71c9192.dir\n  size: 1063192\n  nfiles: 3\n  hash: md5\n  path: indian-external-0.23.0\n",
+    "data/english-external-0.23.0.dvc": "outs:\n- md5: 3d2e5b2ee27b460dbed2d5b060285a29.dir\n  size: 203694\n  nfiles: 4\n  hash: md5\n  path: english-external-0.23.0\n",
+    "data/malawi-external-0.23.0.dvc": "outs:\n- md5: af644be8231f26ee0085009826b994cf.dir\n  size: 411204\n  nfiles: 4\n  hash: md5\n  path: malawi-external-0.23.0\n"
+  },
+  "use": "Recover fitting stages after a runtime reset. This receipt does not approve model accuracy, internal evaluation, or release. Commit its pointers before switching runtimes; restore the same source and dependency locks.",
+  "additional_data": [
+    "data/verification-0.23.0",
+    "artifacts/verification-message-0.23.0",
+    "artifacts/resume-after-owner-pause-message-0.23.0.json",
+    "artifacts/base-summary-message-0.23.0.json",
+    "data/indian-external-0.23.0",
+    "data/english-external-0.23.0",
+    "data/malawi-external-0.23.0"
+  ],
+  "mlflow_run_id": "04d6fb927f304bbb97800d5d40d8c11a",
+  "mlflow_receipt_artifact": "checkpoints/checkpoint-regression-malawi-message-0.23.0.json"
+}
