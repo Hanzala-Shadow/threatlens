@@ -1,0 +1,54 @@
+{
+  "model_version": "message-0.23.0",
+  "hypothesis": "Training source-family mass normalization cancels differences in original mean per-row weight at power one. Balancing family row counts may retain those original weight differences while reducing row-count dominance. This is a training/development hypothesis, not an expected acceptance result.",
+  "input_snapshot": "Unchanged protected training/development data, provider, feature cache, source names, confidence weights and unscored reservation evidence used for 0.22.0.",
+  "training_evidence": {
+    "path": "message/reports/repair-0.22.0-fit-fitting.json",
+    "sha256": "4ef09502f2afb749467c97c26d12f55dbcb7a5fa8310c791497b697660f20bb3",
+    "source_commit": "34a9f4fa5b5b3b8c9257d011b0a2a3db62e2fa3e",
+    "training_rows": 57356,
+    "family_count": 11,
+    "original_total_weight": 44383.5,
+    "original_per_row_weight_levels": [0.5, 1.0, 5.0],
+    "prior_mass_balance_power": 1.0,
+    "prior_adjusted_mass_per_family": 4034.8636363636365,
+    "use": "Training counts and original weights only; no internal, regression or blind labels or scores motivate or set the factors."
+  },
+  "histogram_weight": [0.1],
+  "linear_C": [1.0, 4.0],
+  "class_weight": [null, "balanced"],
+  "source_row_count_power": [0.0, 0.5, 1.0],
+  "family_prefixes": {
+    "finee_weak_negative": "finee_weak_negative",
+    "fintech_": "fintech",
+    "pakistan_": "pakistan",
+    "notification_synthetic": "notification"
+  },
+  "candidate_count": 12,
+  "nli_columns": 40,
+  "tree_parameters": {
+    "max_depth": 3,
+    "l2_regularization": 10.0
+  },
+  "row_weight_formula": "Let N_g be training family row count and mean_N = total training rows / number of families. For power p, multiply each original weight w_i by (mean_N / N_g)^p, then normalize to the original total weight. Power zero preserves original weights exactly. Factors use only training source names and row counts.",
+  "power_one_property": "Adjusted family mass divided by original total weight equals (original family mass / family row count) divided by the sum of original family mean weights. Family mass ratios therefore retain original mean per-row weight ratios.",
+  "wilson_z": 1.959963984540054,
+  "confidence_populations": ["all", "email", "sms"],
+  "development_filter": "Retain every original point gate, weak/authored subset gate, and the fixed 0.22.0 two-sided 95% Wilson lower precision/recall and upper legitimate-FPR gates for gold development all/email/SMS. Bounds must meet the unchanged .90/.85/.05 targets. Zero denominators fail.",
+  "selection": "Use the unchanged development threshold midpoints and ranking: weakest-channel F1, aggregate F1, precision, then threshold. Fit all twelve configurations fresh. A selected power-zero control does not advance to held-out scoring.",
+  "training": "CPU only with the exact verified training/development feature cache. Preserve frozen NLI provider, statements, features, blend and histogram modules. Do not read test/external/blind rows for candidate fitting, feature choice, weights, filtering or thresholds.",
+  "evaluation": "Freeze a selected non-control pipeline and original fitting/manifest/checkpoint evidence privately, then commit and synchronize thin pointers to both mirrors before original aggregate retrieval or first internal scoring. If all candidates fail development, save selection evidence only and create no model or held-out scores. Any failed internal or regression cohort permanently blocks that candidate's reserved-source scoring.",
+  "implementation_requirements": [
+    "Add a separate version-bound row-count balancing implementation; leave the 0.21.0 source-balance and 0.22.0 channel-stability policies and code unchanged.",
+    "Require CPU/cache/broader/contact-independent/reservation/deferred evaluation and no model tracking during fitting.",
+    "Bind new code/policy hashes, original input/cache fingerprints and fitted row-weight evidence into the artifact; verify them before model deserialization.",
+    "Verify training/development-only cache reuse, exact power-zero behavior, global mass conservation, power-one mean-weight ratios, failed-selection isolation, inference parity and loader code guards.",
+    "Commit the implementation and pass local/cloud synthetic checks and exact-source CI before fitting once in a new private root."
+  ],
+  "limitations": [
+    "The original source-confidence/relevance weights are assumptions; retaining their ratios does not validate those assumptions.",
+    "Authored sources with larger original weights may dominate family mass under row-count balancing.",
+    "Development reuse, correlated campaigns, publisher labels and source shifts can still invalidate generalization claims.",
+    "Wilson bounds remain a development selection heuristic, not independent confidence or acceptance. Genuine-device, real CPU HTTP/OCR/QR and independent human review remain required for an otherwise acceptable candidate."
+  ]
+}
