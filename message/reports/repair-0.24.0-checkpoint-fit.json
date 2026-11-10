@@ -1,0 +1,37 @@
+{
+  "model_version": "message-0.24.0",
+  "source_commit": "82192af30aec55a05201e1215426e4f1314bb5b5",
+  "policy_sha256": "57468f52f02be893a594c323fb9bbc7c2f8701bbb4b82fa638bf2d08cac0f4be",
+  "fit_continuation_launcher_sha256": "59f2fdcd62945152387e82fd3bf3747b6daeb544609e036d8c7b8901b8945ca0",
+  "publication_repair_launcher_sha256": "41eb0d8a6a6b88b3fbdf1e726c5f0e12fac79c8dc4c5d7ee3a4ec479ca435af5",
+  "result": "selected_control_not_advanced",
+  "private_checkpoint_complete": true,
+  "status": "stored_pending_original_fit_readback",
+  "original_files": {
+    "first-retrieval.json": {
+      "sha256": "c71b281eeee9f242053b2001ab5df78281af660dea4b65712985ec14f90bcc96",
+      "md5": "61c24378fd7477e47eb21f0af1e12f9f",
+      "size": 1915
+    },
+    "first-setup-failure.json": {
+      "sha256": "61045247657ef8789c78d69789a2254b5b35a8188683ca4d8299c3654bb736d7",
+      "md5": "dc9bf4f9cf8c37fe7a5ef1e9f6949599",
+      "size": 1549
+    },
+    "selection.json": {
+      "sha256": "835bc43843c0b7b56016fe69bff8289e30f410bf8670b8646bf84be39d299b7a",
+      "md5": "9e9b8c0c37e41074f8619a6880739777",
+      "size": 162199
+    }
+  },
+  "pointer_sha256": "a704876912c6ff8931a8b13f7f996dbe9cb589fc6184206ea31f151ba921b8a2",
+  "selected_model": false,
+  "classifier_fits": 24,
+  "configurations": 12,
+  "completed_candidate_markers_before_this_fit": 0,
+  "provider_feature_calls": 0,
+  "held_out_csv_reads": 0,
+  "model_runs": 0,
+  "fit_complete_before_publication_repair": true,
+  "publication_failure": "first launcher used Path.with_suffix on a dotted proof directory, yielding an absent pointer path"
+}
