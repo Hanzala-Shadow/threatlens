@@ -1,0 +1,41 @@
+{
+  "stage": "train-projection-coherence-2026-11-11",
+  "source_commit": "eb056f0ca8aa380fe4f5b616ff31b21fc130a631",
+  "checker_sha256": "e4bffd18460aab109ae20dbb54519b06aefd480daf2bfe6807a925dca83cafbb",
+  "policy_sha256": "e78e8674a57e2a48fe9eb4e8093125055259768acd38712e2b0a7b102645b0dc",
+  "launcher_sha256": "6924e963069acd281ef71d42ab832ac1cacf36f75111544793ad1486f04b8e9d",
+  "retrieval_continuation_launcher_sha256": "817fca2db15dbe61fac076ea841a3904a4cc5cddcecde1e9df8dd8c000cd4967",
+  "result": "passed",
+  "original_files": {
+    "coherence.json": {
+      "sha256": "a6f5bb706820a29a6abce4e360c31fb7333bb82910356e975db95e2020c3e5fd",
+      "md5": "91067f1d1a24abff1bf700a393cbe5b4",
+      "size": 12620
+    },
+    "retrieval.json": {
+      "sha256": "41de590bed0a661a6425f08ae0a41510368cbd175ef98cb869559802365bb878",
+      "md5": "abb68f5b5136d2aaa370667551bfedef",
+      "size": 1201
+    },
+    "retrieval-setup-repair.json": {
+      "sha256": "c6ce1e5c4024787dfc6ac8583babafe9a7886f3b439e14ca4961e5012f825734",
+      "md5": "acfe07f1433db33c7721f2df2f462e06",
+      "size": 1297
+    }
+  },
+  "pointer_sha256": "ad94889e4c5e391f5f6746cd1cc4df66f2adece6a2ac8e987e89a78ac050b91d",
+  "private_checkpoint_complete": true,
+  "training_csv_reads": 1,
+  "classifier_candidates": 0,
+  "classifier_fits": 0,
+  "provider_feature_calls": 0,
+  "feature_matrix_reads": 0,
+  "development_csv_reads": 0,
+  "heldout_csv_reads": 0,
+  "accuracy_evaluations": 0,
+  "threshold_searches": 0,
+  "label_changes": 0,
+  "row_removals": 0,
+  "model_runs": 0,
+  "status": "stored_pending_original_coherence_readback"
+}
