@@ -11,6 +11,7 @@ from message import (
     nli_blend,
     nli_cache,
     nli_statements,
+    row_count_balance,
     selection,
     source_balance,
 )
@@ -86,12 +87,23 @@ def test_blend_requires_fixed_protocol(tmp_path, monkeypatch):
         nli_blend.load_policy("message-0.20.0")
 
 
-@pytest.mark.parametrize("reject", [False, True])
-@pytest.mark.parametrize("mode", ["blend", "source", "stability"])
+@pytest.mark.parametrize(
+    "mode,reject",
+    [
+        (mode, reject)
+        for mode in ["blend", "source", "stability", "rows"]
+        for reject in [False, True]
+    ]
+    + [("control", False)],
+)
 def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     tmp_path, monkeypatch, reject, mode
 ):
-    source_balanced, stable = mode != "blend", mode == "stability"
+    row_balanced = mode in {"rows", "control"}
+    source_balanced, stable = (
+        mode in {"source", "stability"},
+        mode in {"stability", "rows", "control"},
+    )
     data = research_data(tmp_path / "data")
     if stable:
         development = read_csv(data / "splits/validation.csv")
@@ -182,10 +194,29 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
             return threshold, {**result, "targets_met": False}
 
         monkeypatch.setattr(selection, "select_threshold", refuse)
+    elif mode == "rows":
+        # Exercise non-control publication deterministically on these synthetic perfect scores.
+        actual_select = channel_stability.select
+        selections = []
+
+        def prefer_noncontrol(*args, **kwargs):
+            threshold, result = actual_select(*args, **kwargs)
+            if len(selections) < 4:
+                result["worst_channel_f1"] = 0
+            selections.append(result)
+            return threshold, result
+
+        monkeypatch.setattr(channel_stability, "select", prefer_noncontrol)
     result = train(
         data,
         output,
-        "message-0.22.0" if stable else "message-0.21.0" if source_balanced else "message-0.20.0",
+        "message-0.23.0"
+        if row_balanced
+        else "message-0.22.0"
+        if stable
+        else "message-0.21.0"
+        if source_balanced
+        else "message-0.20.0",
         broader=True,
         contact_independent=True,
         defer_evaluation=True,
@@ -193,25 +224,46 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
         nli_cache_dir=cache,
         reserved_cohorts=[reserved],
         fitting_device="cpu",
-        nli_blend=not source_balanced,
+        nli_blend=mode == "blend",
         nli_source_balanced=mode == "source",
-        nli_channel_stability=stable,
+        nli_channel_stability=mode == "stability",
+        nli_row_count_balanced=row_balanced,
     )
     assert result["test_evaluated"] is False and len(fits) == 1
     assert not (output / "metrics.json").exists()
-    report = json.loads((output / ("selection.json" if reject else "fitting.json")).read_text())
+    report_only = reject or mode == "control"
+    report = json.loads(
+        (output / ("selection.json" if report_only else "fitting.json")).read_text()
+    )
     assert len(report["candidates"]) == 12
     assert {c["histogram_weight"] for c in report["candidates"]} == (
-        {0.1} if source_balanced else {0.1, 0.25, 0.5}
+        {0.1} if source_balanced or row_balanced else {0.1, 0.25, 0.5}
     )
-    protocol = channel_stability if stable else source_balance if source_balanced else nli_blend
+    protocol = (
+        row_count_balance
+        if row_balanced
+        else channel_stability
+        if stable
+        else source_balance
+        if source_balanced
+        else nli_blend
+    )
     assert report["experiment_protocol_sha256"] == sha256(protocol.POLICY_PATH)
     if source_balanced:
         assert {c["source_balance"]["power"] for c in report["candidates"]} == {0, 0.5, 1}
+    if row_balanced:
+        assert {c["row_count_balance"]["power"] for c in report["candidates"]} == {0, 0.5, 1}
+        for candidate in report["candidates"]:
+            row_count_balance.validate_evidence(candidate["row_count_balance"])
     if stable:
         assert all(c["channel_stability"]["targets_met"] for c in report["candidates"])
-    if reject:
+    if report_only:
         assert not (output / "pipeline.joblib").exists() and report["external_evaluated"] is False
+        if mode == "control":
+            assert result["status"] == "selected_control_not_advanced"
+            assert report["selected_row_count_balance"]["power"] == 0
+        else:
+            assert result["status"] == "failed_development_targets"
         return
     monkeypatch.setattr(
         nli_statements.StatementNliFeatures, "embeddings", lambda self, texts: features(texts)
@@ -226,6 +278,7 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
         and c["C"] == report["selected_C"]
         and c["class_weight"] == report["selected_class_weight"]
         and (not source_balanced or c["source_balance"] == report["source_balance"])
+        and (not row_balanced or c["row_count_balance"] == report["row_count_balance"])
     )
     from message.evaluate import metrics
 
@@ -236,6 +289,68 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     with pytest.raises(ValueError, match="requires CPU scoring"):
         MessageModel(output, allow_pending_internal=True, device="cuda")
     manifest = result["manifest"]
+    if row_balanced:
+        assert manifest["row_count_balance"]["power"] > 0
+        assert manifest["training_feature_cache"]["manifest_sha256"] == sha256(
+            cache / "manifest.json"
+        )
+        for key in [
+            "row_count_balance_code_sha256",
+            "row_count_balance_sha256",
+            "experiment_protocol_sha256",
+        ]:
+            altered = json.loads(json.dumps(manifest))
+            altered[key] = "changed"
+            write_json(output / "manifest.json", altered)
+            with monkeypatch.context() as guard:
+                guard.setattr("message.model.joblib.load", lambda *args: pytest.fail("Late guard"))
+                with pytest.raises(ValueError, match="row-count balance protocol binding"):
+                    MessageModel(output, allow_pending_internal=True)
+        altered = json.loads(json.dumps(manifest))
+        altered["row_count_balance"]["normalization_scale"] += 1
+        write_json(output / "manifest.json", altered)
+        with monkeypatch.context() as guard:
+            guard.setattr("message.model.joblib.load", lambda *args: pytest.fail("Late guard"))
+            with pytest.raises(ValueError, match="fitted row-count"):
+                MessageModel(output, allow_pending_internal=True)
+        # Valid arithmetic and a matching digest still cannot authorize the control for inference.
+        original_weights = [1.0] * len(training)
+        control = row_count_balance.training_weights(training, original_weights, 0)[1]
+        altered = json.loads(json.dumps(manifest))
+        altered["row_count_balance"] = control
+        altered["row_count_balance_sha256"] = row_count_balance.evidence_sha256(control)
+        write_json(output / "manifest.json", altered)
+        with monkeypatch.context() as guard:
+            guard.setattr("message.model.joblib.load", lambda *args: pytest.fail("Late guard"))
+            with pytest.raises(ValueError, match="row-count balance protocol binding"):
+                MessageModel(output, allow_pending_internal=True)
+        changed = row_count_balance.training_weights(training, original_weights, 1)[1]
+        altered["row_count_balance"] = changed
+        altered["row_count_balance_sha256"] = row_count_balance.evidence_sha256(changed)
+        write_json(output / "manifest.json", altered)
+        with pytest.raises(ValueError, match="Fitted row-count balance evidence changed"):
+            MessageModel(output, allow_pending_internal=True)
+        write_json(output / "manifest.json", manifest)
+        altered = json.loads(json.dumps(manifest))
+        altered["training_feature_cache"]["dataset_sha256"] = "changed"
+        write_json(output / "manifest.json", altered)
+        with monkeypatch.context() as guard:
+            guard.setattr("message.model.joblib.load", lambda *args: pytest.fail("Late guard"))
+            with pytest.raises(ValueError, match="row-count balance protocol binding"):
+                MessageModel(output, allow_pending_internal=True)
+        altered = json.loads(json.dumps(manifest))
+        altered["training_feature_cache"]["manifest_sha256"] = "changed"
+        write_json(output / "manifest.json", altered)
+        with pytest.raises(ValueError, match="Fitted row-count input evidence changed"):
+            MessageModel(output, allow_pending_internal=True)
+        altered = json.loads(json.dumps(manifest))
+        altered["channel_stability_policy_sha256"] = "changed"
+        write_json(output / "manifest.json", altered)
+        with monkeypatch.context() as guard:
+            guard.setattr("message.model.joblib.load", lambda *args: pytest.fail("Late guard"))
+            with pytest.raises(ValueError, match="channel stability protocol binding"):
+                MessageModel(output, allow_pending_internal=True)
+        write_json(output / "manifest.json", manifest)
     if stable:
         altered = json.loads(json.dumps(manifest))
         altered["channel_stability"]["populations"]["email"]["precision_lower"] -= 0.001
@@ -274,7 +389,11 @@ def test_blend_cache_matches_inference_and_keeps_heldout_unscored(
     write_json(output / "manifest.json", manifest)
     with pytest.raises(
         ValueError,
-        match="source balance protocol binding" if source_balanced else "parameters changed",
+        match="row-count balance protocol binding"
+        if row_balanced
+        else "source balance protocol binding"
+        if source_balanced
+        else "parameters changed",
     ):
         MessageModel(output, allow_pending_internal=True)
     manifest["blend_parameters"]["histogram_weight"] = original_histogram_weight

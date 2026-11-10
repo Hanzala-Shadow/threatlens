@@ -83,14 +83,28 @@ def train(
     nli_blend=False,
     nli_source_balanced=False,
     nli_channel_stability=False,
+    nli_row_count_balanced=False,
 ):
-    if sum([nli_histogram, nli_blend, nli_source_balanced, nli_channel_stability]) > 1:
+    if (
+        sum(
+            [
+                nli_histogram,
+                nli_blend,
+                nli_source_balanced,
+                nli_channel_stability,
+                nli_row_count_balanced,
+            ]
+        )
+        > 1
+    ):
         raise ValueError("Choose one classifier experiment")
+    if version == "message-0.23.0" and not nli_row_count_balanced:
+        raise ValueError("Row-count balance version requires its dedicated classifier experiment")
     if nli_channel_stability:
         nli_source_balanced = True
     blend_policy = None
     source_metadata = {}
-    if nli_blend or nli_source_balanced:
+    if nli_blend or nli_source_balanced or nli_row_count_balanced:
         if (
             not nli_encoder
             or fitting_device != "cpu"
@@ -102,7 +116,24 @@ def train(
             or not reserved_cohorts
         ):
             raise ValueError("Blend fitting requires the CPU cache and deferred evaluation")
-        if nli_source_balanced:
+        if nli_row_count_balanced:
+            from message.row_count_balance import EXPERIMENT, POLICY_PATH, load_policy
+
+            source_metadata = {
+                "training_weight_experiment": EXPERIMENT,
+                "row_count_balance_code_sha256": sha256(
+                    Path(__file__).with_name("row_count_balance.py")
+                ),
+                "source_balance_code_sha256": sha256(Path(__file__).with_name("source_balance.py")),
+                "selection_experiment": "channel_wilson_bounds",
+                "channel_stability_code_sha256": sha256(
+                    Path(__file__).with_name("channel_stability.py")
+                ),
+                "channel_stability_policy_sha256": sha256(
+                    Path(__file__).with_name("channel_stability_policy.json")
+                ),
+            }
+        elif nli_source_balanced:
             if nli_channel_stability:
                 from message.channel_stability import POLICY_PATH, load_policy
             else:
@@ -278,7 +309,13 @@ def train(
         ]
     configurations = [
         (*configuration, power)
-        for power in (blend_policy["source_balance_power"] if nli_source_balanced else [None])
+        for power in (
+            blend_policy["source_row_count_power"]
+            if nli_row_count_balanced
+            else blend_policy["source_balance_power"]
+            if nli_source_balanced
+            else [None]
+        )
         for configuration in configurations
     ]
     persisted_features, cache_evidence = None, None
@@ -354,8 +391,11 @@ def train(
                 else {}
             )
             source_weighting = None
-            if nli_source_balanced:
-                from message.source_balance import training_weights
+            if nli_source_balanced or nli_row_count_balanced:
+                if nli_row_count_balanced:
+                    from message.row_count_balance import training_weights
+                else:
+                    from message.source_balance import training_weights
 
                 fit_options["classifier__sample_weight"], source_weighting = training_weights(
                     fitting_rows, fit_options["classifier__sample_weight"], source_power
@@ -463,6 +503,8 @@ def train(
                 )
                 if nli_source_balanced:
                     classifier.source_balance_ = source_weighting
+                if nli_row_count_balanced:
+                    classifier.row_count_balance_ = source_weighting
                 pipeline = Pipeline([("tfidf", features), ("classifier", classifier)])
                 scores = classifier.predict_proba(validation_matrix)[:, 1]
                 if diagnostic:
@@ -495,7 +537,7 @@ def train(
                     )
                 else:
                     selector = select_threshold
-                    if nli_channel_stability:
+                    if nli_channel_stability or nli_row_count_balanced:
                         from message.channel_stability import select as selector
                     threshold, selection = selector(
                         validation,
@@ -521,7 +563,7 @@ def train(
                     )
             else:
                 threshold = choose_threshold(labels, scores)
-            if nli_channel_stability:
+            if nli_channel_stability or nli_row_count_balanced:
                 classifier.channel_stability_ = selection["channel_stability"]
             result = metrics(labels, scores, threshold)
             candidates.append(
@@ -536,6 +578,7 @@ def train(
                     "class_weight": weight,
                     "weak_negative_training": broader and weak_negatives,
                     **({"source_balance": source_weighting} if nli_source_balanced else {}),
+                    **({"row_count_balance": source_weighting} if nli_row_count_balanced else {}),
                     "threshold": threshold,
                     "validation": result,
                     **selection,
@@ -568,7 +611,9 @@ def train(
         selected_weak,
         source_weighting,
     ) = selected
-    if broader and not rank[0]:
+    control_selected = nli_row_count_balanced and source_weighting["power"] == 0
+    if broader and (not rank[0] or control_selected):
+        status = "selected_control_not_advanced" if rank[0] else "failed_development_targets"
         write_json(
             output / "selection.json",
             {
@@ -582,7 +627,12 @@ def train(
                 "training_feature_cache": cache_evidence,
                 **source_metadata,
                 "candidates": candidates,
-                "status": "failed_development_targets",
+                "status": status,
+                **(
+                    {"selected_row_count_balance": source_weighting}
+                    if nli_row_count_balanced
+                    else {}
+                ),
                 "test_evaluated": False,
                 "external_evaluated": False,
                 **(
@@ -609,7 +659,7 @@ def train(
                 ),
             },
         )
-        return {"status": "failed_development_targets", "test_evaluated": False}
+        return {"status": status, "test_evaluated": False}
     fitting_rows = [r for r in training if selected_weak or r["source"] not in WEAK_SOURCES]
     uses_encoder = (
         nli_histogram
@@ -624,6 +674,13 @@ def train(
     )
     if uses_encoder:
         pipeline.named_steps["tfidf"].configure(encoder, device="cpu")
+    if nli_row_count_balanced:
+        pipeline.named_steps["classifier"].row_count_inputs_ = {
+            "dataset_sha256": manifest["dataset_sha256"],
+            "split_manifest_sha256": sha256(data / "splits/manifest.json"),
+            "training_feature_cache": cache_evidence,
+            "reserved_cohorts": reservations,
+        }
     report = {
         "model_version": version,
         "source_commit": source_commit,
@@ -759,7 +816,17 @@ def train(
     if nli_source_balanced:
         report.update({**source_metadata, "source_balance": source_weighting})
         artifact.update({**source_metadata, "source_balance": source_weighting})
-    if nli_channel_stability:
+    if nli_row_count_balanced:
+        from message.row_count_balance import evidence_sha256
+
+        binding = {
+            **source_metadata,
+            "row_count_balance": source_weighting,
+            "row_count_balance_sha256": evidence_sha256(source_weighting),
+        }
+        report.update(binding)
+        artifact.update(binding)
+    if nli_channel_stability or nli_row_count_balanced:
         stability = pipeline.named_steps["classifier"].channel_stability_
         report["channel_stability"] = artifact["channel_stability"] = stability
     if contact_independent:
@@ -928,6 +995,7 @@ if __name__ == "__main__":
     parser.add_argument("--nli-blend", action="store_true")
     parser.add_argument("--nli-source-balanced", action="store_true")
     parser.add_argument("--nli-channel-stability", action="store_true")
+    parser.add_argument("--nli-row-count-balanced", action="store_true")
     parser.add_argument("--reserved-cohort", type=Path, action="append", default=[])
     parser.add_argument("--fitting-device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--evaluation-device", choices=["cpu", "cuda"], default="cpu")
@@ -957,6 +1025,7 @@ if __name__ == "__main__":
                 args.nli_blend,
                 args.nli_source_balanced,
                 args.nli_channel_stability,
+                args.nli_row_count_balanced,
             ),
             indent=2,
         )

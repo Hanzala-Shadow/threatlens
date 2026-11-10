@@ -86,7 +86,55 @@ class MessageModel:
         ):
             raise ValueError("Incompatible DeBERTa NLI provider code")
         blend = self.manifest.get("classifier_family") == "lexical_nli_convex_blend"
-        if self.manifest.get("model_version") in {
+        row_count = (
+            self.manifest.get("model_version") == "message-0.23.0"
+            or self.manifest.get("training_weight_experiment") == "source_family_row_count_balance"
+        )
+        if row_count:
+            from message.row_count_balance import (
+                EXPERIMENT,
+                POLICY_PATH,
+                evidence_sha256,
+                load_policy,
+                validate_evidence,
+            )
+
+            policy = load_policy(self.manifest["model_version"])
+            evidence = self.manifest.get("row_count_balance", {})
+            validate_evidence(evidence)
+            cache = self.manifest.get("training_feature_cache") or {}
+            if (
+                not blend
+                or self.manifest.get("training_weight_experiment") != EXPERIMENT
+                or self.manifest.get("row_count_balance_code_sha256")
+                != sha256(Path(__file__).with_name("row_count_balance.py"))
+                or self.manifest.get("source_balance_code_sha256")
+                != sha256(Path(__file__).with_name("source_balance.py"))
+                or self.manifest.get("experiment_protocol_sha256") != sha256(POLICY_PATH)
+                or self.manifest.get("row_count_balance_sha256") != evidence_sha256(evidence)
+                or evidence["power"] not in policy["source_row_count_power"][1:]
+                or not self.manifest.get("training_feature_cache")
+                or cache.get("device") != "cpu"
+                or cache.get("dataset_sha256") != self.manifest.get("dataset_sha256")
+                or cache.get("split_manifest_sha256") != self.manifest.get("split_manifest_sha256")
+                or set(cache.get("sources", {})) != {"train", "validation", "weak"}
+                or cache.get("sources", {}).get("train", {}).get("rows")
+                != evidence["training_rows"]
+                or not self.manifest.get("reserved_cohorts")
+                or self.manifest.get("fitting_device") != "cpu"
+                or self.manifest.get("blend_parameters", {}).get("histogram_weight") != 0.1
+            ):
+                raise ValueError("Incompatible row-count balance protocol binding")
+            if (
+                self.manifest.get("selection_experiment") != "channel_wilson_bounds"
+                or self.manifest.get("channel_stability_code_sha256")
+                != sha256(Path(__file__).with_name("channel_stability.py"))
+                or self.manifest.get("channel_stability_policy_sha256")
+                != sha256(Path(__file__).with_name("channel_stability_policy.json"))
+                or self.manifest.get("channel_stability", {}).get("targets_met") is not True
+            ):
+                raise ValueError("Incompatible channel stability protocol binding")
+        elif self.manifest.get("model_version") in {
             "message-0.21.0",
             "message-0.22.0",
         } or self.manifest.get("training_weight_experiment"):
@@ -176,10 +224,25 @@ class MessageModel:
             ) or classifier.configuration() != self.manifest.get("blend_parameters"):
                 raise ValueError("Blend classifier parameters changed")
             if (
-                self.manifest.get("training_weight_experiment")
+                not row_count
+                and self.manifest.get("training_weight_experiment")
                 and getattr(classifier, "source_balance_", None) != self.manifest["source_balance"]
             ):
                 raise ValueError("Fitted source balance evidence changed")
+            if row_count and getattr(classifier, "row_count_balance_", None) != self.manifest.get(
+                "row_count_balance"
+            ):
+                raise ValueError("Fitted row-count balance evidence changed")
+            if row_count and getattr(classifier, "row_count_inputs_", None) != {
+                key: self.manifest.get(key)
+                for key in [
+                    "dataset_sha256",
+                    "split_manifest_sha256",
+                    "training_feature_cache",
+                    "reserved_cohorts",
+                ]
+            }:
+                raise ValueError("Fitted row-count input evidence changed")
             if self.manifest.get("selection_experiment") and getattr(
                 classifier, "channel_stability_", None
             ) != self.manifest.get("channel_stability"):
