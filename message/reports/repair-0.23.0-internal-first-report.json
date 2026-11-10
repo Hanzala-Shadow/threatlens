@@ -1,0 +1,1 @@
+{"internal_test": {"precision": 0.9929971988795518, "recall": 0.9298360655737705, "f1": 0.9603792753132407, "false_positive_rate": 0.007052186177715092, "confusion_matrix": [[1408, 10], [107, 1418]], "denominators": {"precision": 1428, "recall": 1525, "false_positive_rate": 1418, "sample_count": 2943}}, "next_stage": "CPU single-message latency"}
