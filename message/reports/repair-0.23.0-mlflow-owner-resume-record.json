@@ -1,0 +1,23 @@
+{
+  "accuracy_recomputed": false,
+  "artifact": "recovery/owner-resume-message-0.23.0.json",
+  "mlflow_run_id": "04d6fb927f304bbb97800d5d40d8c11a",
+  "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "new_model_runs": 0,
+  "original_bytes": 4139,
+  "original_resume_proof_sha256": "0ee1239e920956ed093f2009a2249794fe5c50b689e0beac07d5f64b6f4f6da1",
+  "recorded_utc": "2026-11-10T17:46:48.161901+00:00",
+  "reserved_manual_email_scored": false,
+  "status": "owner_resume_original_readback_verified",
+  "tags": {
+    "acceptance_status": "failed_numerical_targets",
+    "completed_verification_cohorts": "10",
+    "first_verification_complete": "False",
+    "independent_acceptance_status": "not_evaluated",
+    "owner_resume_proof_sha256": "0ee1239e920956ed093f2009a2249794fe5c50b689e0beac07d5f64b6f4f6da1",
+    "release_status": "failed_numerical_targets",
+    "reserved_manual_email_scored": "False",
+    "verification_progress_status": "owner_resumed_verification",
+    "verification_targets_met": "False"
+  }
+}
