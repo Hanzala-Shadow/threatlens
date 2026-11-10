@@ -1,0 +1,5 @@
+outs:
+- md5: 400671c15e2df9c266270cd65fd73c0c
+  size: 348
+  hash: md5
+  path: internal-first-message-0.21.0.json

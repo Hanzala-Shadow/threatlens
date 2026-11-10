@@ -1,0 +1,97 @@
+{
+  "model_version": "message-0.21.0",
+  "model_sha256": "dd73954f6f564ee1520588e77da35cf55377f0d13b20d64893ff5a6a92a54f25",
+  "threshold": 0.40845782315089807,
+  "source_commit": "789e1c746582fc0c87b20c7c67a7d97a7e8e3530",
+  "mlflow_run_id": "3b88ce6047954ec18e4b6b63750fd9e6",
+  "status": "failed_internal_targets",
+  "internal_targets_met": false,
+  "internal": {
+    "precision": 0.9866041527126591,
+    "recall": 0.9659016393442623,
+    "f1": 0.9761431411530815,
+    "false_positive_rate": 0.014104372355430184,
+    "confusion_matrix": [
+      [
+        1398,
+        20
+      ],
+      [
+        52,
+        1473
+      ]
+    ],
+    "denominators": {
+      "precision": 1493,
+      "recall": 1525,
+      "false_positive_rate": 1418,
+      "sample_count": 2943
+    }
+  },
+  "test_channels": {
+    "email": {
+      "precision": 0.8785046728971962,
+      "recall": 0.9894736842105263,
+      "f1": 0.9306930693069307,
+      "false_positive_rate": 0.015402843601895734,
+      "confusion_matrix": [
+        [
+          831,
+          13
+        ],
+        [
+          1,
+          94
+        ]
+      ],
+      "denominators": {
+        "precision": 107,
+        "recall": 95,
+        "false_positive_rate": 844,
+        "sample_count": 939
+      }
+    },
+    "sms": {
+      "precision": 0.9949494949494949,
+      "recall": 0.9643356643356643,
+      "f1": 0.9794034090909091,
+      "false_positive_rate": 0.012195121951219513,
+      "confusion_matrix": [
+        [
+          567,
+          7
+        ],
+        [
+          51,
+          1379
+        ]
+      ],
+      "denominators": {
+        "precision": 1386,
+        "recall": 1430,
+        "false_positive_rate": 574,
+        "sample_count": 2004
+      }
+    }
+  },
+  "latency": {
+    "median_ms": 223.58652250113664,
+    "p95_ms": 2402.077868856209,
+    "sample_count": 500,
+    "processor": "x86_64",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.11.14",
+    "batch_size": 1
+  },
+  "metrics_sha256": "1d89b3957bdca7649c74afcfa3bb31023771e60cbf2eacea3c50a39248aeb921",
+  "model_manifest_sha256": "d423ac052209f0ad1cf77684581e425635cc157c02ada7a9d9a2f36ceb854d8b",
+  "uploaded_objects": 2,
+  "storage_synchronized": true,
+  "test_evaluated": true,
+  "external_evaluated": false,
+  "reserved_manual_email_scored": false,
+  "credentials_written_to_files": false,
+  "dvc_pointers": {
+    "artifacts/message-0.21.0.dvc": "outs:\n- md5: b4bb26fe2db441e8d020682942173dd8.dir\n  size: 453932199\n  nfiles: 14\n  hash: md5\n  path: message-0.21.0\n"
+  }
+}
