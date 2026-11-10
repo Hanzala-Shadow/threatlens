@@ -1,6 +1,6 @@
 outs:
-- md5: 7d02f4e06f1906a85baabc71df4cf7c8.dir
-  size: 23227
-  nfiles: 16
+- md5: c389de87d7d40f683278ca606486cf8e.dir
+  size: 27298
+  nfiles: 17
   hash: md5
   path: verification-message-0.23.0
