@@ -20,23 +20,33 @@ ENDPOINT = "https://dagshub.com/Hanzala-Shadow/threatlens.s3"
 def authenticated_storage(root, username, password):
     from dvc.config import Config
 
-    local = root / ".dvc/config.local"
-    previous = local.read_bytes() if local.exists() else None
+    if username != "Hanzala-Shadow" or not password:
+        raise ValueError("Use temporary private project credentials")
+    if (root / ".dvc/config.local").exists():
+        raise ValueError("Start without a local credential configuration")
+    remote = Config(dvc_dir=str(root / ".dvc")).get("remote", {}).get("dagshub", {})
+    if remote.get("url") != REMOTE or remote.get("endpointurl") != ENDPOINT:
+        raise ValueError("Use the committed private project storage endpoint")
+    credentials = {
+        "AWS_ACCESS_KEY_ID": password,
+        "AWS_SECRET_ACCESS_KEY": password,
+        "AWS_SESSION_TOKEN": None,
+        "AWS_EC2_METADATA_DISABLED": "true",
+    }
+    previous = {key: os.environ.get(key) for key in credentials}
     try:
-        with Config(dvc_dir=str(root / ".dvc")).edit("local") as config:
-            config.setdefault("remote", {})["dagshub"] = {
-                "url": REMOTE,
-                "endpointurl": ENDPOINT,
-                "access_key_id": password,
-                "secret_access_key": password,
-            }
-        local.chmod(0o600)
+        for key, value in credentials.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
         yield
     finally:
-        if previous is None:
-            local.unlink(missing_ok=True)
-        else:
-            local.write_bytes(previous)
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
 
 
 def evidence_versions(report):

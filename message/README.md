@@ -190,7 +190,7 @@ The [0.20.0 protocol](nli_blend_policy.json) retains lexical features alongside 
 python -m message.train --broader --contact-independent --defer-evaluation --fitting-device cpu --nli-blend --data data/intent-0.14.0 --nli-encoder artifacts/nli-encoder-0.18.0 --nli-cache artifacts/nli-cache-0.18.0 --reserved-cohort data/phishfuzzer-external-0.17.0 --output artifacts/message-0.20.0 --version message-0.20.0
 ```
 
-The completed [0.20.0 fitting report](reports/repair-0.20.0-fit-fitting.json) selects a 0.1 histogram contribution with C 4 and unweighted classes. Its [frozen private checkpoint](reports/repair-0.20.0-checkpoint-fit.json) precedes all held-out inference; development gates alone do not establish acceptance.
+The completed [0.20.0 fitting report](reports/repair-0.20.0-fit-fitting.json) selects a 0.1 histogram contribution with C 4 and unweighted classes. Its [frozen private checkpoint](reports/repair-0.20.0-checkpoint-fit.json) precedes all held-out inference; development gates alone do not establish acceptance. The [internal checkpoint](reports/repair-0.20.0-checkpoint-internal.json) passes aggregate and channel gates at 99.56% precision, 88.52% recall and 0.42% false positives; independent verification remains pending.
 
 Fit only from a clean committed checkout in Colab CPU. Preserve and back up the selection before internal evaluation. A failed development grid creates no model. Cloud implementation checks also require the official Ubuntu `fonts-dejavu-core` package for the controlled image fixtures; install it before running those checks when the DejaVu font is absent.
 
