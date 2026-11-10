@@ -1,0 +1,6 @@
+outs:
+- md5: 430d26cc86bfb3a73867d048dd64fe24.dir
+  size: 453936991
+  nfiles: 13
+  hash: md5
+  path: message-0.22.0
