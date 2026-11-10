@@ -1,0 +1,32 @@
+{
+  "stage": "gpu-preparation-2026-11-10",
+  "observed_at_utc": "2026-11-10T20:30:07.991045+00:00",
+  "local_date": "2026-11-11",
+  "local_timezone": "Asia/Karachi",
+  "report_origin": "Direct Colab runtime-allocation UI observation; not a reconstructed model or parity report.",
+  "status": "unavailable",
+  "account": "approved FAST account",
+  "runtime_allocation_message": "You cannot currently connect to a GPU due to usage limits in Colab.",
+  "source_commit": "36e101b1204499972c31059cf9ffcc96032d6241",
+  "policy_sha256": "c008a41b07e4ade232ce454c44d2045cd2449e87237db978815ed4ccfbbaf00a",
+  "checker_sha256": "e4ddb72939123525e05159702bfd186aaa4de1d5f9ffc0530a1e2cc57c3c5f78",
+  "source_ci": {
+    "push": 42895379832,
+    "pull_request": 42895389109,
+    "both": "success"
+  },
+  "launcher_sha256": "939c70f95f901664db746d9973002a17c28721fc579d03116a6d9739f52b297a",
+  "launcher_executed": false,
+  "environment_created": false,
+  "private_provider_retrieved": false,
+  "credential_entered": false,
+  "provider_feature_calls": 0,
+  "classifier_fits": 0,
+  "accuracy_evaluations": 0,
+  "dataset_rows_read": 0,
+  "threshold_searches": 0,
+  "model_runs": 0,
+  "parity_established": false,
+  "action": "Stop GPU preparation before source execution; continue separately precommitted training/development-only work on CPU under existing owner authorization.",
+  "limitations": "Earlier T4 connectivity does not establish present allocation. No GPU/CPU parity result, new classifier or acceptance claim exists. Frozen .23 and all earlier evidence remain unchanged."
+}
