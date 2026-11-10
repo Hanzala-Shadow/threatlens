@@ -431,3 +431,6 @@ Cohort checkpoint publication now supplies private S3 credentials through tempor
 
 
 The [0.20.0 tracking verification](repair-0.20.0-mlflow-internal-record.json) read back the original model manifest, internal metrics and all three internal checkpoint receipts unchanged from the same model run. Its six recorded internal/latency metrics match the preserved report. No additional model run or accuracy scoring was performed for this publication check.
+
+
+The [0.20.0 recovery proof](repair-0.20.0-recovery.json) verifies actual empty-cache retrieval in a separate Colab checkout, all 14 model files, seven OCR assets and 30 protected evaluation references. Model, threshold and original internal report hashes match. The unchanged 175-message membership is bound to this selected model, privately checkpointed and remains unscored. Proof creation initially assumed a nonexistent OCR manifest filename; it was repaired using the actual seven-file inventory. A subsequent MLflow artifact upload required the global tracking URI to be set explicitly. Only metadata creation/upload was repaired: the saved original proof was read back byte-for-byte from the existing model run, with no repeated restoration, membership preparation or inference. Fresh-recovery regression verification follows this committed checkpoint.
