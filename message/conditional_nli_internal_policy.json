@@ -2,6 +2,7 @@
   "version": "message-0.25.0",
   "stage": "model_bound_reservation_fresh_recovery_and_first_internal_test",
   "status": "precommitted_before_implementation_or_internal_scoring",
+  "precommit_correction": "The first protocol commit transcribed the original split-manifest SHA incorrectly. This correction matches the unchanged first .25 pretest manifest and precedes implementation, any reserved read, recovery or internal score.",
   "purpose": "Evaluate the already frozen .25 candidate once on its original group-held-out internal test. Development selection is exploratory; this stage cannot establish independent acceptance.",
   "fixed_model": {
     "fitting_source_commit": "ddce169d26af379a5f40010f755af7a60ddb58e2",
@@ -17,7 +18,7 @@
   "fixed_inputs": {
     "training_data_pointer_sha256": "c0f649d7acbb90cca15aa3e6b44cfdfcf6a18aa28b1bfd2a8f13c87b4e456f79",
     "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
-    "split_manifest_sha256": "9cb6db7d467e955c11da0ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
     "internal_test_path": "data/intent-0.14.0/splits/test.csv",
     "internal_test_sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
     "internal_test_rows": 2943,
