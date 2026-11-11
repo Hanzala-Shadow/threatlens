@@ -1,0 +1,12 @@
+{
+  "empty_dvc_cache_before_pull": true,
+  "cache_files_before_pull": 0,
+  "status": "fresh_model_recovered_before_internal_scoring",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "model_manifest_sha256": "bf64b30e25f4e2d951b631f145e69ff3e4f389539314630298641dc57515ff87",
+  "model_bound_reservation_sha256": "71363d74ae1b727ee49d554897222b60e4e2a9c9563eeda2821a9e565b317e5b",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "internal_test_sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+  "accuracy_inference_performed": false,
+  "reserved_scored": false
+}
