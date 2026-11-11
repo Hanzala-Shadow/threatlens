@@ -1,0 +1,35 @@
+{
+  "stage": "repair-0.25.0-first-external-sms",
+  "source_commit": "71df79768be038347187a6b5e585c5400f0aeb4f",
+  "external_policy_sha256": "17de44b23dcb52ce4383c00bf6ef7f08f2e018ce6014d4fa72eb40fdfb48b71e",
+  "checker_sha256": "3cf95a1757ffaafb08c413263e8de86fc4a0a36830ed482b9e090670dce80eb8",
+  "launcher_sha256": "7c9f4764b0da4a094f84a72f947d0c474741273d756d60568c8aacda0640c122",
+  "cohort": "sms",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "first_financial_report_sha256": "aa3a3b075f81a860dc39b61653bc2734666c1a5d5865864a49160a2b54d8f6a4",
+  "first_email_report_sha256": "bbf9c4741f31b514ffae1236fb65e525a332ded480f97d68473ee549243a93e1",
+  "result": false,
+  "private_checkpoint_complete": true,
+  "status": "stored_pending_original_sms_readback",
+  "original_files": {
+    "retrieval.json": {
+      "sha256": "bdfb3c4c0be7e8db270d2c6f09210560db6fdb2ca437d0c863c8b32e3ed1ae68",
+      "md5": "d2f9811a6f861c06eabcc943a23a2bae",
+      "size": 1388
+    },
+    "sms.json": {
+      "sha256": "ea7bba378efd40fbb5c3cd0aa33f19468dabf6c67fdf4e11453f51e79ab2fc57",
+      "md5": "57d981479793bc8d2ecb0636253c1bac",
+      "size": 1302
+    },
+    "sms.started.json": {
+      "sha256": "476a9091725f8da94b7d6c000592ce31e546faf58e26bfea76ddce7b89aa4c2f",
+      "md5": "20510876b0bcf54cb2169d7aac41f260",
+      "size": 269
+    }
+  },
+  "pointer_sha256": "2c6a7366ae79fb6ad2bc58b2728684cf70f633de3ea39113d1f8077bc5ae7396",
+  "reserved_prediction_calls": 0,
+  "classifier_fits": 0,
+  "model_runs": 0
+}
