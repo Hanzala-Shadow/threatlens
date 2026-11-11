@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="380" viewBox="0 0 1060 380" role="img" aria-labelledby="title description">
+  <title id="title">ThreatLens URL classifier</title>
+  <desc id="description">Offline URL scoring and evidence-based explanations. On held-out PhiUSIIL domains, the model scored 99.61 percent F1 across 34,434 URLs with 0.78 millisecond p95 inference latency.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#101d29"/>
+      <stop offset="1" stop-color="#091319"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#44e7bd" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#44e7bd" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#8faeba" stroke-opacity=".16"/>
+    </pattern>
+    <clipPath id="bounds"><rect x="1" y="1" width="1058" height="378" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1060" height="380" fill="url(#surface)"/>
+    <rect x="655" width="405" height="255" fill="url(#grid)" opacity=".65"/>
+    <ellipse cx="855" cy="116" rx="244" ry="178" fill="url(#glow)"/>
+    <g fill="none" stroke="#6be4c4">
+      <circle cx="854" cy="123" r="84" opacity=".72"/>
+      <circle cx="854" cy="123" r="99" opacity=".3" stroke-dasharray="2 7"/>
+      <ellipse cx="854" cy="123" rx="38" ry="84" opacity=".42"/>
+      <path d="M770 123h168M783 79q71 38 142 0M783 167q71-38 142 0" opacity=".42"/>
+      <path d="M802 150l35-24 26 13 51-44" stroke-width="2.4"/>
+    </g>
+    <g fill="#a7ffe4">
+      <circle cx="802" cy="150" r="3.5"/>
+      <circle cx="837" cy="126" r="3.5"/>
+      <circle cx="863" cy="139" r="3.5"/>
+      <circle cx="914" cy="95" r="4.5"/>
+    </g>
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <text x="44" y="65" fill="#84e9d0" font-size="17" font-weight="650" letter-spacing="3">THREATLENS</text>
+      <text x="42" y="126" fill="#f3fafa" font-size="52" font-weight="700">URL classification</text>
+      <text x="44" y="167" fill="#d1e3e8" font-size="22">Offline scoring and evidence-based explanations</text>
+      <text x="44" y="208" fill="#97aeb9" font-size="17">Model url-1.0.0 · Contract v1.0</text>
+      <rect x="26" y="250" width="1008" height="104" rx="12" fill="#162830" stroke="#32505a"/>
+      <path d="M363 270v64m333-64v64" stroke="#40606a"/>
+      <g fill="#f3fafa" font-size="35" font-weight="700">
+        <text x="49" y="304">99.61%</text>
+        <text x="387" y="304">34,434</text>
+        <text x="720" y="304">0.78 ms</text>
+      </g>
+      <g fill="#a9c3c9" font-size="17">
+        <text x="50" y="331">Held-out F1</text>
+        <text x="388" y="331">Held-out URLs</text>
+        <text x="721" y="331">p95 inference latency</text>
+      </g>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1058" height="378" rx="22" fill="none" stroke="#35535c" stroke-width="2"/>
+</svg>

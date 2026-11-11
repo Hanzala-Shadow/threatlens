@@ -1,23 +1,59 @@
-# URL and explanation service
+# ThreatLens URL classification and explanations
 
-Syed Ali Naqvi owns this service on `feature/url-explain`. It runs independently at `127.0.0.1:8013` using the shared ThreatLens v1.0 envelope.
+[![ThreatLens URL classification and evidence-based explanations. 99.61% F1 on 34,434 held-out URLs and 0.78 ms p95 inference latency.](assets/url-evaluation.svg)](#held-out-evaluation)
 
-| Route | Purpose |
-| --- | --- |
-| `GET /healthz` | 200 when a compatible, checksum-verified URL model has loaded, otherwise 503 |
-| `POST /v1/url/classify` | Scores one HTTP(S) URL, up to 2,048 characters, using lexical features |
-| `POST /v1/explanations/generate` | Explains up to 25 findings and retains up to 10 supplied limitations |
+ThreatLens scores HTTP(S) addresses offline and explains supplied findings in plain language. **Syed Ali Naqvi** owns this standalone service on `feature/url-explain`. It runs at `127.0.0.1:8013` using the team's v1.0 contract.
+
+[Held-out evaluation](#held-out-evaluation) · [Run the demo](#run-and-verify) · [API behavior](#api-behavior) · [Reproduce training](#train-and-evaluate)
+
+## Held-out evaluation
+
+The published model scored **99.61% F1** on **34,434 PhiUSIIL URLs** from **28,244 domain groups**. The train, validation, and test partitions had zero domain-group overlap. [Metrics JSON](reports/metrics.json) · [Model manifest](reports/model-manifest.json) · [Shared MLflow run](https://dagshub.com/l232509/threatlens-url-artifacts.mlflow/#/experiments/0/runs/c0d22c52050c436b85e4475d47506e60)
+
+| Measured on the held-out split | Result |
+| --- | ---: |
+| Phishing precision | 99.93% |
+| Phishing recall | 99.29% |
+| False-positive rate | 0.057% |
+| Inference latency (p50 / p95) | 0.57 / 0.78 ms |
+
+| Actual label | Scored suspicious | Scored low risk |
+| --- | ---: | ---: |
+| Phishing | 15,024 | 108 |
+| Legitimate | 11 | 19,291 |
+
+Latency includes URL normalization and model inference for 500 sampled test URLs on the recorded AMD host. The cutoff of 0.2168 was selected on validation data. Scores reflect lexical patterns. Generalization to newer campaigns and other data sources remains unmeasured.
+
+One reviewed false positive was a legitimate HTTPS address with five host labels and no path or query (score 0.2414). One reviewed false negative was a phishing-labeled HTTPS address with three host labels and no path or query (score 0.1519). Both examples are described without exposing live addresses.
 
 ## Run and verify
 
-From the repository root, use Python 3.11 and install the exact resolved dependencies:
+Check out `feature/url-explain`. From the repository root, create the Python 3.11 environment and install the pinned dependencies.
 
 ```sh
 uv venv --python 3.11 .venv
 uv pip sync url_explain/requirements.lock
 ```
 
-Activate the environment with `source .venv/bin/activate` on POSIX or `& .\.venv\Scripts\Activate.ps1` in PowerShell. Put the trusted `model.joblib` and matching `manifest.json` in `url_explain/artifacts/` or set `URL_MODEL_DIR` to their directory. Obtain these from approved storage or reproduce them below. Use joblib artifacts only from trusted sources.
+Activate the environment with `source .venv/bin/activate` on POSIX or `& .\.venv\Scripts\Activate.ps1` in PowerShell.
+
+### Pull the verified model
+
+With access to the [private DagsHub project](https://dagshub.com/l232509/threatlens-url-artifacts), use DVC 3.60.1 with `pathspec==0.12.1`. Run these commands from `url_explain/` for first-time setup. Replace `YOUR_DAGSHUB_USERNAME` with your username and enter your own DagsHub access token at the password prompt.
+
+```sh
+dvc remote add --local team-artifacts https://dagshub.com/l232509/threatlens-url-artifacts.dvc
+dvc remote modify --local team-artifacts auth basic
+dvc remote modify --local team-artifacts user YOUR_DAGSHUB_USERNAME
+dvc remote modify --local team-artifacts ask_password true
+dvc pull -r team-artifacts artifacts.dvc
+```
+
+DVC restores `url_explain/artifacts/`. For another trusted model directory, set `URL_MODEL_DIR` to the directory containing `model.joblib` and its matching `manifest.json`. Startup checks the model SHA-256 before loading it.
+
+### Start the service and check the examples
+
+Return to the repository root.
 
 ```sh
 python -m pytest url_explain/tests -q
@@ -33,7 +69,24 @@ curl -H "Content-Type: application/json" --data-binary @url_explain/examples/exp
 curl -H "Content-Type: application/json" --data-binary @url_explain/examples/invalid-url-request.json http://127.0.0.1:8013/v1/url/classify
 ```
 
-The reserved-domain URL is scored offline. The mixed explanation cites each supplied ID once and retains the limitation. The invalid URL returns HTTP 422 and `INVALID_INPUT`. Without the model, valid URL requests return `DEPENDENCY_UNAVAILABLE` and explanations can still run.
+| Check | Expected result |
+| --- | --- |
+| Health | HTTP 200 with `status: ok` |
+| Reserved-domain URL | HTTP 200 with a suspicious lexical score and a query-free evidence value. [Example response](examples/url-response.json) |
+| Mixed findings | HTTP 200 in template mode. Each finding ID appears once and the limitation is preserved. [Example response](examples/explanation-response.json) |
+| Invalid URL | HTTP 422 with `INVALID_INPUT`. [Example response](examples/invalid-url-response.json) |
+
+All 22 service tests passed from a fresh checkout after pulling the published model into an empty DVC cache. The demo uses template mode by default and requires no Groq key.
+
+## API behavior
+
+| Route | Purpose |
+| --- | --- |
+| `GET /healthz` | Returns HTTP 200 with a compatible, checksum-verified URL model, otherwise HTTP 503. |
+| `POST /v1/url/classify` | Normalizes and scores one HTTP(S) URL, up to 2,048 characters. It never resolves or visits the submitted address. Displayed evidence omits the query and fragment. |
+| `POST /v1/explanations/generate` | Explains up to 25 findings and preserves up to 10 supplied limitations. Templates keep this route usable when Groq is unavailable. |
+
+When the URL model is unavailable, valid URL requests return `DEPENDENCY_UNAVAILABLE` and the explanation route can still run.
 
 ## Train and evaluate
 
@@ -49,14 +102,10 @@ python -m url_explain.evaluate url_explain/partitions url_explain/artifacts url_
 
 Preparation uses the bundled, pinned Public Suffix List with private suffixes and a seeded 5/1/1 partition of seven stratified group folds. The split manifest records the class counts, group counts, file hashes and exclusion counts. Training fits character 3–5 gram TF-IDF and logistic regression on train, chooses the cutoff on validation F1 with a precision tie-break, then measures the frozen model on test. Set `MLFLOW_TRACKING_URI` to use an authorized tracking server. By default the run is recorded locally under `mlruns/`.
 
-DVC pointers in this directory identify the source archive, prepared splits and versioned model files. Run DVC commands from `url_explain/`. DVC 3.60.1 with `pathspec==0.12.1` was used to create them. Configure an authorized private DVC remote before sharing cached objects.
-
-The [model manifest](reports/model-manifest.json) and [held-out metrics](reports/metrics.json) record the baseline source commit, tracking run, model checksum, versions, and measured performance. The original run used local MLflow and DVC storage. The published metrics cover unseen domains in this dataset. Scores are lexical model signals and do not establish whether a URL is safe. URLs are never visited or resolved. Displayed URL evidence omits query strings and fragments.
-
-At the validation-selected cutoff of 0.2168, the held-out split produced 11 false positives and 108 false negatives. One reviewed false positive was a legitimate HTTPS URL with five host labels and no path or query (score 0.2414). One reviewed false negative was a phishing-labeled HTTPS URL with three host labels and no path or query (score 0.1519). These examples describe model errors without exposing live addresses. Generalization to newer campaigns and other data sources remains unmeasured.
+DVC pointers identify the source archive, prepared splits and versioned model files. The handoff remote hosts the model bundle. Download the source archive from UCI and regenerate the splits with the preparation command above. The shared MLflow run records the original local run ID, source commit, data and split hashes, threshold, model checksum, and metrics.
 
 ## Explanation modes
 
 Template mode is the default. To enable Groq, set `EXPLAIN_PROVIDER=groq`, supply `GROQ_API_KEY` in the environment, and optionally set `EXPLAIN_MODEL` to a pinned model that supports strict JSON schema output. The default is `openai/gpt-oss-20b`. Prompt `explain-1.0.0` allows grouping and ordering findings with approved wording. Only finding IDs, allowlisted categories, severities and a limitation count go to the provider. Raw evidence and the original limitations stay local.
 
-The provider has a 20-second attempt timeout, one retry for transient network errors, and a 45-second total budget. Unavailable or invalid provider output returns the template in a `partial` response with a warning. The tests exercise provider success and failures with mocks. A live Groq call requires a key.
+The provider has a 20-second attempt timeout, one retry for transient network errors, and a 45-second total budget. Unavailable or invalid provider output returns the template in a `partial` response with a warning. Live Groq returned `mode: llm` on the mixed-findings example. The automated tests cover provider success and failure using mocks.
