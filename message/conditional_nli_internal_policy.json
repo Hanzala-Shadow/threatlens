@@ -1,0 +1,56 @@
+{
+  "version": "message-0.25.0",
+  "stage": "model_bound_reservation_fresh_recovery_and_first_internal_test",
+  "status": "precommitted_before_implementation_or_internal_scoring",
+  "purpose": "Evaluate the already frozen .25 candidate once on its original group-held-out internal test. Development selection is exploratory; this stage cannot establish independent acceptance.",
+  "fixed_model": {
+    "fitting_source_commit": "ddce169d26af379a5f40010f755af7a60ddb58e2",
+    "training_policy_sha256": "448e9083ba374a2620c64388997d637b02f5a52eafa84b72c8a2b813d944be43",
+    "first_pretest_manifest_sha256": "bf64b30e25f4e2d951b631f145e69ff3e4f389539314630298641dc57515ff87",
+    "first_fitting_sha256": "b87d70e67812228c706695e86859598762e110f1e9d580b25bd5d123525f13e0",
+    "pipeline_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+    "threshold": 0.6577501916311822,
+    "model_pointer_sha256": "eb5294ecefada95f8be232078ed2373e9363d60994abc8af3b33a021b92ceda7",
+    "model_directory_md5": "f83609cdb9dde92c4ee3f27430c10fd1.dir",
+    "evaluation_stage": "pending_internal_evaluation"
+  },
+  "fixed_inputs": {
+    "training_data_pointer_sha256": "c0f649d7acbb90cca15aa3e6b44cfdfcf6a18aa28b1bfd2a8f13c87b4e456f79",
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "internal_test_path": "data/intent-0.14.0/splits/test.csv",
+    "internal_test_sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+    "internal_test_rows": 2943,
+    "internal_test_groups": 2323,
+    "internal_test_class_counts": {"0": 1418, "1": 1525},
+    "original_reserved_pointer_sha256": "9b0573201bad1fd3ecb61734e67143ba3be71b80ca2844faec9ceb34da266607",
+    "original_reserved_directory_md5": "bd9804631dd3a547daab43b0941cb6f4.dir",
+    "original_reserved_manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+    "original_reserved_messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+    "original_reserved_lineage_sha256": "e4d918e4ea5476c7d3f519fc1277abb79e33540ef4e23434e5d0108b81a3b795",
+    "original_reserved_rows": 175,
+    "dependency_lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "ordered_work": [
+    "Before any internal score, create a new thin .25 reservation-membership record bound to the exact model SHA, threshold, first pretest manifest, original reserved membership hashes and unchanged training exclusion references. Verify the original reserved manifest, messages and lineage in private cloud storage without scoring them. Never reuse another version's model-bound membership.",
+    "Commit and synchronize that thin model-bound record to both private mirrors before internal inference. Preserve the original .17 reservation and all earlier model-bound records unchanged.",
+    "Use a fresh isolated cloud root and an actually empty DVC cache. Verify the empty-cache inventory before pulling only the fixed .25 model, its frozen provider and the allowlisted original split metadata/internal test. Verify actual object sizes, MD5 and SHA-256, source/code/dependency hashes and the first pretest manifest before loading the model. Do not reuse an old recovered model as proof of this recovery.",
+    "Load the exact frozen pipeline on CPU with the explicit pending-internal guard. Score the original internal test once at the frozen threshold. Preserve one first aggregate for all rows and original email/SMS channels, with denominators and TP/FP/FN/TN; record the recovery proof and first output hashes. Do not save row-level predictions or texts in Git or the local workstation.",
+    "Privately checkpoint the first thin aggregate, recovery proof and any cloud-only predictions. Commit and synchronize original receipt/pointer to both mirrors before retrieving original aggregate Content/Raw. Verify original individual byte sizes, MD5 and SHA-256 before mirroring the thin proof. Never recompute a completed score or overwrite first evidence."
+  ],
+  "internal_gate": {
+    "cohorts": ["all", "email", "sms"],
+    "precision_minimum": 0.9,
+    "recall_minimum": 0.85,
+    "legitimate_false_positive_rate_maximum": 0.05,
+    "zero_denominator": "Fail every relevant gate whose denominator is zero; no metric is silently omitted.",
+    "decision": "Advance to a separately precommitted external verification protocol only if every fixed internal gate passes. Failure blocks this candidate's external and reserved scoring; no threshold, feature, label or weight adjustment follows internal outcomes."
+  },
+  "forbidden_in_this_stage": [
+    "Development reselection, classifier refitting, provider refitting, feature or threshold changes",
+    "Regression, blind, publisher, screenshot, device or reserved175 accuracy scoring",
+    "Reserved175 row-level inference, model run, release or independent-acceptance claim",
+    "Using older model held-out labels, scores or errors to design or tune .25"
+  ],
+  "later_requirements": "Even an internal pass is not acceptance. External cohorts require a separate precommitted fixed-order protocol and every relevant numerical gate. Real CPU HTTP/OCR/QR, independent human labels and review, genuine device captures, and the original reserved-source gate remain mandatory before release."
+}
