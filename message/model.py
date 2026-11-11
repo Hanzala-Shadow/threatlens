@@ -88,14 +88,31 @@ class MessageModel:
         multiview = (
             self.manifest.get("model_version") == "message-0.24.0"
             or self.manifest.get("classifier_family") == "lexical_nli_multiview_blend"
-            or self.manifest.get("training_objective_experiment")
+            or self.manifest.get("training_objective_experiment") == "lexical_masked_multiview_loss"
         )
+        conditional = (
+            self.manifest.get("model_version") == "message-0.25.0"
+            or self.manifest.get("classifier_family") == "lexical_nli_conditional_linear"
+            or self.manifest.get("training_objective_experiment")
+            == "conditional_lexical_nli_interactions"
+        )
+        unknown_objective = self.manifest.get("training_objective_experiment") and not (
+            multiview or conditional
+        )
+        if (multiview and conditional) or unknown_objective:
+            raise ValueError("Incompatible dedicated training objective")
         if multiview:
             from message.multiview import validate_manifest
 
             validate_manifest(self.manifest, device)
             if not statement_provider:
                 raise ValueError("Multiview requires its frozen statement NLI provider")
+        if conditional:
+            from message.conditional_nli import validate_manifest
+
+            validate_manifest(self.manifest, device)
+            if not statement_provider:
+                raise ValueError("Conditional NLI requires its frozen statement provider")
         blend = self.manifest.get("classifier_family") == "lexical_nli_convex_blend"
         row_count = (
             self.manifest.get("model_version") == "message-0.23.0"
@@ -220,6 +237,10 @@ class MessageModel:
         self.pipeline = joblib.load(model_path)
         if multiview:
             from message.multiview import validate_fitted
+
+            validate_fitted(self.pipeline, self.manifest)
+        if conditional:
+            from message.conditional_nli import validate_fitted
 
             validate_fitted(self.pipeline, self.manifest)
         if histogram:

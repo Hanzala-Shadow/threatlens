@@ -89,6 +89,8 @@ def train(
         raise ValueError(
             "Multiview version requires its dedicated message.multiview_train entry point"
         )
+    if version == "message-0.25.0":
+        raise ValueError("Conditional NLI version requires its dedicated entry point")
     if (
         sum(
             [
