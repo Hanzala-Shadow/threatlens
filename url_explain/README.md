@@ -4,7 +4,42 @@
 
 ThreatLens scores HTTP(S) addresses offline and explains supplied findings in plain language. **Syed Ali Naqvi** owns this standalone service on `feature/url-explain`. It runs at `127.0.0.1:8013` using the team's v1.0 contract.
 
-[Held-out evaluation](#held-out-evaluation) · [Run the demo](#run-and-verify) · [API behavior](#api-behavior) · [Reproduce training](#train-and-evaluate)
+[See how it works](#how-it-works) · [Held-out evaluation](#held-out-evaluation) · [Run the demo](#run-and-verify) · [API behavior](#api-behavior) · [Reproduce training](#train-and-evaluate)
+
+## How it works
+
+### 1. Check a link without opening it
+
+Think of the classifier as a spelling and pattern check for web addresses. It learned which short sequences of characters appeared more often in labeled phishing addresses. At runtime it reads the address as text and compares its score with a cutoff chosen during validation.
+
+```mermaid
+flowchart TD
+    submitted["A link is submitted"] --> valid{"Is it a valid HTTP or HTTPS address?"}
+    valid -->|No| invalid["Return an input error"]
+    valid -->|Yes| score["Standardize the address and score its text locally"]
+    score --> cutoff{"Does the score meet the cutoff?"}
+    cutoff -->|Yes| flagged["Return suspicious and a finding for review"]
+    cutoff -->|No| lowRisk["Return low risk"]
+```
+
+**Walk through a real example.** The demo submits `https://login.example.invalid/Review?reference=demo#fragment`. The model returns **0.967**, above its **0.217** cutoff, so the result is **suspicious**. The finding shows only `https://login.example.invalid/Review`. The service never visits the address. Either label is a screening signal, so verify an unexpected link through a trusted channel before acting. [Demo request](examples/url-request.json) · [Scored response](examples/url-response.json)
+
+### 2. Turn findings into a plain-language explanation
+
+The caller makes a separate request with findings and any limits on what was checked. A finding describes something worth reviewing, such as a URL pattern or an app permission. The explanation references those findings and suggests what a person can check next.
+
+```mermaid
+flowchart TD
+    submitted["Caller submits findings and limits"] --> provider{"Is Groq enabled and are there findings?"}
+    provider -->|No| template["Use built-in explanation wording"]
+    provider -->|Yes| groq["Send finding IDs, categories, severity, and a count of limits"]
+    groq --> checked{"Did the reply pass the checks?"}
+    checked -->|Yes| result["Return an explanation with the original limits"]
+    checked -->|No or unavailable| template
+    template --> result
+```
+
+For the demo URL, the explanation says the classifier flagged the address pattern and suggests verifying the destination through a trusted channel. It also keeps the original limitation, **“The URL was not visited.”** The original limits and raw evidence stay local. [Explanation request](examples/explanation-request.json) · [Plain-language result](examples/explanation-response.json)
 
 ## Held-out evaluation
 
