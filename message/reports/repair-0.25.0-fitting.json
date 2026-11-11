@@ -1,0 +1,1262 @@
+{
+  "model_version": "message-0.25.0",
+  "classifier_family": "lexical_nli_conditional_linear",
+  "training_objective_experiment": "conditional_lexical_nli_interactions",
+  "experiment_protocol_sha256": "448e9083ba374a2620c64388997d637b02f5a52eafa84b72c8a2b813d944be43",
+  "conditional_code": {
+    "conditional_nli.py": "066378044ebaf29212995ae3d8041c5607f24d6251bb8bc0e0288ef9925912ae",
+    "conditional_nli_train.py": "a723f511826c5506d6b293fcd52ccb53d59a42470acf1bdc384aa0dd2623d033",
+    "multiview_train.py": "51aa265331cf9f6c0384777377272044313c2c5df200d72c668f251da07c21aa",
+    "model.py": "66d9b52fb4e883e6222cd655870d817436be903b0c1dc66ace6813e7277589a6",
+    "train.py": "c7622a2083de7f04650d5a622ee3ba95b61e3eb00ac299171a72c05ac68490aa"
+  },
+  "frozen_code": {
+    "nli_statements.py": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "nli_features.py": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "financial_features.py": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "features.py": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "semantic.py": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+    "nli_blend.py": "262377712d3bcf1bcf4956688eb8a1815c55244c4e617385070826c2f600887f",
+    "nli_histogram.py": "920d965d8b8f2ca93396abffd9248ee4622dcb22f53e60ec9920efdbf1240c21",
+    "source_balance.py": "9c2678247fe39372a4ada724bf14618aad2ed58f7925dbc2fee7322ff0e2e834",
+    "row_count_balance.py": "30d35b31593237ba1b9943c1deb1dd6aeb10b72503f75154c5607c9e00ea77cb",
+    "channel_stability.py": "ff74d50798fef8849cd6026b901ce0537e3295279f8e826f4039dfab5b4f4efe",
+    "channel_stability_policy.json": "2132a08f1d884259c89fa8dcccca61211826c631949e31edfd214876d013bd61",
+    "selection.py": "ecc1ab5c10ce1b7590b04707dd3ba5a03db9deb268cca9f7643c2aaefe3b89a7",
+    "acceptance.json": "6ff3225fed54a1fb269a578019282d18b753cc6e9c4c14d43212f4aba83a22f7"
+  },
+  "input_snapshot": {
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "data_pointer": {
+      "path": "data/intent-0.14.0.dvc",
+      "sha256": "c0f649d7acbb90cca15aa3e6b44cfdfcf6a18aa28b1bfd2a8f13c87b4e456f79",
+      "md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir"
+    },
+    "cache_pointer": {
+      "path": "artifacts/nli-cache-0.18.0.dvc",
+      "sha256": "57e2f1e0e9970e30492abc1932b0ab883943a4ae1c2c74429931ae58984f7c9b",
+      "md5": "0162e1bafb70c6fd2cb285610f3f07cb.dir"
+    },
+    "provider_pointer": {
+      "path": "artifacts/nli-encoder-0.18.0.dvc",
+      "sha256": "1590687cb9e82056b10bc3f6e7e6b13d09ed6cc4ec9bb00f9d935c7c079a3449",
+      "md5": "645af64dd1a6bd77a219583021227b8c.dir"
+    },
+    "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+    "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+    "populations": {
+      "train": {
+        "rows": 57356,
+        "input_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "matrix_sha256": "a840c252c893d10492a516cb275e43304ec49433db537e13ec37167dcd0a0a79"
+      },
+      "validation": {
+        "rows": 4909,
+        "input_sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+        "matrix_sha256": "8f214d55abd1e3f016bbcfd630d9ae31c26b432677290d203dd871f68ec67ae7"
+      },
+      "weak": {
+        "rows": 10930,
+        "input_sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+        "matrix_sha256": "2ce6d5ab2a3708256e9c09efab026ab53538b57eb86a46cb4bd3ccb031966744"
+      }
+    },
+    "training_source_counts": {
+      "imc25_smishing": 3982,
+      "fintech_safe": 988,
+      "pakistan_fraud": 245,
+      "enron_legitimate": 3768,
+      "smishdetect_english": 476,
+      "notification_synthetic_v2": 400,
+      "fintech_fraud": 509,
+      "ncsu_gateway_phishing": 2163,
+      "nazario_phishing": 342,
+      "roman_training": 289,
+      "pakistan_normal": 536,
+      "pakistan_promotional": 225,
+      "nus_weak_negative": 29287,
+      "finee_weak_negative_phone": 2865,
+      "finee_weak_negative_number": 1355,
+      "finee_weak_negative_url": 5627,
+      "finee_weak_negative": 2857,
+      "finee_weak_negative_email": 1442
+    },
+    "original_confidence_weight_policy": {
+      "fintech_": 5.0,
+      "roman_training": 5.0,
+      "nus_weak_negative": 0.5,
+      "notification_synthetic": 5.0,
+      "notification_synthetic_v2": 5.0,
+      "finee_weak_negative": 0.5
+    },
+    "original_total_weight": 44383.5,
+    "original_reserved_exclusion_evidence": {
+      "data/phishfuzzer-external-0.17.0": {
+        "manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+        "messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+        "lineage_sha256": "e4d918e4ea5476c7d3f519fc1277abb79e33540ef4e23434e5d0108b81a3b795",
+        "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+        "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+        "role": "Frozen unscored cohort; excluded from fitting and threshold selection."
+      }
+    }
+  },
+  "input_snapshot_sha256": "5ccae0c3caff1481ecf6656168cd894b5ada72e0cb9a5d459e9def2c5a46f64c",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+  "source_commit": "ddce169d26af379a5f40010f755af7a60ddb58e2",
+  "fitting_device": "cpu",
+  "conditional_parameters": {
+    "C": 4.0,
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "fit_evidence": {
+    "original_rows": 57356,
+    "original_class_counts": [
+      49581,
+      7775
+    ],
+    "original_total_weight": 44383.5,
+    "original_weight_sha256": "618c9e78ba0594a81e3f706d179ae1bef92aaab7c84ca5cd7deb3b6d7011e720",
+    "original_features": 200040,
+    "interaction_features": 600040
+  },
+  "fit_evidence_sha256": "8eeb9926f817b5b4a564d9ad2c8361e2bb131cdc9ee90707832338d5573ef197",
+  "channel_stability": {
+    "z": 1.959963984540054,
+    "targets_met": true,
+    "populations": {
+      "all": {
+        "precision_lower": 0.9966437029650305,
+        "recall_lower": 0.9652375400525011,
+        "false_positive_rate_upper": 0.008783474248100092,
+        "predicted_positives": 3483,
+        "true_positives": 3478,
+        "false_positives": 5,
+        "positive_labels": 3581,
+        "negative_labels": 1328
+      },
+      "email": {
+        "precision_lower": 0.9101541722024686,
+        "recall_lower": 0.8929155395249817,
+        "false_positive_rate_upper": 0.008753451533848511,
+        "predicted_positives": 77,
+        "true_positives": 75,
+        "false_positives": 2,
+        "positive_labels": 78,
+        "negative_labels": 829
+      },
+      "sms": {
+        "precision_lower": 0.9974134027142332,
+        "recall_lower": 0.9654008195020617,
+        "false_positive_rate_upper": 0.01752499953388424,
+        "predicted_positives": 3406,
+        "true_positives": 3403,
+        "false_positives": 3,
+        "positive_labels": 3503,
+        "negative_labels": 499
+      }
+    },
+    "role": "Gold development filter only; not independent acceptance"
+  },
+  "development_targets_met": true,
+  "worst_channel_f1": 0.9333333333333333,
+  "evaluation_stage": "pending_internal_evaluation",
+  "runtime": {
+    "python": "3.11.14",
+    "versions": {
+      "aiobotocore": "3.10.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiohttp-retry": "2.9.1",
+      "aioitertools": "0.13.0",
+      "aiosignal": "1.4.0",
+      "aistudio-sdk": "0.3.9",
+      "amqp": "5.4.2",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "antlr4-python3-runtime": "4.9.3",
+      "anyio": "4.16.0",
+      "appdirs": "1.4.4",
+      "asyncssh": "2.24.1",
+      "atpublic": "9.0.0",
+      "attrs": "26.1.0",
+      "bce-python-sdk": "0.9.79",
+      "billiard": "4.3.2",
+      "botocore": "1.43.117",
+      "cachetools": "5.5.2",
+      "celery": "5.7.0",
+      "certifi": "2026.10.23",
+      "cffi": "2.1.1",
+      "chardet": "7.7.0",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.1",
+      "click-didyoumean": "0.3.1",
+      "click-plugins": "1.1.1.2",
+      "click-repl": "0.4.1",
+      "cloudpickle": "3.1.2",
+      "colorama": "0.4.6",
+      "colorlog": "6.12.0",
+      "configobj": "5.0.9",
+      "crc32c": "2.9.post0",
+      "cryptography": "50.0.2",
+      "cuda-bindings": "12.9.4",
+      "cuda-pathfinder": "1.8.6",
+      "databricks-sdk": "0.162.0",
+      "datasketch": "1.6.5",
+      "dictdiffer": "0.10.0",
+      "diskcache": "5.6.3",
+      "distro": "1.9.0",
+      "dpath": "2.2.0",
+      "dulwich": "1.2.21",
+      "dvc": "3.64.0",
+      "dvc-data": "3.16.12",
+      "dvc-http": "2.32.0",
+      "dvc-objects": "5.3.1",
+      "dvc-render": "1.0.2",
+      "dvc-s3": "3.3.0",
+      "dvc-studio-client": "0.23.0",
+      "dvc-task": "0.40.2",
+      "entrypoints": "0.4.2",
+      "fastapi": "0.121.1",
+      "filelock": "4.2.9",
+      "flatten-dict": "0.5.0",
+      "flufl-lock": "8.2.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "funcy": "2.1",
+      "future": "1.0.0",
+      "gitdb": "4.0.12",
+      "gitpython": "3.2.1",
+      "google-auth": "2.62.1",
+      "grandalf": "0.8",
+      "gto": "1.10.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.16.0",
+      "httpx": "0.28.1",
+      "httpx2": "2.16.0",
+      "huggingface-hub": "2.4.0",
+      "hydra-core": "1.3.8",
+      "idna": "3.20",
+      "imagesize": "2.0.1",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "iterative-telemetry": "0.0.10",
+      "jinja2": "3.1.6",
+      "jmespath": "1.1.0",
+      "joblib": "1.5.2",
+      "kombu": "5.7.0",
+      "markdown-it-py": "4.2.0",
+      "markupsafe": "3.0.4",
+      "mdurl": "0.1.2",
+      "mlflow-skinny": "2.22.2",
+      "modelscope": "1.40.2",
+      "modelscope-hub": "0.6.1",
+      "mpmath": "1.3.0",
+      "multidict": "7.2.1",
+      "networkx": "3.6.1",
+      "numpy": "2.2.6",
+      "nvidia-cublas-cu12": "12.8.4.1",
+      "nvidia-cuda-cupti-cu12": "12.8.90",
+      "nvidia-cuda-nvrtc-cu12": "12.8.93",
+      "nvidia-cuda-runtime-cu12": "12.8.90",
+      "nvidia-cudnn-cu12": "9.10.2.21",
+      "nvidia-cufft-cu12": "11.3.3.83",
+      "nvidia-cufile-cu12": "1.13.1.3",
+      "nvidia-curand-cu12": "10.3.9.90",
+      "nvidia-cusolver-cu12": "11.7.3.90",
+      "nvidia-cusparse-cu12": "12.5.8.93",
+      "nvidia-cusparselt-cu12": "0.7.1",
+      "nvidia-nccl-cu12": "2.27.5",
+      "nvidia-nvjitlink-cu12": "12.8.93",
+      "nvidia-nvshmem-cu12": "3.4.5",
+      "nvidia-nvtx-cu12": "12.8.90",
+      "omegaconf": "2.3.1",
+      "opencv-contrib-python": "4.10.0.84",
+      "opentelemetry-api": "1.45.2",
+      "opentelemetry-sdk": "1.45.2",
+      "opentelemetry-semantic-conventions": "0.66b2",
+      "opt-einsum": "3.3.0",
+      "orjson": "3.13.0",
+      "packaging": "24.2",
+      "paddleocr": "3.3.2",
+      "paddlepaddle": "3.2.2",
+      "paddlex": "3.3.13",
+      "pandas": "3.1.1",
+      "pathspec": "0.12.1",
+      "pillow": "12.0.0",
+      "platformdirs": "4.14.5",
+      "pluggy": "1.7.0",
+      "prettytable": "3.18.0",
+      "prompt-toolkit": "3.0.53",
+      "propcache": "0.5.4",
+      "protobuf": "6.33.6",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pyarrow": "21.0.0",
+      "pyasn1": "0.6.5",
+      "pyasn1-modules": "0.4.2",
+      "pyclipper": "1.4.0",
+      "pycparser": "3.12",
+      "pycryptodome": "4.4.0",
+      "pydantic": "2.12.4",
+      "pydantic-core": "2.41.5",
+      "pydantic-settings": "2.16.2",
+      "pydot": "4.0.1",
+      "pygit2": "1.21.0",
+      "pygments": "2.21.0",
+      "pygtrie": "2.6.2",
+      "pyparsing": "3.3.3",
+      "pypdfium2": "5.15.1",
+      "pytest": "8.4.2",
+      "python-bidi": "0.6.12",
+      "python-dateutil": "2.9.0.post0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.2",
+      "qrcode": "8.2",
+      "regex": "2026.11.7",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "ruamel-yaml": "0.19.1",
+      "ruff": "0.14.4",
+      "s3fs": "2026.9.0",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.17.1",
+      "scmrepo": "3.6.2",
+      "semver": "3.1.0",
+      "setuptools": "84.2.1",
+      "shapely": "2.2.0",
+      "shellingham": "1.5.4",
+      "shortuuid": "1.0.13",
+      "shtab": "1.13.0",
+      "six": "1.17.0",
+      "smmap": "5.0.3",
+      "sqlparse": "0.6.1",
+      "sqltrie": "0.11.3",
+      "starlette": "0.49.3",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.2",
+      "torch": "2.10.0",
+      "tqdm": "4.70.1",
+      "transformers": "5.22.2",
+      "triton": "3.6.0",
+      "truststore": "0.10.5",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzlocal": "5.4.5",
+      "ujson": "6.1.0",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.38.0",
+      "vine": "5.1.0",
+      "voluptuous": "0.16.0",
+      "wcwidth": "0.9.4",
+      "wrapt": "2.5.2",
+      "yarl": "1.25.1",
+      "zc-lockfile": "4.1",
+      "zipp": "4.1.2"
+    },
+    "source_commit": "ddce169d26af379a5f40010f755af7a60ddb58e2"
+  },
+  "candidate": {
+    "configuration": {
+      "C": 4.0,
+      "class_weight": null,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "threshold": 0.6577501916311822,
+    "fit_evidence": {
+      "original_rows": 57356,
+      "original_class_counts": [
+        49581,
+        7775
+      ],
+      "original_total_weight": 44383.5,
+      "original_weight_sha256": "618c9e78ba0594a81e3f706d179ae1bef92aaab7c84ca5cd7deb3b6d7011e720",
+      "original_features": 200040,
+      "interaction_features": 600040
+    },
+    "validation": {
+      "precision": 0.9985644559287971,
+      "recall": 0.9712370846132365,
+      "f1": 0.9847112117780294,
+      "false_positive_rate": 0.0037650602409638554,
+      "confusion_matrix": [
+        [
+          1323,
+          5
+        ],
+        [
+          103,
+          3478
+        ]
+      ],
+      "denominators": {
+        "precision": 3483,
+        "recall": 3581,
+        "false_positive_rate": 1328,
+        "sample_count": 4909
+      }
+    },
+    "targets_met": true,
+    "worst_channel_f1": 0.9333333333333333,
+    "channels": {
+      "email": {
+        "precision": 0.974025974025974,
+        "recall": 0.9615384615384616,
+        "f1": 0.967741935483871,
+        "false_positive_rate": 0.0024125452352231603,
+        "confusion_matrix": [
+          [
+            827,
+            2
+          ],
+          [
+            3,
+            75
+          ]
+        ],
+        "denominators": {
+          "precision": 77,
+          "recall": 78,
+          "false_positive_rate": 829,
+          "sample_count": 907
+        }
+      },
+      "sms": {
+        "precision": 0.9991192014092778,
+        "recall": 0.9714530402512133,
+        "f1": 0.9850919091040672,
+        "false_positive_rate": 0.006012024048096192,
+        "confusion_matrix": [
+          [
+            496,
+            3
+          ],
+          [
+            100,
+            3403
+          ]
+        ],
+        "denominators": {
+          "precision": 3406,
+          "recall": 3503,
+          "false_positive_rate": 499,
+          "sample_count": 4002
+        }
+      }
+    },
+    "reviewed_regional_sms": {
+      "precision": 0.9423076923076923,
+      "recall": 0.9245283018867925,
+      "f1": 0.9333333333333333,
+      "false_positive_rate": 0.017045454545454544,
+      "confusion_matrix": [
+        [
+          173,
+          3
+        ],
+        [
+          4,
+          49
+        ]
+      ],
+      "denominators": {
+        "precision": 52,
+        "recall": 53,
+        "false_positive_rate": 176,
+        "sample_count": 229
+      }
+    },
+    "financial_sms": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          181,
+          0
+        ],
+        [
+          0,
+          145
+        ]
+      ],
+      "denominators": {
+        "precision": 145,
+        "recall": 145,
+        "false_positive_rate": 181,
+        "sample_count": 326
+      }
+    },
+    "roman_sms": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          46,
+          0
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "denominators": {
+        "precision": 28,
+        "recall": 28,
+        "false_positive_rate": 46,
+        "sample_count": 74
+      }
+    },
+    "notification_examples": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          40,
+          0
+        ],
+        [
+          0,
+          40
+        ]
+      ],
+      "denominators": {
+        "precision": 40,
+        "recall": 40,
+        "false_positive_rate": 40,
+        "sample_count": 80
+      }
+    },
+    "conversation_diagnostic": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.001463860933211345,
+      "confusion_matrix": [
+        [
+          10914,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "denominators": {
+        "precision": 16,
+        "recall": 0,
+        "false_positive_rate": 10930,
+        "sample_count": 10930
+      }
+    },
+    "sms_with_weak_conversations": {
+      "precision": 0.9944476914085331,
+      "recall": 0.9714530402512133,
+      "f1": 0.9828158844765343,
+      "false_positive_rate": 0.001662437658587803,
+      "confusion_matrix": [
+        [
+          11410,
+          19
+        ],
+        [
+          100,
+          3403
+        ]
+      ],
+      "denominators": {
+        "precision": 3422,
+        "recall": 3503,
+        "false_positive_rate": 11429,
+        "sample_count": 14932
+      }
+    },
+    "weak_source_diagnostics": {
+      "finee_weak_negative": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0028129395218002813,
+        "confusion_matrix": [
+          [
+            709,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 2,
+          "recall": 0,
+          "false_positive_rate": 711,
+          "sample_count": 711
+        }
+      },
+      "finee_weak_negative_email": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            339,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 339,
+          "sample_count": 339
+        }
+      },
+      "finee_weak_negative_number": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            367,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 367,
+          "sample_count": 367
+        }
+      },
+      "finee_weak_negative_phone": {
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            741,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 0,
+          "recall": 0,
+          "false_positive_rate": 741,
+          "sample_count": 741
+        }
+      },
+      "finee_weak_negative_url": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.001417434443656981,
+        "confusion_matrix": [
+          [
+            1409,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 2,
+          "recall": 0,
+          "false_positive_rate": 1411,
+          "sample_count": 1411
+        }
+      },
+      "nus_weak_negative": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0016302132862382828,
+        "confusion_matrix": [
+          [
+            7349,
+            12
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 12,
+          "recall": 0,
+          "false_positive_rate": 7361,
+          "sample_count": 7361
+        }
+      }
+    },
+    "channel_stability": {
+      "z": 1.959963984540054,
+      "targets_met": true,
+      "populations": {
+        "all": {
+          "precision_lower": 0.9966437029650305,
+          "recall_lower": 0.9652375400525011,
+          "false_positive_rate_upper": 0.008783474248100092,
+          "predicted_positives": 3483,
+          "true_positives": 3478,
+          "false_positives": 5,
+          "positive_labels": 3581,
+          "negative_labels": 1328
+        },
+        "email": {
+          "precision_lower": 0.9101541722024686,
+          "recall_lower": 0.8929155395249817,
+          "false_positive_rate_upper": 0.008753451533848511,
+          "predicted_positives": 77,
+          "true_positives": 75,
+          "false_positives": 2,
+          "positive_labels": 78,
+          "negative_labels": 829
+        },
+        "sms": {
+          "precision_lower": 0.9974134027142332,
+          "recall_lower": 0.9654008195020617,
+          "false_positive_rate_upper": 0.01752499953388424,
+          "predicted_positives": 3406,
+          "true_positives": 3403,
+          "false_positives": 3,
+          "positive_labels": 3503,
+          "negative_labels": 499
+        }
+      },
+      "role": "Gold development filter only; not independent acceptance"
+    }
+  },
+  "fixed_control_worst_channel_f1": 0.9230769230769231,
+  "status": "pending_internal_evaluation",
+  "data": {
+    "seed": 42,
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "sources": [
+      {
+        "author": "Kaif Anwar",
+        "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+        "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+        "licence": "No explicit redistribution licence; private research only.",
+        "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+        "limitations": "University data; collection, generation, consent and annotation unverified.",
+        "name": "pakistani_fintech_sms_30k_diverse.csv",
+        "sha256": "c74dcca01ea3bb388e4567720e62cc3eba0b9de160794f793052081abc8bb1a8",
+        "role": "training and development only",
+        "text_column": "Message",
+        "label_column": "Label",
+        "counts": {
+          "0": 25500,
+          "1": 4500
+        },
+        "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_30k_diverse.csv"
+      },
+      {
+        "author": "Kaif Anwar",
+        "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+        "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+        "licence": "No explicit redistribution licence; private research only.",
+        "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+        "limitations": "University data; collection, generation, consent and annotation unverified.",
+        "name": "pakistani_fintech_sms_dataset.csv",
+        "sha256": "b25e0fb5b8b923fb9329f01f9da77992010bbb36b7ba8c0f1ecdcdac790cb085",
+        "role": "new evaluation only; never fitting or selection",
+        "text_column": "text",
+        "label_column": "label",
+        "counts": {
+          "0": 3061,
+          "1": 1939
+        },
+        "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_dataset.csv"
+      },
+      {
+        "record": "https://github.com/AbayomiAlli/SMS-Spam-Dataset",
+        "authors": "Onashoga, Abayomi-Alli, Sodiya and Ojo (2015)",
+        "url": "https://raw.githubusercontent.com/AbayomiAlli/SMS-Spam-Dataset/228408132fe5ab4edd884e8111c693bc1eabe385/ExAIS_SMS%20Spam%20Dataset.zip",
+        "sha256": "5911f5bb8ec6a6bf29068de1a44f27cad660d2334a446f2e3cf11220d8bdf222",
+        "licence": "Public consented research corpus; no explicit redistribution licence.",
+        "role": "HAM-only external false-positive check; SPAM is not a phishing label."
+      },
+      {
+        "dataset_id": "roman_urdu_external_v1",
+        "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+        "author": "Ghufran Siddiq",
+        "record": "https://zenodo.org/records/21810885",
+        "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+        "publication_date": "2026-08-05",
+        "licence": "CC BY 4.0 (Zenodo API metadata)",
+        "md5": "c75f4d913d9e83da4da1e60e5b095593",
+        "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+        "annotation": "Publisher labels; collection and independent annotation audit not established."
+      },
+      {
+        "repository": "https://huggingface.co/datasets/Ranjit0034/finee-dataset",
+        "revision": "1ba5f56f22ee8fa28bbb77eac367dad9e078d877",
+        "file": "data/train.jsonl",
+        "sha256": "008cb55b8de5b4ab0e48c2cbb8b665e8bc277e46d309848adccb552515a791a2",
+        "bytes": 197977234,
+        "rows": 137267,
+        "licence": "Apache-2.0 (publisher dataset card)",
+        "author": "Ranjit Behera (2026)",
+        "role": "Assumed-benign transaction notifications; weak training/development only",
+        "limitations": [
+          "Entity-extraction corpus, without independently reviewed phishing/benign labels.",
+          "Publisher reports mostly grammar/Markov-generated examples and a small real component.",
+          "Generation, anonymization, and annotation claims are not independently audited.",
+          "Only the published train file is used; no claim of independent acceptance accuracy."
+        ]
+      }
+    ],
+    "source_commit": "a880ec758e01e25f704561cef5fbe9e421f6e032",
+    "base_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+    "new_source_exact_conflicts": {
+      "training": 0,
+      "external": 0
+    },
+    "combined_exact_conflicts": 0,
+    "new_evaluation_overlap": {
+      "reference_rows": 186977,
+      "reference_overlap_rows_removed": 1993,
+      "conflicting_group_rows_removed": 0,
+      "remaining_reference_group_overlap": 0,
+      "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+    },
+    "training_quarantine": {
+      "reference_rows": 39633,
+      "reference_overlap_rows_removed": 0,
+      "conflicting_group_rows_removed": 0,
+      "remaining_reference_group_overlap": 0,
+      "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+    },
+    "evaluation_references": {
+      "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+      "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+      "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+      "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+      "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+      "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+      "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+      "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+      "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/repair-0.9.0/splits/test.csv": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+      "data/indian-external-0.9.0/messages.csv": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+      "data/paired-0.11.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/paired-0.11.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/paired-0.11.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/paired-0.11.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+      "data/english-external-0.12.0/messages.csv": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5",
+      "data/coverage-0.12.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+      "data/coverage-0.12.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+      "data/malawi-external-0.13.0/messages.csv": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229",
+      "data/contact-0.13.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+      "data/contact-0.13.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+      "data/bangladesh-external-0.14.0/messages.csv": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1"
+    },
+    "group_overlap": 0,
+    "grouping": "Financial/contact templates plus complete controlled receipt families",
+    "training_weight_policy": {
+      "fintech_": 5.0,
+      "roman_training": 5.0,
+      "nus_weak_negative": 0.5,
+      "notification_synthetic": 5.0,
+      "notification_synthetic_v2": 5.0,
+      "finee_weak_negative": 0.5
+    },
+    "financial_group_cap": 10,
+    "conversation_development": {
+      "rows": 10930,
+      "sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+      "source_counts": {
+        "nus_weak_negative": 7361,
+        "finee_weak_negative_url": 1411,
+        "finee_weak_negative_number": 367,
+        "finee_weak_negative": 711,
+        "finee_weak_negative_phone": 741,
+        "finee_weak_negative_email": 339
+      }
+    },
+    "splits": {
+      "train": {
+        "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "class_counts": {
+          "1": 7775,
+          "0": 49581
+        },
+        "source_class_counts": {
+          "imc25_smishing:1": 3982,
+          "fintech_safe:0": 988,
+          "pakistan_fraud:1": 245,
+          "enron_legitimate:0": 3768,
+          "smishdetect_english:1": 198,
+          "notification_synthetic_v2:0": 200,
+          "fintech_fraud:1": 509,
+          "ncsu_gateway_phishing:1": 2163,
+          "notification_synthetic_v2:1": 200,
+          "smishdetect_english:0": 278,
+          "nazario_phishing:1": 342,
+          "roman_training:1": 136,
+          "pakistan_normal:0": 536,
+          "pakistan_promotional:0": 225,
+          "roman_training:0": 153,
+          "nus_weak_negative:0": 29287,
+          "finee_weak_negative_phone:0": 2865,
+          "finee_weak_negative_number:0": 1355,
+          "finee_weak_negative_url:0": 5627,
+          "finee_weak_negative:0": 2857,
+          "finee_weak_negative_email:0": 1442
+        },
+        "groups": 43048
+      },
+      "validation": {
+        "sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+        "class_counts": {
+          "1": 3581,
+          "0": 1328
+        },
+        "source_class_counts": {
+          "ncsu_gateway_phishing:1": 2262,
+          "enron_legitimate:0": 829,
+          "nazario_phishing:1": 78,
+          "fintech_safe:0": 181,
+          "imc25_smishing:1": 931,
+          "fintech_fraud:1": 145,
+          "notification_synthetic_v2:0": 40,
+          "pakistan_fraud:1": 53,
+          "pakistan_normal:0": 114,
+          "pakistan_promotional:0": 62,
+          "notification_synthetic_v2:1": 40,
+          "smishdetect_english:1": 44,
+          "smishdetect_english:0": 56,
+          "roman_training:1": 28,
+          "roman_training:0": 46
+        },
+        "groups": 2368
+      },
+      "test": {
+        "sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+        "class_counts": {
+          "0": 1418,
+          "1": 1525
+        },
+        "source_class_counts": {
+          "fintech_safe:0": 254,
+          "pakistan_normal:0": 100,
+          "enron_legitimate:0": 844,
+          "ncsu_gateway_phishing:1": 368,
+          "imc25_smishing:1": 813,
+          "fintech_fraud:1": 109,
+          "nazario_phishing:1": 95,
+          "smishdetect_english:1": 38,
+          "roman_training:1": 33,
+          "smishdetect_english:0": 61,
+          "notification_synthetic_v2:1": 40,
+          "pakistan_promotional:0": 60,
+          "roman_training:0": 59,
+          "notification_synthetic_v2:0": 40,
+          "pakistan_fraud:1": 29
+        },
+        "groups": 2323
+      }
+    },
+    "exais": {
+      "published_counts": {
+        "SPAM": 2350,
+        "HAM": 2890
+      },
+      "exact_conflicts": 0,
+      "retained_rows": 2391
+    },
+    "limitations": [
+      "All original external labels and cohorts stay unchanged and outside fitting.",
+      "Previously observed datasets are regression evidence, not fresh blind acceptance.",
+      "Authored training controls are not real-user messages or independent acceptance data.",
+      "Approximate grouping and unaudited publisher labels require independent review."
+    ],
+    "observed_source_reclassified": {
+      "source": {
+        "dataset_id": "roman_urdu_external_v1",
+        "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+        "author": "Ghufran Siddiq",
+        "record": "https://zenodo.org/records/21810885",
+        "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+        "publication_date": "2026-08-05",
+        "licence": "CC BY 4.0 (Zenodo API metadata)",
+        "md5": "c75f4d913d9e83da4da1e60e5b095593",
+        "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+        "annotation": "Publisher labels; collection and independent annotation audit not established."
+      },
+      "original_manifest_sha256": "6d7b7acdc77a26c99817b7530258e3402bbdf6e1860ee51f0d58c4ffd2d074be",
+      "original_messages_sha256": "637fc05b3f19641a9869d5bdb09bb73c67fb8b5527b51c81aeef8a935011cf1c",
+      "reason": "Prior benchmark was observed and failed; now training/development only.",
+      "policy": "Never report whole-corpus fitting scores as independent acceptance."
+    },
+    "roman_group_cap": 10,
+    "financial_feature_candidates": true,
+    "augmentation": {
+      "seed": 43,
+      "records_sha256": "204ebee4d86327b40ee6b7132c3840621684c7ca8e637f47371921576b4d9081",
+      "families_sha256": "b5f84b4e6d27a6bf1331a9452efdfad5bfca18532310e71a80b95599f3efdde0",
+      "pairs_sha256": "2368077aa0e1d5aa29a2e480921423da520886e76200d10e27ad8a25d67f9c7f",
+      "rows_before_quarantine": 2112,
+      "combined_exact_conflicts": 0,
+      "families_removed_after_any_overlap": [],
+      "retained_families": 44,
+      "family_split_overlap": 0,
+      "maximum_per_family_per_label": 10,
+      "pair_policy": "Keep each receipt and its fraudulent-action version together.",
+      "destinations": "Neutral URLs/help numbers occur identically in matched label pairs.",
+      "label_policy": "Authored receipts and fraudulent-request contrasts; training only",
+      "correction": "Both labels of each receipt family share one split, with balanced caps."
+    },
+    "financial_coverage": {
+      "parent_snapshot": "data/coverage-0.12.0",
+      "parent_retained_sha256": "1b8eea22d8a5f7e2a70e2100388355dad1d3227be25ae3b978a7122e51ab8937",
+      "role": "Authored contact/reference formats on weak FinEE parents",
+      "fitting_rows": 16431,
+      "diagnostic_rows": 3569
+    },
+    "gold_split_policy": "Keep paired-family gold validation/test unchanged; weak labels never join them.",
+    "contact_variation": {
+      "version": "contact-v1",
+      "parent_rows": 20000,
+      "retained_rows": 20000,
+      "kind_counts": {
+        "phone": 4018,
+        "number": 1944,
+        "url": 8035,
+        "plain": 4021,
+        "email": 1982
+      },
+      "lineage_sha256": "cdd259b318e0508175dac560356037a051f1f8bb82f9365a4d26919cd464ad86",
+      "overlap": {
+        "reference_rows": 123297,
+        "reference_overlap_rows_removed": 0,
+        "conflicting_group_rows_removed": 0,
+        "remaining_reference_group_overlap": 0,
+        "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+      },
+      "additional_reference": "All non-FinEE rows of the checksum-verified base processed pool",
+      "additional_reference_rows": 67767,
+      "weight": 0.5,
+      "partition_policy": "Re-group parent-linked weak variants and reserve whole weak groups.",
+      "label_policy": "Assumed benign; authored format changes, never gold acceptance labels.",
+      "destinations": "Inert .invalid URLs/email and the project's fictitious contact number."
+    },
+    "parent_financial_coverage": {
+      "repository": "https://huggingface.co/datasets/Ranjit0034/finee-dataset",
+      "revision": "1ba5f56f22ee8fa28bbb77eac367dad9e078d877",
+      "file": "data/train.jsonl",
+      "sha256": "008cb55b8de5b4ab0e48c2cbb8b665e8bc277e46d309848adccb552515a791a2",
+      "bytes": 197977234,
+      "rows": 137267,
+      "licence": "Apache-2.0 (publisher dataset card)",
+      "author": "Ranjit Behera (2026)",
+      "role": "Assumed-benign transaction notifications; weak training/development only",
+      "limitations": [
+        "Entity-extraction corpus, without independently reviewed phishing/benign labels.",
+        "Publisher reports mostly grammar/Markov-generated examples and a small real component.",
+        "Generation, anonymization, and annotation claims are not independently audited.",
+        "Only the published train file is used; no claim of independent acceptance accuracy."
+      ],
+      "url": "https://huggingface.co/datasets/Ranjit0034/finee-dataset/resolve/1ba5f56f22ee8fa28bbb77eac367dad9e078d877/data/train.jsonl",
+      "accounting": {
+        "publisher_rows": 137267,
+        "non_latin_script_excluded": 37941,
+        "distinct_records": 96706,
+        "retained_before_overlap": 20000
+      },
+      "overlap": {
+        "reference_rows": 114774,
+        "reference_overlap_rows_removed": 0,
+        "conflicting_group_rows_removed": 0,
+        "remaining_reference_group_overlap": 0,
+        "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+      },
+      "fitting_rows": 15306,
+      "diagnostic_rows": 4694,
+      "retained_sha256": "1b8eea22d8a5f7e2a70e2100388355dad1d3227be25ae3b978a7122e51ab8937"
+    },
+    "contact_independent_features": true,
+    "contact_independent_trial": {
+      "base_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+      "base_input": "data/contact-0.13.0",
+      "accounting": {
+        "reference_rows": 65196,
+        "fitting_rows_before": 68310,
+        "weak_development_rows_before": 10934,
+        "weak_development_rows_after": 10930,
+        "removed_fitting_rows": {
+          "protected_reference_overlap": 812,
+          "conflicting_projected_labels": 2,
+          "weak_development_overlap": 2288
+        },
+        "fitting_rows_after": 65208,
+        "method": "Contact-independent text; supplied family links; MinHash128/Jaccard >=0.85"
+      },
+      "original_partition_audit": {
+        "populations": {
+          "train": 68310,
+          "validation": 4255,
+          "test": 4268,
+          "weak": 10934
+        },
+        "empty_projected_messages": {
+          "train": 1,
+          "validation": 0,
+          "test": 1,
+          "weak": 0
+        },
+        "cross_partition": {
+          "train__validation": {
+            "groups": 30,
+            "rows": {
+              "train": 55,
+              "validation": 45
+            }
+          },
+          "train__test": {
+            "groups": 23,
+            "rows": {
+              "train": 450,
+              "test": 125
+            }
+          },
+          "validation__test": {
+            "groups": 3,
+            "rows": {
+              "validation": 3,
+              "test": 5
+            }
+          },
+          "train__weak": {
+            "groups": 226,
+            "rows": {
+              "train": 2288,
+              "weak": 1554
+            }
+          },
+          "validation__weak": {
+            "groups": 0,
+            "rows": {}
+          },
+          "test__weak": {
+            "groups": 0,
+            "rows": {}
+          }
+        },
+        "role": "Pre-fit projection audit; original predictions and cohort membership unchanged."
+      },
+      "group_lineage_sha256": "5ea4b9fc0e3ff27e7f74a4fcff0146c2f0e3bcd9eeb0a597a73aa868148063ec",
+      "pool_policy": "Only the previous fitting split; previous gold validation/test remain protected.",
+      "current_internal_role": "New group split from previously observed fitting corpus; not independent acceptance.",
+      "preserved_internal_test": "data/contact-0.13.0/splits/test.csv",
+      "feature_policy": "Remove normalized destination/numeric tokens; preserve action wording and extracted service destinations."
+    }
+  },
+  "candidate_encoder": {
+    "repository": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "licence": "MIT (publisher model card)",
+    "files": {
+      "config.json": "79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d",
+      "model.safetensors": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+      "tokenizer.json": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+      "tokenizer_config.json": "86139ce1f39e814bcdb99a6fe30c0c4983911508aad07417e616d994fb74eb25",
+      "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "README.md": "f28aebb1babf603b5c5c107670645f2b00e09a2e9a39132293ad0a9a7ab6fa34"
+    },
+    "parent_provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+    "kind": "frozen_statement_nli_message_intent",
+    "hypotheses": [
+      "You must disclose your password.",
+      "You must share your security code.",
+      "You must pay a fee before you receive money.",
+      "You must open a link to avoid your account being suspended.",
+      "A payment has already been completed.",
+      "You should not share security codes.",
+      "You are being informed about your account.",
+      "You are discussing a routine work matter."
+    ],
+    "provider_code_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "base_feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "inference_dtype": "float32",
+    "pair_batch_size": 32,
+    "window_policy": "256-token pairs; head and tail above 192 premise tokens.",
+    "aggregation": "Mean relation probabilities, max entailment and min contradiction.",
+    "feature_cache": "Score unique projected text in token-length order; restore every row.",
+    "use": "Unchanged pretrained weights; downstream training/development fit the classifier.",
+    "limitations": [
+      "Statements were studied on authored diagnostics, not independent accuracy data.",
+      "NLI relation scores can be wrong and are not phishing probabilities.",
+      "Encoder pretraining overlap, source labels and transfer remain unaudited."
+    ]
+  },
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "provider_feature_calls": 0,
+  "classifier_fits": 1,
+  "dataset_csv_reads": {
+    "train": 1,
+    "validation": 1,
+    "weak": 1
+  },
+  "held_out_csv_reads": 0,
+  "accuracy_evaluations": {
+    "development": 1,
+    "held_out": 0
+  },
+  "model_runs": 0,
+  "label_changes": 0,
+  "row_removals": 0,
+  "limitations": [
+    "The original TRAIN labels and source families are publisher-derived; conditional interactions do not prove invariance or solve annotation uncertainty.",
+    "The same development populations and original source names have already been used repeatedly; a DEV pass is a heuristic and may overstate generalization.",
+    "Frozen NLI relation scores can be wrong, and a fixed summary may discard useful relations.",
+    "A selected classifier still needs its own model-bound reserved membership, fresh empty-cache recovery, all prior cohort gates, real CPU HTTP/OCR/QR, independent human labels/review and genuine-device captures before release. Earlier rejected models remain blocked."
+  ],
+  "release_status": "pending_internal_evaluation"
+}
