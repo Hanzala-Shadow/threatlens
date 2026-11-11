@@ -1,0 +1,6 @@
+{
+  "status": "external_inference_started_indeterminate_until_first_report",
+  "cohort": "previous_internal",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "input_sha256": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f"
+}
