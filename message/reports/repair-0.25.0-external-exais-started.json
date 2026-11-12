@@ -1,0 +1,6 @@
+{
+  "status": "external_inference_started_indeterminate_until_first_report",
+  "cohort": "exais",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "input_sha256": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174"
+}
