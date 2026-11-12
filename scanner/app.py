@@ -9,7 +9,8 @@ from fastapi.responses import JSONResponse
 
 from contracts.models import safe_id
 from scanner.file_validator import ScanError, copy_artifact
-from scanner.schemas import TOOLS, ScanRequest, ScanResponse
+from scanner.schemas import TOOLS, Check, ScanRequest, ScanResponse
+from scanner.adapters.clamav import scan as scan_clamav
 from scanner.zip_handler import extract_archive
 
 app = FastAPI(title="ThreatLens scanner", docs_url=None, redoc_url=None)
@@ -57,24 +58,33 @@ def scan(request: ScanRequest):
             work_dir = Path(scratch)
             artifact = work_dir / "artifact"
             jobs_root = os.environ.get("JOBS_ROOT", "/data/jobs")
-            copy_artifact(jobs_root, request, artifact)
+            digest = copy_artifact(jobs_root, request, artifact)
 
             if request.input.kind in ("apk", "repo_zip"):
                 extracted = work_dir / "source"
                 extracted.mkdir()
                 extract_archive(artifact, extracted, apk=request.input.kind == "apk")
 
-            warnings = [
-                f"{tool}: adapter not configured."
-                for tool in TOOLS[request.input.kind]
+            clamav, findings = scan_clamav(artifact, work_dir)
+            checks = [
+                clamav if tool == "clamav" else Check(
+                    tool=tool, version=None, status="skipped", message="Adapter not configured."
+                ) for tool in TOOLS[request.input.kind]
             ]
-            return error_response(
-                request.job_id,
-                request.request_id,
-                "NO_CHECKS_COMPLETED",
-                "No scanner checks completed.",
-                warnings=warnings,
-                duration=int((time.monotonic() - started) * 1000),
+            warnings = [f"{check.tool}: {check.message}" for check in checks if check.status != "ok"]
+            duration = int((time.monotonic() - started) * 1000)
+            if not any(check.status == "ok" for check in checks):
+                return error_response(
+                    request.job_id, request.request_id, "NO_CHECKS_COMPLETED",
+                    "No scanner checks completed.", warnings=warnings, duration=duration,
+                )
+            return ScanResponse(
+                schema_version="1.0", job_id=request.job_id, request_id=request.request_id,
+                operation="scanner.scan", status="partial" if warnings else "ok",
+                duration_ms=duration, warnings=warnings, error=None,
+                result={"kind": request.input.kind, "artifact_sha256": digest,
+                        "commit_sha": getattr(request.input, "commit_sha", None),
+                        "checks": checks, "findings": findings},
             )
     except ScanError as exc:
         return error_response(

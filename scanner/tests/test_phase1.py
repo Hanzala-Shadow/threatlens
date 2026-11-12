@@ -129,7 +129,8 @@ def test_missing_artifact(artifact):
     assert response.status_code == 200
     assert response.json()["error"]["code"] == "ARTIFACT_NOT_FOUND"
 
-def test_no_fake_scan_success(artifact):
+def test_no_fake_scan_success(artifact, monkeypatch):
+    monkeypatch.setenv("CLAMSCAN_BIN", "/nonexistent/clamscan")
     response = TestClient(app).post("/v1/scanner/scan", json=payload())
     result = ScanResponse.model_validate(response.json())
     assert result.error.code == "NO_CHECKS_COMPLETED"
