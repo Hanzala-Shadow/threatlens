@@ -11,6 +11,9 @@ from contracts.models import safe_id
 from scanner.file_validator import ScanError, copy_artifact
 from scanner.schemas import TOOLS, Check, ScanRequest, ScanResponse
 from scanner.adapters.clamav import scan as scan_clamav
+from scanner.adapters.repository import scan as scan_repository, normalize
+from scanner.adapters.osv import scan as scan_osv
+from scanner.adapters.mobsf import scan as scan_mobsf
 from scanner.zip_handler import extract_archive
 
 app = FastAPI(title="ThreatLens scanner", docs_url=None, redoc_url=None)
@@ -65,12 +68,23 @@ def scan(request: ScanRequest):
                 extracted.mkdir()
                 extract_archive(artifact, extracted, apk=request.input.kind == "apk")
 
-            clamav, findings = scan_clamav(artifact, work_dir)
-            checks = [
-                clamav if tool == "clamav" else Check(
-                    tool=tool, version=None, status="skipped", message="Adapter not configured."
-                ) for tool in TOOLS[request.input.kind]
-            ]
+            checks = []
+            findings = []
+            for tool in TOOLS[request.input.kind]:
+                if tool == "clamav":
+                    check, detected = scan_clamav(artifact, work_dir)
+                elif tool in ("semgrep", "gitleaks"):
+                    check, detected = scan_repository(tool, extracted, work_dir)
+                elif tool == "osv_scanner":
+                    check, detected = scan_osv(extracted, work_dir)
+                elif tool == "mobsf":
+                    check, detected = scan_mobsf(artifact, work_dir)
+                else:
+                    check = Check(tool=tool, version=None, status="skipped", message="Adapter not configured.")
+                    detected = []
+                checks.append(check)
+                findings.extend(detected)
+            findings = normalize(findings)
             warnings = [f"{check.tool}: {check.message}" for check in checks if check.status != "ok"]
             duration = int((time.monotonic() - started) * 1000)
             if not any(check.status == "ok" for check in checks):
