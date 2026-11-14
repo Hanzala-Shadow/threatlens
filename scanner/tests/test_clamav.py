@@ -12,6 +12,12 @@ from scanner.schemas import ScanResponse
 from scanner.tests.test_phase1 import artifact, payload
 
 
+@pytest.fixture(autouse=True)
+def standalone_mocks(monkeypatch, request):
+    if not request.node.name.startswith("test_live"):
+        monkeypatch.delenv("CLAMD_SOCKET", raising=False)
+
+
 @pytest.mark.parametrize("code,report,status,count", [
     (0, "{path}: OK\n", "ok", 0),
     (1, "{path}: Win.Test.EICAR_HDB-1 FOUND\n", "ok", 1),
@@ -130,3 +136,49 @@ def test_invalid_database_configuration(tmp_path, monkeypatch, directory, revisi
     monkeypatch.setattr(clamav.shutil, "which", lambda _: "/tool/clamscan")
     monkeypatch.setattr(clamav, "run_tool", lambda *a, **kw: pytest.fail("Invalid configuration must not execute tools"))
     assert clamav.scan(tmp_path / "artifact", tmp_path)[0].status == "error"
+
+
+def test_daemon_uses_fd_passing_and_running_engine_version(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAMD_SOCKET", "/run/clamav/clamd.sock")
+    monkeypatch.setenv("CLAMAV_DATABASE_DIR", str(tmp_path / "database"))
+    monkeypatch.setenv("CLAMAV_DATABASE_REVISION", "123")
+    monkeypatch.setattr(clamav.shutil, "which", lambda _: "/tool/clamdscan")
+    calls = []
+    path = tmp_path / "artifact"
+
+    def run(args, **kwargs):
+        calls.append(args)
+        if len(calls) == 1:
+            assert args[1].endswith("clamd_version.py")
+            assert args[2] == "/run/clamav/clamd.sock"
+            return RunResult("ok", 0, f"ClamAV {clamav.VERSION}/123/Thu Nov 12 2026\n")
+        assert "--fdpass" in args and "--scan-archive=yes" not in args
+        assert (tmp_path / "clamd-client.conf").read_text() == "LocalSocket /run/clamav/clamd.sock\n"
+        assert 0 < kwargs["timeout"] <= 60
+        return RunResult("ok", 0, f"{path}: OK\n")
+
+    monkeypatch.setattr(clamav, "run_tool", run)
+    check, findings = clamav.scan(path, tmp_path)
+    assert check.status == "ok" and not findings and len(calls) == 2
+
+
+@pytest.mark.parametrize("chunks,error", [
+    ([b"ClamAV 1.5.", b"4/123/Thu Nov 12 2026", b"\0"], None),
+    ([b"x" * 1025], "limit"), ([b"incomplete", b""], "Incomplete")])
+def test_daemon_version_framing(monkeypatch, chunks, error):
+    from scanner import clamd_version
+
+    class Client:
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def settimeout(self, value): assert value == 3
+        def connect(self, path): assert path == "/private/socket"
+        def sendall(self, value): assert value == b"zVERSION\0"
+        def recv(self, size): return chunks.pop(0)
+
+    monkeypatch.setattr(clamd_version.socket, "socket", lambda *args: Client())
+    if error:
+        with pytest.raises(ValueError, match=error):
+            clamd_version.version("/private/socket")
+    else:
+        assert clamd_version.version("/private/socket") == "ClamAV 1.5.4/123/Thu Nov 12 2026"

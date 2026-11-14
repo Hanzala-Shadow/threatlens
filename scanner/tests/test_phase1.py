@@ -23,6 +23,10 @@ def payload(kind="file"):
 
 @pytest.fixture
 def artifact(tmp_path, monkeypatch):
+    from scanner import app as scanner_app
+    async def in_process(request, deadline):
+        return scanner_app.scan_sync(request)
+    monkeypatch.setattr(scanner_app, "supervise", in_process)
     root = tmp_path / "jobs"
     folder = root / JOB
     folder.mkdir(parents=True)

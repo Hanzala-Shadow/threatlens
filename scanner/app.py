@@ -1,4 +1,6 @@
 import os
+import asyncio
+from contextlib import nullcontext
 import tempfile
 import time
 from pathlib import Path
@@ -15,12 +17,16 @@ from scanner.adapters.repository import scan as scan_repository, normalize
 from scanner.adapters.osv import scan as scan_osv
 from scanner.adapters.mobsf import scan as scan_mobsf
 from scanner.zip_handler import extract_archive
+from scanner.supervisor import REQUEST_SECONDS, supervise
+from scanner.request_limits import RequestLimits
 
 app = FastAPI(title="ThreatLens scanner", docs_url=None, redoc_url=None)
+app.add_middleware(RequestLimits)
+scan_lock = asyncio.Lock()
 
 
 def error_response(
-    job_id, request_id, code, message, http=200, duration=0, warnings=None
+    job_id, request_id, code, message, http=200, duration=0, warnings=None, retryable=False
 ):
     body = ScanResponse(
         schema_version="1.0",
@@ -31,7 +37,7 @@ def error_response(
         duration_ms=duration,
         result=None,
         warnings=warnings or [],
-        error={"code": code, "message": message, "retryable": False},
+        error={"code": code, "message": message, "retryable": retryable},
     )
     return JSONResponse(body.model_dump(), status_code=http)
 
@@ -50,14 +56,42 @@ async def validation_error(request: Request, exc):
 
 @app.get("/healthz")
 def health():
+    if os.environ.get("SCANNER_DEPLOYMENT_READY") == "1":
+        return {"status": "ready"}
     return JSONResponse({"status": "unavailable"}, status_code=503)
 
 
 @app.post("/v1/scanner/scan")
-def scan(request: ScanRequest):
+async def scan(request: ScanRequest, http_request: Request):
+    if scan_lock.locked():
+        return error_response(request.job_id, request.request_id, "DEPENDENCY_UNAVAILABLE",
+            "Scanner worker is busy; retry later.", retryable=True)
+    async with scan_lock:
+        deadline = getattr(http_request.state, "deadline", time.monotonic() + REQUEST_SECONDS)
+        job = asyncio.create_task(supervise(request, deadline))
+
+        async def disconnected():
+            while not await http_request.is_disconnected():
+                await asyncio.sleep(.1)
+
+        connection = asyncio.create_task(disconnected())
+        try:
+            await asyncio.wait({job, connection}, return_when=asyncio.FIRST_COMPLETED)
+            if job.done():
+                return await job
+            return error_response(request.job_id, request.request_id, "INTERNAL_ERROR", "Request was disconnected.")
+        finally:
+            for task in (job, connection):
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(job, connection, return_exceptions=True)
+
+
+def scan_sync(request: ScanRequest, directory=None):
     started = time.monotonic()
     try:
-        with tempfile.TemporaryDirectory(prefix="threatlens-scanner-") as scratch:
+        context = nullcontext(directory) if directory is not None else tempfile.TemporaryDirectory(prefix="threatlens-scanner-")
+        with context as scratch:
             work_dir = Path(scratch)
             artifact = work_dir / "artifact"
             jobs_root = os.environ.get("JOBS_ROOT", "/data/jobs")

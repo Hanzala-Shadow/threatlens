@@ -3,6 +3,8 @@ import os
 import re
 import shutil
 import time
+import sys
+from pathlib import Path
 
 from contracts.models import Finding
 from scanner.runner import run_tool
@@ -12,7 +14,8 @@ VERSION = "1.5.4"
 
 
 def scan(artifact, work_dir):
-    binary = shutil.which(os.environ.get("CLAMSCAN_BIN", "clamscan"))
+    daemon = os.environ.get("CLAMD_SOCKET")
+    binary = shutil.which(os.environ.get("CLAMDSCAN_BIN", "clamdscan") if daemon else os.environ.get("CLAMSCAN_BIN", "clamscan"))
     version = None
 
     def failed(message, status="error"):
@@ -20,6 +23,8 @@ def scan(artifact, work_dir):
 
     if binary is None:
         return failed("ClamAV executable is unavailable.")
+    if daemon and (not re.fullmatch(r"/[A-Za-z0-9_./-]{1,100}", daemon) or not os.environ.get("CLAMAV_DATABASE_REVISION")):
+        return failed("Configure a private ClamAV socket and pinned signature revision.")
     database = os.environ.get("CLAMAV_DATABASE_DIR")
     revision = os.environ.get("CLAMAV_DATABASE_REVISION")
     database_args = []
@@ -28,7 +33,8 @@ def scan(artifact, work_dir):
             return failed("Configure an absolute ClamAV database directory and numeric signature revision.")
         database_args = ["--database=" + database]
     started = time.monotonic()
-    probe = run_tool([binary, *database_args, "--version"], cwd=work_dir, timeout=5, max_output=1024)
+    probe_args = [sys.executable, str(Path(__file__).resolve().parents[1] / "clamd_version.py"), daemon] if daemon else [binary, *database_args, "--version"]
+    probe = run_tool(probe_args, cwd=work_dir, timeout=5, max_output=1024)
     # Require engine, signature revision, and database date provenance.
     if probe.status != "ok" or probe.code != 0 or not re.fullmatch(
         r"ClamAV [0-9][\w.~-]*/[0-9]+/[^\r\n\x00-\x1f]{1,100}\n?", probe.output
@@ -38,13 +44,19 @@ def scan(artifact, work_dir):
     engine, actual_revision = version.removeprefix("ClamAV ").split("/")[:2]
     if engine != VERSION or (revision is not None and actual_revision != revision):
         return failed("ClamAV engine or signature database does not match the pinned version.")
-    result = run_tool([
+    if daemon:
+        config = work_dir / "clamd-client.conf"
+        config.write_text("LocalSocket " + daemon + "\n")
+        args = [binary, "--config-file=" + str(config), "--fdpass", "--stdout", "--no-summary", str(artifact)]
+    else:
+        args = [
         binary, *database_args, "--stdout", "--no-summary", "--scan-archive=yes",
         "--max-scantime=0", "--max-filesize=100M", "--max-scansize=200M",
         "--max-files=5000", "--max-recursion=16", "--alert-exceeds-max=yes",
         "--alert-encrypted=yes", "--follow-file-symlinks=0",
         "--follow-dir-symlinks=0", f"--tempdir={work_dir}", str(artifact),
-    ], cwd=work_dir, timeout=max(0.001, 60 - (time.monotonic() - started)))
+        ]
+    result = run_tool(args, cwd=work_dir, timeout=max(0.001, 60 - (time.monotonic() - started)))
     if result.status == "timeout":
         return failed("ClamAV exceeded its time limit.", "timeout")
     if result.status != "ok" or result.code not in (0, 1):

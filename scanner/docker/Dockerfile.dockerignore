@@ -1,0 +1,16 @@
+**
+!scanner/
+!scanner/*.py
+!scanner/adapters/
+!scanner/adapters/*.py
+!scanner/rules/
+!scanner/rules/**
+!scanner/requirements*.lock
+!scanner/tool-versions.json
+!scanner/tests/
+!scanner/tests/*.py
+!scanner/docker/
+!scanner/docker/**
+!contracts/
+!contracts/__init__.py
+!contracts/models.py

@@ -17,6 +17,12 @@ from scanner.tests.test_phase1 import artifact, payload
 SYNTHETIC = "AbCdEf0123456789zYxWvU76543210"
 
 
+@pytest.fixture(autouse=True)
+def default_version_probe(monkeypatch, request):
+    if not request.node.name.startswith("test_live"):
+        monkeypatch.delenv("SEMGREP_VERSION_BIN", raising=False)
+
+
 @pytest.fixture
 def source(tmp_path):
     path = tmp_path / "source"
@@ -63,6 +69,24 @@ def test_findings_are_sanitized_and_commands_are_local(source, tmp_path, monkeyp
     assert kwargs["include_stderr"] is False
     assert str(repo.RULES / ("semgrep.json" if tool == "semgrep" else "gitleaks.toml")) in args
     assert "--redact=100" in args if tool == "gitleaks" else "--metrics=off" in args
+
+
+def test_native_semgrep_version_probe_is_pinned(monkeypatch):
+    monkeypatch.setenv("SEMGREP_VERSION_BIN", "/pinned/semgrep-core")
+    assert repo.version_command("semgrep", "/pinned/semgrep") == ["/pinned/semgrep-core", "-version"]
+    assert repo.version_matches("semgrep", "semgrep-core version: 1.182.1 (6f7d77ede0)\n")
+    assert not repo.version_matches("semgrep", "semgrep-core version: 1.182.0 (6f7d77ede0)")
+    assert not repo.version_matches("semgrep", "1.182.1")
+
+
+def test_semgrep_cold_start_uses_the_existing_total_budget(source, tmp_path, monkeypatch):
+    calls = mock_run(monkeypatch, "semgrep", json.dumps(report("semgrep", source)))
+    clock = iter([0, 20])
+    monkeypatch.setattr(repo.time, "monotonic", lambda: next(clock, 20))
+    check, _ = repo.scan("semgrep", source, tmp_path)
+    assert check.status == "ok"
+    assert calls[0][1]["timeout"] == 30
+    assert calls[1][1]["timeout"] == 40
 
 
 @pytest.mark.parametrize("tool", ["semgrep", "gitleaks"])

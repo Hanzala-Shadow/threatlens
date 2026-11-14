@@ -1,6 +1,7 @@
 """Pinned local repository checks. Never return source excerpts or credential values."""
 import json
 import os
+import re
 import shutil
 import time
 from pathlib import Path, PurePosixPath
@@ -17,6 +18,19 @@ REASONS = {
     "threatlens-generic-api-key": "Potential hardcoded credential; value withheld.",
     "threatlens-github-token": "Potential GitHub token; value withheld.",
 }
+
+
+def version_command(tool, binary):
+    # The Docker image pins the launcher and bundled engine from the same wheel.
+    # Probe the engine there without importing the Python CLI twice per scan.
+    native = os.environ.get("SEMGREP_VERSION_BIN") if tool == "semgrep" else None
+    return [native, "-version"] if native else [binary, "--version" if tool == "semgrep" else "version"]
+
+
+def version_matches(tool, output):
+    if tool == "semgrep" and os.environ.get("SEMGREP_VERSION_BIN"):
+        return bool(re.fullmatch(r"semgrep-core version: " + re.escape(VERSIONS[tool]) + r" \([0-9a-f]+\)", output.strip()))
+    return output.strip() == VERSIONS[tool]
 
 
 def normalize(findings):
@@ -59,11 +73,12 @@ def scan(tool, source, work_dir):
            "SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"}
     tool_dir = work_dir / tool
     tool_dir.mkdir()
-    probe = run_tool([binary, "--version" if tool == "semgrep" else "version"],
-                     cwd=tool_dir, timeout=15, max_output=4096, include_stderr=False, env=env)
+    probe = run_tool(version_command(tool, binary),
+                     cwd=tool_dir, timeout=30 if tool == "semgrep" else 15,
+                     max_output=4096, include_stderr=False, env=env)
     if probe.status == "timeout":
         return outcome("timeout", f"{tool} exceeded its startup time limit.")
-    if probe.status != "ok" or probe.code != 0 or probe.output.strip() != VERSIONS[tool]:
+    if probe.status != "ok" or probe.code != 0 or not version_matches(tool, probe.output):
         return outcome("error", f"{tool} is unavailable or does not match its pinned version.")
     version = VERSIONS[tool]
     if not any(path.is_file() for path in source.rglob("*")):
