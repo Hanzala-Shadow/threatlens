@@ -1,4 +1,5 @@
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -23,9 +24,11 @@ from scanner.tests.test_phase1 import artifact, payload
     (1, "{path}: unsafe signature FOUND\n", "error", 0),
 ])
 def test_reports(tmp_path, monkeypatch, code, report, status, count):
+    monkeypatch.delenv("CLAMAV_DATABASE_DIR", raising=False)
+    monkeypatch.delenv("CLAMAV_DATABASE_REVISION", raising=False)
     path = tmp_path / "artifact"
     monkeypatch.setattr(clamav.shutil, "which", lambda _: "/tool/clamscan")
-    answers = iter([RunResult("ok", 0, "ClamAV 1.4.3/123/Thu Nov 12 2026\n"),
+    answers = iter([RunResult("ok", 0, f"ClamAV {clamav.VERSION}/123/Thu Nov 12 2026\n"),
                     RunResult("ok", code, report.format(path=path))])
     monkeypatch.setattr(clamav, "run_tool", lambda *a, **kw: next(answers))
     check, findings = clamav.scan(path, tmp_path)
@@ -36,8 +39,10 @@ def test_reports(tmp_path, monkeypatch, code, report, status, count):
 
 
 def test_timeout(tmp_path, monkeypatch):
+    monkeypatch.delenv("CLAMAV_DATABASE_DIR", raising=False)
+    monkeypatch.delenv("CLAMAV_DATABASE_REVISION", raising=False)
     monkeypatch.setattr(clamav.shutil, "which", lambda _: "/tool/clamscan")
-    answers = iter([RunResult("ok", 0, "ClamAV 1.4.3/123/Thu Nov 12 2026\n"), RunResult("timeout")])
+    answers = iter([RunResult("ok", 0, f"ClamAV {clamav.VERSION}/123/Thu Nov 12 2026\n"), RunResult("timeout")])
     monkeypatch.setattr(clamav, "run_tool", lambda *a, **kw: next(answers))
     assert clamav.scan(tmp_path / "artifact", tmp_path)[0].status == "timeout"
 
@@ -76,11 +81,52 @@ def test_coverage(artifact, monkeypatch, kind, expected):
 def test_live_eicar_and_benign(tmp_path):
     # Construct the standard harmless antivirus test string only in temporary storage.
     path = tmp_path / "artifact"
-    path.write_bytes(b"ordinary benign fixture\n")
+    try:
+        path.write_bytes(b"ordinary benign fixture\n")
+        check, findings = clamav.scan(path, tmp_path)
+        assert check.status == "ok", check.message
+        assert findings == []
+        sample = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+        path.write_bytes(sample)
+        check, findings = clamav.scan(path, tmp_path)
+        assert check.status == "ok", check.message
+        assert findings and any("eicar" in finding.rule_id.lower() for finding in findings)
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("eicar.txt", sample)
+        check, findings = clamav.scan(path, tmp_path)
+        assert check.status == "ok", check.message
+        assert findings and any("eicar" in finding.rule_id.lower() for finding in findings)
+    finally:
+        path.unlink(missing_ok=True)
+
+
+@pytest.mark.parametrize("engine,revision,status", [(clamav.VERSION, "123", "ok"),
+    ("0.0.0", "123", "error"), (clamav.VERSION, "124", "error")])
+def test_database_pin(tmp_path, monkeypatch, engine, revision, status):
+    monkeypatch.setenv("CLAMAV_DATABASE_DIR", str(tmp_path / "database"))
+    monkeypatch.setenv("CLAMAV_DATABASE_REVISION", "123")
+    monkeypatch.setattr(clamav.shutil, "which", lambda _: "/tool/clamscan")
+    calls = []
+    path = tmp_path / "artifact"
+
+    def run(args, **kwargs):
+        calls.append(args)
+        if "--version" in args:
+            return RunResult("ok", 0, f"ClamAV {engine}/{revision}/Thu Nov 12 2026\n")
+        assert 0 < kwargs["timeout"] <= 60
+        return RunResult("ok", 0, f"{path}: OK\n")
+
+    monkeypatch.setattr(clamav, "run_tool", run)
     check, findings = clamav.scan(path, tmp_path)
-    assert check.status == "ok", check.message
-    assert findings == []
-    path.write_bytes(b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*")
-    check, findings = clamav.scan(path, tmp_path)
-    assert check.status == "ok", check.message
-    assert findings and any("eicar" in finding.rule_id.lower() for finding in findings)
+    assert check.status == status and not findings
+    assert len(calls) == (2 if status == "ok" else 1)
+    assert all("--database=" + str(tmp_path / "database") in args for args in calls)
+
+
+@pytest.mark.parametrize("directory,revision", [("relative", "123"), ("/database", ""), ("/database", "invalid")])
+def test_invalid_database_configuration(tmp_path, monkeypatch, directory, revision):
+    monkeypatch.setenv("CLAMAV_DATABASE_DIR", directory)
+    monkeypatch.setenv("CLAMAV_DATABASE_REVISION", revision)
+    monkeypatch.setattr(clamav.shutil, "which", lambda _: "/tool/clamscan")
+    monkeypatch.setattr(clamav, "run_tool", lambda *a, **kw: pytest.fail("Invalid configuration must not execute tools"))
+    assert clamav.scan(tmp_path / "artifact", tmp_path)[0].status == "error"

@@ -24,7 +24,6 @@
   "limitations": [
     "Repository rules cover documented demo patterns only.",
     "Semgrep is pinned for Intel macOS compatibility.",
-    "ClamAV live verification and engine/signature pinning remain pending.",
     "MobSF live APK verification remains pending.",
     "OSV production advisory snapshot must be provisioned and revisioned separately; online demo checks are not a frozen database.",
     "Memory, disk, worker and network isolation and the 300-second whole-request deadline remain pending."
@@ -52,5 +51,33 @@
       "Private dedicated instance with scan deletion"
     ],
     "live_verification": "Pending team-owned APK and private instance"
+  },
+  "clamav": {
+    "version": "1.5.4",
+    "source": "https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.5.4",
+    "macos_universal_package_sha256": "df7fa753e2f9f67f3bc99b2a40a3be7ef559088c68ad6bdf66b4b5764e965bd6",
+    "database_daily_revision": "28183",
+    "database_files": {
+      "bytecode-339.cvd.sign": "94eb76eff8cf3ab90ec3a67992727e84f9be257f294d72504228e89fa566592f",
+      "bytecode.cvd": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb",
+      "daily-28183.cvd.sign": "b6249a7963785272e0cd849f8737dc320e75fdbb3ad55536253d4815d2e59fc2",
+      "daily.cvd": "a99edfb87ac6246137214caa2b3f238297e02f376954f64096392d4b1e773731",
+      "main-63.cvd.sign": "c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2",
+      "main.cvd": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    },
+    "configuration": [
+      "CLAMSCAN_BIN selects the server-owned executable",
+      "CLAMAV_DATABASE_DIR and CLAMAV_DATABASE_REVISION select and pin an explicit local database",
+      "FreshClam runs separately; mount the pinned snapshot read-only in deployment"
+    ],
+    "coverage": [
+      "Signature detection only; no proof that unflagged artifacts are safe",
+      "Incomplete scans, encrypted content and limit alerts are errors"
+    ],
+    "live_verification": [
+      "Benign file: no finding",
+      "Standard EICAR string: detected",
+      "ZIP containing EICAR: detected"
+    ]
   }
 }
