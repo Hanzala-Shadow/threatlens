@@ -109,7 +109,7 @@ def scan_api(artifact, work_dir):
                               files={"file": ("artifact.apk", stream, "application/vnd.android.package-archive")})
             if upload.get("hash") != checksum or upload.get("scan_type") != "apk":
                 raise ValueError("Upload mismatch")
-            post(client, endpoint + "/api/v1/scan", deadline, data={"hash": checksum, "re_scan": "1"})
+            post(client, endpoint + "/api/v1/scan", deadline, data={"hash": checksum})
             report = post(client, endpoint + "/api/v1/report_json", deadline, data={"hash": checksum})
             if report.get("md5") != checksum or report.get("sha256") != sha256.hexdigest() or report.get("version") != "v" + VERSION:
                 raise ValueError("Report provenance mismatch")

@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.parse import parse_qs
 
 import httpx
 import pytest
@@ -27,6 +28,8 @@ def server(monkeypatch, artifact, failure=None, dangerous=True):
         calls.append(request.url.path)
         assert request.headers["Authorization"] == "private-api-key"
         path = request.url.path.rsplit("/", 1)[-1]
+        if path == "scan":
+            assert parse_qs(request.content.decode()) == {"hash": [digest]}
         if failure == "timeout" and path == "scan":
             raise httpx.ReadTimeout("private traceback")
         if failure == "http" and path == "report_json":
