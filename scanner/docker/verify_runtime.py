@@ -105,7 +105,7 @@ def main():
         "relay": inspect_service(compose, "relay", 128 * 1024**2, 16)}, "scans": {}}
     if args.resume and args.output.exists():
         evidence["scans"] = json.loads(args.output.read_text())["scans"]
-    token = "demo_7f8b9a2c4d6e1f3a5b7c9d2e4f6a8b0c"
+    token = "demo_" + hashlib.sha256(b"ThreatLens controlled scanner fixture").hexdigest()[:32]
     repository = io.BytesIO()
     with zipfile.ZipFile(repository, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("demo.py", 'import os\nos.system("echo demo")\napi_key = "' + token + '"\n')
