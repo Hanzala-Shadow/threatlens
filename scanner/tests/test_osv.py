@@ -128,3 +128,55 @@ def test_live_osv(source, tmp_path, monkeypatch):
     check, findings = osv.scan(source, clean)
     assert check.status == "ok", check.message
     assert not findings
+
+
+OFFLINE_FIXTURES = {
+    "PyPI": ("requirements.txt", "requests==2.19.1\n"),
+    "npm": ("package-lock.json", json.dumps({"name": "demo", "version": "1.0.0", "lockfileVersion": 1,
+        "dependencies": {"lodash": {"version": "4.17.4"}}})),
+    "crates.io": ("Cargo.lock", 'version = 3\n\n[[package]]\nname = "time"\nversion = "0.1.0"\nsource = "registry+https://github.com/rust-lang/crates.io-index"\n'),
+    "Go": ("go.mod", "module example.com/demo\n\nrequire golang.org/x/text v0.3.0\n"),
+    "RubyGems": ("Gemfile.lock", "GEM\n  remote: https://rubygems.org/\n  specs:\n    rubyzip (1.2.1)\n\nPLATFORMS\n  ruby\n\nDEPENDENCIES\n  rubyzip (= 1.2.1)\n\nBUNDLED WITH\n   2.4.10\n"),
+}
+
+
+@pytest.fixture
+def offline_binary(monkeypatch):
+    binary = os.environ.get("OSV_SCANNER_BIN")
+    if not binary or not shutil.which(binary) or not os.environ.get("OSV_DATABASE_DIR") or not os.environ.get("OSV_DATABASE_REVISION"):
+        pytest.skip("Set OSV_SCANNER_BIN, OSV_DATABASE_DIR and OSV_DATABASE_REVISION for offline acceptance")
+    monkeypatch.delenv("OSV_ALLOW_ONLINE", raising=False)
+
+
+@pytest.mark.parametrize("ecosystem", OFFLINE_FIXTURES)
+def test_live_offline_osv(offline_binary, ecosystem, tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    name, text = OFFLINE_FIXTURES[ecosystem]
+    (source / name).write_text(text)
+    check, findings = osv.scan(source, tmp_path)
+    assert check.status == "ok", check.message
+    assert check.version == "2.3.0; database=" + os.environ["OSV_DATABASE_REVISION"]
+    assert findings
+    assert all(f.evidence.path == name and f.evidence.value.startswith(ecosystem + ":") for f in findings)
+
+
+def test_live_offline_no_advisories(offline_binary, source, tmp_path):
+    (source / "requirements.txt").write_text("threatlens-nonexistent-demo-package==0.0.0\n")
+    check, findings = osv.scan(source, tmp_path)
+    assert check.status == "ok", check.message
+    assert not findings
+
+
+@pytest.mark.parametrize("corrupt", [False, True])
+def test_live_offline_missing_or_corrupt_database(offline_binary, source, tmp_path, monkeypatch, corrupt):
+    database = tmp_path / "database"
+    database.mkdir()
+    if corrupt:
+        archive = database / "osv-scanner/PyPI/all.zip"
+        archive.parent.mkdir(parents=True)
+        archive.write_bytes(b"invalid archive")
+    monkeypatch.setenv("OSV_DATABASE_DIR", str(database))
+    check, findings = osv.scan(source, tmp_path)
+    assert check.status == "error", check.message
+    assert not findings
