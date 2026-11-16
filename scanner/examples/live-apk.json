@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "job_id": "2dfe9c22-6c9d-4559-aa94-9f2e3e108b9a",
+  "request_id": "689cc8df-42e9-44ff-bc00-9ea83eae1cb1",
+  "operation": "scanner.scan",
+  "status": "ok",
+  "duration_ms": 19564,
+  "result": {
+    "kind": "apk",
+    "artifact_sha256": "675f60836ce978899d54d4e37f803ea43d4fb75198e55d7eabca0d0a6599bff1",
+    "commit_sha": null,
+    "checks": [
+      {
+        "tool": "mobsf",
+        "version": "4.4.2",
+        "status": "ok",
+        "message": null
+      },
+      {
+        "tool": "clamav",
+        "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+        "status": "ok",
+        "message": null
+      }
+    ],
+    "findings": [
+      {
+        "id": "scan-1",
+        "source": "mobsf",
+        "rule_id": "android.permission.READ_SMS",
+        "severity": "medium",
+        "title": "APK requests a dangerous Android permission",
+        "evidence": {
+          "kind": "permission",
+          "value": "android.permission.READ_SMS",
+          "path": "AndroidManifest.xml",
+          "line": null,
+          "bbox": null
+        }
+      }
+    ]
+  },
+  "warnings": [],
+  "error": null
+}

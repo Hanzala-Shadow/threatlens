@@ -57,7 +57,7 @@ async def validation_error(request: Request, exc):
 @app.get("/healthz")
 def health():
     if os.environ.get("SCANNER_DEPLOYMENT_READY") == "1":
-        return {"status": "ready"}
+        return {"status": "ok"}
     return JSONResponse({"status": "unavailable"}, status_code=503)
 
 

@@ -22,11 +22,11 @@
     "source": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1"
   },
   "limitations": [
-    "Repository rules cover documented demo patterns only.",
+    "Repository rules cover documented Python code and credential demo patterns only.",
     "Semgrep is pinned for Intel macOS compatibility.",
-    "MobSF live APK verification remains pending.",
-    "OSV production advisory snapshot must be provisioned and revisioned separately; online demo checks are not a frozen database.",
-    "Memory, disk, worker and network isolation and the 300-second whole-request deadline remain pending."
+    "MobSF findings cover dangerous manifest permissions, not component/code findings or dynamic behavior.",
+    "Offline advisory and signature snapshots are frozen: results do not include later updates until operators provision and validate new snapshots.",
+    "The standalone Compose isolation was verified with controlled fixtures; this prototype is not a general-purpose hostile-file sandbox."
   ],
   "osv_scanner": {
     "version": "2.3.0",
@@ -50,7 +50,7 @@
       "Report MD5, SHA-256 and version validation",
       "Private dedicated instance with scan deletion"
     ],
-    "live_verification": "Pending team-owned APK and private instance"
+    "live_verification": "Passed dedicated Docker static scan of team-owned org.threatlens.demo APK on 2026-11-16; READ_SMS permission retained and scan files/records deleted."
   },
   "clamav": {
     "version": "1.5.4",
@@ -79,5 +79,21 @@
       "Standard EICAR string: detected",
       "ZIP containing EICAR: detected"
     ]
+  },
+  "deployment": {
+    "architecture": "linux/amd64",
+    "request_seconds": 300,
+    "tool_seconds": {
+      "semgrep": 60,
+      "gitleaks": 60,
+      "osv_scanner": 60,
+      "clamav": 60,
+      "mobsf": 180
+    },
+    "mobsf_cleanup_seconds": 5,
+    "worker_concurrency": 1,
+    "minimum_recommended_docker_memory_gib": 7,
+    "verified_docker_memory_bytes": 7532244992,
+    "acceptance_date": "2026-11-16"
   }
 }

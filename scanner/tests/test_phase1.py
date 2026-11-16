@@ -1,4 +1,5 @@
 import hashlib
+import os
 import stat
 import zipfile
 
@@ -152,3 +153,39 @@ def test_oversized_artifact(artifact):
         stream.truncate(25 * 1024**2 + 1)
     response = TestClient(app).post("/v1/scanner/scan", json=payload())
     assert response.status_code == 413
+
+
+def test_health_matches_contract_after_verified_startup(monkeypatch):
+    monkeypatch.setenv("SCANNER_DEPLOYMENT_READY", "1")
+    response = TestClient(app).get("/healthz")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_encrypted_zip_rejected_before_extraction(tmp_path):
+    source, output = archive(tmp_path, [("private.txt", "controlled fixture")])
+    data = bytearray(source.read_bytes())
+    # Set the encrypted bit in both ZIP headers; no actual secret is used.
+    local, central = data.index(b"PK\x03\x04"), data.index(b"PK\x01\x02")
+    data[local + 6] |= 1
+    data[central + 8] |= 1
+    source.write_bytes(data)
+    with pytest.raises(ScanError) as exc:
+        extract_archive(source, output)
+    assert exc.value.http == 422 and not any(output.iterdir())
+
+
+def test_apk_requires_manifest(tmp_path):
+    source, output = archive(tmp_path, [("ordinary.txt", "not an APK")])
+    with pytest.raises(ScanError) as exc:
+        extract_archive(source, output, apk=True)
+    assert exc.value.http == 422
+
+
+def test_irregular_artifact_is_rejected_without_blocking(artifact, tmp_path):
+    root, source = artifact
+    source.unlink()
+    os.mkfifo(source)
+    with pytest.raises(ScanError) as exc:
+        copy_artifact(root, ScanRequest.model_validate(payload()), tmp_path / "copy")
+    assert exc.value.http == 422

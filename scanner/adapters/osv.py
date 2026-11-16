@@ -30,7 +30,7 @@ def scan(source, work_dir):
     started = time.monotonic()
     directory = work_dir / "osv"
     directory.mkdir()
-    probe = run_tool([binary, "--version"], cwd=directory, timeout=5, max_output=4096, include_stderr=False)
+    probe = run_tool([binary, "--version"], cwd=directory, timeout=15, max_output=4096, include_stderr=False)
     if probe.status == "timeout":
         return outcome("timeout", "OSV-Scanner startup exceeded its time limit.")
     if probe.status != "ok" or probe.code != 0 or not re.search(r"\bosv-scanner version: " + re.escape(VERSION) + r"(?:\s|$)", probe.output):

@@ -73,8 +73,10 @@ def scan(tool, source, work_dir):
            "SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"}
     tool_dir = work_dir / tool
     tool_dir.mkdir()
+    startup_limit = 30 if tool == "semgrep" else 15
+    total_limit = 60
     probe = run_tool(version_command(tool, binary),
-                     cwd=tool_dir, timeout=30 if tool == "semgrep" else 15,
+                     cwd=tool_dir, timeout=startup_limit,
                      max_output=4096, include_stderr=False, env=env)
     if probe.status == "timeout":
         return outcome("timeout", f"{tool} exceeded its startup time limit.")
@@ -97,7 +99,7 @@ def scan(tool, source, work_dir):
                 "--gitleaks-ignore-path", str(tool_dir / "absent.ignore"),
                 "--max-target-megabytes=200", "--timeout=55"]
     result = run_tool(args, cwd=tool_dir, include_stderr=False, env=env,
-                      timeout=max(0.001, 60 - (time.monotonic() - started)))
+                      timeout=max(0.001, total_limit - (time.monotonic() - started)))
     if result.status == "timeout":
         return outcome("timeout", f"{tool} exceeded its time limit.")
     if result.status != "ok" or result.code not in ((0,) if tool == "semgrep" else (0, 10)):

@@ -28,6 +28,7 @@ def kill_group(pid, created):
 
 def terminate_tree(pid, created, process_log):
     children = {}
+    registered = {}
     try:
         root = psutil.Process(pid)
         if root.create_time() == created:
@@ -49,6 +50,12 @@ def terminate_tree(pid, created, process_log):
         for line in process_log.read_text()[:32768].splitlines():
             try:
                 record = json.loads(line)
+                try:
+                    tool = psutil.Process(record["pid"])
+                    if tool.create_time() == record["created"]:
+                        registered[tool.pid] = tool
+                except psutil.NoSuchProcess:
+                    pass
                 kill_group(record["pid"], record["created"])
             except (ValueError, KeyError, psutil.NoSuchProcess):
                 continue
@@ -58,6 +65,19 @@ def terminate_tree(pid, created, process_log):
         except psutil.NoSuchProcess:
             pass
     kill_group(pid, created)
+    # SIGKILL delivery is asynchronous. Confirm termination before releasing the
+    # worker slot or removing scratch. Zombies have exited and await init reaping.
+    pending = {**children, **registered}
+    deadline = time.monotonic() + .5
+    while pending and time.monotonic() < deadline:
+        for identifier, process in list(pending.items()):
+            try:
+                if not process.is_running() or process.status() == psutil.STATUS_ZOMBIE:
+                    pending.pop(identifier)
+            except psutil.NoSuchProcess:
+                pending.pop(identifier)
+        if pending:
+            time.sleep(.005)
 
 
 async def supervise(request, deadline):

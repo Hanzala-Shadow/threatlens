@@ -9,8 +9,23 @@
 !scanner/tool-versions.json
 !scanner/tests/
 !scanner/tests/*.py
+!scanner/contract/
+!scanner/contract/**
+!scanner/examples/
+!scanner/examples/**
 !scanner/docker/
 !scanner/docker/**
 !contracts/
 !contracts/__init__.py
 !contracts/models.py
+
+# Keep host bytecode and local Android/tool outputs out of reproducible images.
+**/__pycache__
+**/*.pyc
+**/.venv
+**/.gradle
+**/build
+**/*.apk
+**/*.aab
+**/*.keystore
+**/local.properties

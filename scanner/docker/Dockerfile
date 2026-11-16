@@ -46,6 +46,8 @@ CMD ["python", "-m", "scanner.deployment"]
 
 FROM runtime AS test
 COPY scanner/tests /app/scanner/tests
+COPY scanner/contract /app/scanner/contract
+COPY scanner/examples /app/scanner/examples
 COPY scanner/docker/*.py /app/scanner/docker/
 CMD ["python", "-m", "pytest", "scanner/tests", "-q", "-k", "not live", "-p", "no:cacheprovider"]
 

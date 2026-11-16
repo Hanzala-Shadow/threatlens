@@ -77,6 +77,13 @@ def test_coverage(artifact, monkeypatch, kind, expected):
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr("AndroidManifest.xml", "fixture")
     monkeypatch.setattr("scanner.app.scan_clamav", lambda *a: (Check(tool="clamav", version="fixture", status="ok", message=None), []))
+    # This checks aggregation under controlled missing coverage. Real tool
+    # installation must not silently turn the partial cases into complete scans.
+    def unavailable(tool, *args):
+        return Check(tool=tool, version=None, status="error", message="Controlled unavailable adapter."), []
+    monkeypatch.setattr("scanner.app.scan_repository", unavailable)
+    monkeypatch.setattr("scanner.app.scan_osv", lambda *args: unavailable("osv_scanner"))
+    monkeypatch.setattr("scanner.app.scan_mobsf", lambda *args: unavailable("mobsf"))
     result = ScanResponse.model_validate(TestClient(app).post("/v1/scanner/scan", json=payload(kind)).json())
     assert result.status == expected
     assert result.result.checks[-1].status == "ok"
