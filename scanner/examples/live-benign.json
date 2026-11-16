@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "job_id": "2ee13af5-affb-4f30-8200-7da98940f796",
+  "request_id": "23b82e9e-2fac-4ee6-9cea-9265ec7bffc3",
+  "operation": "scanner.scan",
+  "status": "ok",
+  "duration_ms": 995,
+  "result": {
+    "kind": "file",
+    "artifact_sha256": "1440e1d1c99b85a67483080a4781fe9923a47006051f10d39612ecccf324da55",
+    "commit_sha": null,
+    "checks": [
+      {
+        "tool": "clamav",
+        "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+        "status": "ok",
+        "message": null
+      }
+    ],
+    "findings": []
+  },
+  "warnings": [],
+  "error": null
+}

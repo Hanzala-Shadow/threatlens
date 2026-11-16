@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "FileInput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "apk",
+            "file"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "artifact_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Artifact Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "artifact_id"
+      ],
+      "title": "FileInput",
+      "type": "object"
+    },
+    "RepoInput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "repo_zip",
+          "title": "Kind",
+          "type": "string"
+        },
+        "artifact_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "commit_sha": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Commit Sha"
+        }
+      },
+      "required": [
+        "kind",
+        "artifact_id",
+        "commit_sha"
+      ],
+      "title": "RepoInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "job_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "input": {
+      "discriminator": {
+        "mapping": {
+          "apk": "#/$defs/FileInput",
+          "file": "#/$defs/FileInput",
+          "repo_zip": "#/$defs/RepoInput"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FileInput"
+        },
+        {
+          "$ref": "#/$defs/RepoInput"
+        }
+      ],
+      "title": "Input"
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "request_id",
+    "input"
+  ],
+  "title": "ScanRequest",
+  "type": "object"
+}

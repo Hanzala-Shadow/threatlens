@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "job_id": "2dfe9c22-6c9d-4559-aa94-9f2e3e108b9a",
+  "request_id": "fa83f38c-105d-47c0-9225-72b478a7f90c",
+  "operation": "scanner.scan",
+  "status": "error",
+  "duration_ms": 19598,
+  "result": null,
+  "warnings": [
+    "clamav: ClamAV could not inspect all content within its limits."
+  ],
+  "error": {
+    "code": "NO_CHECKS_COMPLETED",
+    "message": "No scanner checks completed.",
+    "retryable": false
+  }
+}

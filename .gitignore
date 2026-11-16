@@ -34,3 +34,5 @@ mlartifacts/
 *.safetensors
 *.log
 message/reports/private/
+# Keep local README files out of new commits
+[Rr][Ee][Aa][Dd][Mm][Ee]*

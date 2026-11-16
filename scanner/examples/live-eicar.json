@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "job_id": "2dfe9c22-6c9d-4559-aa94-9f2e3e108b9a",
+  "request_id": "53dcf312-8cbb-4b33-8d10-6246221c47da",
+  "operation": "scanner.scan",
+  "status": "ok",
+  "duration_ms": 865,
+  "result": {
+    "kind": "file",
+    "artifact_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+    "commit_sha": null,
+    "checks": [
+      {
+        "tool": "clamav",
+        "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+        "status": "ok",
+        "message": null
+      }
+    ],
+    "findings": [
+      {
+        "id": "scan-1",
+        "source": "clamav",
+        "rule_id": "Eicar-Test-Signature",
+        "severity": "high",
+        "title": "ClamAV signature detected",
+        "evidence": {
+          "kind": "signature",
+          "value": "Eicar-Test-Signature",
+          "path": null,
+          "line": null,
+          "bbox": null
+        }
+      }
+    ]
+  },
+  "warnings": [],
+  "error": null
+}

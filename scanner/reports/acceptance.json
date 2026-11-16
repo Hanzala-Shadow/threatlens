@@ -1,0 +1,687 @@
+{
+  "generated_at": "2026-11-16T16:15:01.417782+00:00",
+  "services": {
+    "scanner": {
+      "image_id": "sha256:901668281b2d48025a0b6b5e3270867e931a5afbdd0b14856b197793447f886c",
+      "memory_bytes": 2147483648,
+      "pids_limit": 128,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=536870912,mode=1777"
+      },
+      "read_only_root": true,
+      "read_only_data": true,
+      "uid": 10001,
+      "no_new_privileges": "1",
+      "seccomp": "2",
+      "capabilities": "0000000000000000",
+      "internet_blocked": true,
+      "writable_paths": {
+        "/app": false,
+        "/data/jobs": false,
+        "/data/osv": false,
+        "/data/clamav": false
+      },
+      "scratch_noexec": true,
+      "scratch_bytes": 536870912
+    },
+    "clamd": {
+      "image_id": "sha256:901668281b2d48025a0b6b5e3270867e931a5afbdd0b14856b197793447f886c",
+      "memory_bytes": 2147483648,
+      "pids_limit": 64,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=536870912,mode=1777"
+      },
+      "read_only_root": true,
+      "read_only_data": true,
+      "uid": 10001,
+      "no_new_privileges": "1",
+      "seccomp": "2",
+      "capabilities": "0000000000000000",
+      "internet_blocked": true,
+      "writable_paths": {
+        "/app": false,
+        "/data/clamav": false
+      },
+      "scratch_noexec": true,
+      "scratch_bytes": 536870912
+    },
+    "mobsf": {
+      "image_id": "sha256:f10eeffdc384b16a2239de72aa554c157c83c7fd1a8c5e0279614a161f9ec6ac",
+      "memory_bytes": 2147483648,
+      "pids_limit": 256,
+      "tmpfs": {
+        "/home/mobsf/.MobSF": "rw,nosuid,nodev,size=1073741824,uid=9901,gid=9901,mode=0700",
+        "/tmp": "rw,noexec,nosuid,nodev,size=268435456,mode=1777"
+      },
+      "read_only_root": true,
+      "read_only_data": false,
+      "uid": 9901,
+      "no_new_privileges": "1",
+      "seccomp": "2",
+      "capabilities": "0000000000000000",
+      "internet_blocked": true,
+      "writable_paths": {
+        "/home/mobsf/Mobile-Security-Framework-MobSF": false
+      },
+      "scratch_noexec": true,
+      "scratch_bytes": 268435456
+    },
+    "relay": {
+      "image_id": "sha256:901668281b2d48025a0b6b5e3270867e931a5afbdd0b14856b197793447f886c",
+      "memory_bytes": 134217728,
+      "pids_limit": 16,
+      "tmpfs": {
+        "/tmp": "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+      },
+      "read_only_root": true,
+      "read_only_data": false,
+      "uid": 10002,
+      "no_new_privileges": "1",
+      "seccomp": "2",
+      "capabilities": "0000000000000000",
+      "internet_blocked": false,
+      "writable_paths": {
+        "/app": false
+      },
+      "scratch_noexec": true,
+      "scratch_bytes": 16777216
+    }
+  },
+  "scans": {
+    "benign": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "59d00cbe-a00f-43bd-a185-f44278c65289",
+      "operation": "scanner.scan",
+      "status": "ok",
+      "duration_ms": 2144,
+      "result": {
+        "kind": "file",
+        "artifact_sha256": "1440e1d1c99b85a67483080a4781fe9923a47006051f10d39612ecccf324da55",
+        "commit_sha": null,
+        "checks": [
+          {
+            "tool": "clamav",
+            "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+            "status": "ok",
+            "message": null
+          }
+        ],
+        "findings": []
+      },
+      "warnings": [],
+      "error": null
+    },
+    "eicar": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "098f0789-098a-4bc7-983d-44c786ec5596",
+      "operation": "scanner.scan",
+      "status": "ok",
+      "duration_ms": 1195,
+      "result": {
+        "kind": "file",
+        "artifact_sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+        "commit_sha": null,
+        "checks": [
+          {
+            "tool": "clamav",
+            "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+            "status": "ok",
+            "message": null
+          }
+        ],
+        "findings": [
+          {
+            "id": "scan-1",
+            "source": "clamav",
+            "rule_id": "Eicar-Test-Signature",
+            "severity": "high",
+            "title": "ClamAV signature detected",
+            "evidence": {
+              "kind": "signature",
+              "value": "Eicar-Test-Signature",
+              "path": null,
+              "line": null,
+              "bbox": null
+            }
+          }
+        ]
+      },
+      "warnings": [],
+      "error": null
+    },
+    "eicar_zip": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "abd2dec8-b8ba-417c-bdcc-0104aa1a5271",
+      "operation": "scanner.scan",
+      "status": "ok",
+      "duration_ms": 1518,
+      "result": {
+        "kind": "file",
+        "artifact_sha256": "06f7c9098ea27b58d80cbdbaf52c7f7d529113466782f9bd3271349b785e99e6",
+        "commit_sha": null,
+        "checks": [
+          {
+            "tool": "clamav",
+            "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+            "status": "ok",
+            "message": null
+          }
+        ],
+        "findings": [
+          {
+            "id": "scan-1",
+            "source": "clamav",
+            "rule_id": "Eicar-Test-Signature",
+            "severity": "high",
+            "title": "ClamAV signature detected",
+            "evidence": {
+              "kind": "signature",
+              "value": "Eicar-Test-Signature",
+              "path": null,
+              "line": null,
+              "bbox": null
+            }
+          }
+        ]
+      },
+      "warnings": [],
+      "error": null
+    },
+    "archive_limit": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "5e8a0c45-757b-4a2c-a418-8811283b64eb",
+      "operation": "scanner.scan",
+      "status": "error",
+      "duration_ms": 44766,
+      "result": null,
+      "warnings": [
+        "clamav: ClamAV could not inspect all content within its limits."
+      ],
+      "error": {
+        "code": "NO_CHECKS_COMPLETED",
+        "message": "No scanner checks completed.",
+        "retryable": false
+      }
+    },
+    "repository": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "1087cd30-ba7b-47f2-a1d4-cd2d8264b5f4",
+      "operation": "scanner.scan",
+      "status": "ok",
+      "duration_ms": 33529,
+      "result": {
+        "kind": "repo_zip",
+        "artifact_sha256": "ad132dcbf823d301346f37f00067cca3593ca15782eb7d4d0533ae69a21c6cbd",
+        "commit_sha": null,
+        "checks": [
+          {
+            "tool": "semgrep",
+            "version": "1.182.1",
+            "status": "ok",
+            "message": null
+          },
+          {
+            "tool": "gitleaks",
+            "version": "8.30.1",
+            "status": "ok",
+            "message": null
+          },
+          {
+            "tool": "osv_scanner",
+            "version": "2.3.0; database=sha256-daaa108f14e87cae74c1a7d26bc41cc981b0f20f501181087b2a8df31510688a",
+            "status": "ok",
+            "message": null
+          },
+          {
+            "tool": "clamav",
+            "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+            "status": "ok",
+            "message": null
+          }
+        ],
+        "findings": [
+          {
+            "id": "scan-1",
+            "source": "gitleaks",
+            "rule_id": "threatlens-generic-api-key",
+            "severity": "high",
+            "title": "Potential hardcoded credential",
+            "evidence": {
+              "kind": "file",
+              "value": "Potential hardcoded credential; value withheld.",
+              "path": "demo.py",
+              "line": 3,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-2",
+            "source": "osv_scanner",
+            "rule_id": "GHSA-9hjg-9r4m-mvj7",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-9hjg-9r4m-mvj7",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-3",
+            "source": "osv_scanner",
+            "rule_id": "GHSA-9wx4-h78v-vm56",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-9wx4-h78v-vm56",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-4",
+            "source": "osv_scanner",
+            "rule_id": "GHSA-gc5v-m9x4-r6x2",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-gc5v-m9x4-r6x2",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-5",
+            "source": "osv_scanner",
+            "rule_id": "GHSA-j8r2-6x86-q33q",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-j8r2-6x86-q33q",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-6",
+            "source": "osv_scanner",
+            "rule_id": "GHSA-x84v-xcm2-53pg",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-x84v-xcm2-53pg",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-7",
+            "source": "osv_scanner",
+            "rule_id": "PYSEC-2018-28",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2018-28",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-8",
+            "source": "osv_scanner",
+            "rule_id": "PYSEC-2023-74",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2023-74",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-9",
+            "source": "osv_scanner",
+            "rule_id": "PYSEC-2026-1872",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2026-1872",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-10",
+            "source": "osv_scanner",
+            "rule_id": "PYSEC-2026-1873",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2026-1873",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-11",
+            "source": "osv_scanner",
+            "rule_id": "PYSEC-2026-2275",
+            "severity": "unknown",
+            "title": "Dependency has a known vulnerability",
+            "evidence": {
+              "kind": "dependency",
+              "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2026-2275",
+              "path": "requirements.txt",
+              "line": null,
+              "bbox": null
+            }
+          },
+          {
+            "id": "scan-12",
+            "source": "semgrep",
+            "rule_id": "threatlens.python-shell-call",
+            "severity": "medium",
+            "title": "Code pattern requires review",
+            "evidence": {
+              "kind": "file",
+              "value": "A shell command is executed; review its input sources.",
+              "path": "demo.py",
+              "line": 2,
+              "bbox": null
+            }
+          }
+        ]
+      },
+      "warnings": [],
+      "error": null
+    },
+    "no_lockfile": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "a0d2d7ab-33c4-4d66-86cc-46f92cdec92e",
+      "operation": "scanner.scan",
+      "status": "partial",
+      "duration_ms": 17267,
+      "result": {
+        "kind": "repo_zip",
+        "artifact_sha256": "d2f7e7801285237006aa891c441e08c463c6418412757b95dc08543d861ba3fb",
+        "commit_sha": null,
+        "checks": [
+          {
+            "tool": "semgrep",
+            "version": "1.182.1",
+            "status": "ok",
+            "message": null
+          },
+          {
+            "tool": "gitleaks",
+            "version": "8.30.1",
+            "status": "ok",
+            "message": null
+          },
+          {
+            "tool": "osv_scanner",
+            "version": null,
+            "status": "skipped",
+            "message": "No supported dependency lockfile or manifest was found."
+          },
+          {
+            "tool": "clamav",
+            "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+            "status": "ok",
+            "message": null
+          }
+        ],
+        "findings": []
+      },
+      "warnings": [
+        "osv_scanner: No supported dependency lockfile or manifest was found."
+      ],
+      "error": null
+    },
+    "apk": {
+      "schema_version": "1.0",
+      "job_id": "48e5ad42-75ca-4e18-b32c-fe1239aa5d81",
+      "request_id": "7a58d6d7-0e86-4dfc-aa28-233f50eb65d8",
+      "operation": "scanner.scan",
+      "status": "ok",
+      "duration_ms": 39483,
+      "result": {
+        "kind": "apk",
+        "artifact_sha256": "675f60836ce978899d54d4e37f803ea43d4fb75198e55d7eabca0d0a6599bff1",
+        "commit_sha": null,
+        "checks": [
+          {
+            "tool": "mobsf",
+            "version": "4.4.2",
+            "status": "ok",
+            "message": null
+          },
+          {
+            "tool": "clamav",
+            "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+            "status": "ok",
+            "message": null
+          }
+        ],
+        "findings": [
+          {
+            "id": "scan-1",
+            "source": "mobsf",
+            "rule_id": "android.permission.READ_SMS",
+            "severity": "medium",
+            "title": "APK requests a dangerous Android permission",
+            "evidence": {
+              "kind": "permission",
+              "value": "android.permission.READ_SMS",
+              "path": "AndroidManifest.xml",
+              "line": null,
+              "bbox": null
+            }
+          }
+        ]
+      },
+      "warnings": [],
+      "error": null
+    }
+  },
+  "invalid_inputs": {
+    "missing_artifact": {
+      "http": 200,
+      "error_code": "ARTIFACT_NOT_FOUND"
+    },
+    "unknown_field": {
+      "http": 422,
+      "error_code": "INVALID_INPUT"
+    },
+    "unsupported_kind": {
+      "http": 422,
+      "error_code": "INVALID_INPUT"
+    },
+    "client_path": {
+      "http": 422,
+      "error_code": "INVALID_INPUT"
+    },
+    "oversized_artifact": {
+      "http": 413,
+      "error_code": "LIMIT_EXCEEDED"
+    },
+    "symlink_artifact": {
+      "http": 200,
+      "error_code": "ARTIFACT_NOT_FOUND"
+    },
+    "traversal_zip": {
+      "http": 422,
+      "error_code": "INVALID_INPUT"
+    },
+    "oversized_json": {
+      "http": 413,
+      "error_code": "LIMIT_EXCEEDED"
+    }
+  },
+  "cleanup": {
+    "scanner": {
+      "tool_processes": [],
+      "scratch_residue": []
+    },
+    "clamd": {
+      "tool_processes": [],
+      "scratch_residue": []
+    },
+    "mobsf": {
+      "tool_processes": [],
+      "scratch_residue": [],
+      "uploads": [],
+      "downloads": [],
+      "scan_rows": {
+        "StaticAnalyzer_recentscansdb": 0,
+        "StaticAnalyzer_staticanalyzerandroid": 0
+      }
+    }
+  },
+  "validation": {
+    "local_deterministic": {
+      "passed": 165,
+      "failed": 0
+    },
+    "linux_deterministic": {
+      "passed": 165,
+      "failed": 0,
+      "isolation": "read-only root, network none, seccomp, no privileges, bounded resources"
+    },
+    "linux_live_offline": {
+      "passed": 12,
+      "failed": 0,
+      "coverage": [
+        "ClamAV benign/EICAR/archive",
+        "Semgrep seeded and benign Python",
+        "Gitleaks redaction and benign source",
+        "OSV PyPI/npm/crates.io/Go/RubyGems",
+        "OSV no-advisory and invalid/missing databases",
+        "MobSF team-owned static APK"
+      ]
+    },
+    "excluded": "One optional online OSV test is excluded from offline acceptance.",
+    "log_sha256": {
+      "final-deterministic-tests.txt": "c570c95b413c62ba907c62c03e64bb9480500f147241a11a69954beeedb775e1",
+      "live-offline-tests.txt": "9da5055357e5052254954ea84e628dee5eb995754c2726a9c9607e14e20fe3f0"
+    }
+  },
+  "source": {
+    "base_commit": "c38ebbcb38767d275a9bbd7d68e309004fd45276",
+    "serving_files_sha256": {
+      "scanner/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scanner/adapters/__init__.py": "dccfae88d2ba586b045761c71f98eb7f71f61245aab7f93762dec6af20485e18",
+      "scanner/adapters/clamav.py": "829e0ce5d3d50b5f7f76ab5dca0e482b83620b6b08a1d7b1c2e13a0fb1d3f34c",
+      "scanner/adapters/mobsf.py": "10120a028f752afb7191ae18e3f7e3b61ad538999163b18900462fe0cde0c104",
+      "scanner/adapters/osv.py": "a562af8d295350dbf03cc44b1cacf14be3a1332a53d0c8e1637e727d34fc9a13",
+      "scanner/adapters/repository.py": "848112ff40fc85be4d2ff19c21b7b3ca072024150749365f4a95bcceb2559f1f",
+      "scanner/app.py": "00687c50c42154c97d8654a2b93ac842aa87b4c2019159082c6b4606a138878a",
+      "scanner/av_service.py": "69e07e29d61ba7213f58430b5c70744b464af623628914b6c44c5c797b9c6e58",
+      "scanner/clamd_version.py": "b53e03a0d849f71a7d8da72cfc7bf8b5da7cdbaeb960d6933ce06cbcbe2f21c8",
+      "scanner/deployment.py": "a49e2b5574d587ee6a6408f456e096bcd8347e322e3080354dc260fcde71b65c",
+      "scanner/export.py": "0f8535bc63cba14a8045e35ea03cf8ce5a0397d72f7214197d65f746e89e4978",
+      "scanner/file_validator.py": "fd44ca36b4d9ee2febaabee7b349d9c4dad5bfb7881cda4281ae32a218b7ba94",
+      "scanner/provision_osv.py": "ca0cdef194422ff5ad36c4ab2f22b970ae5700ecd960ebfd49b6f0640090588e",
+      "scanner/proxy.py": "a0ba47f425bfbe3255d96038db48bda26962bc40ff51a35e6a36aab361040528",
+      "scanner/request_limits.py": "c965d8e7dbf31891fa4da311dd91a9e18ad8f56adc4a6ced93ca1372697ca413",
+      "scanner/rules/clamd.conf": "ad55ecd615029c4fbc0e8622ae7114570b86a57f88c6f8327aafcfe63014db17",
+      "scanner/rules/gitleaks.toml": "418c14c070fdd2c01445d607b15bfa10d91b6a22e866eb234fceaa197a96397d",
+      "scanner/rules/osv.toml": "a509e74db88be2152a95ff4c0f7a466a1d022d85b7855ff7f04a7024ae352de2",
+      "scanner/rules/semgrep.json": "ba57e0066e15180325e73421fe6bb826e16537b7581cc6621bedb9c7d5277a40",
+      "scanner/runner.py": "b78de75681e0cb004776f2ba673747e9ce6191a33cd94de7d5a4b00b57c3e0d6",
+      "scanner/schemas.py": "f0945873a0d19a2e906ba7ec6343f1e4138435b02643a72ac9faec88741ff783",
+      "scanner/supervisor.py": "e9fe79bc19a3eab95fcda397a302daed3ac90341f019de452316da607fe0fdda",
+      "scanner/tool-versions.json": "0ebbd33b0c29a806d442717faecec179d1ab5ad2ac20ac581a78db272c6f926f",
+      "scanner/tool_process.py": "f810d718f3857ee9affa5052711de41c759184d092e8fae24a2544c0cd37d8dc",
+      "scanner/worker.py": "fce3b752d95e66d99dd84f0b3211252bf2e5a84d5d7b32b894b3012319ecaac3",
+      "scanner/zip_handler.py": "e3ae416191b6f87efc91e2b75ec4c0c4268965d590194084f7532997c412be95"
+    },
+    "note": "All listed source hashes match the serving container and this PR update."
+  },
+  "advisory_snapshot": {
+    "revision": "sha256-daaa108f14e87cae74c1a7d26bc41cc981b0f20f501181087b2a8df31510688a",
+    "downloaded_at": "2026-11-14T09:55:02.236404+00:00",
+    "archives": [
+      {
+        "ecosystem": "PyPI",
+        "path": "osv-scanner/PyPI/all.zip",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+        "generation": "1794642470212552",
+        "last_modified": "Sat, 14 Nov 2026 07:47:50 GMT",
+        "bytes": 37910217,
+        "sha256": "1de5d3c1dfe3e61366562dc984b533325d23b992b25f0840f3fbdd0d60050bf2",
+        "entries": 26916
+      },
+      {
+        "ecosystem": "npm",
+        "path": "osv-scanner/npm/all.zip",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+        "generation": "1794645194204370",
+        "last_modified": "Sat, 14 Nov 2026 08:33:14 GMT",
+        "bytes": 221444234,
+        "sha256": "1cd10dd628bba30e302aa90eead33fc8a5fa1af83e7816606dde3982bb6848a3",
+        "entries": 232471
+      },
+      {
+        "ecosystem": "crates.io",
+        "path": "osv-scanner/crates.io/all.zip",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/crates.io/all.zip",
+        "generation": "1794625369972669",
+        "last_modified": "Sat, 14 Nov 2026 03:02:50 GMT",
+        "bytes": 3914513,
+        "sha256": "9cff5b05382e59de6ab2ea1a8f74f34db8d638b38de01774e19d390684a8990e",
+        "entries": 3148
+      },
+      {
+        "ecosystem": "Go",
+        "path": "osv-scanner/Go/all.zip",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/Go/all.zip",
+        "generation": "1794611874637616",
+        "last_modified": "Fri, 13 Nov 2026 23:17:54 GMT",
+        "bytes": 12934640,
+        "sha256": "d89509e6cf609361159fe43c46a3f8f611dfe3ac19c12a4632f1cce76829efb9",
+        "entries": 9955
+      },
+      {
+        "ecosystem": "RubyGems",
+        "path": "osv-scanner/RubyGems/all.zip",
+        "url": "https://osv-vulnerabilities.storage.googleapis.com/RubyGems/all.zip",
+        "generation": "1794597562539925",
+        "last_modified": "Fri, 13 Nov 2026 19:19:22 GMT",
+        "bytes": 5329206,
+        "sha256": "a90edff7e5247726c2d572e61b5304035367a00106d7835caf0659da92777c7d",
+        "entries": 5532
+      }
+    ]
+  },
+  "limitations": [
+    "Controlled fixtures verify wiring and coverage, not malware recall or universal safety.",
+    "Semgrep/Gitleaks cover pinned demonstration rules; MobSF findings cover dangerous manifest permissions only.",
+    "Signature and advisory snapshots are frozen and require separate reviewed updates.",
+    "An external GitGuardian history finding concerns a synthetic fixture removed by c38ebbc; maintainer classification may still be required."
+  ]
+}

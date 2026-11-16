@@ -1,0 +1,14 @@
+title = "ThreatLens repository secret rules v1"
+
+[[rules]]
+id = "threatlens-generic-api-key"
+description = "Potential hardcoded API credential"
+regex = '''(?i)(?:api[_-]?key|access[_-]?token|secret[_-]?key)\s*[:=]\s*["']?([a-z0-9_/-]{20,80})'''
+secretGroup = 1
+entropy = 3.0
+
+[[rules]]
+id = "threatlens-github-token"
+description = "Potential GitHub token"
+regex = '''\b(gh[pousr]_[A-Za-z0-9]{36})\b'''
+secretGroup = 1

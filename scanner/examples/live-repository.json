@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "job_id": "2dfe9c22-6c9d-4559-aa94-9f2e3e108b9a",
+  "request_id": "580de584-de37-4dfa-8816-c32b778599c1",
+  "operation": "scanner.scan",
+  "status": "ok",
+  "duration_ms": 15074,
+  "result": {
+    "kind": "repo_zip",
+    "artifact_sha256": "90f6a9e06a19efcef025fce8da7ac84195fcc25630a1bbb6fbd8859e4c0739d4",
+    "commit_sha": null,
+    "checks": [
+      {
+        "tool": "semgrep",
+        "version": "1.182.1",
+        "status": "ok",
+        "message": null
+      },
+      {
+        "tool": "gitleaks",
+        "version": "8.30.1",
+        "status": "ok",
+        "message": null
+      },
+      {
+        "tool": "osv_scanner",
+        "version": "2.3.0; database=sha256-daaa108f14e87cae74c1a7d26bc41cc981b0f20f501181087b2a8df31510688a",
+        "status": "ok",
+        "message": null
+      },
+      {
+        "tool": "clamav",
+        "version": "ClamAV 1.5.4/28183/Sat Nov 14 06:24:17 2026",
+        "status": "ok",
+        "message": null
+      }
+    ],
+    "findings": [
+      {
+        "id": "scan-1",
+        "source": "gitleaks",
+        "rule_id": "threatlens-generic-api-key",
+        "severity": "high",
+        "title": "Potential hardcoded credential",
+        "evidence": {
+          "kind": "file",
+          "value": "Potential hardcoded credential; value withheld.",
+          "path": "demo.py",
+          "line": 3,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-2",
+        "source": "osv_scanner",
+        "rule_id": "GHSA-9hjg-9r4m-mvj7",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-9hjg-9r4m-mvj7",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-3",
+        "source": "osv_scanner",
+        "rule_id": "GHSA-9wx4-h78v-vm56",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-9wx4-h78v-vm56",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-4",
+        "source": "osv_scanner",
+        "rule_id": "GHSA-gc5v-m9x4-r6x2",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-gc5v-m9x4-r6x2",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-5",
+        "source": "osv_scanner",
+        "rule_id": "GHSA-j8r2-6x86-q33q",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-j8r2-6x86-q33q",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-6",
+        "source": "osv_scanner",
+        "rule_id": "GHSA-x84v-xcm2-53pg",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/GHSA-x84v-xcm2-53pg",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-7",
+        "source": "osv_scanner",
+        "rule_id": "PYSEC-2018-28",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2018-28",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-8",
+        "source": "osv_scanner",
+        "rule_id": "PYSEC-2023-74",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2023-74",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-9",
+        "source": "osv_scanner",
+        "rule_id": "PYSEC-2026-1872",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2026-1872",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-10",
+        "source": "osv_scanner",
+        "rule_id": "PYSEC-2026-1873",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2026-1873",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-11",
+        "source": "osv_scanner",
+        "rule_id": "PYSEC-2026-2275",
+        "severity": "unknown",
+        "title": "Dependency has a known vulnerability",
+        "evidence": {
+          "kind": "dependency",
+          "value": "PyPI:requests@2.19.1; https://osv.dev/PYSEC-2026-2275",
+          "path": "requirements.txt",
+          "line": null,
+          "bbox": null
+        }
+      },
+      {
+        "id": "scan-12",
+        "source": "semgrep",
+        "rule_id": "threatlens.python-shell-call",
+        "severity": "medium",
+        "title": "Code pattern requires review",
+        "evidence": {
+          "kind": "file",
+          "value": "A shell command is executed; review its input sources.",
+          "path": "demo.py",
+          "line": 2,
+          "bbox": null
+        }
+      }
+    ]
+  },
+  "warnings": [],
+  "error": null
+}
