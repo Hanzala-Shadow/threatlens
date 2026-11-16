@@ -30,6 +30,46 @@ Scanner-owned JSON schemas are in `contract/`, generated with
 The saved report includes exact serving-image IDs, source hashes, OSV archive
 provenance, tool versions and sanitized envelopes. It contains no runtime keys.
 
+## Local testing page
+
+Open **http://127.0.0.1:8014** to test files in a browser. The page shows live
+scanner readiness, file/type selection, per-tool coverage, findings, warnings,
+and the exact JSON response with copy/download controls. The scanner remains on
+8012 and keeps its original artifact-ID JSON contract. This optional test harness
+is owned inside `scanner/lab/`; it does not replace the shared team frontend.
+
+Start Docker Desktop and the scanner stack, then run from the repository root:
+
+```sh
+docker compose --env-file artifacts/docker/stack.env -f scanner/docker/compose.yaml up -d
+scanner/.venv/bin/python -m scanner.lab
+```
+
+Keep the second terminal running and open http://127.0.0.1:8014. Select a file
+(or click **Use a benign sample**), choose File, Repository ZIP or Android APK,
+and click **Run scanner**. Review findings and scroll to **JSON response**.
+`ok` describes completed checks; it is not a safety verdict. Ctrl+C in that
+terminal stops the page; the Docker scanner can continue running separately.
+
+The page reads only the job-directory setting from the private stack env file.
+`--env-file` selects another private configuration; `--jobs-root` can explicitly
+select the same directory mounted by the scanner; `--port` changes the loopback
+UI port. It never accepts server-side paths or upstream URLs from the browser.
+Selected filenames stay in the page. Uploads use random opaque IDs, actual-byte
+limits and a single admitted request. Temporary copies and job files are removed
+after success, scanner failure or timeout. Host/origin and custom-header checks
+prevent ordinary cross-site submissions and DNS rebinding to the local harness.
+
+Validation on 17 November 2026: 16 harness tests passed; the combined deterministic
+suite passed 181 tests. Installed Chrome verified real benign-file, seeded
+repository and controlled-APK scans, correct findings, no JavaScript exceptions,
+and a mobile layout without horizontal overflow. Browser artifacts stay private
+under ignored `artifacts/lab-browser/`. Run the combined suite with:
+
+```sh
+scanner/.venv/bin/python -m pytest scanner/tests scanner/lab/tests -q -k 'not live'
+```
+
 ## Python setup and deterministic tests
 
 Use Python 3.11 from the repository root:
