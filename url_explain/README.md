@@ -144,3 +144,7 @@ DVC pointers identify the source archive, prepared splits and versioned model fi
 Template mode is the default. To enable Groq, set `EXPLAIN_PROVIDER=groq`, supply `GROQ_API_KEY` in the environment, and optionally set `EXPLAIN_MODEL` to a pinned model that supports strict JSON schema output. The default is `openai/gpt-oss-20b`. Prompt `explain-1.0.0` allows grouping and ordering findings with approved wording. Only finding IDs, allowlisted categories, severities and a limitation count go to the provider. Raw evidence and the original limitations stay local.
 
 The provider has a 20-second attempt timeout, one retry for transient network errors, and a 45-second total budget. Unavailable or invalid provider output returns the template in a `partial` response with a warning. Live Groq returned `mode: llm` on the mixed-findings example. The automated tests cover provider success and failure using mocks.
+
+## Completed ML research
+
+[Research source index](RESEARCH.md) · [Verified architecture comparison and high-recall selection](reports/threatlens-ml-research-final.md)

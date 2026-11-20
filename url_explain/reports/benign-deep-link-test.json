@@ -1,0 +1,27 @@
+{
+  "domains": 7858,
+  "results": {
+    "url-rebuild-dev-1": {
+      "domain_macro_false_warning_rate": 0.10649444303045727,
+      "domains_with_warnings": 859,
+      "false_warning_rate": 0.10652626423411289,
+      "false_warnings": 870,
+      "model_sha256": "85eefd45956e773f5684d5f7aa43e8bb79b6f69db8e70aeb5db16dce2d121f99",
+      "passed_1_percent_target": false,
+      "threshold": 0.7447315004301027
+    },
+    "url-rebuild-dev-2": {
+      "domain_macro_false_warning_rate": 0.03302367014507508,
+      "domains_with_warnings": 262,
+      "false_warning_rate": 0.03305987510713848,
+      "false_warnings": 270,
+      "model_sha256": "67d9cb467065a2dcb428bcbe6e0f37567960916dc77051315ea1ea115152fbb1",
+      "passed_1_percent_target": false,
+      "threshold": 0.8592223342390788
+    }
+  },
+  "sample_sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd",
+  "source_file": "https://github.com/akamai/luda/blob/f20a2f8226bf6b8ef9590987fa5853587cffa356/test/data_demo.csv",
+  "target": 0.01,
+  "urls": 8167
+}

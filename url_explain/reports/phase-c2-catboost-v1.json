@@ -1,0 +1,59 @@
+{
+  "artifact": {
+    "bytes": 443160,
+    "path": "artifacts/phase-c2/catboost-structural-v1.cbm",
+    "sha256": "445e1d4ee72b7b562ae17330d05b499156a1dcdc91b2a877223de464f7afb942"
+  },
+  "best_iteration_zero_based": 378,
+  "candidate_calibration_cutoffs": {
+    "0.01%": {
+      "allowance": 1,
+      "boundary_ties": 1,
+      "calibration_benign": 18076,
+      "cutoff": 0.8617456423627817,
+      "warnings": 1
+    },
+    "0.1%": {
+      "allowance": 18,
+      "boundary_ties": 1,
+      "calibration_benign": 18076,
+      "cutoff": 0.34238746164136147,
+      "warnings": 18
+    }
+  },
+  "catboost_version": "1.2.8",
+  "development_log_loss": 0.012941577876218741,
+  "development_rows": 15464,
+  "early_stopping_rounds": 50,
+  "feature_code": {
+    "bytes": 1658,
+    "path": "url_explain/boosted.py",
+    "sha256": "04dd415e7e2d62c66368f4189466ccccb7c2d955f237b0e49f1b2a8c348080c0"
+  },
+  "fit_rows": 145991,
+  "frozen_hybrid_calibration": "Pending common-comparison scoring",
+  "parameters": {
+    "allow_writing_files": false,
+    "depth": 6,
+    "eval_metric": "Logloss",
+    "iterations": 1000,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4
+  },
+  "row_manifest": {
+    "bytes": 51866687,
+    "path": "artifacts/phase-c1/rows-v1.csv",
+    "sha256": "b356ba508e17de1df8bbf0fb62b95f025f3129a7fe06c4d605df697d03102025"
+  },
+  "selection_cohorts_scored": false,
+  "serialization_parity": true,
+  "status": "TRAINED",
+  "trainer": {
+    "bytes": 4996,
+    "path": "C:/Users/Syed Ali/Downloads/threatlens/url_explain/phase_c2_train_catboost.py",
+    "sha256": "132dcd14df43c9918cac579b0b5164d32b23392c9860134fa08dfbc813d68680"
+  },
+  "trees": 379
+}

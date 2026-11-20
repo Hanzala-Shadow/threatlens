@@ -1,0 +1,11 @@
+{
+  "projection": {
+    "bytes": 637739,
+    "path": "artifacts/phase-c7/projection/train-021.parquet",
+    "sha256": "2553f21c1f6a662c0bf63b86cab7d87a9b12255252d5d583f1c78cd5094740cc"
+  },
+  "publisher_sha256": "86b046714343896da9d33a47b650ddc3fa7dda16c46b613919c9e121e68131c4",
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "verified_bytes": 542055394,
+  "verified_rows": 9450
+}

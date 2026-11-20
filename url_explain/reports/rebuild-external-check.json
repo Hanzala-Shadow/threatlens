@@ -1,0 +1,71 @@
+{
+  "cross_label_url_conflicts": 0,
+  "curated_benign_false_warning_rate": {
+    "results": {
+      "all": {
+        "domains": 1782,
+        "urls": 1875,
+        "warning_rate": 0.09813333333333334,
+        "warnings": 184
+      },
+      "deep_paths": {
+        "domains": 1100,
+        "urls": 1152,
+        "warning_rate": 0.06597222222222222,
+        "warnings": 76
+      },
+      "root_or_empty_paths": {
+        "domains": 691,
+        "urls": 723,
+        "warning_rate": 0.14937759336099585,
+        "warnings": 108
+      }
+    },
+    "row_audit": {
+      "development_domain_overlap": 596,
+      "duplicate": 9,
+      "source_rows": 2480
+    },
+    "sha256": "dbbb7fbe3ffaa3566eca9aed0156bf1551ac623c10e868b38715304744f0c45a",
+    "source": "https://github.com/public-apis/public-apis/blob/d6dab92da95c003e82e5b32c623bd2ad9d6a017f/README.md"
+  },
+  "development_domains_sha256": "cc666ac60ad5accf7b1133cdb39f3cb857875222215f17ec8bb680057bf217fb",
+  "model_sha256": "85eefd45956e773f5684d5f7aa43e8bb79b6f69db8e70aeb5db16dce2d121f99",
+  "model_version": "url-rebuild-dev-1",
+  "phishing_recall": {
+    "results": {
+      "all": {
+        "domains": 5533,
+        "urls": 6878,
+        "warning_rate": 0.6702529805175923,
+        "warnings": 4610
+      },
+      "deep_paths": {
+        "domains": 2792,
+        "urls": 3468,
+        "warning_rate": 0.6130334486735871,
+        "warnings": 2126
+      },
+      "root_or_empty_paths": {
+        "domains": 2970,
+        "urls": 3410,
+        "warning_rate": 0.7284457478005865,
+        "warnings": 2484
+      }
+    },
+    "row_audit": {
+      "development_domain_overlap": 4468,
+      "duplicate": 4,
+      "invalid": 32,
+      "source_rows": 11382
+    },
+    "sha256": "61ab34b744c164368cef0b4c0b5df8b2e2389bc42f5d3df3d0fb195c720e2ede",
+    "source": "https://github.com/MinhLinhEdu/URLBlaclist_2025-07-01_to_2025-08-26/tree/8003ed8fd3ffa69296a72f586cc9c106d7d57c89",
+    "submission_date_range": [
+      "2025-07-01T02:47:39+00:00",
+      "2025-08-26T02:00:12+00:00"
+    ]
+  },
+  "scope": "The phishing source is dated. Development-source dates are unverified. The curated negative cohort measures public API links.",
+  "threshold": 0.7447315004301027
+}

@@ -1,0 +1,316 @@
+{
+  "inputs": {
+    "corrected_legitphish": {
+      "inputs": [
+        {
+          "bytes": 1816706,
+          "path": "../LegitPhish Dataset.zip",
+          "sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e"
+        },
+        {
+          "bytes": 1131,
+          "path": "url_explain/partitions/manifest.json",
+          "sha256": "cc36e1b0e91d3cf5825d78366af355dad48c8e5d05bc7f9620a0b32213be22b1"
+        },
+        {
+          "bytes": 1132802,
+          "path": "artifacts/url-rebuild-dev-2/development-domains.txt",
+          "sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a"
+        },
+        {
+          "bytes": 3026661,
+          "path": "artifacts/benign-deep-links/luda-benign-deep-links.csv",
+          "sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd"
+        },
+        {
+          "bytes": 10793,
+          "path": "url_explain/reports/dataset-integrity-a2.json",
+          "sha256": "8492131445e51105695c26e0bb5b6b9e27037643b6d6d8737af6b507681517c4"
+        }
+      ],
+      "sha256": "0c87e2939a5469930acfa7a8717018df71bd05d7c3f12ee5c1cb131731db58a8"
+    },
+    "urlphish_benign": {
+      "archive": {
+        "bytes": 3475005,
+        "path": "../URL-Phish A Feature-Engineered Dataset for Phishin.zip",
+        "sha256": "a715025decc8000e1fae4a5211160a5a15daccff590afdf9a28a30bde8dc6f4e"
+      },
+      "excluded_domain_corpus": {
+        "bytes": 45538615,
+        "path": "artifacts/threatlens-url-corpus.parquet",
+        "sha256": "03954ffd8104c5eaec6c1da5430657675351a63a5ba15d7f8b0522a9e9fac13b"
+      },
+      "intake": {
+        "duplicates": 1825,
+        "eligible": 82357,
+        "eligible_deep": 17260,
+        "input": 100000,
+        "previous_domain": 15818
+      },
+      "sha256": "5414e9a74e2cc88f914efc86fcbc9f2fd33497310e8b047e17d1f56138a4d8ec"
+    }
+  },
+  "models": {
+    "hybrid": {
+      "budgets": {
+        "0.01%": {
+          "boundary_ties": 1,
+          "diagnostic_threshold": 0.9978130028124267,
+          "legitphish_benign_warnings": 0,
+          "positive_catches": 31,
+          "positive_recall": 0.0005149843843444747,
+          "proxy_warnings": 8
+        },
+        "0.1%": {
+          "boundary_ties": 1,
+          "diagnostic_threshold": 0.9913415950295905,
+          "legitphish_benign_warnings": 0,
+          "positive_catches": 206,
+          "positive_recall": 0.0034221542959665093,
+          "proxy_warnings": 82
+        }
+      },
+      "cross_source_auc": 0.9290795161037274,
+      "frozen_cutoff": 0.9929373059643841,
+      "route_length_strata": {
+        "deep_0_40": {
+          "auc": 0.8729352919231248,
+          "benign": 10967,
+          "positives": 46104
+        },
+        "deep_40_80": {
+          "auc": 0.9231577524425261,
+          "benign": 5558,
+          "positives": 13552
+        },
+        "deep_80_inf": {
+          "auc": 0.9828003366294971,
+          "benign": 735,
+          "positives": 388
+        },
+        "root_0_40": {
+          "auc": 0.9560254218732701,
+          "benign": 64102,
+          "positives": 113
+        },
+        "root_40_80": {
+          "auc": 0.9862034983986203,
+          "benign": 984,
+          "positives": 33
+        },
+        "root_80_inf": {
+          "auc": 1.0,
+          "benign": 11,
+          "positives": 6
+        }
+      },
+      "score_quantiles": {
+        "benign_proxy": {
+          "p01": 1.5099947972059513e-05,
+          "p10": 0.004406880986580838,
+          "p50": 0.06998814259494274,
+          "p90": 0.5790596555666513,
+          "p99": 0.9482727250128594,
+          "p999": 0.9913407133082678
+        },
+        "legitphish_benign": {
+          "p01": 5.599402742385713e-06,
+          "p10": 2.907480367045301e-05,
+          "p50": 0.0009372023199833001,
+          "p90": 0.15334719773611874,
+          "p99": 0.6332216078948103,
+          "p999": 0.7038626084368361
+        },
+        "positive": {
+          "p01": 0.16841039586067152,
+          "p10": 0.44052314484055566,
+          "p50": 0.7763301789477912,
+          "p90": 0.9466997467118181,
+          "p99": 0.9840228739778873,
+          "p999": 0.9965586923015883
+        }
+      },
+      "within_legitphish_auc_62_benign": 0.9861184646284503
+    },
+    "routed": {
+      "budgets": {
+        "0.01%": {
+          "boundary_ties": 1,
+          "diagnostic_threshold": 0.9997639656066895,
+          "legitphish_benign_warnings": 0,
+          "positive_catches": 12,
+          "positive_recall": 0.00019934879393979665,
+          "proxy_warnings": 8
+        },
+        "0.1%": {
+          "boundary_ties": 1,
+          "diagnostic_threshold": 0.9987815618515015,
+          "legitphish_benign_warnings": 0,
+          "positive_catches": 49,
+          "positive_recall": 0.0008140075752541697,
+          "proxy_warnings": 82
+        }
+      },
+      "cross_source_auc": 0.8250894702078371,
+      "frozen_cutoff": 0.9885062575340271,
+      "route_length_strata": {
+        "deep_0_40": {
+          "auc": 0.7690232875443962,
+          "benign": 10967,
+          "positives": 46104
+        },
+        "deep_40_80": {
+          "auc": 0.9236181158507494,
+          "benign": 5558,
+          "positives": 13552
+        },
+        "deep_80_inf": {
+          "auc": 0.9733782172662879,
+          "benign": 735,
+          "positives": 388
+        },
+        "root_0_40": {
+          "auc": 0.9363144413369953,
+          "benign": 64102,
+          "positives": 113
+        },
+        "root_40_80": {
+          "auc": 0.9739467849223947,
+          "benign": 984,
+          "positives": 33
+        },
+        "root_80_inf": {
+          "auc": 0.8636363636363636,
+          "benign": 11,
+          "positives": 6
+        }
+      },
+      "score_quantiles": {
+        "benign_proxy": {
+          "p01": 7.549873794232556e-07,
+          "p10": 0.0009519861196167768,
+          "p50": 0.048570625483989716,
+          "p90": 0.715574109554291,
+          "p99": 0.9865482354164125,
+          "p999": 0.9987796349525452
+        },
+        "legitphish_benign": {
+          "p01": 3.776058775883939e-07,
+          "p10": 3.0316404718178093e-06,
+          "p50": 0.0007072077132761478,
+          "p90": 0.07293102890253067,
+          "p99": 0.7499975699186325,
+          "p999": 0.775016130387783
+        },
+        "positive": {
+          "p01": 0.04346598144620657,
+          "p10": 0.13050337135791779,
+          "p50": 0.5841083228588104,
+          "p90": 0.9575313627719879,
+          "p99": 0.9915250658988953,
+          "p999": 0.9984536612033844
+        }
+      },
+      "within_legitphish_auc_62_benign": 0.9619050885387306
+    },
+    "tfidf": {
+      "budgets": {
+        "0.01%": {
+          "boundary_ties": 1,
+          "diagnostic_threshold": 0.9999993408774166,
+          "legitphish_benign_warnings": 0,
+          "positive_catches": 0,
+          "positive_recall": 0.0,
+          "proxy_warnings": 8
+        },
+        "0.1%": {
+          "boundary_ties": 1,
+          "diagnostic_threshold": 0.9999972831220595,
+          "legitphish_benign_warnings": 0,
+          "positive_catches": 2,
+          "positive_recall": 3.3224798989966113e-05,
+          "proxy_warnings": 82
+        }
+      },
+      "cross_source_auc": 0.8500032731411309,
+      "frozen_cutoff": 0.21675979123749683,
+      "route_length_strata": {
+        "deep_0_40": {
+          "auc": 0.8580424816006236,
+          "benign": 10967,
+          "positives": 46104
+        },
+        "deep_40_80": {
+          "auc": 0.8228406552474643,
+          "benign": 5558,
+          "positives": 13552
+        },
+        "deep_80_inf": {
+          "auc": 0.7845641349323235,
+          "benign": 735,
+          "positives": 388
+        },
+        "root_0_40": {
+          "auc": 0.7827540068193308,
+          "benign": 64102,
+          "positives": 113
+        },
+        "root_40_80": {
+          "auc": 0.8458056171470807,
+          "benign": 984,
+          "positives": 33
+        },
+        "root_80_inf": {
+          "auc": 1.0,
+          "benign": 11,
+          "positives": 6
+        }
+      },
+      "score_quantiles": {
+        "benign_proxy": {
+          "p01": 0.0005692511235879137,
+          "p10": 0.012115745337992744,
+          "p50": 0.9885140550372434,
+          "p90": 0.9996377405866301,
+          "p99": 0.999982822903355,
+          "p999": 0.9999972498544747
+        },
+        "legitphish_benign": {
+          "p01": 0.0022892720098611555,
+          "p10": 0.0744849580137007,
+          "p50": 0.9062092169778462,
+          "p90": 0.9853715333227782,
+          "p99": 0.9995720657716279,
+          "p999": 0.9999385334360579
+        },
+        "positive": {
+          "p01": 0.8991824119260534,
+          "p10": 0.9986050082156572,
+          "p50": 0.9994829670533067,
+          "p90": 0.9996684835021734,
+          "p99": 0.9998174105203974,
+          "p999": 0.9999644290083541
+        }
+      },
+      "within_legitphish_auc_62_benign": 0.9634792473618436
+    }
+  },
+  "phase_b1_frozen_decision_counts_reproduced": true,
+  "scope": "Retrospective source-confounded development diagnostics. No deployable cutoff selected.",
+  "source_composition": {
+    "benign_proxy": {
+      "https": 0.3227290940660782,
+      "length": 28.251551173549302,
+      "query": 0.018699078402564445,
+      "root": 0.7904246147868427
+    },
+    "reported_positives": {
+      "https": 0.0429430526945312,
+      "length": 37.40052495182404,
+      "query": 0.0030732939065718653,
+      "root": 0.0025250847232374243
+    }
+  },
+  "version": "phase-b2-v1"
+}

@@ -1,0 +1,229 @@
+{
+  "audit_by_label": {
+    "0": {
+      "development_domain_overlap": 3680,
+      "duplicate_rows": 0,
+      "eligible": 1997,
+      "input": 5715,
+      "invalid_http_url": 5,
+      "prior_comparison_domain_overlap": 33
+    },
+    "1": {
+      "development_domain_overlap": 1417,
+      "duplicate_rows": 4,
+      "eligible": 4276,
+      "input": 5715,
+      "invalid_http_url": 6,
+      "prior_comparison_domain_overlap": 12
+    }
+  },
+  "dataset_sha256": "21093e2902e5441c86a6daf95e86e7c332046e477fdf109a579d7bd81e586d6c",
+  "models": {
+    "hostname_and_path": {
+      "artifact_sha256": "8c3322facc72acade7136b5a79a5561c8396d4253782f43a1ed8c161bb5d94d8",
+      "metrics": {
+        "all": {
+          "balanced_accuracy": 0.5663676759292353,
+          "benign": 1997,
+          "detected_phishing": 574,
+          "false_warning_rate": 0.0015022533800701052,
+          "false_warnings": 3,
+          "phishing": 4276,
+          "recall": 0.1342376052385407
+        },
+        "deep": {
+          "balanced_accuracy": 0.5741376289051779,
+          "benign": 181,
+          "detected_phishing": 514,
+          "false_warning_rate": 0.0055248618784530384,
+          "false_warnings": 1,
+          "phishing": 3342,
+          "recall": 0.1538001196888091
+        },
+        "hannousse_yahiouche": {
+          "balanced_accuracy": 0.5663676759292353,
+          "benign": 1997,
+          "detected_phishing": 574,
+          "false_warning_rate": 0.0015022533800701052,
+          "false_warnings": 3,
+          "phishing": 4276,
+          "recall": 0.1342376052385407
+        },
+        "hostname": {
+          "balanced_accuracy": 0.5654534622200987,
+          "benign": 1997,
+          "detected_phishing": 554,
+          "false_warning_rate": 0.0015022533800701052,
+          "false_warnings": 3,
+          "phishing": 4184,
+          "recall": 0.13240917782026768
+        },
+        "literal_ip": {
+          "balanced_accuracy": null,
+          "benign": 0,
+          "detected_phishing": 20,
+          "false_warning_rate": null,
+          "false_warnings": 0,
+          "phishing": 92,
+          "recall": 0.21739130434782608
+        },
+        "root": {
+          "balanced_accuracy": 0.5315692535539436,
+          "benign": 1816,
+          "detected_phishing": 60,
+          "false_warning_rate": 0.0011013215859030838,
+          "false_warnings": 2,
+          "phishing": 934,
+          "recall": 0.06423982869379015
+        }
+      },
+      "threshold": 0.9684434418462072
+    },
+    "hostname_only": {
+      "artifact_sha256": "787ae94d29c06185a122ccd2936fc10d24e0f40dd50dfd4e192ca95638cf736c",
+      "metrics": {
+        "all": {
+          "balanced_accuracy": 0.519816382665673,
+          "benign": 1997,
+          "detected_phishing": 223,
+          "false_warning_rate": 0.012518778167250876,
+          "false_warnings": 25,
+          "phishing": 4276,
+          "recall": 0.05215154349859682
+        },
+        "deep": {
+          "balanced_accuracy": 0.5147420573911146,
+          "benign": 181,
+          "detected_phishing": 117,
+          "false_warning_rate": 0.0055248618784530384,
+          "false_warnings": 1,
+          "phishing": 3342,
+          "recall": 0.03500897666068223
+        },
+        "hannousse_yahiouche": {
+          "balanced_accuracy": 0.519816382665673,
+          "benign": 1997,
+          "detected_phishing": 223,
+          "false_warning_rate": 0.012518778167250876,
+          "false_warnings": 25,
+          "phishing": 4276,
+          "recall": 0.05215154349859682
+        },
+        "hostname": {
+          "balanced_accuracy": 0.5203897504957244,
+          "benign": 1997,
+          "detected_phishing": 223,
+          "false_warning_rate": 0.012518778167250876,
+          "false_warnings": 25,
+          "phishing": 4184,
+          "recall": 0.05329827915869981
+        },
+        "literal_ip": {
+          "balanced_accuracy": null,
+          "benign": 0,
+          "detected_phishing": 0,
+          "false_warning_rate": null,
+          "false_warnings": 0,
+          "phishing": 92,
+          "recall": 0.0
+        },
+        "root": {
+          "balanced_accuracy": 0.5501372524974294,
+          "benign": 1816,
+          "detected_phishing": 106,
+          "false_warning_rate": 0.013215859030837005,
+          "false_warnings": 24,
+          "phishing": 934,
+          "recall": 0.11349036402569593
+        }
+      },
+      "threshold": 0.9286111027689307
+    },
+    "urlbert": {
+      "checkpoint_sha256": {
+        "config.json": "e03f3be6c5367503398e2f376d427b858126628d71edf6d8c5657898214b422a",
+        "model.safetensors": "880ec26f8ffa1ded0271d9eaac9ac89142150670097b8265b6c36078d754858a",
+        "tokenizer.json": "fb33f4dcbb63482e875a8c40ed58a6cbb5231e8b94f9001b0981a34c18cf5877",
+        "tokenizer_config.json": "ef82b6afebf87ecb04a69c235c8dfe8cf37e9693a98867032a375d058c64d4ec"
+      },
+      "metrics": {
+        "all": {
+          "balanced_accuracy": 0.649706962220693,
+          "benign": 1997,
+          "detected_phishing": 1291,
+          "false_warning_rate": 0.0025037556334501754,
+          "false_warnings": 5,
+          "phishing": 4276,
+          "recall": 0.30191768007483627
+        },
+        "deep": {
+          "balanced_accuracy": 0.6578503625380641,
+          "benign": 181,
+          "detected_phishing": 1092,
+          "false_warning_rate": 0.011049723756906077,
+          "false_warnings": 2,
+          "phishing": 3342,
+          "recall": 0.3267504488330341
+        },
+        "hannousse_yahiouche": {
+          "balanced_accuracy": 0.649706962220693,
+          "benign": 1997,
+          "detected_phishing": 1291,
+          "false_warning_rate": 0.0025037556334501754,
+          "false_warnings": 5,
+          "phishing": 4276,
+          "recall": 0.30191768007483627
+        },
+        "hostname": {
+          "balanced_accuracy": 0.6505167646306936,
+          "benign": 1997,
+          "detected_phishing": 1270,
+          "false_warning_rate": 0.0025037556334501754,
+          "false_warnings": 5,
+          "phishing": 4184,
+          "recall": 0.3035372848948375
+        },
+        "literal_ip": {
+          "balanced_accuracy": null,
+          "benign": 0,
+          "detected_phishing": 21,
+          "false_warning_rate": null,
+          "false_warnings": 0,
+          "phishing": 92,
+          "recall": 0.22826086956521738
+        },
+        "root": {
+          "balanced_accuracy": 0.6057050580611081,
+          "benign": 1816,
+          "detected_phishing": 199,
+          "false_warning_rate": 0.0016519823788546256,
+          "false_warnings": 3,
+          "phishing": 934,
+          "recall": 0.21306209850107066
+        }
+      },
+      "reproduced_validation_threshold": 0.9923683404922485,
+      "threshold": 0.9923683404922485
+    }
+  },
+  "population": {
+    "domain_count": 4621,
+    "url_count": 6273,
+    "url_shape_by_source_and_label": {
+      "hannousse_yahiouche": {
+        "0": {
+          "deep": 181,
+          "root": 1816
+        },
+        "1": {
+          "deep": 3342,
+          "root": 934
+        }
+      }
+    }
+  },
+  "scope": "Different-source holdout with development, LegitPhish and benign-catalog domains excluded. Later-period generalization and URLBERT pretraining overlap are unverified.",
+  "source": "https://data.mendeley.com/datasets/c2gw7fy2j4/3",
+  "source_collection_period": "May 2020",
+  "validation_false_warning_budget_per_source": 0.01
+}

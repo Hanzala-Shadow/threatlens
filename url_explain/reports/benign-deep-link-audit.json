@@ -1,0 +1,20 @@
+{
+  "collection_date": "unspecified in inspected source documentation",
+  "eligible_deep_links": 8167,
+  "eligible_domains": 7858,
+  "excluded_candidate": "url-rebuild-dev-2",
+  "excluded_domain_register_sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a",
+  "exclusions": {
+    "development_domain_overlap": 1455,
+    "duplicate": 13,
+    "invalid_http_url": 17,
+    "root_or_empty_path": 348,
+    "source_rows": 10000
+  },
+  "filtered_csv_sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd",
+  "max_urls_in_one_domain": 5,
+  "source": "Akamai LUDA public demo",
+  "source_file": "https://github.com/akamai/luda/blob/f20a2f8226bf6b8ef9590987fa5853587cffa356/test/data_demo.csv",
+  "source_file_revision_date": "2021-08-18",
+  "source_sha256": "92c7eab9f1904175c7ef4045e43dd8b1022a15066081a0f354e5eb18acaf658b"
+}

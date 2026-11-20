@@ -1,0 +1,317 @@
+{
+  "budgets": {
+    "0.01%": {
+      "allowance": 1,
+      "selection_feasibility": {
+        "hannousse_v3": "unresolved",
+        "urlphish_v2": "evaluable"
+      }
+    },
+    "0.1%": {
+      "allowance": 18,
+      "selection_feasibility": {
+        "hannousse_v3": "evaluable",
+        "urlphish_v2": "evaluable"
+      }
+    }
+  },
+  "builder": {
+    "bytes": 10447,
+    "path": "C:/Users/Syed Ali/Downloads/threatlens/url_explain/phase_c1_manifest.py",
+    "sha256": "7a0682df6404ca1a0347915eb7362c4026f2e5d8eb8e74d0b077a85cee3da20e"
+  },
+  "calibration_benign": 18076,
+  "code_revision": "21cf6cb2f357e582bef326a0790fc0bc9191f088",
+  "domain_grouping": "tldextract-5.3.0-bundled-private",
+  "excluded_rows": {
+    "ebbu2017": {
+      "provenance:0": 36400,
+      "provenance:1": 37175
+    },
+    "hannousse_v3": {
+      "equivalent_duplicate:1": 69,
+      "higher_priority_role_overlap:0": 34,
+      "higher_priority_role_overlap:1": 45,
+      "historical_hybrid_domain:0": 3680,
+      "historical_hybrid_domain:1": 1417,
+      "invalid:0": 5,
+      "invalid:1": 6,
+      "label_conflict:1": 2,
+      "legitphish_reservation:1": 1,
+      "official_phiusiil_reservation:0": 42,
+      "official_phiusiil_reservation:1": 57
+    },
+    "phishstorm": {
+      "provenance:0": 48009,
+      "provenance:1": 47902
+    },
+    "phishtank_common_crawl": {
+      "provenance:0": 51453,
+      "provenance:1": 42335
+    },
+    "phiusiil_test": {
+      "equivalent_duplicate:1": 237,
+      "historical_hybrid_domain:0": 1192,
+      "historical_hybrid_domain:1": 3367,
+      "label_conflict:0": 9,
+      "label_conflict:1": 11
+    },
+    "phiusiil_train": {
+      "equivalent_duplicate:1": 1658,
+      "higher_priority_role_overlap:0": 4777,
+      "higher_priority_role_overlap:1": 320,
+      "label_conflict:0": 25,
+      "label_conflict:1": 28
+    },
+    "phiusiil_validation": {
+      "equivalent_duplicate:1": 275,
+      "historical_hybrid_domain:0": 1134,
+      "historical_hybrid_domain:1": 1511,
+      "label_conflict:0": 11,
+      "label_conflict:1": 10
+    },
+    "urlphish_v2": {
+      "equivalent_duplicate:0": 1443,
+      "equivalent_duplicate:1": 95,
+      "historical_hybrid_domain:0": 6739,
+      "historical_hybrid_domain:1": 10424,
+      "invalid:1": 25,
+      "label_conflict:0": 9,
+      "label_conflict:1": 2,
+      "legitphish_reservation:0": 9,
+      "legitphish_reservation:1": 1,
+      "official_phiusiil_reservation:0": 2525,
+      "official_phiusiil_reservation:1": 4
+    }
+  },
+  "excluded_sources": {
+    "ebbu2017": "Research-use terms for the exact archived dataset were not verified",
+    "phishstorm": "Research-use terms for the exact archived dataset were not verified",
+    "phishtank_common_crawl": "Research-use terms for the exact archived dataset were not verified"
+  },
+  "historical_hybrid_reserved_domains": 66952,
+  "hybrid_overlap_after_filtering": {
+    "calibration": 0,
+    "hannousse_v3": 0,
+    "internal_test": 0,
+    "urlphish_v2": 0
+  },
+  "intersections": {
+    "calibration/development": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "calibration/fit": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "calibration/hannousse_v3": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "calibration/internal_test": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "calibration/urlphish_v2": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "development/fit": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "development/hannousse_v3": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "development/internal_test": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "development/urlphish_v2": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "fit/hannousse_v3": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "fit/internal_test": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "fit/urlphish_v2": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "hannousse_v3/internal_test": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "hannousse_v3/urlphish_v2": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    },
+    "internal_test/urlphish_v2": {
+      "domain": 0,
+      "equivalent": 0,
+      "normalized": 0
+    }
+  },
+  "legitphish_sensitivity_rows": 60258,
+  "normalizer": "url-normalizer-1.0.0",
+  "readiness": "PASS",
+  "retained": {
+    "calibration": {
+      "domains": 26980,
+      "rows": 29498,
+      "source_label_counts": {
+        "phiusiil_validation:0": 18076,
+        "phiusiil_validation:1": 11422
+      }
+    },
+    "development": {
+      "domains": 13484,
+      "rows": 15464,
+      "source_label_counts": {
+        "phiusiil_train:0": 9133,
+        "phiusiil_train:1": 6331
+      }
+    },
+    "fit": {
+      "domains": 123328,
+      "rows": 145991,
+      "source_label_counts": {
+        "phiusiil_train:0": 82392,
+        "phiusiil_train:1": 63599
+      }
+    },
+    "hannousse_v3": {
+      "domains": 4533,
+      "rows": 6072,
+      "source_label_counts": {
+        "hannousse_v3:0": 1954,
+        "hannousse_v3:1": 4118
+      }
+    },
+    "internal_test": {
+      "domains": 26990,
+      "rows": 29618,
+      "source_label_counts": {
+        "phiusiil_test:0": 18101,
+        "phiusiil_test:1": 11517
+      }
+    },
+    "urlphish_v2": {
+      "domains": 87562,
+      "rows": 95324,
+      "source_label_counts": {
+        "urlphish_v2:0": 89275,
+        "urlphish_v2:1": 6049
+      }
+    }
+  },
+  "row_manifest": {
+    "bytes": 51866687,
+    "path": "artifacts/phase-c1/rows-v1.csv",
+    "sha256": "b356ba508e17de1df8bbf0fb62b95f025f3129a7fe06c4d605df697d03102025"
+  },
+  "strict_budget_status": "INCONCLUSIVE",
+  "verified_inputs": {
+    "../LegitPhish Dataset.zip": {
+      "bytes": 1816706,
+      "path": "../LegitPhish Dataset.zip",
+      "sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e"
+    },
+    "../URL-Phish A Feature-Engineered Dataset for Phishin.zip": {
+      "bytes": 3475005,
+      "path": "../URL-Phish A Feature-Engineered Dataset for Phishin.zip",
+      "sha256": "a715025decc8000e1fae4a5211160a5a15daccff590afdf9a28a30bde8dc6f4e"
+    },
+    "../dataset_B_05_2020.csv": {
+      "bytes": 3661166,
+      "path": "../dataset_B_05_2020.csv",
+      "sha256": "21093e2902e5441c86a6daf95e86e7c332046e477fdf109a579d7bd81e586d6c"
+    },
+    ".venv/akdata.csv": {
+      "bytes": 3362480,
+      "path": ".venv/akdata.csv",
+      "sha256": "92c7eab9f1904175c7ef4045e43dd8b1022a15066081a0f354e5eb18acaf658b"
+    },
+    ".venv/external_benchmark.csv": {
+      "bytes": 5856828,
+      "path": ".venv/external_benchmark.csv",
+      "sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d"
+    },
+    ".venv/warn_ebbu2017.csv": {
+      "bytes": 5300476,
+      "path": ".venv/warn_ebbu2017.csv",
+      "sha256": "6103c4aa16bf79f1f9fac071646b00110c6ecc81010c9c1afed75b9a1b7eafee"
+    },
+    ".venv/warn_phishstorm.csv": {
+      "bytes": 6470400,
+      "path": ".venv/warn_phishstorm.csv",
+      "sha256": "6c262bec0011c9c139ab51a37dad10eee14deae9281ef56ea7bbe06a91492a16"
+    },
+    "artifacts/benign-deep-links/luda-benign-deep-links.csv": {
+      "bytes": 3026661,
+      "path": "artifacts/benign-deep-links/luda-benign-deep-links.csv",
+      "sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd"
+    },
+    "artifacts/url-rebuild-dev-2/development-domains.txt": {
+      "bytes": 1132802,
+      "path": "artifacts/url-rebuild-dev-2/development-domains.txt",
+      "sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a"
+    },
+    "url_explain/partitions/manifest.json": {
+      "bytes": 1131,
+      "path": "url_explain/partitions/manifest.json",
+      "sha256": "cc36e1b0e91d3cf5825d78366af355dad48c8e5d05bc7f9620a0b32213be22b1"
+    },
+    "url_explain/partitions/test.csv": {
+      "bytes": 2619437,
+      "path": "url_explain/partitions/test.csv",
+      "sha256": "fc2cd21de4437ae24b6d07a4d210f2d4667ba453db223861bf6bb49d80ceaf30"
+    },
+    "url_explain/partitions/train.csv": {
+      "bytes": 12051415,
+      "path": "url_explain/partitions/train.csv",
+      "sha256": "7ebec1d29d3c79b7a96417b909187bf608d8e6e8c7012015c854d9cb7ed51396"
+    },
+    "url_explain/partitions/validation.csv": {
+      "bytes": 2345909,
+      "path": "url_explain/partitions/validation.csv",
+      "sha256": "f2c7b8ab696c0c249fc4affe4213a98a7dcce3f9f9e6483558edddb4ce777050"
+    },
+    "url_explain/phiusiil.zip": {
+      "bytes": 15376007,
+      "path": "url_explain/phiusiil.zip",
+      "sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+    },
+    "url_explain/reports/dataset-integrity-a2.json": {
+      "bytes": 10793,
+      "path": "url_explain/reports/dataset-integrity-a2.json",
+      "sha256": "8492131445e51105695c26e0bb5b6b9e27037643b6d6d8737af6b507681517c4"
+    },
+    "url_explain/reports/phase-c0-experiment-spec-v1.md": {
+      "bytes": 7011,
+      "path": "url_explain/reports/phase-c0-experiment-spec-v1.md",
+      "sha256": "657a02cc762c9000f891b751299e4e6d7000c90a972bb3c7c1bc59aeda6c1720"
+    }
+  }
+}
