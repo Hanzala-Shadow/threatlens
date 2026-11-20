@@ -206,8 +206,8 @@
   },
   {
     "path": "url_explain/publish_research_artifacts.py",
-    "sha256": "7d399e9cf4a9da0cc5b164f772872107b1516c927ea9ef85a422aae038878d1f",
-    "bytes": 2661
+    "sha256": "17517d31ef7bdcb7cd21e943f8e71050564259c5ae99378cb8d34fc1622876e8",
+    "bytes": 2715
   },
   {
     "path": "url_explain/rebuild_dataset.py",
@@ -251,13 +251,13 @@
   },
   {
     "path": "url_explain/README.md",
-    "sha256": "01be836599e4bc7296e488d72e692e0b86b6d326158f2a17170afefc2cc6db82",
-    "bytes": 10998
+    "sha256": "8c4e082f3ee1921c1b8d3068037cff170ee228eec819cd78f0b57d7dee87d5e5",
+    "bytes": 11233
   },
   {
     "path": "url_explain/RESEARCH.md",
-    "sha256": "5e22f0d8e10f997416443058cdc7cb0775f528e2d2dd75364f3fab86c75d079f",
-    "bytes": 7924
+    "sha256": "cd23bb727fc79fc6333f3dba26705fd4cad2e15bc250049c6ddf642ae5b83969",
+    "bytes": 8392
   },
   {
     "path": "url_explain/reports/all-testing-results.md",
@@ -566,8 +566,8 @@
   },
   {
     "path": "url_explain/reports/research-artifact-inventory-v1.json",
-    "sha256": "6163164f0a59aaac19765b16907609c92e5b9e65bace86e89ec0eecb1cb9fb15",
-    "bytes": 43546
+    "sha256": "5fd46eceb61079c4a2a389674b0c24786efe2e90517c4cc41053d49713b87fb0",
+    "bytes": 43602
   },
   {
     "path": "url_explain/reports/research-checkpoint-v1.md",
@@ -586,8 +586,8 @@
   },
   {
     "path": "url_explain/reports/threatlens-ml-research-final.md",
-    "sha256": "2792a54e47cf1ffadc2c213416eefa494c8edba03fc4a94ee818054ba5ea8269",
-    "bytes": 42010
+    "sha256": "f97a2f4dcad57e1f3519b96024d708bfeedd80b9b5019c81ea22f8ad87c98b72",
+    "bytes": 41765
   },
   {
     "path": "url_explain/reports/training-data-validation.json",
@@ -928,5 +928,10 @@
     "path": "url_explain/requirements-research.txt",
     "sha256": "7fffd0fcd85c8ce9adcaff8ea2b421ef7409e97a32bbf5c503848f43ff115331",
     "bytes": 205
+  },
+  {
+    "path": "url_explain/download_research_model.py",
+    "sha256": "18a2befc1200f017fc4fd4b471c4b566ab5913b7b9a3950049a4eefcbf53b0ba",
+    "bytes": 3799
   }
 ]

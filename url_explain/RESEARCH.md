@@ -76,3 +76,7 @@ Publication verification used parsing and saved-count calculations only. Inferen
 | [validate_training_data.py](validate_training_data.py) | Compare training mixes on development data, then score one independent corpus. |
 
 The hybrid_serving module is included because research replay imports its frozen artifact loader. Application entry points and browser code were excluded from this publication.
+
+## Download models from the team repository
+
+With boto3 installed and your own authorized DAGSHUB_USER_TOKEN set, run python -m url_explain.download_research_model --list from the repository root. Restore a chosen ID using --model ID --output-root . . The [team model catalog](https://dagshub.com/Hanzala-Shadow/threatlens/src/main/s3/threatlens/research-v1) holds shared dependencies and per-model manifests. The downloader verifies each file's digest and size.

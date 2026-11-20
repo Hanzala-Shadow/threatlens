@@ -74,17 +74,19 @@ Activate the environment with `source .venv/bin/activate` on POSIX or `& .\.venv
 
 ### Pull the verified model
 
-With access to the [private DagsHub project](https://dagshub.com/l232509/threatlens-url-artifacts), use DVC 3.60.1 with `pathspec==0.12.1`. Run these commands from `url_explain/` for first-time setup. Replace `YOUR_DAGSHUB_USERNAME` with your username and enter your own DagsHub access token at the password prompt.
+Models are available from the [team DagsHub model catalog](https://dagshub.com/Hanzala-Shadow/threatlens/src/main/s3/threatlens/research-v1). Each teammate uses their own DagsHub token with access to that private repository. Install boto3 and set DAGSHUB_USER_TOKEN securely in the environment.
 
-```sh
-dvc remote add --local team-artifacts https://dagshub.com/l232509/threatlens-url-artifacts.dvc
-dvc remote modify --local team-artifacts auth basic
-dvc remote modify --local team-artifacts user YOUR_DAGSHUB_USERNAME
-dvc remote modify --local team-artifacts ask_password true
-dvc pull -r team-artifacts artifacts.dvc
-```
+Run from the repository root to list models and restore the original lexical baseline into its recorded paths.
 
-DVC restores `url_explain/artifacts/`. For another trusted model directory, set `URL_MODEL_DIR` to the directory containing `model.joblib` and its matching `manifest.json`. Startup checks the model SHA-256 before loading it.
+~~~powershell
+python -m pip install boto3
+python -m url_explain.download_research_model --list
+python -m url_explain.download_research_model --model artifacts-model --output-root .
+~~~
+
+For the high-recall research checkpoint, select phase-c8-urlbert-mixture-v1 instead. The downloader also restores its tokenizer, config and evaluation metadata. It verifies SHA-256 and byte lengths and reuses matching existing files. Choose a separate output root if local files differ. Downloading a research checkpoint does not select it as the active classifier.
+
+The source index documents per-model inference dependencies and the historical DVC metadata. New model downloads use the team's S3 catalog.
 
 ### Start the service and check the examples
 

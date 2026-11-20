@@ -1,5 +1,5 @@
 {
-  "destination": "l232509/threatlens-url-artifacts",
+  "destination": "Hanzala-Shadow/threatlens",
   "private": true,
   "encoder_license_evidence": {
     "url": "https://huggingface.co/api/models/CrabInHoney/urlbert-tiny-v6",
@@ -1176,5 +1176,6 @@
       "bytes": 6308,
       "sha256": "796cc4a6abbf44dafaa774595e0d9b65eed29b01f2df9db9adbe2669b57a6ce0"
     }
-  ]
+  ],
+  "original_publication": "l232509/threatlens-url-artifacts"
 }

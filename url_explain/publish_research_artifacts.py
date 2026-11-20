@@ -15,9 +15,9 @@ def main():
     from botocore.exceptions import ClientError
 
     token = os.environ["DAGSHUB_USER_TOKEN"]
-    client = boto3.client("s3", endpoint_url="https://dagshub.com/api/v1/repo-buckets/s3/l232509",
+    client = boto3.client("s3", endpoint_url="https://dagshub.com/api/v1/repo-buckets/s3/Hanzala-Shadow",
                           aws_access_key_id=token, aws_secret_access_key=token)
-    bucket = "threatlens-url-artifacts"
+    bucket = "threatlens"
     client.head_bucket(Bucket=bucket)
     report_dir = Path("url_explain/reports")
     evidence = json.loads((report_dir / "research-artifact-inventory-v1.json").read_text())
