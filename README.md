@@ -8,6 +8,14 @@ This branch contains my investigation of how URL-only classifiers generalize acr
 
 [Read the research](url_explain/reports/threatlens-ml-research-final.md) · [Explore the code](url_explain/RESEARCH.md) · [Download models](#download-a-research-model) · [Team model catalog](https://dagshub.com/Hanzala-Shadow/threatlens/src/main/s3/threatlens/research-v1)
 
+## Interactive research showcase
+
+[Open the interactive showcase](https://syed-ali-threatlens-research.l232509.chatgpt.site) · [Standalone HTML and local instructions](url_explain/showcase/)
+
+[![Interactive ThreatLens research showcase](url_explain/assets/research-showcase.png)](https://syed-ali-threatlens-research.l232509.chatgpt.site)
+
+Explore cohort comparisons, saved calibration budgets, confidence intervals, experiment history and the model catalog. The hosted preview currently has owner-only access. Authorized repository readers can download the standalone HTML and open it locally.
+
 ## What I investigated
 
 Can a model catch phishing on new domains while keeping false warnings low? I compared lexical logistic regression, frozen and fine-tuned URLBERT, root/deep routing, hostname/path hybrids, and structural CatBoost. The controlled experiments test whether publisher diversity improves transfer when training size, development selection, and calibration data are held fixed.

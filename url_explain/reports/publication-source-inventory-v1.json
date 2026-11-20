@@ -936,12 +936,27 @@
   },
   {
     "path": "README.md",
-    "sha256": "6b3bc144d93ee0f99ab462c4899f0e8ad8a5cce06f7022e930015ab8a3126dad",
-    "bytes": 8055
+    "sha256": "9c1a481a49bf2b95078aa685c00500b23fcdfc507eb989bfcb00e24ddf8c657b",
+    "bytes": 8660
   },
   {
     "path": "url_explain/assets/research-cover.png",
     "sha256": "9ba223c4c3a3cafd88ae7fc11c4fb253daa1745ff5ea5b46085f71a96f282d36",
     "bytes": 133644
+  },
+  {
+    "path": "url_explain/showcase/index.html",
+    "sha256": "69f1885c0aff4e5f3e5d607187d8b75c7436f02c7cf8b6e0598de83ad16c5632",
+    "bytes": 59698
+  },
+  {
+    "path": "url_explain/showcase/README.md",
+    "sha256": "a86e9e117e78282e50cb407bf8e0ce9362c0a72ab0dd8927e37b8b63171a0e74",
+    "bytes": 990
+  },
+  {
+    "path": "url_explain/assets/research-showcase.png",
+    "sha256": "17683dd502d7759acf6601900772cc16ed1c434e19a867f8107ed9e930fee2b7",
+    "bytes": 176853
   }
 ]
