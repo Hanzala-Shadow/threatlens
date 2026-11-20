@@ -251,8 +251,8 @@
   },
   {
     "path": "url_explain/README.md",
-    "sha256": "8c4e082f3ee1921c1b8d3068037cff170ee228eec819cd78f0b57d7dee87d5e5",
-    "bytes": 11233
+    "sha256": "7309ffb7a7738cbe376b138a6508146d43f29fe821f3482daa0826e4cee3af6b",
+    "bytes": 11356
   },
   {
     "path": "url_explain/RESEARCH.md",
@@ -933,5 +933,15 @@
     "path": "url_explain/download_research_model.py",
     "sha256": "18a2befc1200f017fc4fd4b471c4b566ab5913b7b9a3950049a4eefcbf53b0ba",
     "bytes": 3799
+  },
+  {
+    "path": "README.md",
+    "sha256": "6b3bc144d93ee0f99ab462c4899f0e8ad8a5cce06f7022e930015ab8a3126dad",
+    "bytes": 8055
+  },
+  {
+    "path": "url_explain/assets/research-cover.png",
+    "sha256": "9ba223c4c3a3cafd88ae7fc11c4fb253daa1745ff5ea5b46085f71a96f282d36",
+    "bytes": 133644
   }
 ]

@@ -1,10 +1,15 @@
-# ThreatLens URL classification and explanations
+# Syed Ali Naqvi's URL research module
 
-[![ThreatLens URL classification and evidence-based explanations. 99.61% F1 on 34,434 held-out URLs and 0.78 ms p95 inference latency.](assets/url-evaluation.svg)](#held-out-evaluation)
+[![ThreatLens research](assets/research-cover.png)](../README.md)
 
-ThreatLens scores HTTP(S) addresses offline and explains supplied findings in plain language. **Syed Ali Naqvi** owns this standalone service on `feature/url-explain`. It runs at `127.0.0.1:8013` using the team's v1.0 contract.
+This is my URL-only phishing research module on `feature/url-explain`.
 
-[See how it works](#how-it-works) · [Held-out evaluation](#held-out-evaluation) · [Run the demo](#run-and-verify) · [API behavior](#api-behavior) · [Reproduce training](#train-and-evaluate)
+[Branch overview](../README.md) · [Research findings](reports/threatlens-ml-research-final.md) · [Python source index](RESEARCH.md) · [Team model catalog](https://dagshub.com/Hanzala-Shadow/threatlens/src/main/s3/threatlens/research-v1)
+
+The main comparison prioritizes source-diverse URLBERT for phishing recall while retaining the frozen hostname + path hybrid as the low-warning reference. The historical development results and their limits are documented in the research report.
+
+<details>
+<summary>Existing service, baseline evaluation and local usage documentation</summary>
 
 ## How it works
 
@@ -150,3 +155,5 @@ The provider has a 20-second attempt timeout, one retry for transient network er
 ## Completed ML research
 
 [Research source index](RESEARCH.md) · [Verified architecture comparison and high-recall selection](reports/threatlens-ml-research-final.md)
+
+</details>
