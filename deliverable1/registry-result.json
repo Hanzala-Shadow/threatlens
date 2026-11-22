@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-11-22T10:54:57.738537+00:00",
+  "privacy": "Aggregate-only export; no messages, row scores, weights, or credentials.",
+  "receipt": {
+    "acceptance_status": "failed_numerical_targets",
+    "dataset_sha256": "545d4ec4a272b022268fb95474a5d78d92f7b8cc60de746e5f961942d331549d",
+    "mlflow_round_trip": "passed",
+    "mlflow_run_id": "f59c738477ef4ef498feafebd23eb254",
+    "model_name": "ThreatLensMessage012Research",
+    "model_sha256": "a8a55c16a73fc01d8c7daed7e9cb95d7adb2016db300366e4604a60b24ea2941",
+    "model_uri": "runs:/f59c738477ef4ef498feafebd23eb254/model",
+    "model_version": "1",
+    "original_run_id": "15f1fc5bf75b41b6aa87d88d41e163f7",
+    "split_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+    "status": "registered_research_model",
+    "threshold": 0.48621398132487315
+  },
+  "registry_exit_code": 0,
+  "schema": "threatlens-d1-registry-result-v1",
+  "status": "registered_research_model"
+}

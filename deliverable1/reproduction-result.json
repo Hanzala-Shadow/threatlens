@@ -1,0 +1,141 @@
+{
+  "comparison": {
+    "available_lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+    "dataset_sha256": "545d4ec4a272b022268fb95474a5d78d92f7b8cc60de746e5f961942d331549d",
+    "original_environment_reproduced": true,
+    "original_lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+    "original_model_binary_reproduced": false,
+    "source_commit": "b0b4e7a6c3d2e9760cf17668f7630bd3bf76b595",
+    "split_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+    "status": "metrics_reproduced",
+    "test": {
+      "confusion_matrix": [
+        [
+          1884,
+          27
+        ],
+        [
+          77,
+          2280
+        ]
+      ],
+      "denominators": {
+        "false_positive_rate": 1911,
+        "precision": 2307,
+        "recall": 2357,
+        "sample_count": 4268
+      },
+      "f1": 0.9777015437392796,
+      "false_positive_rate": 0.0141287284144427,
+      "precision": 0.988296488946684,
+      "recall": 0.9673313534153585
+    },
+    "threshold": 0.48621398132487315
+  },
+  "created_utc": "2026-11-22T10:35:13.364845+00:00",
+  "last_stage": "completed",
+  "model": {
+    "dataset_sha256": "545d4ec4a272b022268fb95474a5d78d92f7b8cc60de746e5f961942d331549d",
+    "feature_set": "financial_word_char",
+    "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+    "model_sha256": "5e3b6bd9b6d74c0f1f6b63e15ffd2418c7286f04b27f84a5c248256d854853c9",
+    "model_version": "message-0.12.0",
+    "positive_class": 1,
+    "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "sklearn_version": "1.7.2",
+    "source_commit": "b0b4e7a6c3d2e9760cf17668f7630bd3bf76b595",
+    "split_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+    "threshold": 0.48621398132487315,
+    "training_scope": "broader",
+    "weak_negative_training": true
+  },
+  "overlay_sha256": "6a3ad36a1beaecd644ed969d8328f836cc2b629641d6e9e9e4f9de085a488ba4",
+  "preflight": {
+    "dataset_sha256": "545d4ec4a272b022268fb95474a5d78d92f7b8cc60de746e5f961942d331549d",
+    "partitions": {
+      "test": {
+        "class_counts": {
+          "0": 1911,
+          "1": 2357
+        },
+        "groups": 3320,
+        "rows": 4268
+      },
+      "train": {
+        "class_counts": {
+          "0": 53529,
+          "1": 13656
+        },
+        "groups": 48819,
+        "rows": 67185
+      },
+      "validation": {
+        "class_counts": {
+          "0": 1977,
+          "1": 2278
+        },
+        "groups": 3339,
+        "rows": 4255
+      }
+    },
+    "protected_reference_count": 24,
+    "split_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+    "status": "passed"
+  },
+  "privacy": "Aggregate-only export. No messages, row scores, model weights, or credentials.",
+  "runner_exit_code": 0,
+  "schema": "threatlens-d1-aggregate-result-v1",
+  "source_bundle_sha256": "73c942f284ff66988f6ceec606766500dc1923ef4db670aaadad9552888d12e7",
+  "status": "metrics_reproduced",
+  "training": {
+    "compute": "Google Colab CPU",
+    "majority_baseline": {
+      "confusion_matrix": [
+        [
+          1911,
+          0
+        ],
+        [
+          2357,
+          0
+        ]
+      ],
+      "denominators": {
+        "false_positive_rate": 1911,
+        "precision": 0,
+        "recall": 2357,
+        "sample_count": 4268
+      },
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "selected_C": 4.0,
+    "selected_class_weight": null,
+    "selected_feature_set": "financial_word_char",
+    "test": {
+      "confusion_matrix": [
+        [
+          1884,
+          27
+        ],
+        [
+          77,
+          2280
+        ]
+      ],
+      "denominators": {
+        "false_positive_rate": 1911,
+        "precision": 2307,
+        "recall": 2357,
+        "sample_count": 4268
+      },
+      "f1": 0.9777015437392796,
+      "false_positive_rate": 0.0141287284144427,
+      "precision": 0.988296488946684,
+      "recall": 0.9673313534153585
+    }
+  }
+}
