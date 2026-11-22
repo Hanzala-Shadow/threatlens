@@ -1,0 +1,211 @@
+{
+  "architecture": "Shared URLBERT weights with root and deep-link residual heads",
+  "holdout_sha256": "21093e2902e5441c86a6daf95e86e7c332046e477fdf109a579d7bd81e586d6c",
+  "incumbent": {
+    "all": {
+      "balanced_accuracy": 0.649706962220693,
+      "benign": 1997,
+      "detected_phishing": 1291,
+      "false_warning_rate": 0.0025037556334501754,
+      "false_warnings": 5,
+      "phishing": 4276,
+      "recall": 0.30191768007483627
+    },
+    "deep": {
+      "balanced_accuracy": 0.6578503625380641,
+      "benign": 181,
+      "detected_phishing": 1092,
+      "false_warning_rate": 0.011049723756906077,
+      "false_warnings": 2,
+      "phishing": 3342,
+      "recall": 0.3267504488330341
+    },
+    "hannousse_yahiouche": {
+      "balanced_accuracy": 0.649706962220693,
+      "benign": 1997,
+      "detected_phishing": 1291,
+      "false_warning_rate": 0.0025037556334501754,
+      "false_warnings": 5,
+      "phishing": 4276,
+      "recall": 0.30191768007483627
+    },
+    "hostname": {
+      "balanced_accuracy": 0.6505167646306936,
+      "benign": 1997,
+      "detected_phishing": 1270,
+      "false_warning_rate": 0.0025037556334501754,
+      "false_warnings": 5,
+      "phishing": 4184,
+      "recall": 0.3035372848948375
+    },
+    "literal_ip": {
+      "balanced_accuracy": null,
+      "benign": 0,
+      "detected_phishing": 21,
+      "false_warning_rate": null,
+      "false_warnings": 0,
+      "phishing": 92,
+      "recall": 0.22826086956521738
+    },
+    "root": {
+      "balanced_accuracy": 0.6057050580611081,
+      "benign": 1816,
+      "detected_phishing": 199,
+      "false_warning_rate": 0.0016519823788546256,
+      "false_warnings": 3,
+      "phishing": 934,
+      "recall": 0.21306209850107066
+    }
+  },
+  "model_sha256": "b0f954a74e25ac8b8ece233d6f6e018958087628a77e96b6889bed89ebc62799",
+  "routed": {
+    "all": {
+      "balanced_accuracy": 0.7063251565842684,
+      "benign": 1997,
+      "detected_phishing": 1848,
+      "false_warning_rate": 0.019529293940911366,
+      "false_warnings": 39,
+      "phishing": 4276,
+      "recall": 0.4321796071094481
+    },
+    "deep": {
+      "balanced_accuracy": 0.6839736023355849,
+      "benign": 181,
+      "detected_phishing": 1322,
+      "false_warning_rate": 0.027624309392265192,
+      "false_warnings": 5,
+      "phishing": 3342,
+      "recall": 0.39557151406343505
+    },
+    "hannousse_yahiouche": {
+      "balanced_accuracy": 0.7063251565842684,
+      "benign": 1997,
+      "detected_phishing": 1848,
+      "false_warning_rate": 0.019529293940911366,
+      "false_warnings": 39,
+      "phishing": 4276,
+      "recall": 0.4321796071094481
+    },
+    "hostname": {
+      "balanced_accuracy": 0.7066550471022021,
+      "benign": 1997,
+      "detected_phishing": 1811,
+      "false_warning_rate": 0.019529293940911366,
+      "false_warnings": 39,
+      "phishing": 4184,
+      "recall": 0.4328393881453155
+    },
+    "literal_ip": {
+      "balanced_accuracy": null,
+      "benign": 0,
+      "detected_phishing": 37,
+      "false_warning_rate": null,
+      "false_warnings": 0,
+      "phishing": 92,
+      "recall": 0.40217391304347827
+    },
+    "root": {
+      "balanced_accuracy": 0.7722233489609373,
+      "benign": 1816,
+      "detected_phishing": 526,
+      "false_warning_rate": 0.018722466960352423,
+      "false_warnings": 34,
+      "phishing": 934,
+      "recall": 0.563169164882227
+    }
+  },
+  "scope": "Reused Hannousse holdout chosen before training. Results are comparative, not an untouched final evaluation.",
+  "threshold": 0.9885062575340271,
+  "validation": {
+    "akamai_luda": {
+      "balanced_accuracy": null,
+      "benign": 1547,
+      "detected_phishing": 0,
+      "false_warning_rate": 0.009696186166774402,
+      "false_warnings": 15,
+      "phishing": 0,
+      "recall": null
+    },
+    "all": {
+      "balanced_accuracy": 0.7816003462923937,
+      "benign": 18181,
+      "detected_phishing": 8354,
+      "false_warning_rate": 0.0027501237555690007,
+      "false_warnings": 50,
+      "phishing": 14761,
+      "recall": 0.5659508163403564
+    },
+    "dated_phishtank": {
+      "balanced_accuracy": null,
+      "benign": 0,
+      "detected_phishing": 817,
+      "false_warning_rate": null,
+      "false_warnings": 0,
+      "phishing": 1375,
+      "recall": 0.5941818181818181
+    },
+    "deep": {
+      "balanced_accuracy": 0.7318399081006255,
+      "benign": 17140,
+      "detected_phishing": 4125,
+      "false_warning_rate": 0.002158693115519253,
+      "false_warnings": 37,
+      "phishing": 8855,
+      "recall": 0.4658385093167702
+    },
+    "ebbu2017": {
+      "balanced_accuracy": 0.7356818186050236,
+      "benign": 5973,
+      "detected_phishing": 2340,
+      "false_warning_rate": 0.001841620626151013,
+      "false_warnings": 11,
+      "phishing": 4945,
+      "recall": 0.47320525783619816
+    },
+    "hostname": {
+      "balanced_accuracy": 0.781580106611771,
+      "benign": 18177,
+      "detected_phishing": 8337,
+      "false_warning_rate": 0.00275072894316994,
+      "false_warnings": 50,
+      "phishing": 14732,
+      "recall": 0.5659109421667119
+    },
+    "literal_ip": {
+      "balanced_accuracy": 0.7931034482758621,
+      "benign": 4,
+      "detected_phishing": 17,
+      "false_warning_rate": 0.0,
+      "false_warnings": 0,
+      "phishing": 29,
+      "recall": 0.5862068965517241
+    },
+    "phishtank_common_crawl": {
+      "balanced_accuracy": 0.8067732579306356,
+      "benign": 10286,
+      "detected_phishing": 5197,
+      "false_warning_rate": 0.0021388294769589733,
+      "false_warnings": 22,
+      "phishing": 8441,
+      "recall": 0.61568534533823
+    },
+    "public_apis": {
+      "balanced_accuracy": null,
+      "benign": 375,
+      "detected_phishing": 0,
+      "false_warning_rate": 0.005333333333333333,
+      "false_warnings": 2,
+      "phishing": 0,
+      "recall": null
+    },
+    "root": {
+      "balanced_accuracy": 0.8517817403815721,
+      "benign": 1041,
+      "detected_phishing": 4229,
+      "false_warning_rate": 0.012487992315081652,
+      "false_warnings": 13,
+      "phishing": 5906,
+      "recall": 0.7160514730782256
+    }
+  }
+}

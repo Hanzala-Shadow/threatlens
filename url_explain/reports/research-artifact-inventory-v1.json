@@ -1,0 +1,1181 @@
+{
+  "destination": "Hanzala-Shadow/threatlens",
+  "private": true,
+  "encoder_license_evidence": {
+    "url": "https://huggingface.co/api/models/CrabInHoney/urlbert-tiny-v6",
+    "publisher_revision": "020744435b3be870dabb2bba0b41237bea69b84b",
+    "license": "apache-2.0",
+    "local_bytes": "Hashes identify the historical local checkpoint, independent of subsequent publisher revisions."
+  },
+  "models": [
+    {
+      "id": "artifacts-model",
+      "artifact": "url_explain/artifacts/model.joblib",
+      "files": [
+        "url_explain/artifacts/model.joblib",
+        "url_explain/artifacts/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "host-path-comparison-hostname_and_path",
+      "artifact": "artifacts/host-path-comparison/hostname_and_path.joblib",
+      "files": [
+        "artifacts/host-path-comparison/hostname_and_path.joblib"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "host-path-comparison-hostname_only",
+      "artifact": "artifacts/host-path-comparison/hostname_only.joblib",
+      "files": [
+        "artifacts/host-path-comparison/hostname_only.joblib"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "host-path-comparison-urlbert_channels",
+      "artifact": "artifacts/host-path-comparison/urlbert_channels.joblib",
+      "files": [
+        "artifacts/host-path-comparison/urlbert_channels.joblib",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "artifacts/manifest.json",
+        "url_explain/reports/host-path-comparison.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "provenance_and_metrics": [
+        "artifacts/manifest.json",
+        "url_explain/reports/host-path-comparison.json"
+      ],
+      "research_role": "Frozen low-warning reference, saved cutoff 0.9929373059643841"
+    },
+    {
+      "id": "host-path-comparison-urlbert_routed",
+      "artifact": "artifacts/host-path-comparison/urlbert_routed.joblib",
+      "files": [
+        "artifacts/host-path-comparison/urlbert_routed.joblib",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "url_explain/reports/urlbert-routed-comparison.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "provenance_and_metrics": [
+        "url_explain/reports/urlbert-routed-comparison.json"
+      ]
+    },
+    {
+      "id": "phase-c9-hybrid-control-v1",
+      "artifact": "artifacts/phase-c9/hybrid-control-v1.joblib",
+      "files": [
+        "artifacts/phase-c9/hybrid-control-v1.joblib",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "url_explain/reports/phase-c9-comparison-v1.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "training": {
+        "rows": 100000,
+        "benign": 50000,
+        "phishing": 50000,
+        "source": "PhiUSIIL"
+      },
+      "training_record": {
+        "additional_truncation": {
+          "max_original_tokens": 1063,
+          "rows": 50000,
+          "truncated": 4
+        },
+        "artifact": {
+          "bytes": 5842241,
+          "path": "artifacts/phase-c9/hybrid-control-v1.joblib",
+          "sha256": "87fdeba290d8c7499a449e607f34200bde91b49c5dddf37406c35de703e0f2d7"
+        },
+        "development_log_loss": 2.784897575789014,
+        "fit_rows": 100000,
+        "iterations": [
+          12
+        ],
+        "shared_truncation": {
+          "max_original_tokens": 852,
+          "rows": 50000,
+          "truncated": 3
+        }
+      },
+      "cutoffs": {
+        "0.01%": {
+          "cutoff": 1.0000000000000002,
+          "warnings": 0
+        },
+        "0.1%": {
+          "cutoff": 0.9999999999999992,
+          "warnings": 36
+        }
+      },
+      "evaluation": {
+        "hannousse_v3": {
+          "budgets": {
+            "0.01%": {
+              "catches": 0,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.0008357997579324324,
+                  0.00339224046915605
+                ],
+                "partial_auc": [
+                  8.357997579324326e-08,
+                  3.39224046915605e-07
+                ],
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "warning_rate": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "normalized_partial_auc": 0.0014709567751335598,
+              "partial_auc": 1.47095677513356e-07,
+              "recall": 0.0,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "0.1%": {
+              "catches": 919,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.008357997579324325,
+                  0.0339224046915605
+                ],
+                "partial_auc": [
+                  8.357997579324326e-06,
+                  3.39224046915605e-05
+                ],
+                "recall": [
+                  0.17763262909272318,
+                  0.26206289942564504
+                ],
+                "warning_rate": [
+                  0.006229965527411268,
+                  0.01502088701659601
+                ]
+              },
+              "normalized_partial_auc": 0.014709567751335598,
+              "partial_auc": 1.4709567751335597e-05,
+              "recall": 0.2231665857212239,
+              "warning_rate": 0.01023541453428864,
+              "warnings": 20
+            }
+          },
+          "roc_auc": 0.8212115668635053
+        },
+        "urlphish_v2": {
+          "budgets": {
+            "0.01%": {
+              "catches": 0,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  1.510279420218787e-05,
+                  2.204068894030067e-05
+                ],
+                "partial_auc": [
+                  1.510279420218787e-09,
+                  2.204068894030067e-09
+                ],
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "warning_rate": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "normalized_partial_auc": 1.857066206678493e-05,
+              "partial_auc": 1.8570662066784932e-09,
+              "recall": 0.0,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "0.1%": {
+              "catches": 217,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.0001510279420218787,
+                  0.00022040688940300668
+                ],
+                "partial_auc": [
+                  1.510279420218787e-07,
+                  2.2040688940300667e-07
+                ],
+                "recall": [
+                  0.030700083542188804,
+                  0.041123379529678886
+                ],
+                "warning_rate": [
+                  0.07536804014913281,
+                  0.07899638842099348
+                ]
+              },
+              "normalized_partial_auc": 0.0001857066206678493,
+              "partial_auc": 1.857066206678493e-07,
+              "recall": 0.035873698131922635,
+              "warning_rate": 0.07711005320638477,
+              "warnings": 6884
+            }
+          },
+          "roc_auc": 0.477528459242565
+        }
+      },
+      "runtime": {
+        "joblib": "1.5.3",
+        "numpy": "2.5.1",
+        "safetensors": "0.8.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.13.0",
+        "transformers": "5.14.1"
+      },
+      "provenance_and_metrics": [
+        "url_explain/reports/phase-c9-comparison-v1.json"
+      ]
+    },
+    {
+      "id": "phase-c9-hybrid-mixture-v1",
+      "artifact": "artifacts/phase-c9/hybrid-mixture-v1.joblib",
+      "files": [
+        "artifacts/phase-c9/hybrid-mixture-v1.joblib",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "url_explain/reports/phase-c9-comparison-v1.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "training": {
+        "rows": 100000,
+        "benign": 50000,
+        "phishing": 50000,
+        "source": "PhiUSIIL + PhreshPhish"
+      },
+      "training_record": {
+        "additional_truncation": {
+          "max_original_tokens": 1317,
+          "rows": 50000,
+          "truncated": 24
+        },
+        "artifact": {
+          "bytes": 7852396,
+          "path": "artifacts/phase-c9/hybrid-mixture-v1.joblib",
+          "sha256": "c067a03bbcb5891bc5a1ab0ba50367ce35a6b9dff9bffdf978c32cd4ebb20678"
+        },
+        "development_log_loss": 0.09174351464839489,
+        "fit_rows": 100000,
+        "iterations": [
+          28
+        ],
+        "shared_truncation": {
+          "max_original_tokens": 852,
+          "rows": 50000,
+          "truncated": 3
+        }
+      },
+      "cutoffs": {
+        "0.01%": {
+          "cutoff": 0.9997534144962361,
+          "warnings": 3
+        },
+        "0.1%": {
+          "cutoff": 0.9947643244082909,
+          "warnings": 36
+        }
+      },
+      "evaluation": {
+        "hannousse_v3": {
+          "budgets": {
+            "0.01%": {
+              "catches": 988,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.00041655175529056016,
+                  0.08944539073181534
+                ],
+                "partial_auc": [
+                  4.1655175529056016e-08,
+                  8.944539073181536e-06
+                ],
+                "recall": [
+                  0.21447477651923244,
+                  0.2689902098173629
+                ],
+                "warning_rate": [
+                  0.01195938105647364,
+                  0.02356429340972974
+                ]
+              },
+              "normalized_partial_auc": 0.0012141816415735794,
+              "partial_auc": 1.2141816415735794e-07,
+              "recall": 0.23992229237493928,
+              "warning_rate": 0.017400204708290685,
+              "warnings": 34
+            },
+            "0.1%": {
+              "catches": 2752,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.0005002975254812566,
+                  0.09711894112260164
+                ],
+                "partial_auc": [
+                  5.002975254812567e-07,
+                  9.711894112260163e-05
+                ],
+                "recall": [
+                  0.6328696008533218,
+                  0.7050711959986855
+                ],
+                "warning_rate": [
+                  0.15748202707995482,
+                  0.1918953371928827
+                ]
+              },
+              "normalized_partial_auc": 0.02706021893546718,
+              "partial_auc": 2.706021893546718e-05,
+              "recall": 0.6682855755220981,
+              "warning_rate": 0.17400204708290687,
+              "warnings": 340
+            }
+          },
+          "roc_auc": 0.8420724999415861
+        },
+        "urlphish_v2": {
+          "budgets": {
+            "0.01%": {
+              "catches": 1254,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.041581160907302295,
+                  0.06898708953069102
+                ],
+                "partial_auc": [
+                  4.158116090730229e-06,
+                  6.898708953069102e-06
+                ],
+                "recall": [
+                  0.19525422194127312,
+                  0.22027697001821017
+                ],
+                "warning_rate": [
+                  0.010485102120331824,
+                  0.011941234140628533
+                ]
+              },
+              "normalized_partial_auc": 0.05265247468644824,
+              "partial_auc": 5.265247468644825e-06,
+              "recall": 0.20730699289138702,
+              "warning_rate": 0.011212545505460655,
+              "warnings": 1001
+            },
+            "0.1%": {
+              "catches": 3334,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.10077096905705653,
+                  0.12410913839317878
+                ],
+                "partial_auc": [
+                  0.00010077096905705654,
+                  0.00012410913839317877
+                ],
+                "recall": [
+                  0.5367665165326105,
+                  0.5662768029797435
+                ],
+                "warning_rate": [
+                  0.1256354326821715,
+                  0.131470989123315
+                ]
+              },
+              "normalized_partial_auc": 0.11203288517617645,
+              "partial_auc": 0.00011203288517617644,
+              "recall": 0.5511654818978343,
+              "warning_rate": 0.12825539064687763,
+              "warnings": 11450
+            }
+          },
+          "roc_auc": 0.7966113776601275
+        }
+      },
+      "runtime": {
+        "joblib": "1.5.3",
+        "numpy": "2.5.1",
+        "safetensors": "0.8.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.13.0",
+        "transformers": "5.14.1"
+      },
+      "provenance_and_metrics": [
+        "url_explain/reports/phase-c9-comparison-v1.json"
+      ]
+    },
+    {
+      "id": "url-boosted-deep-link-refit-1-model",
+      "artifact": "artifacts/url-boosted-deep-link-refit-1/model.joblib",
+      "files": [
+        "artifacts/url-boosted-deep-link-refit-1/model.joblib",
+        "artifacts/url-boosted-deep-link-refit-1/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "url-boosted-dev-1-model",
+      "artifact": "artifacts/url-boosted-dev-1/model.joblib",
+      "files": [
+        "artifacts/url-boosted-dev-1/model.joblib",
+        "artifacts/url-boosted-dev-1/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "url-boosted-fresh-1-model",
+      "artifact": "artifacts/url-boosted-fresh-1/model.joblib",
+      "files": [
+        "artifacts/url-boosted-fresh-1/model.joblib",
+        "artifacts/url-boosted-fresh-1/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "url-logistic-deep-link-refit-1-model",
+      "artifact": "artifacts/url-logistic-deep-link-refit-1/model.joblib",
+      "files": [
+        "artifacts/url-logistic-deep-link-refit-1/model.joblib",
+        "artifacts/url-logistic-deep-link-refit-1/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "url-logistic-fresh-1-model",
+      "artifact": "artifacts/url-logistic-fresh-1/model.joblib",
+      "files": [
+        "artifacts/url-logistic-fresh-1/model.joblib",
+        "artifacts/url-logistic-fresh-1/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "url-rebuild-dev-1-model",
+      "artifact": "artifacts/url-rebuild-dev-1/model.joblib",
+      "files": [
+        "artifacts/url-rebuild-dev-1/model.joblib",
+        "artifacts/url-rebuild-dev-1/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "url-rebuild-dev-2-model",
+      "artifact": "artifacts/url-rebuild-dev-2/model.joblib",
+      "files": [
+        "artifacts/url-rebuild-dev-2/model.joblib",
+        "artifacts/url-rebuild-dev-2/manifest.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6"
+    },
+    {
+      "id": "phase-c2-catboost-structural-v1",
+      "artifact": "artifacts/phase-c2/catboost-structural-v1.cbm",
+      "files": [
+        "artifacts/phase-c2/catboost-structural-v1.cbm",
+        "url_explain/reports/phase-c2-catboost-v1.json",
+        "url_explain/reports/phase-c3-comparison-v1.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "provenance_and_metrics": [
+        "url_explain/reports/phase-c2-catboost-v1.json",
+        "url_explain/reports/phase-c3-comparison-v1.json"
+      ]
+    },
+    {
+      "id": "phase-c4-urlbert-finetuned-v1",
+      "artifact": "artifacts/phase-c4/urlbert-finetuned-v1.safetensors",
+      "files": [
+        "artifacts/phase-c4/urlbert-finetuned-v1.safetensors",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "url_explain/reports/phase-c4-training-v1.json",
+        "url_explain/reports/phase-c4-comparison-v1.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "provenance_and_metrics": [
+        "url_explain/reports/phase-c4-training-v1.json",
+        "url_explain/reports/phase-c4-comparison-v1.json"
+      ]
+    },
+    {
+      "id": "phase-c8-urlbert-control-v1",
+      "artifact": "artifacts/phase-c8/urlbert-control-v1.safetensors",
+      "files": [
+        "artifacts/phase-c8/urlbert-control-v1.safetensors",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "url_explain/reports/phase-c8-comparison-v1.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "training": {
+        "rows": 100000,
+        "benign": 50000,
+        "phishing": 50000,
+        "source": "PhiUSIIL"
+      },
+      "training_record": {
+        "artifact": {
+          "bytes": 8138612,
+          "path": "artifacts/phase-c8/urlbert-control-v1.safetensors",
+          "sha256": "72f97d4b58d2b0b2b666bd15148e2042d9f3f7bec25d7501cb171d0be5be69e2"
+        },
+        "best_epoch": 1,
+        "history": [
+          {
+            "development_log_loss": 0.9623457004172099,
+            "epoch": 1,
+            "train_log_loss": 0.050181425254791974
+          },
+          {
+            "development_log_loss": 1.2592386563232814,
+            "epoch": 2,
+            "train_log_loss": 0.0028480937649309635
+          },
+          {
+            "development_log_loss": 1.3948775249339267,
+            "epoch": 3,
+            "train_log_loss": 0.002011376168644056
+          }
+        ],
+        "training_coverage": {
+          "max_original_tokens": 1063,
+          "rows": 100000,
+          "truncated": 7
+        }
+      },
+      "cutoffs": {
+        "0.01%": {
+          "cutoff": 0.9981954693794252,
+          "warnings": 3
+        },
+        "0.1%": {
+          "cutoff": 0.9980618357658387,
+          "warnings": 36
+        }
+      },
+      "evaluation": {
+        "hannousse_v3": {
+          "budgets": {
+            "0.01%": {
+              "catches": 94,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.07920775682636322,
+                  0.12514611285228433
+                ],
+                "partial_auc": [
+                  7.920775682636321e-06,
+                  1.2514611285228434e-05
+                ],
+                "recall": [
+                  0.018043921684555212,
+                  0.027876385027690586
+                ],
+                "warning_rate": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "normalized_partial_auc": 0.0940013841670714,
+              "partial_auc": 9.40013841670714e-06,
+              "recall": 0.022826614861583293,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "0.1%": {
+              "catches": 398,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.08149034666165757,
+                  0.12665598587640114
+                ],
+                "partial_auc": [
+                  8.149034666165757e-05,
+                  0.00012665598587640115
+                ],
+                "recall": [
+                  0.08066947954772198,
+                  0.1126342322963543
+                ],
+                "warning_rate": [
+                  0.0,
+                  0.0015774327260015147
+                ]
+              },
+              "normalized_partial_auc": 0.1009162659577271,
+              "partial_auc": 0.0001009162659577271,
+              "recall": 0.09664885866925692,
+              "warning_rate": 0.0005117707267144319,
+              "warnings": 1
+            }
+          },
+          "roc_auc": 0.8754365834295544
+        },
+        "urlphish_v2": {
+          "budgets": {
+            "0.01%": {
+              "catches": 96,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.00811613957321851,
+                  0.020415515141216308
+                ],
+                "partial_auc": [
+                  8.116139573218509e-07,
+                  2.041551514121631e-06
+                ],
+                "recall": [
+                  0.012495675797357655,
+                  0.019381213771531815
+                ],
+                "warning_rate": [
+                  2.2283086505579304e-05,
+                  0.00012352198228115133
+                ]
+              },
+              "normalized_partial_auc": 0.013325136791253765,
+              "partial_auc": 1.3325136791253767e-06,
+              "recall": 0.01587039180029757,
+              "warning_rate": 6.720806496779614e-05,
+              "warnings": 6
+            },
+            "0.1%": {
+              "catches": 546,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.03156908186542016,
+                  0.04645199484908195
+                ],
+                "partial_auc": [
+                  3.156908186542016e-05,
+                  4.6451994849081946e-05
+                ],
+                "recall": [
+                  0.08234067765684025,
+                  0.09848906632791185
+                ],
+                "warning_rate": [
+                  0.001964122823515385,
+                  0.0027326483021775203
+                ]
+              },
+              "normalized_partial_auc": 0.03869398697160902,
+              "partial_auc": 3.8693986971609025e-05,
+              "recall": 0.09026285336419243,
+              "warning_rate": 0.0023410809297115653,
+              "warnings": 209
+            }
+          },
+          "roc_auc": 0.8399291791359399
+        }
+      },
+      "runtime": {
+        "joblib": "1.5.3",
+        "numpy": "2.5.1",
+        "safetensors": "0.8.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.13.0",
+        "transformers": "5.14.1"
+      },
+      "provenance_and_metrics": [
+        "url_explain/reports/phase-c8-comparison-v1.json"
+      ]
+    },
+    {
+      "id": "phase-c8-urlbert-mixture-v1",
+      "artifact": "artifacts/phase-c8/urlbert-mixture-v1.safetensors",
+      "files": [
+        "artifacts/phase-c8/urlbert-mixture-v1.safetensors",
+        "artifacts/urlbert-tiny-v6/config.json",
+        "artifacts/urlbert-tiny-v6/model.safetensors",
+        "artifacts/urlbert-tiny-v6/tokenizer.json",
+        "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+        "url_explain/reports/phase-c8-comparison-v1.json"
+      ],
+      "status": "COMPLETE_FITTED_ARTIFACT_EXTERNAL_CODE_REQUIRED",
+      "inference_code": "url_explain/",
+      "limitations": "Research artifact. Use original normalizer and dependency versions. No prospective final validation.",
+      "encoder_license": "Apache-2.0 where URLBERT is used",
+      "encoder_origin": "https://huggingface.co/CrabInHoney/urlbert-tiny-v6",
+      "training": {
+        "rows": 100000,
+        "benign": 50000,
+        "phishing": 50000,
+        "source": "PhiUSIIL + PhreshPhish"
+      },
+      "training_record": {
+        "artifact": {
+          "bytes": 8138612,
+          "path": "artifacts/phase-c8/urlbert-mixture-v1.safetensors",
+          "sha256": "36b203280959a8d7781a8d468aaed272a29cb09da7d42925661298a7868e0c3f"
+        },
+        "best_epoch": 3,
+        "history": [
+          {
+            "development_log_loss": 0.07741344520459188,
+            "epoch": 1,
+            "train_log_loss": 0.12722103573918342
+          },
+          {
+            "development_log_loss": 0.06686251213192992,
+            "epoch": 2,
+            "train_log_loss": 0.05545838944151998
+          },
+          {
+            "development_log_loss": 0.06583232230238537,
+            "epoch": 3,
+            "train_log_loss": 0.04277693495333195
+          }
+        ],
+        "training_coverage": {
+          "max_original_tokens": 1317,
+          "rows": 100000,
+          "truncated": 27
+        }
+      },
+      "cutoffs": {
+        "0.01%": {
+          "cutoff": 0.9987768530845643,
+          "warnings": 3
+        },
+        "0.1%": {
+          "cutoff": 0.9959543943405152,
+          "warnings": 36
+        }
+      },
+      "evaluation": {
+        "hannousse_v3": {
+          "budgets": {
+            "0.01%": {
+              "catches": 1024,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.016526261723809235,
+                  0.07948004119484431
+                ],
+                "partial_auc": [
+                  1.6526261723809238e-06,
+                  7.948004119484433e-06
+                ],
+                "recall": [
+                  0.17074500752075625,
+                  0.38692171724606433
+                ],
+                "warning_rate": [
+                  0.010575823326043225,
+                  0.02148938325105615
+                ]
+              },
+              "normalized_partial_auc": 0.022826614861583293,
+              "partial_auc": 2.2826614861583295e-06,
+              "recall": 0.24866440019426905,
+              "warning_rate": 0.01586489252814739,
+              "warnings": 31
+            },
+            "0.1%": {
+              "catches": 2928,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.018120589259786487,
+                  0.08432912572179188
+                ],
+                "partial_auc": [
+                  1.812058925978649e-05,
+                  8.432912572179189e-05
+                ],
+                "recall": [
+                  0.6652405384871654,
+                  0.769649699678904
+                ],
+                "warning_rate": [
+                  0.10852640672193703,
+                  0.13661017279492202
+                ]
+              },
+              "normalized_partial_auc": 0.03705379135363481,
+              "partial_auc": 3.7053791353634815e-05,
+              "recall": 0.7110247693054881,
+              "warning_rate": 0.1218014329580348,
+              "warnings": 238
+            }
+          },
+          "roc_auc": 0.8871385852261068
+        },
+        "urlphish_v2": {
+          "budgets": {
+            "0.01%": {
+              "catches": 2671,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.026235321478841864,
+                  0.03883077844891949
+                ],
+                "partial_auc": [
+                  2.6235321478841866e-06,
+                  3.883077844891949e-06
+                ],
+                "recall": [
+                  0.4274159447854583,
+                  0.4559880785048675
+                ],
+                "warning_rate": [
+                  0.01221851934691758,
+                  0.013759684236119032
+                ]
+              },
+              "normalized_partial_auc": 0.030977114509485894,
+              "partial_auc": 3.0977114509485895e-06,
+              "recall": 0.4415605885270293,
+              "warning_rate": 0.012982357882945954,
+              "warnings": 1159
+            },
+            "0.1%": {
+              "catches": 4357,
+              "intervals_95": {
+                "normalized_partial_auc": [
+                  0.073869978684993,
+                  0.10263920221924756
+                ],
+                "partial_auc": [
+                  7.3869978684993e-05,
+                  0.00010263920221924758
+                ],
+                "recall": [
+                  0.7060974472879521,
+                  0.7352825642030306
+                ],
+                "warning_rate": [
+                  0.0711916784611866,
+                  0.07528542483269171
+                ]
+              },
+              "normalized_partial_auc": 0.0874637446987935,
+              "partial_auc": 8.74637446987935e-05,
+              "recall": 0.7202843445197553,
+              "warning_rate": 0.07323438812657519,
+              "warnings": 6538
+            }
+          },
+          "roc_auc": 0.9057279959394376
+        }
+      },
+      "runtime": {
+        "joblib": "1.5.3",
+        "numpy": "2.5.1",
+        "safetensors": "0.8.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.13.0",
+        "transformers": "5.14.1"
+      },
+      "provenance_and_metrics": [
+        "url_explain/reports/phase-c8-comparison-v1.json"
+      ],
+      "research_role": "Priority for high-recall research; live warning reliability unvalidated"
+    },
+    {
+      "id": "original-urlbert",
+      "status": "INCOMPLETE_ORIGINAL_FITTED_LOGISTIC_HEAD_MISSING",
+      "files": [],
+      "artifact": null,
+      "inference_code": "url_explain/compare_urlbert.py"
+    }
+  ],
+  "files": [
+    {
+      "path": "artifacts/host-path-comparison/hostname_and_path.joblib",
+      "bytes": 12840601,
+      "sha256": "8c3322facc72acade7136b5a79a5561c8396d4253782f43a1ed8c161bb5d94d8"
+    },
+    {
+      "path": "artifacts/host-path-comparison/hostname_only.joblib",
+      "bytes": 2987021,
+      "sha256": "787ae94d29c06185a122ccd2936fc10d24e0f40dd50dfd4e192ca95638cf736c"
+    },
+    {
+      "path": "artifacts/host-path-comparison/urlbert_channels.joblib",
+      "bytes": 12857790,
+      "sha256": "4f0d2cdae946572009540e126de129659ac4897f21152a5ce9fb96b560cc03d7"
+    },
+    {
+      "path": "artifacts/host-path-comparison/urlbert_routed.joblib",
+      "bytes": 10091,
+      "sha256": "b0f954a74e25ac8b8ece233d6f6e018958087628a77e96b6889bed89ebc62799"
+    },
+    {
+      "path": "artifacts/manifest.json",
+      "bytes": 1051,
+      "sha256": "f7d79e95ffe79682df33ea9a15b3a5832621c26e652b4aa23ce8d8a890f9a471"
+    },
+    {
+      "path": "artifacts/phase-c2/catboost-structural-v1.cbm",
+      "bytes": 443160,
+      "sha256": "445e1d4ee72b7b562ae17330d05b499156a1dcdc91b2a877223de464f7afb942"
+    },
+    {
+      "path": "artifacts/phase-c4/urlbert-finetuned-v1.safetensors",
+      "bytes": 8138612,
+      "sha256": "69967cd62605fc84ceb3731ff67223c52c483accecbb034586a2d133b82532c8"
+    },
+    {
+      "path": "artifacts/phase-c8/urlbert-control-v1.safetensors",
+      "bytes": 8138612,
+      "sha256": "72f97d4b58d2b0b2b666bd15148e2042d9f3f7bec25d7501cb171d0be5be69e2"
+    },
+    {
+      "path": "artifacts/phase-c8/urlbert-mixture-v1.safetensors",
+      "bytes": 8138612,
+      "sha256": "36b203280959a8d7781a8d468aaed272a29cb09da7d42925661298a7868e0c3f"
+    },
+    {
+      "path": "artifacts/phase-c9/hybrid-control-v1.joblib",
+      "bytes": 5842241,
+      "sha256": "87fdeba290d8c7499a449e607f34200bde91b49c5dddf37406c35de703e0f2d7"
+    },
+    {
+      "path": "artifacts/phase-c9/hybrid-mixture-v1.joblib",
+      "bytes": 7852396,
+      "sha256": "c067a03bbcb5891bc5a1ab0ba50367ce35a6b9dff9bffdf978c32cd4ebb20678"
+    },
+    {
+      "path": "artifacts/url-boosted-deep-link-refit-1/manifest.json",
+      "bytes": 2792,
+      "sha256": "f871184d223be0f77d934ea84b4a0ddb455f04f3a38f21a748fc19a349518656"
+    },
+    {
+      "path": "artifacts/url-boosted-deep-link-refit-1/model.joblib",
+      "bytes": 311528,
+      "sha256": "dd6db0dbe5fdb06b780f985195b502103ca5b7f946933d964468a06fd092e305"
+    },
+    {
+      "path": "artifacts/url-boosted-dev-1/manifest.json",
+      "bytes": 2534,
+      "sha256": "4e02d20052bcc39d11a9f2fdba3890b058c4d2a1552fd84727ddab59036af75c"
+    },
+    {
+      "path": "artifacts/url-boosted-dev-1/model.joblib",
+      "bytes": 314213,
+      "sha256": "9a90f66a981bac91ce91f6ee7c0df4ecdd75e5fca77ad18cbec1ea2d8736de67"
+    },
+    {
+      "path": "artifacts/url-boosted-fresh-1/manifest.json",
+      "bytes": 2782,
+      "sha256": "836c2bae1df8f36dba78877aee255665e0c4d6c6d1660f73fec2163721912bb6"
+    },
+    {
+      "path": "artifacts/url-boosted-fresh-1/model.joblib",
+      "bytes": 324710,
+      "sha256": "362f87035899019ef82cf67a086c23a49852c6e5ce1e0520406be00f231b2c8b"
+    },
+    {
+      "path": "artifacts/url-logistic-deep-link-refit-1/manifest.json",
+      "bytes": 2792,
+      "sha256": "655a0820216417581e5267e2fd8371ddb8458b65a733257b042e781695bbf7ac"
+    },
+    {
+      "path": "artifacts/url-logistic-deep-link-refit-1/model.joblib",
+      "bytes": 58106508,
+      "sha256": "1d479ec011848c0d7f2c0dea4794da9e109758a0305c604fd88ce6b358991c61"
+    },
+    {
+      "path": "artifacts/url-logistic-fresh-1/manifest.json",
+      "bytes": 2783,
+      "sha256": "369d706565738804de34a060d8d562e22f96110cb837855b1fa7fbe7420e3dac"
+    },
+    {
+      "path": "artifacts/url-logistic-fresh-1/model.joblib",
+      "bytes": 6491,
+      "sha256": "5d6e0e17553e808ffbc06305dce4952adf4def856502d385d2456dd40b8e8664"
+    },
+    {
+      "path": "artifacts/url-rebuild-dev-1/manifest.json",
+      "bytes": 1635,
+      "sha256": "09514da653667b434604059304d47eb59e33f947eb53e0468afdd7aa03196afb"
+    },
+    {
+      "path": "artifacts/url-rebuild-dev-1/model.joblib",
+      "bytes": 22542467,
+      "sha256": "85eefd45956e773f5684d5f7aa43e8bb79b6f69db8e70aeb5db16dce2d121f99"
+    },
+    {
+      "path": "artifacts/url-rebuild-dev-2/manifest.json",
+      "bytes": 2534,
+      "sha256": "ee85ce0d9a64ebc70d0a856d6d497f414be011c74e38fff15b27c946a73b5a12"
+    },
+    {
+      "path": "artifacts/url-rebuild-dev-2/model.joblib",
+      "bytes": 24001717,
+      "sha256": "67d9cb467065a2dcb428bcbe6e0f37567960916dc77051315ea1ea115152fbb1"
+    },
+    {
+      "path": "artifacts/urlbert-tiny-v6/config.json",
+      "bytes": 1439,
+      "sha256": "e03f3be6c5367503398e2f376d427b858126628d71edf6d8c5657898214b422a"
+    },
+    {
+      "path": "artifacts/urlbert-tiny-v6/model.safetensors",
+      "bytes": 8137160,
+      "sha256": "880ec26f8ffa1ded0271d9eaac9ac89142150670097b8265b6c36078d754858a"
+    },
+    {
+      "path": "artifacts/urlbert-tiny-v6/tokenizer.json",
+      "bytes": 522873,
+      "sha256": "fb33f4dcbb63482e875a8c40ed58a6cbb5231e8b94f9001b0981a34c18cf5877"
+    },
+    {
+      "path": "artifacts/urlbert-tiny-v6/tokenizer_config.json",
+      "bytes": 531,
+      "sha256": "ef82b6afebf87ecb04a69c235c8dfe8cf37e9693a98867032a375d058c64d4ec"
+    },
+    {
+      "path": "url_explain/artifacts/manifest.json",
+      "bytes": 788,
+      "sha256": "073eeac70159c3d0e6853d60970fb66907e21167f341a58fed004de009f0d6e4"
+    },
+    {
+      "path": "url_explain/artifacts/model.joblib",
+      "bytes": 21386001,
+      "sha256": "c54eb19c32311ac0a9ca8478f37f0ce28fb9aab1016e0393438e0b59d90491c8"
+    },
+    {
+      "path": "url_explain/reports/host-path-comparison.json",
+      "bytes": 33133,
+      "sha256": "bd8b53ff21fd6e3ccc39e0b421f3a56664a195dc2c3ad45191bd33f83fc0bb05"
+    },
+    {
+      "path": "url_explain/reports/phase-c2-catboost-v1.json",
+      "bytes": 1766,
+      "sha256": "f82fb2385244768f18b59aefc6cec8d1122bda9b4b2a7acc89bd864d205462b0"
+    },
+    {
+      "path": "url_explain/reports/phase-c3-comparison-v1.json",
+      "bytes": 20645,
+      "sha256": "95a91942bd268a355e8e1549b184bf88624c22517378057d284700b79bcca610"
+    },
+    {
+      "path": "url_explain/reports/phase-c4-comparison-v1.json",
+      "bytes": 20562,
+      "sha256": "d8a53eb52a12a3a0c78d458f4c4330aa316d6ae4025dd354b74aec78a8f00eaa"
+    },
+    {
+      "path": "url_explain/reports/phase-c4-training-v1.json",
+      "bytes": 2742,
+      "sha256": "72e07f68615e95864196a8de12895d7f977f453221877f1cf808989f8bf943ea"
+    },
+    {
+      "path": "url_explain/reports/phase-c8-comparison-v1.json",
+      "bytes": 40320,
+      "sha256": "6dbe85e957c585f8858fdd0857569bdff282f9b06afa33100c8c1eeac072b8a7"
+    },
+    {
+      "path": "url_explain/reports/phase-c9-comparison-v1.json",
+      "bytes": 94837,
+      "sha256": "6d3232845df645663135685de02c961935134c2c8f106040d46c58e9aafdd0b2"
+    },
+    {
+      "path": "url_explain/reports/urlbert-routed-comparison.json",
+      "bytes": 6308,
+      "sha256": "796cc4a6abbf44dafaa774595e0d9b65eed29b01f2df9db9adbe2669b57a6ce0"
+    }
+  ],
+  "original_publication": "l232509/threatlens-url-artifacts"
+}

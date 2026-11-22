@@ -1,0 +1,6 @@
+outs:
+- md5: 5d834d1be1d70bdc2db5f51e1e019bcc.dir
+  size: 84163803
+  nfiles: 68
+  hash: md5
+  path: c8-metadata

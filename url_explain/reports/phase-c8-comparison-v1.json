@@ -1,0 +1,1350 @@
+{
+  "cutoffs": {
+    "0.01%": {
+      "control": {
+        "cutoff": 0.9981954693794252,
+        "warnings": 3
+      },
+      "hybrid": {
+        "cutoff": 0.9988995998224119,
+        "warnings": 3
+      },
+      "mixture": {
+        "cutoff": 0.9987768530845643,
+        "warnings": 3
+      }
+    },
+    "0.1%": {
+      "control": {
+        "cutoff": 0.9980618357658387,
+        "warnings": 36
+      },
+      "hybrid": {
+        "cutoff": 0.9975461952019296,
+        "warnings": 36
+      },
+      "mixture": {
+        "cutoff": 0.9959543943405152,
+        "warnings": 36
+      }
+    }
+  },
+  "deployed_hybrid_cutoff": 0.9929373059643841,
+  "hannousse_0.01%": "INCONCLUSIVE",
+  "hybrid": {
+    "hannousse_v3": {
+      "all": {
+        "auc": {
+          "deployed": 0.9531907500485921,
+          "hybrid": 0.9531907500485921
+        },
+        "benign": 1954,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.1949050043276529,
+                  0.24246320423089054
+                ],
+                "deployed_minus_calibrated": [
+                  0.17779239033208255,
+                  0.2282802191298839
+                ],
+                "hybrid": [
+                  0.011553855215405081,
+                  0.02119116954070876
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0005130442656014823,
+                  0.005219891256487041
+                ],
+                "deployed_minus_calibrated": [
+                  0.0005130442656014823,
+                  0.005219891256487041
+                ],
+                "hybrid": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 901,
+                "recall": 0.218795531811559,
+                "warning_rate": 0.00255885363357216,
+                "warnings": 5
+              },
+              "hybrid": {
+                "catches": 66,
+                "recall": 0.016027197668771247,
+                "warning_rate": 0.0,
+                "warnings": 0
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.1946815241797871,
+                  0.24151226248710525
+                ],
+                "deployed_minus_calibrated": [
+                  0.13419440965126245,
+                  0.18899789415061174
+                ],
+                "hybrid": [
+                  0.047452135394407575,
+                  0.07212510970807176
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0005181213057423916,
+                  0.005113131230335626
+                ],
+                "deployed_minus_calibrated": [
+                  0.000504534506982408,
+                  0.004153956678196876
+                ],
+                "hybrid": [
+                  0.0,
+                  0.00157664550110119
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 901,
+                "recall": 0.218795531811559,
+                "warning_rate": 0.00255885363357216,
+                "warnings": 5
+              },
+              "hybrid": {
+                "catches": 243,
+                "recall": 0.05900922778047596,
+                "warning_rate": 0.0005117707267144319,
+                "warnings": 1
+              }
+            }
+          }
+        },
+        "domains": 4533,
+        "positives": 4118
+      },
+      "deep": {
+        "auc": {
+          "deployed": 0.932489166467489,
+          "hybrid": 0.932489166467489
+        },
+        "benign": 177,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.19113787774338697,
+                  0.2439529225053004
+                ],
+                "deployed_minus_calibrated": [
+                  0.17589267611271003,
+                  0.23236294960164205
+                ],
+                "hybrid": [
+                  0.009080905556092023,
+                  0.018959903406723082
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0,
+                  0.0
+                ],
+                "deployed_minus_calibrated": [
+                  0.0,
+                  0.0
+                ],
+                "hybrid": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 714,
+                "recall": 0.21888412017167383,
+                "warning_rate": 0.0,
+                "warnings": 0
+              },
+              "hybrid": {
+                "catches": 44,
+                "recall": 0.0134886572654813,
+                "warning_rate": 0.0,
+                "warnings": 0
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.19115328512818489,
+                  0.24689290548682843
+                ],
+                "deployed_minus_calibrated": [
+                  0.13287067495126706,
+                  0.19795629451083893
+                ],
+                "hybrid": [
+                  0.04325093680560712,
+                  0.06862334572262115
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0,
+                  0.0
+                ],
+                "deployed_minus_calibrated": [
+                  0.0,
+                  0.0
+                ],
+                "hybrid": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 714,
+                "recall": 0.21888412017167383,
+                "warning_rate": 0.0,
+                "warnings": 0
+              },
+              "hybrid": {
+                "catches": 180,
+                "recall": 0.05518087063151441,
+                "warning_rate": 0.0,
+                "warnings": 0
+              }
+            }
+          }
+        },
+        "domains": 2062,
+        "positives": 3262
+      },
+      "root": {
+        "auc": {
+          "deployed": 0.9510838123688459,
+          "hybrid": 0.9510838123688459
+        },
+        "benign": 1777,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.18651343079215496,
+                  0.24909684537918908
+                ],
+                "deployed_minus_calibrated": [
+                  0.16173073329017684,
+                  0.2221048513302034
+                ],
+                "hybrid": [
+                  0.016203235388567758,
+                  0.036896004472736554
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0005636978579481398,
+                  0.005537175251470169
+                ],
+                "deployed_minus_calibrated": [
+                  0.0005636978579481398,
+                  0.005537175251470169
+                ],
+                "hybrid": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 187,
+                "recall": 0.21845794392523366,
+                "warning_rate": 0.0028137310073157004,
+                "warnings": 5
+              },
+              "hybrid": {
+                "catches": 22,
+                "recall": 0.02570093457943925,
+                "warning_rate": 0.0,
+                "warnings": 0
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.18697636700648748,
+                  0.2503033664363295
+                ],
+                "deployed_minus_calibrated": [
+                  0.1213106034182072,
+                  0.16826093464229183
+                ],
+                "hybrid": [
+                  0.053833299249760415,
+                  0.09325244107567858
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0005605381165919282,
+                  0.005568006278266156
+                ],
+                "deployed_minus_calibrated": [
+                  0.0,
+                  0.004566536763610416
+                ],
+                "hybrid": [
+                  0.0,
+                  0.002222253103576061
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 187,
+                "recall": 0.21845794392523366,
+                "warning_rate": 0.0028137310073157004,
+                "warnings": 5
+              },
+              "hybrid": {
+                "catches": 63,
+                "recall": 0.07359813084112149,
+                "warning_rate": 0.0005627462014631402,
+                "warnings": 1
+              }
+            }
+          }
+        },
+        "domains": 2532,
+        "positives": 856
+      }
+    },
+    "urlphish_v2": {
+      "all": {
+        "auc": {
+          "deployed": 0.9853720704047719,
+          "hybrid": 0.9853720704047719
+        },
+        "benign": 89275,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.5314603025609309,
+                  0.5602911215264175
+                ],
+                "deployed_minus_calibrated": [
+                  0.34576624943916123,
+                  0.37220296332867686
+                ],
+                "hybrid": [
+                  0.17562652827178454,
+                  0.19821884590534647
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0004713213067201359,
+                  0.0008642707935721274
+                ],
+                "deployed_minus_calibrated": [
+                  0.0004466517728010414,
+                  0.0008476161795598043
+                ],
+                "hybrid": [
+                  0.0,
+                  5.599163813121906e-05
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 3301,
+                "recall": 0.545710034716482,
+                "warning_rate": 0.000660879305516662,
+                "warnings": 59
+              },
+              "hybrid": {
+                "catches": 1130,
+                "recall": 0.18680773681600266,
+                "warning_rate": 2.240268832259871e-05,
+                "warnings": 2
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.532069688537518,
+                  0.5595613406131948
+                ],
+                "deployed_minus_calibrated": [
+                  0.204250035983933,
+                  0.22490296688074574
+                ],
+                "hybrid": [
+                  0.31828814279596757,
+                  0.3446616773508384
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0004794320471782724,
+                  0.0008610317414880778
+                ],
+                "deployed_minus_calibrated": [
+                  0.0003695783295577524,
+                  0.0007188963841660449
+                ],
+                "hybrid": [
+                  5.56412817037366e-05,
+                  0.00020204446836824435
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 3301,
+                "recall": 0.545710034716482,
+                "warning_rate": 0.000660879305516662,
+                "warnings": 59
+              },
+              "hybrid": {
+                "catches": 2004,
+                "recall": 0.3312944288312118,
+                "warning_rate": 0.00012321478577429293,
+                "warnings": 11
+              }
+            }
+          }
+        },
+        "domains": 87562,
+        "positives": 6049
+      },
+      "deep": {
+        "auc": {
+          "deployed": 0.9729897983582233,
+          "hybrid": 0.9729897983582233
+        },
+        "benign": 19461,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.403423547007813,
+                  0.4470085668356126
+                ],
+                "deployed_minus_calibrated": [
+                  0.3137467885497151,
+                  0.352465628559289
+                ],
+                "hybrid": [
+                  0.078548761925064,
+                  0.10896266441884186
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0016090962326985626,
+                  0.003049813276279126
+                ],
+                "deployed_minus_calibrated": [
+                  0.0015909612879554944,
+                  0.002991617585061694
+                ],
+                "hybrid": [
+                  0.0,
+                  0.00015569937580909803
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 1214,
+                "recall": 0.42521891418563923,
+                "warning_rate": 0.0022609321206515597,
+                "warnings": 44
+              },
+              "hybrid": {
+                "catches": 264,
+                "recall": 0.0924693520140105,
+                "warning_rate": 5.138482092389908e-05,
+                "warnings": 1
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.4054086876333112,
+                  0.44726775531801777
+                ],
+                "deployed_minus_calibrated": [
+                  0.21967988372917083,
+                  0.2525979978931556
+                ],
+                "hybrid": [
+                  0.17218144711643354,
+                  0.20690234909445074
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  0.0015862483731505534,
+                  0.003033174042904962
+                ],
+                "deployed_minus_calibrated": [
+                  0.0011988005905239517,
+                  0.00241324545040763
+                ],
+                "hybrid": [
+                  0.00015450239334508672,
+                  0.000826049512171933
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 1214,
+                "recall": 0.42521891418563923,
+                "warning_rate": 0.0022609321206515597,
+                "warnings": 44
+              },
+              "hybrid": {
+                "catches": 538,
+                "recall": 0.1884413309982487,
+                "warning_rate": 0.0004624633883150917,
+                "warnings": 9
+              }
+            }
+          }
+        },
+        "domains": 18526,
+        "positives": 2855
+      },
+      "root": {
+        "auc": {
+          "deployed": 0.9922034134209624,
+          "hybrid": 0.9922034134209624
+        },
+        "benign": 69814,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.6354957429789202,
+                  0.6723949401588252
+                ],
+                "deployed_minus_calibrated": [
+                  0.365979475126351,
+                  0.4005057705274492
+                ],
+                "hybrid": [
+                  0.2553944695881714,
+                  0.28709950944284307
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  8.585985002523185e-05,
+                  0.0003871095555335329
+                ],
+                "deployed_minus_calibrated": [
+                  8.52004673321884e-05,
+                  0.0003715693765677084
+                ],
+                "hybrid": [
+                  0.0,
+                  4.313060654164982e-05
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 2087,
+                "recall": 0.6534126487163432,
+                "warning_rate": 0.00021485661901624316,
+                "warnings": 15
+              },
+              "hybrid": {
+                "catches": 866,
+                "recall": 0.27113337507827173,
+                "warning_rate": 1.4323774601082878e-05,
+                "warnings": 1
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "deployed": [
+                  0.6334358483143184,
+                  0.672398171720926
+                ],
+                "deployed_minus_calibrated": [
+                  0.1798180702700596,
+                  0.20855150191378416
+                ],
+                "hybrid": [
+                  0.44075399084140965,
+                  0.47829087529073416
+                ]
+              },
+              "warning_rate": {
+                "deployed": [
+                  9.996803335569291e-05,
+                  0.0003722745653951374
+                ],
+                "deployed_minus_calibrated": [
+                  7.16301078548867e-05,
+                  0.00034228878918034477
+                ],
+                "hybrid": [
+                  0.0,
+                  7.18889431290014e-05
+                ]
+              }
+            },
+            "metrics": {
+              "deployed": {
+                "catches": 2087,
+                "recall": 0.6534126487163432,
+                "warning_rate": 0.00021485661901624316,
+                "warnings": 15
+              },
+              "hybrid": {
+                "catches": 1466,
+                "recall": 0.45898559799624294,
+                "warning_rate": 2.8647549202165755e-05,
+                "warnings": 2
+              }
+            }
+          }
+        },
+        "domains": 70744,
+        "positives": 3194
+      }
+    }
+  },
+  "mixture_advances": false,
+  "results": {
+    "hannousse_v3": {
+      "all": {
+        "auc": {
+          "control": 0.8754365834295648,
+          "mixture": 0.8871385852261062
+        },
+        "benign": 1954,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.0178740922773582,
+                  0.027630696709129307
+                ],
+                "mixture": [
+                  0.16919040838609273,
+                  0.3843042244285019
+                ],
+                "mixture_minus_control": [
+                  0.14795880088405616,
+                  0.3593293379457855
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.0
+                ],
+                "mixture": [
+                  0.010884735330680744,
+                  0.021395822720326033
+                ],
+                "mixture_minus_control": [
+                  0.010884735330680744,
+                  0.021395822720326033
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 94,
+                "recall": 0.022826614861583293,
+                "warning_rate": 0.0,
+                "warnings": 0
+              },
+              "mixture": {
+                "catches": 1024,
+                "recall": 0.24866440019426905,
+                "warning_rate": 0.01586489252814739,
+                "warnings": 31
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.08050354591327254,
+                  0.11062985865618537
+                ],
+                "mixture": [
+                  0.6659135428378921,
+                  0.759922261107527
+                ],
+                "mixture_minus_control": [
+                  0.5715726514359942,
+                  0.6563559564326646
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.001556844286875957
+                ],
+                "mixture": [
+                  0.10699410374393402,
+                  0.1366072655852755
+                ],
+                "mixture_minus_control": [
+                  0.1064698674241413,
+                  0.1362071304386344
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 398,
+                "recall": 0.09664885866925692,
+                "warning_rate": 0.0005117707267144319,
+                "warnings": 1
+              },
+              "mixture": {
+                "catches": 2928,
+                "recall": 0.7110247693054881,
+                "warning_rate": 0.1218014329580348,
+                "warnings": 238
+              }
+            }
+          }
+        },
+        "domains": 4533,
+        "positives": 4118
+      },
+      "deep": {
+        "auc": {
+          "control": 0.9150472657237769,
+          "mixture": 0.9253941119620904
+        },
+        "benign": 177,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.010729374527176821,
+                  0.02124807705498319
+                ],
+                "mixture": [
+                  0.08736161905285876,
+                  0.3360613401607033
+                ],
+                "mixture_minus_control": [
+                  0.07327904561042299,
+                  0.31651488489573504
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.0
+                ],
+                "mixture": [
+                  0.0,
+                  0.0
+                ],
+                "mixture_minus_control": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 53,
+                "recall": 0.01624770079705702,
+                "warning_rate": 0.0,
+                "warnings": 0
+              },
+              "mixture": {
+                "catches": 625,
+                "recall": 0.19160024524831393,
+                "warning_rate": 0.0,
+                "warnings": 0
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.05624187395245257,
+                  0.09655638501124772
+                ],
+                "mixture": [
+                  0.6337587790640284,
+                  0.7568846122051756
+                ],
+                "mixture_minus_control": [
+                  0.5613449147754845,
+                  0.6686318758618248
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.0
+                ],
+                "mixture": [
+                  0.03592737601719637,
+                  0.10929175204918032
+                ],
+                "mixture_minus_control": [
+                  0.03592737601719637,
+                  0.10929175204918032
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 248,
+                "recall": 0.07602697731453097,
+                "warning_rate": 0.0,
+                "warnings": 0
+              },
+              "mixture": {
+                "catches": 2252,
+                "recall": 0.6903740036787247,
+                "warning_rate": 0.06779661016949153,
+                "warnings": 12
+              }
+            }
+          }
+        },
+        "domains": 2062,
+        "positives": 3262
+      },
+      "root": {
+        "auc": {
+          "control": 0.8979144862442738,
+          "mixture": 0.915370794524006
+        },
+        "benign": 1777,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.033455947154211,
+                  0.06226198621370159
+                ],
+                "mixture": [
+                  0.42855425824175825,
+                  0.5078261254801114
+                ],
+                "mixture_minus_control": [
+                  0.37980102544150957,
+                  0.4587804669156661
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.0
+                ],
+                "mixture": [
+                  0.011810691851720782,
+                  0.023877542506892876
+                ],
+                "mixture_minus_control": [
+                  0.011810691851720782,
+                  0.023877542506892876
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 41,
+                "recall": 0.04789719626168224,
+                "warning_rate": 0.0,
+                "warnings": 0
+              },
+              "mixture": {
+                "catches": 399,
+                "recall": 0.4661214953271028,
+                "warning_rate": 0.017445132245357344,
+                "warnings": 31
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.1466341635338346,
+                  0.20330001513917223
+                ],
+                "mixture": [
+                  0.7593210189789912,
+                  0.8204807479729205
+                ],
+                "mixture_minus_control": [
+                  0.5768261273617183,
+                  0.6531345894768356
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.0017282353904272056
+                ],
+                "mixture": [
+                  0.11184863944137013,
+                  0.14310054510508238
+                ],
+                "mixture_minus_control": [
+                  0.1112919680949731,
+                  0.1422143625544179
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 150,
+                "recall": 0.17523364485981308,
+                "warning_rate": 0.0005627462014631402,
+                "warnings": 1
+              },
+              "mixture": {
+                "catches": 676,
+                "recall": 0.7897196261682243,
+                "warning_rate": 0.12718064153066966,
+                "warnings": 226
+              }
+            }
+          }
+        },
+        "domains": 2532,
+        "positives": 856
+      }
+    },
+    "urlphish_v2": {
+      "all": {
+        "auc": {
+          "control": 0.8399291791358161,
+          "mixture": 0.9057279959394434
+        },
+        "benign": 89275,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.012446812207649588,
+                  0.01951171543204073
+                ],
+                "mixture": [
+                  0.4261844823722214,
+                  0.456029077398431
+                ],
+                "mixture_minus_control": [
+                  0.41043173757273504,
+                  0.4399176124488493
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  2.233206497656186e-05,
+                  0.00012335607013770739
+                ],
+                "mixture": [
+                  0.012224445924185649,
+                  0.013738830211185944
+                ],
+                "mixture_minus_control": [
+                  0.012180374863199261,
+                  0.013657262780676922
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 96,
+                "recall": 0.01587039180029757,
+                "warning_rate": 6.720806496779614e-05,
+                "warnings": 6
+              },
+              "mixture": {
+                "catches": 2671,
+                "recall": 0.4415605885270293,
+                "warning_rate": 0.012982357882945954,
+                "warnings": 1159
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.08234067765684025,
+                  0.09848906632791185
+                ],
+                "mixture": [
+                  0.7060974472879521,
+                  0.7352825642030306
+                ],
+                "mixture_minus_control": [
+                  0.6148453636727352,
+                  0.6447913737985683
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.001964122823515385,
+                  0.0027326483021775203
+                ],
+                "mixture": [
+                  0.0711916784611866,
+                  0.07528542483269171
+                ],
+                "mixture_minus_control": [
+                  0.06890045336156686,
+                  0.07290379430368164
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 546,
+                "recall": 0.09026285336419243,
+                "warning_rate": 0.0023410809297115653,
+                "warnings": 209
+              },
+              "mixture": {
+                "catches": 4357,
+                "recall": 0.7202843445197553,
+                "warning_rate": 0.07323438812657519,
+                "warnings": 6538
+              }
+            }
+          }
+        },
+        "domains": 87562,
+        "positives": 6049
+      },
+      "deep": {
+        "auc": {
+          "control": 0.8794527219601537,
+          "mixture": 0.911553539518752
+        },
+        "benign": 19461,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.016490361934247383,
+                  0.02932457192828123
+                ],
+                "mixture": [
+                  0.16480306014240267,
+                  0.19551293103448275
+                ],
+                "mixture_minus_control": [
+                  0.14135733000377854,
+                  0.17247507505931958
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0,
+                  0.00015526503806791774
+                ],
+                "mixture": [
+                  0.00020366003202847824,
+                  0.0007677788809087241
+                ],
+                "mixture_minus_control": [
+                  0.00010313332065545402,
+                  0.0007225993116724027
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 65,
+                "recall": 0.02276707530647986,
+                "warning_rate": 5.138482092389908e-05,
+                "warnings": 1
+              },
+              "mixture": {
+                "catches": 513,
+                "recall": 0.1796847635726795,
+                "warning_rate": 0.0004624633883150917,
+                "warnings": 9
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.09870275442737025,
+                  0.12671201121799924
+                ],
+                "mixture": [
+                  0.5495055460294843,
+                  0.5919397693778525
+                ],
+                "mixture_minus_control": [
+                  0.4363677970893389,
+                  0.48289249925700245
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0005587004908995691,
+                  0.0015828705632382567
+                ],
+                "mixture": [
+                  0.02785187686156183,
+                  0.03336309505354924
+                ],
+                "mixture_minus_control": [
+                  0.026906627430141657,
+                  0.03235916458034991
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 319,
+                "recall": 0.1117338003502627,
+                "warning_rate": 0.0010276964184779817,
+                "warnings": 20
+              },
+              "mixture": {
+                "catches": 1630,
+                "recall": 0.5709281961471103,
+                "warning_rate": 0.03072812291249165,
+                "warnings": 598
+              }
+            }
+          }
+        },
+        "domains": 18526,
+        "positives": 2855
+      },
+      "root": {
+        "auc": {
+          "control": 0.8320836976089558,
+          "mixture": 0.9411432379433329
+        },
+        "benign": 69814,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.00631089061228986,
+                  0.01293334001603849
+                ],
+                "mixture": [
+                  0.6565144707281617,
+                  0.6944675423838381
+                ],
+                "mixture_minus_control": [
+                  0.6479013499286381,
+                  0.6849621714814718
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  1.4340777923060596e-05,
+                  0.00012984541794028914
+                ],
+                "mixture": [
+                  0.015461909959174826,
+                  0.017375494009270763
+                ],
+                "mixture_minus_control": [
+                  0.015372041970155922,
+                  0.01728809435337436
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 31,
+                "recall": 0.009705698184095179,
+                "warning_rate": 7.161887300541438e-05,
+                "warnings": 5
+              },
+              "mixture": {
+                "catches": 2158,
+                "recall": 0.6756418284283031,
+                "warning_rate": 0.016472340791245307,
+                "warnings": 1150
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "control": [
+                  0.06217555849500294,
+                  0.07998850599010451
+                ],
+                "mixture": [
+                  0.8374511173699568,
+                  0.8691215732594786
+                ],
+                "mixture_minus_control": [
+                  0.7639660469290481,
+                  0.7998741543546529
+                ]
+              },
+              "warning_rate": {
+                "control": [
+                  0.0022779696166437442,
+                  0.003137803491988803
+                ],
+                "mixture": [
+                  0.0829157354821008,
+                  0.08733767893581937
+                ],
+                "mixture_minus_control": [
+                  0.08018120745820388,
+                  0.08461285073641563
+                ]
+              }
+            },
+            "metrics": {
+              "control": {
+                "catches": 227,
+                "recall": 0.07107075767063244,
+                "warning_rate": 0.0027071933996046637,
+                "warnings": 189
+              },
+              "mixture": {
+                "catches": 2727,
+                "recall": 0.853788353162179,
+                "warning_rate": 0.08508322113043229,
+                "warnings": 5940
+              }
+            }
+          }
+        },
+        "domains": 70744,
+        "positives": 3194
+      }
+    }
+  },
+  "split_sha256": "9d4429e4ac4e3d550c2ae699bcab0aa98f3c79a99adff75d5d066349521eef8a",
+  "training": {
+    "control": {
+      "artifact": {
+        "bytes": 8138612,
+        "path": "artifacts/phase-c8/urlbert-control-v1.safetensors",
+        "sha256": "72f97d4b58d2b0b2b666bd15148e2042d9f3f7bec25d7501cb171d0be5be69e2"
+      },
+      "best_epoch": 1,
+      "history": [
+        {
+          "development_log_loss": 0.9623457004172099,
+          "epoch": 1,
+          "train_log_loss": 0.050181425254791974
+        },
+        {
+          "development_log_loss": 1.2592386563232814,
+          "epoch": 2,
+          "train_log_loss": 0.0028480937649309635
+        },
+        {
+          "development_log_loss": 1.3948775249339267,
+          "epoch": 3,
+          "train_log_loss": 0.002011376168644056
+        }
+      ],
+      "training_coverage": {
+        "max_original_tokens": 1063,
+        "rows": 100000,
+        "truncated": 7
+      }
+    },
+    "mixture": {
+      "artifact": {
+        "bytes": 8138612,
+        "path": "artifacts/phase-c8/urlbert-mixture-v1.safetensors",
+        "sha256": "36b203280959a8d7781a8d468aaed272a29cb09da7d42925661298a7868e0c3f"
+      },
+      "best_epoch": 3,
+      "history": [
+        {
+          "development_log_loss": 0.07741344520459188,
+          "epoch": 1,
+          "train_log_loss": 0.12722103573918342
+        },
+        {
+          "development_log_loss": 0.06686251213192992,
+          "epoch": 2,
+          "train_log_loss": 0.05545838944151998
+        },
+        {
+          "development_log_loss": 0.06583232230238537,
+          "epoch": 3,
+          "train_log_loss": 0.04277693495333195
+        }
+      ],
+      "training_coverage": {
+        "max_original_tokens": 1317,
+        "rows": 100000,
+        "truncated": 27
+      }
+    }
+  },
+  "worst_source_recall": {
+    "control": 0.09026285336419243,
+    "mixture": 0.7110247693054881
+  }
+}

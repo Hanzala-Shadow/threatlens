@@ -1,0 +1,6 @@
+outs:
+- md5: 5d8396737a2cf9b59d6ddf438902773d.dir
+  size: 17017892
+  nfiles: 4
+  hash: md5
+  path: partitions

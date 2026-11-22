@@ -1,0 +1,160 @@
+{
+  "cohort_hash_rule": "SHA-256 of UTF-8 json.dumps(sorted(retained_rows)) with default options",
+  "cohort_sha256": "0c87e2939a5469930acfa7a8717018df71bd05d7c3f12ee5c1cb131731db58a8",
+  "disposition_by_reported_label": {
+    "phiusiil_overlap": {
+      "reported_benign": 34651,
+      "reported_phishing_unresolved_provenance": 104
+    },
+    "quarantine": {
+      "reported_benign": 0,
+      "reported_phishing_unresolved_provenance": 0
+    },
+    "retained": {
+      "reported_benign": 62,
+      "reported_phishing_unresolved_provenance": 60196
+    }
+  },
+  "domain_grouping": "tldextract-5.3.0-bundled-private",
+  "domain_groups": 25716,
+  "eligibility": "Development diagnostics using source labels. No malware-only or independently verified phishing labels inferred.",
+  "historical_intake": {
+    "archive_sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e",
+    "population": {
+      "domain_count": 60223,
+      "url_count": 95013,
+      "url_shape_by_source_and_label": {
+        "legitphish_v2": {
+          "0": {
+            "deep": 65,
+            "root": 34648
+          },
+          "1": {
+            "deep": 60145,
+            "root": 155
+          }
+        }
+      }
+    },
+    "row_audit_by_label": {
+      "0": {
+        "development_domain": 2667,
+        "duplicate": 160,
+        "source_rows": 37540
+      },
+      "1": {
+        "development_domain": 1200,
+        "duplicate": 855,
+        "invalid_http_url": 1323,
+        "source_rows": 63678
+      }
+    },
+    "source": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+    "unlabeled_rows": 1
+  },
+  "inputs": [
+    {
+      "bytes": 1816706,
+      "path": "../LegitPhish Dataset.zip",
+      "sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e"
+    },
+    {
+      "bytes": 1131,
+      "path": "url_explain/partitions/manifest.json",
+      "sha256": "cc36e1b0e91d3cf5825d78366af355dad48c8e5d05bc7f9620a0b32213be22b1"
+    },
+    {
+      "bytes": 1132802,
+      "path": "artifacts/url-rebuild-dev-2/development-domains.txt",
+      "sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a"
+    },
+    {
+      "bytes": 3026661,
+      "path": "artifacts/benign-deep-links/luda-benign-deep-links.csv",
+      "sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd"
+    },
+    {
+      "bytes": 10793,
+      "path": "url_explain/reports/dataset-integrity-a2.json",
+      "sha256": "8492131445e51105695c26e0bb5b6b9e27037643b6d6d8737af6b507681517c4"
+    }
+  ],
+  "normalizer": "url-normalizer-1.0.0",
+  "phiusiil_integrity": {
+    "overlap": {
+      "test / train": {
+        "domain_groups": 0,
+        "equivalent_urls": 0,
+        "normalized_urls": 0
+      },
+      "test / validation": {
+        "domain_groups": 0,
+        "equivalent_urls": 0,
+        "normalized_urls": 0
+      },
+      "train / validation": {
+        "domain_groups": 0,
+        "equivalent_urls": 0,
+        "normalized_urls": 0
+      }
+    },
+    "splits": {
+      "test": {
+        "bytes": 2619437,
+        "class_counts": {
+          "0": 19302,
+          "1": 15132
+        },
+        "groups": 28244,
+        "manifest_matches": true,
+        "path": "url_explain/partitions/test.csv",
+        "quality": {
+          "conflicting_equivalent_keys": 9,
+          "domain_mismatch": 0,
+          "normalization_mismatch": 0,
+          "normalized_repeat_rows": 0,
+          "scheme_root_equivalent_repeat_rows": 260
+        },
+        "sha256": "fc2cd21de4437ae24b6d07a4d210f2d4667ba453db223861bf6bb49d80ceaf30"
+      },
+      "train": {
+        "bytes": 12051415,
+        "class_counts": {
+          "0": 96327,
+          "1": 71936
+        },
+        "groups": 141204,
+        "manifest_matches": true,
+        "path": "url_explain/partitions/train.csv",
+        "quality": {
+          "conflicting_equivalent_keys": 24,
+          "domain_mismatch": 0,
+          "normalization_mismatch": 0,
+          "normalized_repeat_rows": 0,
+          "scheme_root_equivalent_repeat_rows": 1689
+        },
+        "sha256": "7ebec1d29d3c79b7a96417b909187bf608d8e6e8c7012015c854d9cb7ed51396"
+      },
+      "validation": {
+        "bytes": 2345909,
+        "class_counts": {
+          "0": 19221,
+          "1": 13218
+        },
+        "groups": 28248,
+        "manifest_matches": true,
+        "path": "url_explain/partitions/validation.csv",
+        "quality": {
+          "conflicting_equivalent_keys": 10,
+          "domain_mismatch": 0,
+          "normalization_mismatch": 0,
+          "normalized_repeat_rows": 0,
+          "scheme_root_equivalent_repeat_rows": 311
+        },
+        "sha256": "f2c7b8ab696c0c249fc4affe4213a98a7dcce3f9f9e6483558edddb4ce777050"
+      }
+    }
+  },
+  "rows": 60258,
+  "version": "legitphish-domain-excluded-dev-v1"
+}

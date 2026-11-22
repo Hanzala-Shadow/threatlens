@@ -1,0 +1,86 @@
+{
+  "index": {
+    "www.nasa.gov": {
+      "status": 200,
+      "bytes": 65536,
+      "records": 136,
+      "capped": true
+    },
+    "www.gov.uk": {
+      "status": 504,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    },
+    "www.iana.org": {
+      "status": 503,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    },
+    "developer.mozilla.org": {
+      "status": 503,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    },
+    "www.ikea.com": {
+      "status": 503,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    },
+    "www.decathlon.com": {
+      "status": 502,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    },
+    "www.reuters.com": {
+      "status": 404,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    },
+    "www.bbc.com": {
+      "status": 502,
+      "bytes": 0,
+      "records": 0,
+      "capped": false
+    }
+  },
+  "selected": 4,
+  "outcomes": {
+    "https/deep/no-query": {
+      "content": 2
+    },
+    "https/root/no-query": {
+      "content": 1
+    },
+    "http/root/no-query": {
+      "redirect_header": 1
+    }
+  },
+  "followups": [
+    {
+      "index": {
+        "status": 200,
+        "bytes": 4096,
+        "records": 8,
+        "capped": true
+      },
+      "archive": "content"
+    }
+  ],
+  "response_body_bytes": 242171,
+  "elapsed_seconds": 71.36,
+  "historical_rows": 315012,
+  "url_overlap": [
+    0,
+    4
+  ],
+  "domain_overlap": [
+    1,
+    1
+  ]
+}

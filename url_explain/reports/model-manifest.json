@@ -1,0 +1,18 @@
+{
+  "dataset_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+  "dependency_lock_sha256": "1bb3e21528610e8fe50453eed4c616fb9091ce23d378174b1f72f5975b60264f",
+  "label_mapping": {
+    "0": 1,
+    "1": 0
+  },
+  "mlflow_run_id": "6a465ce8e0e047dc90742df6d3b5a225",
+  "model_sha256": "c54eb19c32311ac0a9ca8478f37f0ce28fb9aab1016e0393438e0b59d90491c8",
+  "model_version": "url-1.0.0",
+  "normalizer_version": "url-normalizer-1.0.0",
+  "positive_class": 1,
+  "scikit_learn_version": "1.6.1",
+  "source_commit": "d30e5fed4413522bd2babd0320dff95d395941b0",
+  "split_manifest_sha256": "cc36e1b0e91d3cf5825d78366af355dad48c8e5d05bc7f9620a0b32213be22b1",
+  "suffix_list_version": "tldextract-5.3.0-bundled-private",
+  "threshold": 0.21675979123749683
+}
