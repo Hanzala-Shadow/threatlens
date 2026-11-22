@@ -1,0 +1,28 @@
+{
+  "stage": "gpu-preparation-2026-11-10-cpu-fallback-inventory",
+  "observed_at_utc": "2026-11-10T20:36:05.081223+00:00",
+  "local_date": "2026-11-11",
+  "local_timezone": "Asia/Karachi",
+  "report_origin": "Original read-only runtime inventory command observed through the Colab terminal; no model result reconstructed.",
+  "connection": "ordinary CPU reconnect after provider idle disconnection",
+  "python": "3.13.18",
+  "paths_exist": {
+    "/content/threatlens23-verification": false,
+    "/content/threatlens23": false,
+    "/content/threatlens22-restored": false,
+    "/content/threatlens-env/bin/python": false
+  },
+  "top_level": [
+    ".config",
+    "sample_data"
+  ],
+  "runtime_reset_requested": false,
+  "old_stage_rerun": false,
+  "credential_entered": false,
+  "provider_feature_calls": 0,
+  "accuracy_evaluations": 0,
+  "classifier_fits": 0,
+  "dataset_rows_read": 0,
+  "completed_evidence": "All completed .23 and earlier first artifacts were privately preserved before this provider runtime loss; no completed fitting, scoring, recovery or publication helper is to be rerun.",
+  "next_work": "Prepare a separate pinned CPU environment/root and retrieve unchanged TRAIN/DEV cache artifacts only as required by a separately precommitted protocol. Do not reconstruct completed model evidence or repeat its inference."
+}

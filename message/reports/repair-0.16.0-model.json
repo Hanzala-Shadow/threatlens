@@ -1,0 +1,58 @@
+{
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "source_commit": "3d37673acdc971224d73fb1156c29ebc1acd0c51",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+  "mlflow_run_id": "8319e3a7ffd74d278f33938f8f7275d5",
+  "feature_set": "nli_lexical",
+  "training_scope": "broader",
+  "weak_negative_training": true,
+  "evaluation_stage": "pending_external_verification",
+  "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+  "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+  "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+  "nli_preprocessing_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "semantic_preprocessing_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+  "encoder": {
+    "repository": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "licence": "MIT (publisher model card)",
+    "files": {
+      "config.json": "79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d",
+      "model.safetensors": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+      "tokenizer.json": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+      "tokenizer_config.json": "86139ce1f39e814bcdb99a6fe30c0c4983911508aad07417e616d994fb74eb25",
+      "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "README.md": "f28aebb1babf603b5c5c107670645f2b00e09a2e9a39132293ad0a9a7ab6fa34"
+    },
+    "hypotheses": [
+      "This message asks the recipient to disclose a password, PIN, or one-time security code.",
+      "This message asks the recipient to pay or transfer money to receive a reward, refund, loan, job, or prize.",
+      "This message pressures the recipient to open a link or contact someone to prevent an account suspension or another penalty.",
+      "This message confirms a completed transaction or gives routine account information.",
+      "This message warns the recipient not to disclose security codes or pay unknown people.",
+      "This message is an ordinary conversation or a routine work update."
+    ],
+    "feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "kind": "frozen_nli_message_intent",
+    "use": "Frozen MNLI/XNLI model; ThreatLens labels fit only the downstream classifier.",
+    "window_policy": "256-token pairs; head and tail for premises over 192 tokens.",
+    "aggregation": "Mean three-class probabilities, max entailment, min contradiction.",
+    "limitations": [
+      "Publisher pretraining and source overlap have not been independently audited.",
+      "NLI probabilities are input features, not phishing probabilities or safety claims."
+    ]
+  },
+  "semantic_dependency_versions": {
+    "torch": "2.10.0",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0"
+  }
+}

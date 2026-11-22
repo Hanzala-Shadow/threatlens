@@ -1,0 +1,17 @@
+{
+  "model_version": "message-0.22.0",
+  "model_sha256": "84ebf8c386683003408790f19990335681b2dacafbe3214d01cd32b492973c58",
+  "threshold": 0.620304612594196,
+  "source_commit": "34a9f4fa5b5b3b8c9257d011b0a2a3db62e2fa3e",
+  "first_internal_report_sha256": "8bb52d99775e6fecddcbc9f220ffe069218360ad853c75b86c8c409acea39c2f",
+  "first_internal_report_bytes": 348,
+  "uploaded_objects": 1,
+  "storage_synchronized": true,
+  "accuracy_recomputed": false,
+  "dvc_pointers": {
+    "artifacts/internal-first-message-0.22.0.json.dvc": "outs:\n- md5: 3b8eedd3af16a4dd17aa070dbc5b63e5\n  size: 348\n  hash: md5\n  path: internal-first-message-0.22.0.json\n"
+  },
+  "latency_completed": false,
+  "external_evaluated": false,
+  "reserved_manual_email_scored": false
+}

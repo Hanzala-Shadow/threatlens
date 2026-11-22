@@ -1,0 +1,5 @@
+outs:
+- md5: e9ec4c74b0bf2ab0d09ccbe49d2a75d9
+  size: 2729
+  hash: md5
+  path: base-summary-message-0.23.0.json

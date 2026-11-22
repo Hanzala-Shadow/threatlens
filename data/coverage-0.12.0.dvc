@@ -1,0 +1,6 @@
+outs:
+- md5: 088681a9864e51bf5c3a55237ba6c026.dir
+  size: 65816592
+  nfiles: 138
+  hash: md5
+  path: coverage-0.12.0

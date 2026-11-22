@@ -1,0 +1,91 @@
+{
+  "precision": 0.6719367588932806,
+  "recall": 0.5151515151515151,
+  "f1": 0.5831903945111492,
+  "false_positive_rate": 0.20854271356783918,
+  "confusion_matrix": [
+    [
+      315,
+      83
+    ],
+    [
+      160,
+      170
+    ]
+  ],
+  "denominators": {
+    "precision": 253,
+    "recall": 330,
+    "false_positive_rate": 398,
+    "sample_count": 728
+  },
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "dataset_sha256": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 1,
+    "gpu_cpu_max_score_difference": 6.088429456152511e-07,
+    "boundary_margin": 0.0002
+  },
+  "role": "Observed separate-source Malawian human-translated regression; never fitted.",
+  "record": "https://zenodo.org/records/14607454",
+  "limitations": [
+    "Human translation changes the original Chichewa language distribution.",
+    "Publisher fraud labels cover financial scams beyond credential phishing.",
+    "Publisher collection/annotation are not an independent ThreatLens label audit.",
+    "Related campaigns and public encoder-pretraining contamination may remain."
+  ],
+  "class_counts": {
+    "1": 330,
+    "0": 398
+  },
+  "cohort_manifest_sha256": "0ec15666c803bcb6992fe0e9f3191c1352bd8a3b2d66d8efd8da64b9a619ea93",
+  "populations": {
+    "malawi_human": {
+      "precision": 0.7692307692307693,
+      "recall": 0.5151515151515151,
+      "f1": 0.617059891107078,
+      "false_positive_rate": 0.1574074074074074,
+      "confusion_matrix": [
+        [
+          273,
+          51
+        ],
+        [
+          160,
+          170
+        ]
+      ],
+      "denominators": {
+        "precision": 221,
+        "recall": 330,
+        "false_positive_rate": 324,
+        "sample_count": 654
+      }
+    },
+    "malawi_telco": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.43243243243243246,
+      "confusion_matrix": [
+        [
+          42,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "denominators": {
+        "precision": 32,
+        "recall": 0,
+        "false_positive_rate": 74,
+        "sample_count": 74
+      }
+    }
+  }
+}

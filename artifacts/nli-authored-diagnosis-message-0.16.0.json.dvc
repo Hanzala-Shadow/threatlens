@@ -1,0 +1,5 @@
+outs:
+- md5: 7af71cdd5ecb0ce660568550f8f7075b
+  size: 5921
+  hash: md5
+  path: nli-authored-diagnosis-message-0.16.0.json

@@ -1,0 +1,11 @@
+{
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "probe_count": 80,
+  "max_absolute_score_difference": 6.46862376163515e-10,
+  "classification_disagreements": 0,
+  "unbucketed_seconds": 70.66524420099995,
+  "bucketed_seconds": 35.809763598000245,
+  "role": "Authored-probe CPU batch-order equivalence; not accuracy acceptance.",
+  "status": "passed"
+}

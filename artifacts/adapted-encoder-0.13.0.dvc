@@ -1,0 +1,6 @@
+outs:
+- md5: cfcb9d167c795bdcef4f0eff5bb20abe.dir
+  size: 484804029
+  nfiles: 10
+  hash: md5
+  path: adapted-encoder-0.13.0

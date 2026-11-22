@@ -1,0 +1,11 @@
+{
+  "status": "stored_unscored_source_reservation",
+  "reservation_manifest_sha256": "f486364ea2d0e5694110f9d37c2a648bde77a8606331ba325b6982daca2fc2ce",
+  "uploaded_objects": 5,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "data/reserved-phishfuzzer-0.17.0.dvc": "outs:\n- md5: 1cb7131bab5c1a6ba8a6683937960d75.dir\n  size: 8407253\n  nfiles: 4\n  hash: md5\n  path: reserved-phishfuzzer-0.17.0\n"
+  },
+  "test_evaluated": false,
+  "external_evaluated": false
+}

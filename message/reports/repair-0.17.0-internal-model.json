@@ -1,0 +1,65 @@
+{
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "source_commit": "ed3268ddd0737e3c4808728f55a12a0ea0877580",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+  "mlflow_run_id": null,
+  "feature_set": "nli_lexical",
+  "training_scope": "broader",
+  "weak_negative_training": true,
+  "evaluation_stage": "pending_external_verification",
+  "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+  "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+  "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+  "nli_preprocessing_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "nli_deberta_preprocessing_sha256": "fabdff5fb00aeb82597529d49abee352efa763c6ccf83909792d4a14ddf7004a",
+  "semantic_preprocessing_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+  "encoder": {
+    "repository": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "licence": "MIT (publisher model card)",
+    "files": {
+      "config.json": "4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca",
+      "model.safetensors": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e",
+      "tokenizer.json": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810",
+      "tokenizer_config.json": "df9fd3a4482cc4a866788244824573fab8e74dadd1609d4f0e5997f9e96921dc",
+      "special_tokens_map.json": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9",
+      "added_tokens.json": "fb697283833d25e2c711f1bc37730ecd8b20f4bd5f015db1d84aefe0adc9155a",
+      "spm.model": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3",
+      "README.md": "c6cc8ca44d55e6ff3dd75672c8fcc41c22ca18b551aa52fb5d611d720a5f966b"
+    },
+    "hypotheses": [
+      "This message asks the recipient to disclose a password, PIN, or one-time security code.",
+      "This message asks the recipient to pay or transfer money to receive a reward, refund, loan, job, or prize.",
+      "This message pressures the recipient to open a link or contact someone to prevent an account suspension or another penalty.",
+      "This message confirms a completed transaction or gives routine account information.",
+      "This message warns the recipient not to disclose security codes or pay unknown people.",
+      "This message is an ordinary conversation or a routine work update."
+    ],
+    "feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "provider_code_sha256": "fabdff5fb00aeb82597529d49abee352efa763c6ccf83909792d4a14ddf7004a",
+    "kind": "frozen_deberta_nli_message_intent",
+    "inference_dtype": "float32",
+    "pair_batch_size": 16,
+    "window_policy": "Unchanged 256-token pairs; head/tail above 192 premise tokens.",
+    "aggregation": "Unchanged mean relation probabilities, max entailment, min contradiction.",
+    "feature_cache": "Score unique contact-independent inputs in token-length order; restore every row.",
+    "use": "Frozen provider; only training labels fit the downstream classifier.",
+    "limitations": [
+      "Provider pretraining overlap and multilingual transfer are not independently audited.",
+      "Larger CPU inference cost must be measured before any handoff.",
+      "NLI features and publisher labels do not establish message authenticity."
+    ]
+  },
+  "semantic_dependency_versions": {
+    "torch": "2.10.0",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0"
+  }
+}

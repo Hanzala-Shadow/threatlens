@@ -1,0 +1,22 @@
+{
+  "stage": "train-projection-coherence-2026-11-11",
+  "source_commit": "eb056f0ca8aa380fe4f5b616ff31b21fc130a631",
+  "policy_sha256": "e78e8674a57e2a48fe9eb4e8093125055259768acd38712e2b0a7b102645b0dc",
+  "observed_at_utc": "2026-11-10T21:35:38.081254+00:00",
+  "original_launcher_sha256": "6924e963069acd281ef71d42ab832ac1cacf36f75111544793ad1486f04b8e9d",
+  "continuation_launcher_sha256": "817fca2db15dbe61fac076ea841a3904a4cc5cddcecde1e9df8dd8c000cd4967",
+  "original_failure_observation": "The first launcher passed all19 cloud synthetic checks, then stopped at import boto3 with ModuleNotFoundError before any S3 object request, input retrieval, corpus audit or report.",
+  "scope": "Resume failed retrieval setup using already locked aiobotocore3.10.0, then perform the first fixed TRAIN audit and private checkpoint. No package installation, environment change or repeated tests.",
+  "input_files_existed_before_continuation": false,
+  "coherence_output_existed_before_continuation": false,
+  "environment_modified": false,
+  "synthetic_tests_repeated": false,
+  "audit_previously_executed": false,
+  "development_csv_reads": 0,
+  "heldout_csv_reads": 0,
+  "feature_matrix_reads": 0,
+  "provider_feature_calls": 0,
+  "classifier_fits": 0,
+  "accuracy_evaluations": 0,
+  "model_runs": 0
+}

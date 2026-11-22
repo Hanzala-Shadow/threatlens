@@ -1,0 +1,26 @@
+{
+  "review_date": "2026-11-08",
+  "model_version": "message-0.1.0",
+  "threshold": 0.48449803848468975,
+  "review_scope": "Sanitized excerpts and source labels examined. Labels were not independently re-annotated.",
+  "cases": [
+    {
+      "message_id": "36c635aae0b51910c50aa480925e4030400bcbc6f0078dc43b3252cefd5a116d",
+      "source": "enron_legitimate",
+      "source_label": 0,
+      "score": 0.6147997386292126,
+      "outcome": "false_positive",
+      "observation": "A corporate access-request notification was flagged despite its legitimate corpus label. It asks the recipient to open an internal request link.",
+      "follow_up": "Review legitimate access and account-support notifications in an independent set. Do not change this test label or threshold merely to improve the score."
+    },
+    {
+      "message_id": "74de356728f667563fb1aca6947b9b3bc9645bbc7904f067e3076eee4197e7f4",
+      "source": "nazario_phishing",
+      "source_label": 1,
+      "score": 0.13885866717851436,
+      "outcome": "false_negative",
+      "observation": "A predominantly Chinese email threatens account closure and asks for an account update. The model missed this phishing-labelled message.",
+      "follow_up": "Measure multilingual coverage explicitly. The current English-dominant baseline must not be presented as a validated multilingual classifier."
+    }
+  ]
+}

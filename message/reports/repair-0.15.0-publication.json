@@ -1,0 +1,14 @@
+{
+  "model_version": "message-0.15.0",
+  "mlflow_run_id": "9cc3f7516809472ea5238daea584acb4",
+  "acceptance_status": "failed_development_targets",
+  "model_created": false,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "calibration_sha256": "0adbf21b253fb2feec539f77e621d8f740852d25c71b4e1de98f371bba50e745",
+  "source_commit": "266d6951afdd2a5418b7f610cc98b23c6ef53ca5",
+  "uploaded_objects": 2,
+  "fresh_report_retrieval": "passed",
+  "credentials_removed_from_runtime_config": true,
+  "data_role_note": "Bangladesh was already observed on 0.14.0; it is not a new blind cohort for 0.15.0."
+}

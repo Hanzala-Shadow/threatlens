@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "source_commit": "e03c6fa073f025ce60b8d39fcf114796ef0c6aee",
+  "training_code_sha256": "c736a8a17f8ec26d59c2d702bbffbe3abc2969001420eae07896836447ced528",
+  "dataset_sha256": "c7897f129c4c593a2894f798ea6bc2a7b1a7823bed674691714de5c6f437e886",
+  "split_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+  "train_sha256": "765402387b9ea4a66be395eb354df33373bd5cad0288008aa1f9f8e6d3269d27",
+  "base_manifest_sha256": "1629626002b1ffc575918122137e9bccc1823be1e06e0b14de15c10b68c0ea6a",
+  "epochs": 2,
+  "batch_size": 32,
+  "seed": 43,
+  "encoder_learning_rate": 2e-05,
+  "head_learning_rate": 0.005,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "schedule": "10 percent linear warmup, then linear decay",
+  "warmup_steps": 427,
+  "precision": "CUDA float16 autocast with gradient scaling; float32 saved parameters",
+  "pooling_inference_max_difference": 0.0,
+  "pooling_probe_count": 3,
+  "pooling_probe_long_messages": 1,
+  "checkpoint_selection": "Lowest gold-development head cross-entropy over fixed epochs",
+  "validation_threshold": 0.5,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "training_rows": 68310,
+  "development_rows": 4255,
+  "weak_labels": "Confidence-weighted training only; never gold validation/test",
+  "weighting": {
+    "confidence_weighted_class_totals": [
+      39630.0,
+      18616.0
+    ],
+    "class_multipliers": [
+      0.7348725712843805,
+      1.5644069617533305
+    ]
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.10.0+cu128",
+  "selected_epoch": 1,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.09137860797056523,
+      "development_loss": 0.039595427694177794,
+      "development_head": {
+        "precision": 0.9890254609306409,
+        "recall": 0.9890254609306409,
+        "f1": 0.9890254609306409,
+        "false_positive_rate": 0.012645422357106728,
+        "confusion_matrix": [
+          [
+            1952,
+            25
+          ],
+          [
+            25,
+            2253
+          ]
+        ],
+        "denominators": {
+          "precision": 2278,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.014198741005569709,
+      "development_loss": 0.042213196045862454,
+      "development_head": {
+        "precision": 0.9959928762243989,
+        "recall": 0.982001755926251,
+        "f1": 0.98894783377542,
+        "false_positive_rate": 0.004552352048558422,
+        "confusion_matrix": [
+          [
+            1968,
+            9
+          ],
+          [
+            41,
+            2237
+          ]
+        ],
+        "denominators": {
+          "precision": 2246,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      }
+    }
+  ],
+  "gradient_scale_reductions": 2,
+  "successful_optimizer_steps": 4268,
+  "seconds": 653.7728552900007,
+  "training_head_sha256": "18fdd4474bcd1727cda00e81849d43a27ae3d4f12da6e8127bc4c6f390ec482c"
+}

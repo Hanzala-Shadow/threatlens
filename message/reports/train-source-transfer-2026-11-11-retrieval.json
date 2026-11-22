@@ -1,0 +1,32 @@
+{
+  "stage": "train_source_family_transfer_audit_2026_11_11",
+  "source_commit": "be83852ba4e5b2d563232954c9de8fa31014bc97",
+  "policy_sha256": "60ef4e0574733c4a9aeae833b3d4750d8788da0a77b2a4e5a9cf7524da84f093",
+  "launcher_sha256": "45f5892a0adefbdd8b829e82295d9d326eb099ba08a24c6280b13d54aeee6514",
+  "observed_at_utc": "2026-11-11T00:09:21.575041+00:00",
+  "original_inputs_reused_without_retrieval": {
+    "splits/train.csv": {
+      "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+      "size": 18412209
+    },
+    "splits/manifest.json": {
+      "sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+      "size": 19761
+    },
+    "cache/manifest.json": {
+      "sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+      "size": 8500
+    },
+    "cache/train.npy": {
+      "sha256": "a840c252c893d10492a516cb275e43304ec49433db537e13ec37167dcd0a0a79",
+      "size": 9177088
+    }
+  },
+  "new_data_object_gets": 0,
+  "new_provider_object_gets": 0,
+  "whole_data_directory_pulled": false,
+  "development_and_held_out_csv_reads": 0,
+  "provider_feature_calls": 0,
+  "classifier_fits_before_audit": 0,
+  "model_runs": 0
+}

@@ -1,0 +1,20 @@
+{
+  "status": "recorded_failed_development_targets",
+  "recorded_utc": "2026-11-10T00:06:42.653416+00:00",
+  "model_version": "message-0.19.0",
+  "source_commit": "868df04f7cb811ee719785903483065d88ae07d9",
+  "mlflow_run_id": "e98c030b25584a18a3c4955557956e5b",
+  "mlflow_experiment_id": "2",
+  "original_artifact_sha256": {
+    "development/selection.json": "dd62a3cc9f715e8ad4be5f3214f4df973d5afaddb60e1f0e3f172bc76a9b975b",
+    "development/checkpoint.json": "e0474a2dd18e0b588ad1e8025dfc10e12172a2a90d835e361d5a159b5b56e728",
+    "development/protocol.json": "77f110c42bdca62362982e2626608425a3a0f7242a55254e9a4ecff0892d8ae3"
+  },
+  "candidate_count": 12,
+  "feasible_candidates": 0,
+  "all_original_bytes_read_back": true,
+  "model_artifact_created": false,
+  "held_out_scoring_performed": false,
+  "reserved_manual_email_scored": false,
+  "credentials_written_to_files": false
+}

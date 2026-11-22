@@ -1,0 +1,6 @@
+{
+  "status": "external_inference_started_indeterminate_until_first_report",
+  "cohort": "sms",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "input_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438"
+}

@@ -1,0 +1,6 @@
+outs:
+- md5: f83609cdb9dde92c4ee3f27430c10fd1.dir
+  size: 456612609
+  nfiles: 11
+  hash: md5
+  path: intent-model-0.25.0

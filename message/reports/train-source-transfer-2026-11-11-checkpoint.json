@@ -1,0 +1,35 @@
+{
+  "stage": "train_source_family_transfer_audit_2026_11_11",
+  "source_commit": "be83852ba4e5b2d563232954c9de8fa31014bc97",
+  "policy_sha256": "60ef4e0574733c4a9aeae833b3d4750d8788da0a77b2a4e5a9cf7524da84f093",
+  "checker_sha256": "5fe71387724673f86499bd6860f8b5c8ee9d732839676780606a8c061ff9ee53",
+  "launcher_sha256": "45f5892a0adefbdd8b829e82295d9d326eb099ba08a24c6280b13d54aeee6514",
+  "result": "report_only_complete",
+  "private_checkpoint_complete": true,
+  "original_files": {
+    "train-source-transfer-2026-11-11.json": {
+      "sha256": "4a63b962c4859c937c4d1370cfb1a9f0f84a90e50889a87274861e40d6e0cbf3",
+      "md5": "19937c4c1ca30b8ab43ded97f7d9169d",
+      "size": 9722
+    },
+    "train-source-transfer-2026-11-11-retrieval.json": {
+      "sha256": "5d582a0558b4da76eb8e065e21a88b0b7abe0e81a3aa7c3fa7bb80d8c6dd4afa",
+      "md5": "b6dbdf1fec7e80126494e277da85e59a",
+      "size": 1201
+    }
+  },
+  "pointer_sha256": "cd4cf7c348d432f5d74cd022d4f0ca8e4d41b8e431cc10198d6772813bf025cc",
+  "completed_folds": [
+    "fintech",
+    "notification",
+    "pakistan",
+    "roman_training",
+    "smishdetect_english"
+  ],
+  "linear_fits": 5,
+  "histogram_fits": 5,
+  "development_and_held_out_csv_reads": 0,
+  "provider_feature_calls": 0,
+  "model_runs": 0,
+  "status": "stored_pending_original_source_transfer_readback"
+}

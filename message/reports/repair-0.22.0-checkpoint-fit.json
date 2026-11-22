@@ -1,0 +1,126 @@
+{
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "train_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+  "training_rows": 57356,
+  "development_rows": 4909,
+  "model_verified_for_release": false,
+  "model_version": "message-0.22.0",
+  "model_sha256": "84ebf8c386683003408790f19990335681b2dacafbe3214d01cd32b492973c58",
+  "model_fitted_source_commit": "34a9f4fa5b5b3b8c9257d011b0a2a3db62e2fa3e",
+  "evaluation_stage": "pending_internal_evaluation",
+  "channel_stability": {
+    "z": 1.959963984540054,
+    "targets_met": true,
+    "populations": {
+      "all": {
+        "precision_lower": 0.9962806510563573,
+        "recall_lower": 0.9747561490866089,
+        "false_positive_rate_upper": 0.009822134327380855,
+        "predicted_positives": 3515,
+        "true_positives": 3509,
+        "false_positives": 6,
+        "positive_labels": 3581,
+        "negative_labels": 1328
+      },
+      "email": {
+        "precision_lower": 0.9133556701442198,
+        "recall_lower": 0.9530621902878059,
+        "false_positive_rate_upper": 0.008753451533848511,
+        "predicted_positives": 80,
+        "true_positives": 78,
+        "false_positives": 2,
+        "positive_labels": 78,
+        "negative_labels": 829
+      },
+      "sms": {
+        "precision_lower": 0.9970094908277791,
+        "recall_lower": 0.9741957346695433,
+        "false_positive_rate_upper": 0.020427523202307833,
+        "predicted_positives": 3435,
+        "true_positives": 3431,
+        "false_positives": 4,
+        "positive_labels": 3503,
+        "negative_labels": 499
+      }
+    },
+    "role": "Gold development filter only; not independent acceptance"
+  },
+  "source_balance": {
+    "power": 1.0,
+    "original_total_weight": 44383.5,
+    "adjusted_total_weight": 44383.5,
+    "families": {
+      "enron_legitimate": {
+        "rows": 3768,
+        "original_mass": 3768.0,
+        "adjusted_mass": 4034.8636363636747
+      },
+      "finee_weak_negative": {
+        "rows": 14146,
+        "original_mass": 7073.0,
+        "adjusted_mass": 4034.863636363984
+      },
+      "fintech": {
+        "rows": 1497,
+        "original_mass": 7485.0,
+        "adjusted_mass": 4034.8636363635856
+      },
+      "imc25_smishing": {
+        "rows": 3982,
+        "original_mass": 3982.0,
+        "adjusted_mass": 4034.863636363334
+      },
+      "nazario_phishing": {
+        "rows": 342,
+        "original_mass": 342.0,
+        "adjusted_mass": 4034.8636363636583
+      },
+      "ncsu_gateway_phishing": {
+        "rows": 2163,
+        "original_mass": 2163.0,
+        "adjusted_mass": 4034.8636363638166
+      },
+      "notification": {
+        "rows": 400,
+        "original_mass": 2000.0,
+        "adjusted_mass": 4034.863636363653
+      },
+      "nus_weak_negative": {
+        "rows": 29287,
+        "original_mass": 14643.5,
+        "adjusted_mass": 4034.8636363651717
+      },
+      "pakistan": {
+        "rows": 1006,
+        "original_mass": 1006.0,
+        "adjusted_mass": 4034.863636363591
+      },
+      "roman_training": {
+        "rows": 289,
+        "original_mass": 1445.0,
+        "adjusted_mass": 4034.863636363661
+      },
+      "smishdetect_english": {
+        "rows": 476,
+        "original_mass": 476.0,
+        "adjusted_mass": 4034.8636363636056
+      }
+    },
+    "inputs": "Training source names and original confidence weights only"
+  },
+  "selected_control": false,
+  "heldout_advance_allowed": true,
+  "status": "stored_pending_verification",
+  "uploaded_objects": 4,
+  "storage_synchronized": true,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "reserved_manual_email_scored": false,
+  "credentials_written_to_files": false,
+  "dvc_pointers": {
+    "data/intent-0.14.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: intent-0.14.0\n",
+    "artifacts/message-0.22.0.dvc": "outs:\n- md5: 430d26cc86bfb3a73867d048dd64fe24.dir\n  size: 453936991\n  nfiles: 13\n  hash: md5\n  path: message-0.22.0\n"
+  },
+  "use": "Preserve and commit this exact selected model or failed-development report before any held-out evaluation. This is not acceptance evidence."
+}

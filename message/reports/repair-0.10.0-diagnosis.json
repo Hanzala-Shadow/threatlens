@@ -1,0 +1,93 @@
+{
+  "controlled_families": 20,
+  "controlled_families_crossing_splits": 16,
+  "roles_by_family": {
+    "receipt-6": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-1": [
+      "train"
+    ],
+    "receipt-18": [
+      "train"
+    ],
+    "receipt-0": [
+      "train",
+      "validation"
+    ],
+    "receipt-3": [
+      "train"
+    ],
+    "receipt-19": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-12": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-15": [
+      "train",
+      "validation"
+    ],
+    "receipt-4": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-7": [
+      "test",
+      "train"
+    ],
+    "receipt-11": [
+      "train"
+    ],
+    "receipt-8": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-16": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-9": [
+      "train",
+      "validation"
+    ],
+    "receipt-10": [
+      "train",
+      "validation"
+    ],
+    "receipt-2": [
+      "train",
+      "validation"
+    ],
+    "receipt-5": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "receipt-13": [
+      "test",
+      "train"
+    ],
+    "receipt-14": [
+      "test",
+      "train"
+    ],
+    "receipt-17": [
+      "test",
+      "train",
+      "validation"
+    ]
+  },
+  "observation": "Receipt base families and their fraudulent-action variants were not linked for splitting.",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

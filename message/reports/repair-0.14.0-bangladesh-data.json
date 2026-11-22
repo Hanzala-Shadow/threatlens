@@ -1,0 +1,87 @@
+{
+  "record": "https://data.mendeley.com/datasets/znsk27yk3h/2",
+  "url": "https://data.mendeley.com/public-files/datasets/znsk27yk3h/files/d8cdbed5-0c31-4010-82e7-ed432c4bc313/file_downloaded",
+  "authors": "Al Rafi Ahmed and Gazi Faizul Islam (2025)",
+  "title": "Financial scams detection dataset, version 2",
+  "licence": "CC-BY-4.0 (publisher file metadata)",
+  "bytes": 47442,
+  "sha256": "58ec802e4de8768643e3be0badbaedb3ae5017a273e8f3898e72f6a29cbc96ad",
+  "class_counts": {
+    "scam": 310,
+    "ham": 213
+  },
+  "source_counts": {
+    "latin_rows": 422,
+    "exact_conflicts": 0,
+    "unique_latin_rows": 419,
+    "publisher_rows": 523
+  },
+  "exclusions": {
+    "reference_rows": 320645,
+    "fitting_rows_before": 419,
+    "weak_development_rows_before": 0,
+    "weak_development_rows_after": 0,
+    "removed_fitting_rows": {
+      "protected_reference_overlap": 4
+    },
+    "fitting_rows_after": 415,
+    "method": "Contact-independent text; supplied family links; MinHash128/Jaccard >=0.85"
+  },
+  "retained_rows": 415,
+  "retained_class_counts": {
+    "0": 167,
+    "1": 248
+  },
+  "class_group_counts": {
+    "0": 165,
+    "1": 247
+  },
+  "messages_sha256": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1",
+  "references": {
+    "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+    "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+    "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.9.0/splits/test.csv": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+    "data/indian-external-0.9.0/messages.csv": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+    "data/paired-0.11.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/paired-0.11.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/paired-0.11.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/paired-0.11.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/english-external-0.12.0/messages.csv": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5",
+    "data/coverage-0.12.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+    "data/coverage-0.12.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/contact-0.13.0/processed/messages.csv": "c7897f129c4c593a2894f798ea6bc2a7b1a7823bed674691714de5c6f437e886",
+    "data/processed/messages.csv": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+    "data/broader-0.4.0/processed/messages.csv": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+    "data/broader-0.6.0/processed/messages.csv": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "data/roman-urdu-external/messages.csv": "637fc05b3f19641a9869d5bdb09bb73c67fb8b5527b51c81aeef8a935011cf1c",
+    "data/malawi-external-0.13.0/messages.csv": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229"
+  },
+  "base_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+  "preparation_source_commit": "a880ec758e01e25f704561cef5fbe9e421f6e032",
+  "preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+  "quarantine_code_sha256": "4e75a2a8986c36ed74e9890a67ad946dab91eba56470a173326cf9c64cb423f3",
+  "role": "Separate publisher Latin-script financial messages, reserved before 0.14.0 retry fitting.",
+  "label_policy": "scam=1; ham=0; Latin-script subset selected before any predictions.",
+  "group_policy": "Preserve mixed-label campaign groups; remove only exact projected conflicts and prior overlaps.",
+  "limitations": [
+    "Latin script is not manual verification of English language.",
+    "Publisher describes consented, anonymized, manually labelled financial messages; collection and annotation are unaudited here.",
+    "Scam labels cover financial fraud beyond credential phishing.",
+    "Encoder pretraining contamination and missed related campaigns remain possible."
+  ]
+}

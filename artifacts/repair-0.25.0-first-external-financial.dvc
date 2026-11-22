@@ -1,0 +1,6 @@
+outs:
+- md5: 20d21a76fc4765c884984dadca601713.dir
+  size: 4759
+  nfiles: 3
+  hash: md5
+  path: repair-0.25.0-first-external-financial

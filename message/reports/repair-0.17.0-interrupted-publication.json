@@ -1,0 +1,39 @@
+{
+  "status": "interrupted_final_publication_first_aggregates_recovered",
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "evaluation_source_commit": "45942d63ef4045d23d5e7e3281c734c613bf56fd",
+  "model_mlflow_run_id": "f231607c3d234ed48a414d1ed3f80076",
+  "validation_mlflow_run_id": "2d47c28edd7148b4bd550074625a2fe9",
+  "release_status": "failed_numerical_targets",
+  "recovered_first_reports": {
+    "bangladesh": "ec44a161ee7689a58c03c49b82020c6844f3d92f38845a8a258dbaf7aa72ad19",
+    "contact_internal": "8aeed69979cbee192cb07f58bd3fc415619b8888bc04108aad39057dd514a9ed",
+    "current_internal": "c6e4df1c0e15b2ee1e6c2ba51efd967c196c548119aded542b0076caf542a9c7",
+    "email": "ead4cdb454c6f51526c351e5620638f420360f220bac4ea81e4217ebe4143e9c",
+    "english": "9d01aa5647f5bd8840e318b6cf3d2b683231d2db1e56efcd52b4c465a0d755fc",
+    "exais": "17c85dfa51ee4b32cd2955c006bfafd168c3d2d9e0fc0a316dba802702d2b795",
+    "financial": "a94139bf0115d0a40dae4f904136a25f2c82414fcdb54b173b933c4b96fcc2e8",
+    "financial_internal": "0758324a6a08ce51a8e173c80ca8c9674816f9f4850cafd4d220cc80709eb0ad",
+    "indian": "c34d56e55474fb08476cd33c0c8dddafff2e87ad7765730c78b5790a4367e48c",
+    "malawi": "4c2d72be3af4720a9d902e36d42a505a0ad4f61a7c98d977003009d57ad37a39",
+    "nest": "3aba14dcc8dfb665031572cd0e1d4acaca2f886fab8b97db8d05f3a5c76aad9c",
+    "previous_internal": "3c7a227ff3f3da0c4d94838fadbd0bffd1d5d6c95fb6d883ba1b692e01367c88",
+    "regional": "033936b839b4eafaf9ad18dff38ef163b1f09ae76dd2f25e8cb61d419d440243",
+    "sms": "9000756856cad0f780f4177ac6a92735ac38552c0ff537ea7480e351ce88bda4"
+  },
+  "missing_first_full_reports": [
+    "notification_internal",
+    "roman_internal"
+  ],
+  "first_row_predictions": "Not recoverable after the student Colab runtime was terminated before final DVC upload. No evaluation was rerun or relabelled.",
+  "original_model_checkpoint": "cd51b6f8ce39f730269c7d66cdfba2b4.dir",
+  "original_model_and_inputs_backed_up": true,
+  "reserved_manual_email_cohort": "175 bodies remain unscored; not used in this model or threshold selection.",
+  "notes": [
+    "All recovered first report bytes match the SHA-256 values printed in the original completed suite summary.",
+    "Two internal subset full reports are unavailable; their original checks and hashes remain in the first summary.",
+    "Partial MLflow artifact uploads survived; final DVC publication and fresh final-artifact recovery did not complete before runtime termination."
+  ]
+}

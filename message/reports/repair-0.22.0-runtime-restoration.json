@@ -1,0 +1,19 @@
+{
+  "status": "restored_original_model_and_protected_data_after_runtime_loss",
+  "time_utc": "2026-11-10T08:16:42.909814+00:00",
+  "source_commit": "ae9d7f1a57419f3762484a7df19f29163bbdde8a",
+  "model_version": "message-0.22.0",
+  "model_sha256": "84ebf8c386683003408790f19990335681b2dacafbe3214d01cd32b492973c58",
+  "threshold": 0.620304612594196,
+  "mlflow_run_id": "484126968bb24a21bfd3cad2b7d5900c",
+  "empty_cache_before_pull": true,
+  "restored_model_files": 14,
+  "restored_ocr_files": 7,
+  "protected_evaluation_references_verified": 30,
+  "original_internal_metrics_sha256": "3ecce357c94de0a5b08e76861b8b8c8533568584a046c6616eac26c3dd30b532",
+  "model_manifest_sha256": "b5cb1a5b59d2883909ae5282f63907afe87dc333f6744c22ac56efce8b69e1b4",
+  "accuracy_inference_performed": false,
+  "fitting_repeated": false,
+  "reserved_manual_email_scored": false,
+  "note": "Previous runtime disappeared during recovery publication, after model/OCR pull and DVC add messages. No original recovery proof was found in the existing model run. Original fitting/internal evidence restored unchanged; pending partial membership publication must be inspected before regenerating it."
+}

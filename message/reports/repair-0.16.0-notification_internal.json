@@ -1,0 +1,33 @@
+{
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "false_positive_rate": 0.0,
+  "confusion_matrix": [
+    [
+      40,
+      0
+    ],
+    [
+      0,
+      40
+    ]
+  ],
+  "denominators": {
+    "precision": 40,
+    "recall": 40,
+    "false_positive_rate": 40,
+    "sample_count": 80
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "dataset_sha256": "2c1d3d8699953c3009a39198f9232b0f3b8ea03840aed5b8fd890e969d0418ed",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 0,
+    "gpu_cpu_max_score_difference": 0.0,
+    "boundary_margin": 0.0002
+  },
+  "role": "Group-held-out internal subset; not independent acceptance."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "passed_fresh_model_recovery_before_regressions",
+  "time_utc": "2026-11-10T13:42:25.147224+00:00",
+  "model_version": "message-0.23.0",
+  "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "threshold": 0.7245554776806629,
+  "fitted_source_commit": "98f1c94c6e0b0153a742f7474007d491c00bd006",
+  "verification_source_commit": "36cc130ca48d7c0767452b753a27c277ce704e52",
+  "mlflow_run_id": "04d6fb927f304bbb97800d5d40d8c11a",
+  "empty_model_cache_before_pull": true,
+  "restored_model_file_count": 14,
+  "model_manifest_sha256": "abbafd5b8a023ade777b4990e1a2aaa6a948570656446a1ce4a1ab69dbed219c",
+  "original_internal_metrics_sha256": "7eeec037190e61338c4b465a012eb472975799daec513124cc7b5ec924527d7c",
+  "ocr_directory_dvc_md5": "bf7b6820e534cabe5100facebcf578b4.dir",
+  "restored_ocr_file_count": 7,
+  "ocr_file_sha256": {
+    "PP-OCRv5_mobile_det/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+    "PP-OCRv5_mobile_det/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+    "PP-OCRv5_mobile_det/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+    "checkpoints.json": "cb7f89aed8b1534ffde26ba681474b76802cb315fed0df256906a2c723d7df34",
+    "en_PP-OCRv5_mobile_rec/inference.json": "fd1b6ec722ea841a72d3ba43e527df1d1066d5d7808e0503ee3eec7265188753",
+    "en_PP-OCRv5_mobile_rec/inference.pdiparams": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b",
+    "en_PP-OCRv5_mobile_rec/inference.yml": "27e91d0582f40168aa218303c76e184bc78fa7a5d105aad0cfbad8458b441067"
+  },
+  "protected_evaluation_references_verified": 30,
+  "reserved175_messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+  "reserved175_manifest_sha256": "fd42b3b33044cf8058985fdb44c89bac0e25f29ebe9e829b72f7d78f155dd13d",
+  "reserved175_model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "reserved_manual_email_scored": false,
+  "accuracy_inference_performed": false,
+  "uploaded_objects": 2,
+  "storage_synchronized": true,
+  "credentials_written_to_files": false,
+  "dvc_pointers": {
+    "data/verification-0.23.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: verification-0.23.0\n",
+    "data/phishfuzzer-external-0.23.0.dvc": "outs:\n- md5: 18cd06b6e0fbbfd90b6b40dc853f04c3.dir\n  size: 8427844\n  nfiles: 4\n  hash: md5\n  path: phishfuzzer-external-0.23.0\n"
+  }
+}

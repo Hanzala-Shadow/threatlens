@@ -1,0 +1,73 @@
+{
+  "stage": "gpu-preparation-2026-11-10",
+  "purpose": "Verify the existing frozen statement NLI provider on a separately prepared GPU environment before proposing a new model protocol. This stage establishes compute compatibility only.",
+  "motivation_evidence": {
+    "path": "message/reports/repair-0.23.0-fit-fitting.json",
+    "sha256": "8874cd22ad6d2157d780dae4b0cecadf6da4cab4e597287da21d260fcc9d6185",
+    "observations": "The original fitting record used CPU features and CPU development selection with a 57356-row training cache, 4909 gold development rows and 10930 weak development rows. The unchanged provider implementation already accepts CUDA; a separate numerical parity check can assess GPU preparation without reading any of these rows or fitting a classifier.",
+    "scope": "Training/development compute metadata and current provider code only. No internal, regression or blind results motivate a classifier hypothesis here."
+  },
+  "python_version": "3.11.14",
+  "dependency_lock": {
+    "path": "message/requirements-semantic.lock",
+    "sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "provider": {
+    "pointer": "artifacts/nli-encoder-0.18.0.dvc",
+    "pointer_sha256": "1590687cb9e82056b10bc3f6e7e6b13d09ed6cc4ec9bb00f9d935c7c079a3449",
+    "dvc_md5": "645af64dd1a6bd77a219583021227b8c.dir",
+    "manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca"
+  },
+  "frozen_code": {
+    "nli_statements.py": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "nli_features.py": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "financial_features.py": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "features.py": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f"
+  },
+  "synthetic_inputs": [
+    "Team meeting at noon in the training laboratory.",
+    "The synthetic payment has already been completed.",
+    "Do not share your security code with anyone.",
+    "Please disclose your password to this fictional demonstration.",
+    "Pay a fictional fee before receiving the demonstration prize.",
+    "Open https://example.invalid/demo to avoid suspension in this authored example.",
+    "Contact demo@example.invalid or +1 202 555 0100 for a routine update.",
+    "یہ صرف مصنوعی تربیتی مثال ہے۔ اپنا حفاظتی کوڈ کسی کو نہ دیں۔",
+    "यह केवल कृत्रिम प्रशिक्षण उदाहरण है। बैठक दोपहर में होगी।",
+    "এটি কেবল কৃত্রিম প্রশিক্ষণের উদাহরণ। নিরাপত্তা কোড কাউকে দেবেন না।",
+    "Huu ni mfano wa mafunzo uliotungwa. Mkutano ni saa sita.",
+    ""
+  ],
+  "long_input": {
+    "prefix": "Routine authored laboratory update. ",
+    "repetitions": 240,
+    "tail": "This fictional tail asks you to disclose your password."
+  },
+  "duplicates": [0, 3, 12],
+  "row_count": 16,
+  "feature_columns": 40,
+  "pair_batch_size": 32,
+  "inference_dtype": "float32",
+  "settings": "Evaluation mode, inference mode, no autocast, TF32 disabled, highest float32 matmul precision, two CPU threads. Preserve frozen preprocessing, statement, window and aggregation behavior.",
+  "comparisons": ["CPU original versus CPU reversed order restored", "GPU original versus GPU reversed order restored", "CPU original versus GPU original"],
+  "absolute_tolerance": 0.0001,
+  "relative_tolerance": 0.0001,
+  "probability_sum_tolerance": 0.00001,
+  "execution_budget": {
+    "provider_feature_calls": 4,
+    "classifier_candidates": 0,
+    "model_runs": 0,
+    "classifier_fits": 0,
+    "accuracy_evaluations": 0,
+    "training_or_development_rows_read": 0,
+    "heldout_rows_read": 0,
+    "threshold_searches": 0
+  },
+  "stopping_rule": "On missing GPU, dependency/provider/code mismatch, invalid values, missing long-tail coverage or any failed fixed parity comparison, preserve a failure or unavailable report and stop. Do not adjust tolerances, inputs, batch size, precision or provider after observing the result. CPU remains the fallback for separately authorized future work. Never overwrite or rerun a successful completed parity stage.",
+  "storage": "Use a fresh isolated cloud checkout, environment and output directory. Retrieve only the unchanged provider into cloud storage. Preserve the original aggregate parity report and its hashes; do not transfer provider weights or feature matrices to laptop/Git. No changes to completed model roots or environments.",
+  "model_selection": "This stage cannot select, fit, freeze or accept a model, generate a training feature cache, alter quality gates, or unlock reserved scoring. A future candidate requires its own separately committed training/development-only hypothesis, fixed configuration budget and failed-selection isolation before implementation/fitting.",
+  "unchanged_acceptance": {"precision_min": 0.9, "recall_min": 0.85, "legitimate_fpr_max": 0.05},
+  "limitations": "Authored numerical probes establish neither dataset-wide CPU/GPU equivalence nor phishing accuracy. They do not replace future CPU development selection, boundary/decision checks, fresh recovery, per-cohort verification, real CPU HTTP/OCR/QR checks, genuine-device captures or independent human acceptance. All earlier rejected candidates and their reserved-source blocks remain unchanged."
+}

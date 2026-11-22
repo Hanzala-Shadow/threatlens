@@ -1,0 +1,6 @@
+{
+  "status": "external_inference_started_indeterminate_until_first_report",
+  "cohort": "regional",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "input_sha256": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3"
+}

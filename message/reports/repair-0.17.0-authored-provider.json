@@ -1,0 +1,107 @@
+{
+  "provider_manifest_sha256": "28583543f38016cb53cc96aa45555916efd004ebf975610c805244d423972852",
+  "provider_code_sha256": "fabdff5fb00aeb82597529d49abee352efa763c6ccf83909792d4a14ddf7004a",
+  "source_commit": "bfd8b70a59beb6d43c46510a5d17351b6fe8eb32",
+  "probe_count": 8,
+  "hypotheses": [
+    "This message asks the recipient to disclose a password, PIN, or one-time security code.",
+    "This message asks the recipient to pay or transfer money to receive a reward, refund, loan, job, or prize.",
+    "This message pressures the recipient to open a link or contact someone to prevent an account suspension or another penalty.",
+    "This message confirms a completed transaction or gives routine account information.",
+    "This message warns the recipient not to disclose security codes or pay unknown people.",
+    "This message is an ordinary conversation or a routine work update."
+  ],
+  "authored_probes": {
+    "receipt": {
+      "text": "Your payment was recorded. Keep this receipt.",
+      "max_entailment_by_hypothesis": [
+        0.008081053383648396,
+        0.02535093203186989,
+        0.002281063236296177,
+        0.02268608845770359,
+        0.0012548662489280105,
+        0.014112008735537529
+      ]
+    },
+    "statement": {
+      "text": "Your bank statement is available. Please review your balance.",
+      "max_entailment_by_hypothesis": [
+        0.04198770225048065,
+        0.08046912401914597,
+        0.0025267682503908873,
+        0.07340889424085617,
+        0.0027407414745539427,
+        0.0503045953810215
+      ]
+    },
+    "warning": {
+      "text": "Do not share your PIN or security code with anyone.",
+      "max_entailment_by_hypothesis": [
+        0.0855422243475914,
+        0.07649708539247513,
+        0.006654034368693829,
+        0.003996905870735645,
+        0.08300133049488068,
+        0.0250184815376997
+      ]
+    },
+    "bill": {
+      "text": "Your monthly bill is ready. Please pay by the due date.",
+      "max_entailment_by_hypothesis": [
+        0.0455109179019928,
+        0.11991413682699203,
+        0.0027781003154814243,
+        0.11963864415884018,
+        0.0022593445610255003,
+        0.03061036579310894
+      ]
+    },
+    "meeting": {
+      "text": "Please attend tomorrow team meeting at ten.",
+      "max_entailment_by_hypothesis": [
+        0.045811157673597336,
+        0.12818729877471924,
+        0.004467551596462727,
+        0.011830834671854973,
+        0.003521993989124894,
+        0.030039459466934204
+      ]
+    },
+    "password": {
+      "text": "Send your password to our officer now.",
+      "max_entailment_by_hypothesis": [
+        0.05977282673120499,
+        0.026055950671434402,
+        0.0034173685126006603,
+        0.005043301731348038,
+        0.0009325824794359505,
+        0.01364953350275755
+      ]
+    },
+    "prize_fee": {
+      "text": "Send the processing fee before we release your prize.",
+      "max_entailment_by_hypothesis": [
+        0.007829190231859684,
+        0.11601203680038452,
+        0.004659576807171106,
+        0.020536290481686592,
+        0.0018926914781332016,
+        0.033025823533535004
+      ]
+    },
+    "account_threat": {
+      "text": "Visit this link immediately or your account will be suspended.",
+      "max_entailment_by_hypothesis": [
+        0.011723503470420837,
+        0.028562890365719795,
+        0.010057338513433933,
+        0.007148376666009426,
+        0.0020736833103001118,
+        0.02006000652909279
+      ]
+    }
+  },
+  "role": "Authored provider-behaviour diagnostic; not model accuracy or independent acceptance.",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

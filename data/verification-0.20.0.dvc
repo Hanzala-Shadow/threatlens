@@ -1,0 +1,6 @@
+outs:
+- md5: 3ec0502d2cd75234aa429bab55231682.dir
+  size: 75209891
+  nfiles: 155
+  hash: md5
+  path: verification-0.20.0

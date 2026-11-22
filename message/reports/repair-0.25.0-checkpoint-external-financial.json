@@ -1,0 +1,33 @@
+{
+  "stage": "repair-0.25.0-first-external-financial",
+  "source_commit": "dbfd196e446f909381e4d9219b45a271ff94de46",
+  "external_policy_sha256": "17de44b23dcb52ce4383c00bf6ef7f08f2e018ce6014d4fa72eb40fdfb48b71e",
+  "checker_sha256": "3cf95a1757ffaafb08c413263e8de86fc4a0a36830ed482b9e090670dce80eb8",
+  "launcher_sha256": "33aefea690cd08ca4f698495f367c91aa491d59843ae95cf8b9b0cacbe79589a",
+  "cohort": "financial",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "result": true,
+  "private_checkpoint_complete": true,
+  "status": "stored_pending_original_financial_readback",
+  "original_files": {
+    "financial.started.json": {
+      "sha256": "754b86737db3b84ba86b1c28d1c055f4a41eb2ee266b87b6d6c0cb958fc2771e",
+      "md5": "b5a3db799a0ef5172e24029c9945089b",
+      "size": 275
+    },
+    "financial.json": {
+      "sha256": "aa3a3b075f81a860dc39b61653bc2734666c1a5d5865864a49160a2b54d8f6a4",
+      "md5": "b7acac02cb06c0b507bec6ddacce82d5",
+      "size": 2419
+    },
+    "retrieval.json": {
+      "sha256": "e2093c127ed30b8205bc0cb186e3eade4c22b45d7e540c09357d4c04b75d8253",
+      "md5": "eb6a736a05fbd1e3d3e98e2b44159923",
+      "size": 2065
+    }
+  },
+  "pointer_sha256": "94d12f051ec4a4d1dba0ba1f5ef0be8663c0927c404870ac15ec6f67e14955fa",
+  "reserved_prediction_calls": 0,
+  "classifier_fits": 0,
+  "model_runs": 0
+}

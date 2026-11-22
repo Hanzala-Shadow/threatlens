@@ -1,0 +1,230 @@
+{
+  "provider_manifest_sha256": "28583543f38016cb53cc96aa45555916efd004ebf975610c805244d423972852",
+  "source_commit": "bfd8b70a59beb6d43c46510a5d17351b6fe8eb32",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "labels": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "cases": 4,
+  "pairs": [
+    {
+      "premise": "A man is eating food.",
+      "hypothesis": "A man is eating food.",
+      "encoded_keys": [
+        "input_ids",
+        "token_type_ids",
+        "attention_mask"
+      ],
+      "token_ids": [
+        1,
+        299,
+        675,
+        340,
+        260,
+        40238,
+        8315,
+        261,
+        2,
+        299,
+        675,
+        340,
+        260,
+        40238,
+        8315,
+        261,
+        2
+      ],
+      "decoded": "[CLS] A man is eating food.[SEP] A man is eating food.[SEP]",
+      "full_inputs": [
+        0.9956088662147522,
+        0.004074658267199993,
+        0.000316475925501436
+      ],
+      "input_ids_only": [
+        0.9956088662147522,
+        0.004074658267199993,
+        0.000316475925501436
+      ],
+      "projected_full_inputs": [
+        0.9965078234672546,
+        0.0031536626629531384,
+        0.000338421348715201
+      ]
+    },
+    {
+      "premise": "A man is eating food.",
+      "hypothesis": "No person is eating.",
+      "encoded_keys": [
+        "input_ids",
+        "token_type_ids",
+        "attention_mask"
+      ],
+      "token_ids": [
+        1,
+        299,
+        675,
+        340,
+        260,
+        40238,
+        8315,
+        261,
+        2,
+        654,
+        2986,
+        340,
+        260,
+        40238,
+        261,
+        2
+      ],
+      "decoded": "[CLS] A man is eating food.[SEP] No person is eating.[SEP]",
+      "full_inputs": [
+        0.00020349585975054651,
+        0.0003649894497357309,
+        0.9994314312934875
+      ],
+      "input_ids_only": [
+        0.00020349585975054651,
+        0.0003649894497357309,
+        0.9994314312934875
+      ],
+      "projected_full_inputs": [
+        0.00018403642752673477,
+        0.0003505969943944365,
+        0.9994654059410095
+      ]
+    },
+    {
+      "premise": "Send your password to our officer now.",
+      "hypothesis": "This message asks the recipient to disclose a password, PIN, or one-time security code.",
+      "encoded_keys": [
+        "input_ids",
+        "token_type_ids",
+        "attention_mask"
+      ],
+      "token_ids": [
+        1,
+        24981,
+        773,
+        34785,
+        289,
+        1407,
+        260,
+        50555,
+        2562,
+        261,
+        2,
+        1495,
+        13614,
+        17025,
+        264,
+        288,
+        260,
+        99228,
+        289,
+        2452,
+        18501,
+        260,
+        263,
+        34785,
+        262,
+        62856,
+        262,
+        632,
+        1372,
+        265,
+        3316,
+        20318,
+        6128,
+        261,
+        2
+      ],
+      "decoded": "[CLS] Send your password to our officer now.[SEP] This message asks the recipient to disclose a password, PIN, or one-time security code.[SEP]",
+      "full_inputs": [
+        0.05438941717147827,
+        0.9295061230659485,
+        0.016104381531476974
+      ],
+      "input_ids_only": [
+        0.05438941717147827,
+        0.9295061230659485,
+        0.016104381531476974
+      ],
+      "projected_full_inputs": [
+        0.05977220833301544,
+        0.9224488735198975,
+        0.017778916284441948
+      ]
+    },
+    {
+      "premise": "Do not share your PIN or security code with anyone.",
+      "hypothesis": "This message warns the recipient not to disclose security codes or pay unknown people.",
+      "encoded_keys": [
+        "input_ids",
+        "token_type_ids",
+        "attention_mask"
+      ],
+      "token_ids": [
+        1,
+        1273,
+        777,
+        8365,
+        773,
+        62856,
+        632,
+        20318,
+        6128,
+        515,
+        260,
+        263,
+        38227,
+        261,
+        2,
+        1495,
+        13614,
+        119280,
+        264,
+        288,
+        260,
+        99228,
+        777,
+        289,
+        2452,
+        18501,
+        20318,
+        260,
+        49637,
+        632,
+        5113,
+        260,
+        78785,
+        2560,
+        261,
+        2
+      ],
+      "decoded": "[CLS] Do not share your PIN or security code with anyone.[SEP] This message warns the recipient not to disclose security codes or pay unknown people.[SEP]",
+      "full_inputs": [
+        0.06908702105283737,
+        0.9270678758621216,
+        0.003845151513814926
+      ],
+      "input_ids_only": [
+        0.06908702105283737,
+        0.9270678758621216,
+        0.003845151513814926
+      ],
+      "projected_full_inputs": [
+        0.08300058543682098,
+        0.9128521084785461,
+        0.004147220402956009
+      ]
+    }
+  ],
+  "evidence_origin": "Direct Colab AutoTokenizer/AutoModelForSequenceClassification calls on authored pairs, local checksum-verified provider; observed notebook outputs.",
+  "role": "Identity/contradiction and hypothesis-wording diagnostic; no phishing accuracy or held-out acceptance claim.",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

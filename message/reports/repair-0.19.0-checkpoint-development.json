@@ -1,0 +1,18 @@
+{
+  "model_version": "message-0.19.0",
+  "source_commit": "868df04f7cb811ee719785903483065d88ae07d9",
+  "selection_sha256": "dd62a3cc9f715e8ad4be5f3214f4df973d5afaddb60e1f0e3f172bc76a9b975b",
+  "model_artifact_created": false,
+  "status": "failed_development_targets",
+  "uploaded_objects": 2,
+  "storage_synchronized": true,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "reserved_manual_email_scored": false,
+  "credentials_written_to_files": false,
+  "dvc_pointers": {
+    "data/intent-0.14.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: intent-0.14.0\n",
+    "artifacts/message-0.19.0.dvc": "outs:\n- md5: 9b5a60ad24a5fdd7bb2d888adfcd14d3.dir\n  size: 107420\n  nfiles: 1\n  hash: md5\n  path: message-0.19.0\n"
+  },
+  "use": "Preserve and commit this exact selected model or failed-development report before any held-out evaluation. This is not acceptance evidence."
+}

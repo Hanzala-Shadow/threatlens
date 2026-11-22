@@ -1,0 +1,27 @@
+{
+  "precision": 0.9912280701754386,
+  "recall": 0.9719655941382606,
+  "f1": 0.9815023323146213,
+  "false_positive_rate": 0.013094083414161009,
+  "confusion_matrix": [
+    [
+      2035,
+      27
+    ],
+    [
+      88,
+      3051
+    ]
+  ],
+  "denominators": {
+    "precision": 3078,
+    "recall": 3139,
+    "false_positive_rate": 2062,
+    "sample_count": 5201
+  },
+  "model_version": "message-0.13.0",
+  "model_sha256": "83c4fbb962aaf3fac507a93f1571536f83d0bf8a61f83e68a800e8bd81f4720d",
+  "threshold": 0.7142851096330088,
+  "dataset_sha256": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+  "role": "Previous group-held-out internal regression."
+}

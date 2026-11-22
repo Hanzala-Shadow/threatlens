@@ -1,0 +1,5 @@
+outs:
+- md5: dd164129f59b3ccf5bbf3cdba7503f20
+  size: 3831
+  hash: md5
+  path: contact-diagnostic-message-0.16.0.json

@@ -1,0 +1,147 @@
+{
+  "precision": 0.58,
+  "recall": 0.8405797101449275,
+  "f1": 0.6863905325443787,
+  "false_positive_rate": 0.5526315789473685,
+  "confusion_matrix": [
+    [
+      34,
+      42
+    ],
+    [
+      11,
+      58
+    ]
+  ],
+  "denominators": {
+    "precision": 100,
+    "recall": 69,
+    "false_positive_rate": 76,
+    "sample_count": 145
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "source_commit": "e1ba6dc717a1ff81ab4caa89bbe9cd7524e45f46",
+  "text": {
+    "precision": 0.58,
+    "recall": 0.8405797101449275,
+    "f1": 0.6863905325443787,
+    "false_positive_rate": 0.5526315789473685,
+    "confusion_matrix": [
+      [
+        34,
+        42
+      ],
+      [
+        11,
+        58
+      ]
+    ],
+    "denominators": {
+      "precision": 100,
+      "recall": 69,
+      "false_positive_rate": 76,
+      "sample_count": 145
+    }
+  },
+  "screenshots": {
+    "precision": 0.5833333333333334,
+    "recall": 0.7,
+    "f1": 0.6363636363636364,
+    "false_positive_rate": 0.5,
+    "confusion_matrix": [
+      [
+        20,
+        20
+      ],
+      [
+        12,
+        28
+      ]
+    ],
+    "denominators": {
+      "precision": 48,
+      "recall": 40,
+      "false_positive_rate": 40,
+      "sample_count": 80
+    }
+  },
+  "ocr": {
+    "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+    "normalized_character_error_rate": 0.005162955792191029,
+    "edit_errors": 96,
+    "reference_characters": 18594,
+    "unscored_images": 0,
+    "median_ms": 3174.7275579996312,
+    "p95_ms": 5060.38031439989,
+    "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+  },
+  "screenshot_targets_met": false,
+  "acceptance_status": "failed_numerical_targets",
+  "dataset_sha256": "fff53fb4a75d327dd3926866287b6d1975950627489b2f0bb8f57098bb5dfc06",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 0,
+    "gpu_cpu_max_score_difference": 0.0,
+    "boundary_margin": 0.0002
+  },
+  "group_representatives": {
+    "precision": 0.58,
+    "recall": 0.8405797101449275,
+    "f1": 0.6863905325443787,
+    "false_positive_rate": 0.5526315789473685,
+    "confusion_matrix": [
+      [
+        34,
+        42
+      ],
+      [
+        11,
+        58
+      ]
+    ],
+    "denominators": {
+      "precision": 100,
+      "recall": 69,
+      "false_positive_rate": 76,
+      "sample_count": 145
+    }
+  },
+  "role": "New separate-publisher synthetic enterprise-email stress check; never fitted.",
+  "record": "https://www.kaggle.com/datasets/emilywinokur/synthetic-email-corpus",
+  "limitations": [
+    "Messages are synthetic examples from a fictitious enterprise.",
+    "Publisher reports human review; ThreatLens has not adjudicated its labels.",
+    "Some labels require sender, URL or attachment context beyond a body-only score.",
+    "Small theme populations and related templates limit statistical generalization.",
+    "Encoder pretraining contamination and missed related campaigns remain possible.",
+    "Light/dark pairs are controlled OCR tests of 40 messages, not device captures."
+  ],
+  "input_policy": "Literal body only; subject, sender, labels, themes and cue annotations are not classifier inputs.",
+  "retained_class_counts": {
+    "1": 69,
+    "0": 76
+  },
+  "class_group_counts": {
+    "1": 69,
+    "0": 76
+  },
+  "cohort_manifest_sha256": "8b493a9317c22fe2a38fe1d0f8d460e1cfa90ddf6b346b448b1c788f08bff055",
+  "wilson_95_intervals": {
+    "precision": [
+      0.4820648670304296,
+      0.6720161732564526
+    ],
+    "recall": [
+      0.7366551828518044,
+      0.9085817572223196
+    ],
+    "false_positive_rate": [
+      0.4410051506448649,
+      0.6591934193482787
+    ]
+  },
+  "interval_note": "Uncertainty diagnostic only; agreed point-estimate targets remain unchanged.",
+  "representative_policy": "First content hash per campaign and label, selected independently of scores."
+}

@@ -1,0 +1,39 @@
+{
+  "repository": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+  "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+  "licence": "MIT (publisher model card)",
+  "files": {
+    "config.json": "79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d",
+    "model.safetensors": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+    "tokenizer.json": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+    "tokenizer_config.json": "86139ce1f39e814bcdb99a6fe30c0c4983911508aad07417e616d994fb74eb25",
+    "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "README.md": "f28aebb1babf603b5c5c107670645f2b00e09a2e9a39132293ad0a9a7ab6fa34"
+  },
+  "parent_provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+  "kind": "frozen_statement_nli_message_intent",
+  "hypotheses": [
+    "You must disclose your password.",
+    "You must share your security code.",
+    "You must pay a fee before you receive money.",
+    "You must open a link to avoid your account being suspended.",
+    "A payment has already been completed.",
+    "You should not share security codes.",
+    "You are being informed about your account.",
+    "You are discussing a routine work matter."
+  ],
+  "provider_code_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+  "base_feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "inference_dtype": "float32",
+  "pair_batch_size": 32,
+  "window_policy": "256-token pairs; head and tail above 192 premise tokens.",
+  "aggregation": "Mean relation probabilities, max entailment and min contradiction.",
+  "feature_cache": "Score unique projected text in token-length order; restore every row.",
+  "use": "Unchanged pretrained weights; downstream training/development fit the classifier.",
+  "limitations": [
+    "Statements were studied on authored diagnostics, not independent accuracy data.",
+    "NLI relation scores can be wrong and are not phishing probabilities.",
+    "Encoder pretraining overlap, source labels and transfer remain unaudited."
+  ]
+}

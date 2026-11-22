@@ -1,0 +1,236 @@
+{
+  "seed": 42,
+  "dataset_sha256": "1ada3435e44f2d6954c172181d24f86509188634141bab29f42585cd2b47377c",
+  "sources": [
+    {
+      "author": "Kaif Anwar",
+      "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+      "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+      "licence": "No explicit redistribution licence; private research only.",
+      "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+      "limitations": "University data; collection, generation, consent and annotation unverified.",
+      "name": "pakistani_fintech_sms_30k_diverse.csv",
+      "sha256": "c74dcca01ea3bb388e4567720e62cc3eba0b9de160794f793052081abc8bb1a8",
+      "role": "training and development only",
+      "text_column": "Message",
+      "label_column": "Label",
+      "counts": {
+        "0": 25500,
+        "1": 4500
+      },
+      "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_30k_diverse.csv"
+    },
+    {
+      "author": "Kaif Anwar",
+      "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+      "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+      "licence": "No explicit redistribution licence; private research only.",
+      "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+      "limitations": "University data; collection, generation, consent and annotation unverified.",
+      "name": "pakistani_fintech_sms_dataset.csv",
+      "sha256": "b25e0fb5b8b923fb9329f01f9da77992010bbb36b7ba8c0f1ecdcdac790cb085",
+      "role": "new evaluation only; never fitting or selection",
+      "text_column": "text",
+      "label_column": "label",
+      "counts": {
+        "0": 3061,
+        "1": 1939
+      },
+      "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_dataset.csv"
+    },
+    {
+      "record": "https://github.com/AbayomiAlli/SMS-Spam-Dataset",
+      "authors": "Onashoga, Abayomi-Alli, Sodiya and Ojo (2015)",
+      "url": "https://raw.githubusercontent.com/AbayomiAlli/SMS-Spam-Dataset/228408132fe5ab4edd884e8111c693bc1eabe385/ExAIS_SMS%20Spam%20Dataset.zip",
+      "sha256": "5911f5bb8ec6a6bf29068de1a44f27cad660d2334a446f2e3cf11220d8bdf222",
+      "licence": "Public consented research corpus; no explicit redistribution licence.",
+      "role": "HAM-only external false-positive check; SPAM is not a phishing label."
+    },
+    {
+      "dataset_id": "roman_urdu_external_v1",
+      "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+      "author": "Ghufran Siddiq",
+      "record": "https://zenodo.org/records/21810885",
+      "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+      "publication_date": "2026-08-05",
+      "licence": "CC BY 4.0 (Zenodo API metadata)",
+      "md5": "c75f4d913d9e83da4da1e60e5b095593",
+      "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+      "annotation": "Publisher labels; collection and independent annotation audit not established."
+    }
+  ],
+  "source_commit": "caf380a282d686d5b44db0d1a2c252eeafca1111",
+  "base_manifest_sha256": "12f37bd52a2da6e20576c49f3c49523dcbb60fc7d64c40e467c5ef0f712fa09a",
+  "new_source_exact_conflicts": {
+    "training": 0,
+    "external": 0
+  },
+  "combined_exact_conflicts": 0,
+  "new_evaluation_overlap": {
+    "reference_rows": 186977,
+    "reference_overlap_rows_removed": 1993,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "training_quarantine": {
+    "reference_rows": 30607,
+    "reference_overlap_rows_removed": 104,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "evaluation_references": {
+    "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+    "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+    "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174"
+  },
+  "group_overlap": 0,
+  "grouping": "Shared-contact templates, supplied groups, MinHash128 5-word Jaccard >=0.85",
+  "training_weight_policy": {
+    "fintech_": 5.0,
+    "roman_training": 5.0,
+    "nus_weak_negative": 0.5,
+    "notification_synthetic": 5.0
+  },
+  "financial_group_cap": 10,
+  "conversation_development": {
+    "rows": 7365,
+    "sha256": "ec28562092d83de6c3a537e02356849034f63ef4ad41f03b98ef0a39cfc9567c"
+  },
+  "splits": {
+    "train": {
+      "sha256": "90dbeec562071831854c13fb359cb2dcbb820e8c145b645d7a1c9362307e3e20",
+      "class_counts": {
+        "1": 15836,
+        "0": 39565
+      },
+      "source_class_counts": {
+        "ncsu_gateway_phishing:1": 5754,
+        "imc25_smishing:1": 7086,
+        "fintech_safe:0": 1677,
+        "enron_legitimate:0": 6390,
+        "pakistan_fraud:1": 390,
+        "notification_synthetic:1": 450,
+        "fintech_fraud:1": 902,
+        "smishdetect_english:1": 344,
+        "nazario_phishing:1": 647,
+        "smishdetect_english:0": 458,
+        "pakistan_normal:0": 873,
+        "roman_training:1": 263,
+        "pakistan_promotional:0": 451,
+        "notification_synthetic:0": 152,
+        "roman_training:0": 259,
+        "nus_weak_negative:0": 29305
+      },
+      "groups": 47731
+    },
+    "validation": {
+      "sha256": "909e0705c35b915dc7860b26264f5a013dbef18b62497f9cfbb6a6a903055ea6",
+      "class_counts": {
+        "0": 2278,
+        "1": 2522
+      },
+      "source_class_counts": {
+        "fintech_safe:0": 400,
+        "pakistan_normal:0": 183,
+        "smishdetect_english:1": 63,
+        "enron_legitimate:0": 1404,
+        "imc25_smishing:1": 1346,
+        "fintech_fraud:1": 216,
+        "notification_synthetic:1": 57,
+        "nazario_phishing:1": 108,
+        "ncsu_gateway_phishing:1": 575,
+        "notification_synthetic:0": 20,
+        "roman_training:1": 43,
+        "pakistan_fraud:1": 114,
+        "pakistan_promotional:0": 82,
+        "smishdetect_english:0": 104,
+        "roman_training:0": 85
+      },
+      "groups": 3694
+    },
+    "test": {
+      "sha256": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+      "class_counts": {
+        "1": 1890,
+        "0": 1426
+      },
+      "source_class_counts": {
+        "imc25_smishing:1": 950,
+        "enron_legitimate:0": 906,
+        "ncsu_gateway_phishing:1": 539,
+        "pakistan_fraud:1": 63,
+        "nazario_phishing:1": 92,
+        "pakistan_normal:0": 149,
+        "pakistan_promotional:0": 74,
+        "fintech_safe:0": 182,
+        "fintech_fraud:1": 105,
+        "notification_synthetic:0": 10,
+        "smishdetect_english:0": 75,
+        "roman_training:1": 33,
+        "smishdetect_english:1": 59,
+        "roman_training:0": 30,
+        "notification_synthetic:1": 49
+      },
+      "groups": 2635
+    }
+  },
+  "exais": {
+    "published_counts": {
+      "SPAM": 2350,
+      "HAM": 2890
+    },
+    "exact_conflicts": 0,
+    "retained_rows": 2391
+  },
+  "limitations": [
+    "Observed Roman Urdu corpus is reclassified training/development, not acceptance data.",
+    "New financial and ExAIS holdout content and selection remain unchanged and unscored.",
+    "Prior email/SMS/regional tests and both previous internal tests remain excluded.",
+    "Author labels, source rights, and genuine-device image quality require review.",
+    "Approximate campaign grouping can miss related templates."
+  ],
+  "observed_source_reclassified": {
+    "source": {
+      "dataset_id": "roman_urdu_external_v1",
+      "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+      "author": "Ghufran Siddiq",
+      "record": "https://zenodo.org/records/21810885",
+      "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+      "publication_date": "2026-08-05",
+      "licence": "CC BY 4.0 (Zenodo API metadata)",
+      "md5": "c75f4d913d9e83da4da1e60e5b095593",
+      "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+      "annotation": "Publisher labels; collection and independent annotation audit not established."
+    },
+    "original_manifest_sha256": "6d7b7acdc77a26c99817b7530258e3402bbdf6e1860ee51f0d58c4ffd2d074be",
+    "original_messages_sha256": "637fc05b3f19641a9869d5bdb09bb73c67fb8b5527b51c81aeef8a935011cf1c",
+    "reason": "Prior benchmark was observed and failed; now training/development only.",
+    "policy": "Never report whole-corpus fitting scores as independent acceptance."
+  },
+  "roman_group_cap": 10,
+  "financial_feature_candidates": true,
+  "augmentation": {
+    "rows_before_quarantine": 1097,
+    "exact_conflicts": 0,
+    "combined_exact_conflicts": 0,
+    "seed": 42,
+    "label_policy": "Controlled receipt/confirmation negatives and fraudulent-action positives; training only.",
+    "limitation": "Authored synthetic examples, not independently reviewed real messages."
+  }
+}

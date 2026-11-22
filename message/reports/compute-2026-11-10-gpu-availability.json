@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-11-10T18:09:08Z",
+  "role": "Interactive Colab hardware availability observation; no model fitting or accuracy evaluation.",
+  "owner_authorized_gpu_check_and_use": true,
+  "primary_account": {
+    "t4_allocation": "denied_usage_limits",
+    "colab_message": "You cannot currently connect to a GPU due to usage limits in Colab."
+  },
+  "approved_fast_account": {
+    "t4_allocation": "connected",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_mib": 15360,
+    "driver_version": "580.82.07",
+    "default_torch_version": "2.14.1+cu130",
+    "torch_cuda_is_available": true,
+    "notebook_id": "1z0K_cRxfPk6MAcIBCxhhFkArU3SNwJvb",
+    "notebook_code_cells_added": 0,
+    "notebook_content_edited": false,
+    "checks": [
+      "Colab connected GPU backend and T4 runtime indicator",
+      "nvidia-smi hardware query",
+      "torch.cuda.is_available() and torch.cuda.get_device_name(0)"
+    ]
+  },
+  "current_candidate": {
+    "model_version": "message-0.23.0",
+    "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+    "threshold": 0.7245554776806629,
+    "release_status": "failed_numerical_targets",
+    "active_continuation_cell": 20,
+    "active_cohort": "contact_internal",
+    "scoring_device": "cpu",
+    "gpu_migration_performed": false,
+    "reason": "The frozen blend-model loader explicitly rejects non-CPU scoring. Preserve the active first verification run and its original CPU protocol."
+  },
+  "next_gpu_work": "Prepare eligible future training/development work under a separately committed GPU protocol with pinned dependencies and CPU/GPU parity checks; never change the frozen 0.23.0 artifact or use held-out labels for selection.",
+  "model_fitting_performed": false,
+  "accuracy_inference_performed": false,
+  "credentials_supplied_to_probe_runtime": false,
+  "reserved_manual_email_scored": false
+}

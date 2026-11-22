@@ -1,0 +1,226 @@
+{
+  "health": {
+    "status": "ok"
+  },
+  "source_commit": "66118330bf78dc814452d543ebf54635d7fac3ed",
+  "cases": {
+    "text": {
+      "http_status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "job_id": "11111111-1111-4111-8111-111111111111",
+        "request_id": "22222222-2222-4222-8222-222222222222",
+        "operation": "message.analyze",
+        "status": "ok",
+        "duration_ms": 7117,
+        "result": {
+          "message_score": {
+            "model_version": "message-0.11.0",
+            "score": 0.0009238392936842694,
+            "threshold": 0.7973622518846333,
+            "label": "low_risk"
+          },
+          "extracted_text": "Team meeting at noon.",
+          "text_regions": [],
+          "links": [],
+          "extractor_versions": {
+            "ocr": null,
+            "qr": null
+          },
+          "findings": []
+        },
+        "warnings": [],
+        "error": null
+      }
+    },
+    "eml": {
+      "http_status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "job_id": "11111111-1111-4111-8111-111111111111",
+        "request_id": "22222222-2222-4222-8222-222222222222",
+        "operation": "message.analyze",
+        "status": "ok",
+        "duration_ms": 35,
+        "result": {
+          "message_score": {
+            "model_version": "message-0.11.0",
+            "score": 0.0032360167837947105,
+            "threshold": 0.7973622518846333,
+            "label": "low_risk"
+          },
+          "extracted_text": "Meeting notes\n",
+          "text_regions": [],
+          "links": [
+            {
+              "url": "https://login.example.invalid/",
+              "origin": "email_href",
+              "bbox": null
+            }
+          ],
+          "extractor_versions": {
+            "ocr": null,
+            "qr": null
+          },
+          "findings": []
+        },
+        "warnings": [],
+        "error": null
+      }
+    },
+    "screenshot": {
+      "http_status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "job_id": "11111111-1111-4111-8111-111111111111",
+        "request_id": "22222222-2222-4222-8222-222222222222",
+        "operation": "message.analyze",
+        "status": "ok",
+        "duration_ms": 1686,
+        "result": {
+          "message_score": {
+            "model_version": "message-0.11.0",
+            "score": 0.9988072891543343,
+            "threshold": 0.7973622518846333,
+            "label": "suspicious"
+          },
+          "extracted_text": "Urgent: verify your account\nConfirm your password today",
+          "text_regions": [
+            {
+              "text": "Urgent: verify your account",
+              "bbox": [
+                36,
+                37,
+                540,
+                85
+              ],
+              "confidence": 0.9820248484611511
+            },
+            {
+              "text": "Confirm your password today",
+              "bbox": [
+                37,
+                101,
+                573,
+                145
+              ],
+              "confidence": 0.9947013258934021
+            }
+          ],
+          "links": [
+            {
+              "url": "https://example.invalid/demo",
+              "origin": "qr",
+              "bbox": [
+                591,
+                290,
+                880,
+                580
+              ]
+            }
+          ],
+          "extractor_versions": {
+            "ocr": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+            "qr": "opencv-4.10.0/QRCodeDetector"
+          },
+          "findings": [
+            {
+              "id": "msg-1",
+              "source": "message_classifier",
+              "rule_id": "message_score",
+              "severity": "medium",
+              "title": "Suspicious message pattern signal",
+              "evidence": {
+                "kind": "image",
+                "value": "Urgent: verify your account",
+                "path": null,
+                "line": null,
+                "bbox": [
+                  36,
+                  37,
+                  540,
+                  85
+                ]
+              }
+            }
+          ]
+        },
+        "warnings": [],
+        "error": null
+      }
+    },
+    "qr_only": {
+      "http_status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "job_id": "11111111-1111-4111-8111-111111111111",
+        "request_id": "22222222-2222-4222-8222-222222222222",
+        "operation": "message.analyze",
+        "status": "partial",
+        "duration_ms": 210,
+        "result": {
+          "message_score": null,
+          "extracted_text": "",
+          "text_regions": [],
+          "links": [
+            {
+              "url": "https://example.invalid/demo",
+              "origin": "qr",
+              "bbox": [
+                40,
+                40,
+                329,
+                329
+              ]
+            }
+          ],
+          "extractor_versions": {
+            "ocr": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+            "qr": "opencv-4.10.0/QRCodeDetector"
+          },
+          "findings": []
+        },
+        "warnings": [
+          "No meaningful text was available for message scoring."
+        ],
+        "error": null
+      }
+    },
+    "blank": {
+      "http_status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "job_id": "11111111-1111-4111-8111-111111111111",
+        "request_id": "22222222-2222-4222-8222-222222222222",
+        "operation": "message.analyze",
+        "status": "error",
+        "duration_ms": 148,
+        "result": null,
+        "warnings": [],
+        "error": {
+          "code": "NO_USABLE_CONTENT",
+          "message": "No usable message text or HTTP(S) link was found.",
+          "retryable": false
+        }
+      }
+    },
+    "missing": {
+      "http_status": 200,
+      "response": {
+        "schema_version": "1.0",
+        "job_id": "11111111-1111-4111-8111-111111111111",
+        "request_id": "22222222-2222-4222-8222-222222222222",
+        "operation": "message.analyze",
+        "status": "error",
+        "duration_ms": 0,
+        "result": null,
+        "warnings": [],
+        "error": {
+          "code": "ARTIFACT_NOT_FOUND",
+          "message": "File unavailable.",
+          "retryable": false
+        }
+      }
+    }
+  }
+}

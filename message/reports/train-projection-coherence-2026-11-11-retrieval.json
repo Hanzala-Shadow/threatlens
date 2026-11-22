@@ -1,0 +1,31 @@
+{
+  "stage": "train-projection-coherence-2026-11-11",
+  "source_commit": "eb056f0ca8aa380fe4f5b616ff31b21fc130a631",
+  "policy_sha256": "e78e8674a57e2a48fe9eb4e8093125055259768acd38712e2b0a7b102645b0dc",
+  "launcher_sha256": "6924e963069acd281ef71d42ab832ac1cacf36f75111544793ad1486f04b8e9d",
+  "continuation_launcher_sha256": "817fca2db15dbe61fac076ea841a3904a4cc5cddcecde1e9df8dd8c000cd4967",
+  "retrieved_at_utc": "2026-11-10T21:37:48.913501+00:00",
+  "directory_md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir",
+  "directory_object_size": 21052,
+  "directory_object_gets": 1,
+  "data_object_gets": 2,
+  "whole_directory_pulled": false,
+  "original_files": {
+    "splits/train.csv": {
+      "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+      "md5": "3a50b858bf9758696f61ec8e5bbdd2b6",
+      "size": 18412209
+    },
+    "splits/manifest.json": {
+      "sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+      "md5": "fffdcd1c4921f8416b647d91c7e1d25f",
+      "size": 19761
+    }
+  },
+  "development_csv_reads": 0,
+  "heldout_csv_reads": 0,
+  "feature_matrix_reads": 0,
+  "provider_feature_calls": 0,
+  "classifier_fits": 0,
+  "model_runs": 0
+}

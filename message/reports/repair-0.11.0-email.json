@@ -1,0 +1,27 @@
+{
+  "precision": 0.989247311827957,
+  "recall": 0.968421052631579,
+  "f1": 0.9787234042553191,
+  "false_positive_rate": 0.001075268817204301,
+  "confusion_matrix": [
+    [
+      1858,
+      2
+    ],
+    [
+      6,
+      184
+    ]
+  ],
+  "denominators": {
+    "precision": 186,
+    "recall": 190,
+    "false_positive_rate": 1860,
+    "sample_count": 2050
+  },
+  "model_version": "message-0.11.0",
+  "model_sha256": "8c9470783811898ac65630e6e80f46812eb867c13786f2a289cd0a153e14f370",
+  "threshold": 0.7973622518846333,
+  "dataset_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+  "role": "Observed external regression; excluded from fitting."
+}

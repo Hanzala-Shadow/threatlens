@@ -1,0 +1,10 @@
+{
+  "status": "stored_before_first_scoring",
+  "cohort_manifest_sha256": "8b493a9317c22fe2a38fe1d0f8d460e1cfa90ddf6b346b448b1c788f08bff055",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "uploaded_objects": 86,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "data/nest-external-0.16.0.dvc": "outs:\n- md5: d9808b5c4ad9bb95511191d3a84bab8b.dir\n  size: 2564430\n  nfiles: 86\n  hash: md5\n  path: nest-external-0.16.0\n"
+  }
+}

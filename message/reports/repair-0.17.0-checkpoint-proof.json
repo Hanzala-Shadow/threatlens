@@ -1,0 +1,14 @@
+{
+  "status": "stored_cpu_service_proof",
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "service_proof_sha256": "174dd50cab7cca89f56591bf70ea3d999d0eaa810dd705ecb5d3aa4f3dceb389",
+  "batching_sha256": "f387bad3b82a39568bb94fad5016eb00f7ac2f3284c90c7735e5902655dfcffe",
+  "uploaded_objects": 3,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "artifacts/proof-message-0.17.0.dvc": "outs:\n- md5: 46258fc9ddaaeccc510a3fcb03d8bd64.dir\n  size: 25820\n  nfiles: 5\n  hash: md5\n  path: proof-message-0.17.0\n",
+    "artifacts/cpu-batching-message-0.17.0.json.dvc": "outs:\n- md5: 1fcadd872e3094028eed0bc3e58fd839\n  size: 412\n  hash: md5\n  path: cpu-batching-message-0.17.0.json\n"
+  }
+}

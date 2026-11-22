@@ -1,0 +1,33 @@
+{
+  "model_version": "message-0.8.0",
+  "model_sha256": "24afb37acfbb5a3a241e45f78a09daf37af7ac5a824c247992bae02bd3874b4e",
+  "threshold": 0.45810697823127206,
+  "checks": {
+    "financial_text": true,
+    "financial_screenshots": true,
+    "email": true,
+    "sms": false,
+    "regional": true,
+    "previous_internal": true,
+    "roman_internal": true,
+    "exais_false_positives": false
+  },
+  "numerical_targets_met": false,
+  "release_status": "failed_numerical_targets",
+  "report_sha256": {
+    "financial": "613ab66a6011c6b55d1368af3ab644c094694a75a573ccd8bb01e1f821a17e54",
+    "roman_internal": "2bb633ad3604bbd99baec4466ae77b4cb429124ff54db1b128ade2deebb68950",
+    "email": "490822eddbd2280e84c35751e2133695344cceb83133ae5a7f198e4fc602f66c",
+    "sms": "dde386bbc097be2e5419de2a03cb4afe4abfe1a9f148f5579ff831ffed2f1037",
+    "regional": "de20d28137483a1cb5977ac373de0107a52b543630b56e250558a73ef1da010b",
+    "previous_internal": "da11ec82ec926f8bb72b4a68c20651f9cf70a5f0a0c1181eded1471979588423",
+    "exais": "73dba455322dd10ba06b7dff2231e3a1b783f0d1db181a5a5a06cdce5f9286a1"
+  },
+  "notes": [
+    "No reserved external examples enter fitting, features or threshold selection.",
+    "Financial holdout comes from a separate file of the same author as added training.",
+    "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
+    "Roman Urdu is retired into training/development when reclassification is set.",
+    "Source rights, independent human labels and genuine device captures remain pending."
+  ]
+}

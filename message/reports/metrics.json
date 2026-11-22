@@ -1,0 +1,176 @@
+{
+  "model_version": "message-0.1.0",
+  "source_commit": "b114ab81aa8fb73787fc14992e1a7ae3aeb5776e",
+  "threshold_rule": "Maximize validation F1; ties: precision, then higher threshold.",
+  "candidates": [
+    {
+      "class_weight": null,
+      "threshold": 0.22771168257667293,
+      "validation": {
+        "precision": 0.9951219512195122,
+        "recall": 0.9714285714285714,
+        "f1": 0.983132530120482,
+        "false_positive_rate": 0.00045004500450045,
+        "confusion_matrix": [
+          [
+            2221,
+            1
+          ],
+          [
+            6,
+            204
+          ]
+        ],
+        "denominators": {
+          "precision": 205,
+          "recall": 210,
+          "false_positive_rate": 2222,
+          "sample_count": 2432
+        }
+      }
+    },
+    {
+      "class_weight": "balanced",
+      "threshold": 0.48449803848468975,
+      "validation": {
+        "precision": 0.9904306220095693,
+        "recall": 0.9857142857142858,
+        "f1": 0.9880668257756563,
+        "false_positive_rate": 0.0009000900090009,
+        "confusion_matrix": [
+          [
+            2220,
+            2
+          ],
+          [
+            3,
+            207
+          ]
+        ],
+        "denominators": {
+          "precision": 209,
+          "recall": 210,
+          "false_positive_rate": 2222,
+          "sample_count": 2432
+        }
+      }
+    }
+  ],
+  "selected_class_weight": "balanced",
+  "test": {
+    "precision": 0.9792746113989638,
+    "recall": 0.9947368421052631,
+    "f1": 0.9869451697127938,
+    "false_positive_rate": 0.002150537634408602,
+    "confusion_matrix": [
+      [
+        1856,
+        4
+      ],
+      [
+        1,
+        189
+      ]
+    ],
+    "denominators": {
+      "precision": 193,
+      "recall": 190,
+      "false_positive_rate": 1860,
+      "sample_count": 2050
+    }
+  },
+  "majority_baseline": {
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        1860,
+        0
+      ],
+      [
+        190,
+        0
+      ]
+    ],
+    "denominators": {
+      "precision": 0,
+      "recall": 190,
+      "false_positive_rate": 1860,
+      "sample_count": 2050
+    }
+  },
+  "latency": {
+    "median_ms": 0.6146439999952236,
+    "p95_ms": 1.2579739500608866,
+    "sample_count": 500,
+    "processor": "x86_64",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.11.14",
+    "batch_size": 1
+  },
+  "data": {
+    "seed": 42,
+    "dataset_sha256": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+    "grouping": "normalized templates; 5-word Jaccard >=0.85; MinHash 128 candidates",
+    "group_overlap": 0,
+    "conflicting_exact_duplicates_removed": 0,
+    "sources": [
+      {
+        "name": "Nazario.csv",
+        "url": "https://zenodo.org/records/8339691/files/Nazario.csv",
+        "md5": "4022d055bb7cf8602f30f768f652e91e",
+        "keep_label": "1",
+        "source": "nazario_phishing",
+        "sha256": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184"
+      },
+      {
+        "name": "Enron.csv",
+        "url": "https://zenodo.org/records/8339691/files/Enron.csv",
+        "md5": "10489e0fdcc8af6fe62135c689367d40",
+        "keep_label": "0",
+        "source": "enron_legitimate",
+        "sha256": "11f28a5bdd3603f1829681ab6b55071b5f9af781b4e6694e39216b2996a96883"
+      }
+    ],
+    "splits": {
+      "train": {
+        "sha256": "041034f37c225fff8d2883369a38d5e7f6e451bf01d3edf86767028798fa6a07",
+        "class_counts": {
+          "0": 11392,
+          "1": 1150
+        },
+        "groups": 11177
+      },
+      "validation": {
+        "sha256": "96e92220a96f67409911a30c238c05558fa08d4c22c98ef102021af384664be5",
+        "class_counts": {
+          "0": 2222,
+          "1": 210
+        },
+        "groups": 2230
+      },
+      "test": {
+        "sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+        "class_counts": {
+          "0": 1860,
+          "1": 190
+        },
+        "groups": 1969
+      }
+    },
+    "limitations": [
+      "Historical English email; source and label are confounded.",
+      "Campaign IDs are approximated; MinHash may miss near duplicates.",
+      "Does not establish performance on modern messages, SMS, or OCR text."
+    ]
+  },
+  "release_status": "pending_independent_review",
+  "review_requirements": [
+    "Two human-reviewed failure examples.",
+    "Modern held-out messages and OCR-text validation.",
+    "Team agreement on acceptable false positives and missed phishing."
+  ],
+  "score_note": "Uncalibrated phishing class score; does not establish safety."
+}

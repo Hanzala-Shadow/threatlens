@@ -1,0 +1,11 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.10.0+cu128",
+  "shape": [
+    3,
+    384
+  ],
+  "gpu_cpu_max_absolute_difference": 8.89413058757782e-08,
+  "tail_request_preserved": true,
+  "status": "passed"
+}

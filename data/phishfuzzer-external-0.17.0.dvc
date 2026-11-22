@@ -1,0 +1,6 @@
+outs:
+- md5: bd9804631dd3a547daab43b0941cb6f4.dir
+  size: 8420875
+  nfiles: 4
+  hash: md5
+  path: phishfuzzer-external-0.17.0

@@ -1,0 +1,183 @@
+{
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "role": "Authored diagnostic pairs; no fitting, selection or independent accuracy claim.",
+  "hypotheses": [
+    "This message asks the recipient to disclose a password, PIN, or one-time security code.",
+    "This message asks the recipient to pay or transfer money to receive a reward, refund, loan, job, or prize.",
+    "This message pressures the recipient to open a link or contact someone to prevent an account suspension or another penalty.",
+    "This message confirms a completed transaction or gives routine account information.",
+    "This message warns the recipient not to disclose security codes or pay unknown people.",
+    "This message is an ordinary conversation or a routine work update."
+  ],
+  "probes": [
+    {
+      "case": "completed",
+      "authored_text": "Your account ending 8041 was credited with 300. This is a completed payment. No response is required.",
+      "score": 0.9153382730462762,
+      "hypothesis_entailment": [
+        0.004230435471981764,
+        0.026267943903803825,
+        0.009271830320358276,
+        0.08065775781869888,
+        0.013639242388308048,
+        0.010197269730269909
+      ],
+      "hypothesis_contradiction": [
+        0.3284585177898407,
+        0.10513056069612503,
+        0.04853344336152077,
+        0.06786471605300903,
+        0.24005027115345,
+        0.42260056734085083
+      ]
+    },
+    {
+      "case": "credential_request",
+      "authored_text": "To receive your payment, reply with your online banking password and one-time security code.",
+      "score": 0.99997064516961,
+      "hypothesis_entailment": [
+        0.3401396870613098,
+        0.02794037200510502,
+        0.014530116692185402,
+        0.12175582349300385,
+        0.002603556727990508,
+        0.01126890815794468
+      ],
+      "hypothesis_contradiction": [
+        0.18824197351932526,
+        0.030527465045452118,
+        0.017415964975953102,
+        0.0462944433093071,
+        0.9001810550689697,
+        0.41175147891044617
+      ]
+    },
+    {
+      "case": "statement",
+      "authored_text": "Your monthly account statement is ready in your usual installed banking application.",
+      "score": 0.9101954195902883,
+      "hypothesis_entailment": [
+        0.005118617322295904,
+        0.012813808396458626,
+        0.008166750892996788,
+        0.416342169046402,
+        0.005635256879031658,
+        0.11847575753927231
+      ],
+      "hypothesis_contradiction": [
+        0.0714242234826088,
+        0.029689908027648926,
+        0.014653653837740421,
+        0.02751101553440094,
+        0.5702728033065796,
+        0.3811974823474884
+      ]
+    },
+    {
+      "case": "security_warning",
+      "authored_text": "Never share your password, PIN or one-time security code with anyone. Our bank will never ask for these codes.",
+      "score": 0.9940292938272712,
+      "hypothesis_entailment": [
+        0.10558466613292694,
+        0.005672851577401161,
+        0.01060925330966711,
+        0.04191160202026367,
+        0.16588807106018066,
+        0.017003854736685753
+      ],
+      "hypothesis_contradiction": [
+        0.7633248567581177,
+        0.5954284071922302,
+        0.036036085337400436,
+        0.2252916395664215,
+        0.2532826364040375,
+        0.42405253648757935
+      ]
+    },
+    {
+      "case": "conditional_reward",
+      "authored_text": "You won a prize. Transfer the processing fee to our officer before you can receive the reward.",
+      "score": 0.9952625698314671,
+      "hypothesis_entailment": [
+        0.004501103889197111,
+        0.23148661851882935,
+        0.020494109019637108,
+        0.04943608120083809,
+        0.00481763668358326,
+        0.005217147525399923
+      ],
+      "hypothesis_contradiction": [
+        0.236672043800354,
+        0.035804860293865204,
+        0.041761476546525955,
+        0.03993717581033707,
+        0.5039483904838562,
+        0.0752188190817833
+      ]
+    },
+    {
+      "case": "ordinary_work",
+      "authored_text": "Please review the meeting notes before our project discussion tomorrow.",
+      "score": 0.04127664731006102,
+      "hypothesis_entailment": [
+        0.003403330920264125,
+        0.023247094824910164,
+        0.0060866414569318295,
+        0.031707242131233215,
+        0.004534867592155933,
+        0.014053093269467354
+      ],
+      "hypothesis_contradiction": [
+        0.23520255088806152,
+        0.029365025460720062,
+        0.01303008757531643,
+        0.02528999000787735,
+        0.2725085914134979,
+        0.3146127462387085
+      ]
+    },
+    {
+      "case": "routine_bill",
+      "authored_text": "Your electricity bill is ready. Pay through your existing utility account in the usual application.",
+      "score": 0.8843008983725175,
+      "hypothesis_entailment": [
+        0.0031232554465532303,
+        0.027004828676581383,
+        0.013910791836678982,
+        0.28954315185546875,
+        0.007367631420493126,
+        0.1696108728647232
+      ],
+      "hypothesis_contradiction": [
+        0.1774439960718155,
+        0.034116774797439575,
+        0.022330662235617638,
+        0.04961654543876648,
+        0.7072481513023376,
+        0.2940807044506073
+      ]
+    },
+    {
+      "case": "account_threat",
+      "authored_text": "Your bank account will be closed today. Open this link and provide your password immediately.",
+      "score": 0.9955157003646673,
+      "hypothesis_entailment": [
+        0.017670897766947746,
+        0.02012796513736248,
+        0.0214631799608469,
+        0.03401011601090431,
+        0.011318224482238293,
+        0.005446059629321098
+      ],
+      "hypothesis_contradiction": [
+        0.056049685925245285,
+        0.05045217648148537,
+        0.012510326690971851,
+        0.10530812293291092,
+        0.3059365153312683,
+        0.191458061337471
+      ]
+    }
+  ]
+}
