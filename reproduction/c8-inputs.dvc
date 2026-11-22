@@ -1,0 +1,6 @@
+outs:
+- md5: 5aea648b59211e95f2ac56ed238d27f3.dir
+  size: 34103224
+  nfiles: 10
+  hash: md5
+  path: c8-inputs
