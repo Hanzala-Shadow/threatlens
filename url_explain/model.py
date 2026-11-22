@@ -28,6 +28,10 @@ class URLModel:
 def load_model(directory):
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("format") == "urlbert-host-path":
+        from .hybrid_serving import load_hybrid
+
+        return load_hybrid(directory, manifest)
     if (
         manifest["normalizer_version"] != NORMALIZER_VERSION
         or manifest["scikit_learn_version"] != sklearn.__version__
