@@ -41,3 +41,5 @@ message/reports/private/
 /artifacts/phase-c7/*
 !/artifacts/phase-c7/projection.dvc
 !/artifacts/phase-c7/.gitignore
+
+.venv-c8-repro/
