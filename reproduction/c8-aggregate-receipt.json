@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "split_sha256": "9d4429e4ac4e3d550c2ae699bcab0aa98f3c79a99adff75d5d066349521eef8a",
+  "results": {
+    "urlphish_v2": {
+      "control": {
+        "recall": {
+          "reference": 0.09026285336419243,
+          "reproduced": 0.09026285336419243
+        },
+        "warning_rate": {
+          "reference": 0.0023410809297115653,
+          "reproduced": 0.0023410809297115653
+        },
+        "catches": {
+          "reference": 546,
+          "reproduced": 546
+        },
+        "warnings": {
+          "reference": 209,
+          "reproduced": 209
+        }
+      },
+      "mixture": {
+        "recall": {
+          "reference": 0.7202843445197553,
+          "reproduced": 0.7202843445197553
+        },
+        "warning_rate": {
+          "reference": 0.07323438812657519,
+          "reproduced": 0.07323438812657519
+        },
+        "catches": {
+          "reference": 4357,
+          "reproduced": 4357
+        },
+        "warnings": {
+          "reference": 6538,
+          "reproduced": 6538
+        }
+      }
+    },
+    "hannousse_v3": {
+      "control": {
+        "recall": {
+          "reference": 0.09664885866925692,
+          "reproduced": 0.09664885866925692
+        },
+        "warning_rate": {
+          "reference": 0.0005117707267144319,
+          "reproduced": 0.0005117707267144319
+        },
+        "catches": {
+          "reference": 398,
+          "reproduced": 398
+        },
+        "warnings": {
+          "reference": 1,
+          "reproduced": 1
+        }
+      },
+      "mixture": {
+        "recall": {
+          "reference": 0.7110247693054881,
+          "reproduced": 0.7110247693054881
+        },
+        "warning_rate": {
+          "reference": 0.1218014329580348,
+          "reproduced": 0.1218014329580348
+        },
+        "catches": {
+          "reference": 2928,
+          "reproduced": 2928
+        },
+        "warnings": {
+          "reference": 238,
+          "reproduced": 238
+        }
+      }
+    }
+  },
+  "note": "Reproduction from DVC-processed inputs and historical raw-source verification receipts.",
+  "reproduction_commit": "f1f54d6d27f98915bb1e0cd766f84ed93f84c15c",
+  "sha256": {
+    "comparison.json": "6dbe85e957c585f8858fdd0857569bdff282f9b06afa33100c8c1eeac072b8a7",
+    "aggregate-receipt.json": "6e4d6c96fa450af0a4c01bdba02d77b8ed9d659112571c13ce9db77b05927a4d",
+    "urlbert-control-v1.safetensors": "72f97d4b58d2b0b2b666bd15148e2042d9f3f7bec25d7501cb171d0be5be69e2",
+    "urlbert-mixture-v1.safetensors": "36b203280959a8d7781a8d468aaed272a29cb09da7d42925661298a7868e0c3f"
+  }
+}
