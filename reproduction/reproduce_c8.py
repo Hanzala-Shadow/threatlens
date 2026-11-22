@@ -62,7 +62,19 @@ def restore_bundle(name):
     assert base.is_dir(), f"Missing DVC bundle: {name}"
     for source in base.rglob("*"):
         if source.is_file():
-            restore(source, ROOT / source.relative_to(base))
+            destination = ROOT / source.relative_to(base)
+            if destination.exists() and digest(source) != digest(destination):
+                backup = ROOT / ".venv-c8-repro/checkout-backups" / source.relative_to(base)
+                backup.parent.mkdir(parents=True, exist_ok=True)
+                if backup.exists():
+                    if digest(backup) != digest(destination):
+                        raise ValueError(f"Checkout changed since backup: {destination}")
+                else:
+                    shutil.copy2(destination, backup)
+                shutil.copy2(source, destination)
+                print(f"Restored frozen DVC version: {source.relative_to(base)}", flush=True)
+            else:
+                restore(source, destination)
 
 def restore_inputs():
     base = ROOT / "reproduction/c8-inputs"
