@@ -1,4 +1,4 @@
-﻿"""One-command C.8 reproduction from a fresh authorized checkout."""
+"""One-command C.8 reproduction from a fresh authorized checkout."""
 import hashlib
 import json
 import os
@@ -9,6 +9,7 @@ import venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 
 def run(*args):
@@ -167,7 +168,7 @@ def reproduce():
 def main():
     python = bootstrap()
     if Path(sys.executable).resolve() != python.resolve():
-        run(python, __file__)
+        run(python, __file__, *sys.argv[1:])
         return
 
     pull_data()
@@ -175,8 +176,13 @@ def main():
     restore_bundle("c8-runtime")
     restore_inputs()
     verify_inputs()
+    if "--preflight" in sys.argv[1:]:
+        from url_explain.phase_c8_experiment import gate, verified_plans
+        gate()
+        verified_plans()
+        print("PASS: C8 fresh-checkout preflight", flush=True)
+        return
     reproduce()
 
 if __name__ == "__main__":
     main()
-
