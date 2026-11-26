@@ -30,3 +30,12 @@ mlartifacts/
 *.safetensors
 *.log
 message/reports/private/
+# Allow DVC metadata while keeping artifact data ignored
+!/artifacts/
+/artifacts/*
+!/artifacts/phase-c7/
+/artifacts/phase-c7/*
+!/artifacts/phase-c7/projection.dvc
+!/artifacts/phase-c7/.gitignore
+
+.venv-c8-repro/

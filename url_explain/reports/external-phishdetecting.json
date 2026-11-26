@@ -1,0 +1,154 @@
+{
+  "artifact_scikit_learn_version": "1.6.1",
+  "benign_path_diagnostic": {
+    "external_domain_disjoint": {
+      "non_root_path": {
+        "benign": 39278,
+        "false_positive_rate": 0.9660624268038087,
+        "false_positives": 37945
+      },
+      "root_or_empty_path": {
+        "benign": 1010,
+        "false_positive_rate": 0.49405940594059405,
+        "false_positives": 499
+      }
+    },
+    "phiusiil_test": {
+      "root_or_empty_path": {
+        "benign": 19302,
+        "false_positive_rate": 0.0005698891306600353,
+        "false_positives": 11
+      }
+    }
+  },
+  "cohorts": {
+    "all_valid_unique": {
+      "average_precision": 0.6343983352147142,
+      "class_counts": {
+        "0": 51451,
+        "1": 42206
+      },
+      "confusion_matrix": {
+        "fn": 302,
+        "fp": 47164,
+        "tn": 4287,
+        "tp": 41904
+      },
+      "domain_count": 31259,
+      "domain_macro_false_positive_rate": 0.8282610283768403,
+      "domain_macro_recall": 0.9849591063997265,
+      "f1": 0.6384204031262855,
+      "false_positive_rate": 0.916678004314785,
+      "hardware": {
+        "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "logical_cpus": 12
+      },
+      "latency_ms_p50": 0.6354,
+      "latency_ms_p95": 0.8578749999999999,
+      "latency_sample_count": 500,
+      "precision": 0.47047199892217184,
+      "recall": 0.9928446192484481,
+      "roc_auc": 0.7075395198657152,
+      "url_count": 93657
+    },
+    "domain_disjoint": {
+      "average_precision": 0.49345051609064616,
+      "class_counts": {
+        "0": 40288,
+        "1": 17465
+      },
+      "confusion_matrix": {
+        "fn": 278,
+        "fp": 38444,
+        "tn": 1844,
+        "tp": 17187
+      },
+      "domain_count": 24443,
+      "domain_macro_false_positive_rate": 0.9148126480133156,
+      "domain_macro_recall": 0.983370751977738,
+      "f1": 0.47025829046733064,
+      "false_positive_rate": 0.95422954725973,
+      "hardware": {
+        "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "logical_cpus": 12
+      },
+      "latency_ms_p50": 0.66615,
+      "latency_ms_p95": 1.0230249999999996,
+      "latency_sample_count": 500,
+      "precision": 0.3089464507199223,
+      "recall": 0.9840824506155168,
+      "roc_auc": 0.6977148456108859,
+      "url_count": 57753
+    },
+    "url_disjoint": {
+      "average_precision": 0.608652141583466,
+      "class_counts": {
+        "0": 49689,
+        "1": 40147
+      },
+      "confusion_matrix": {
+        "fn": 294,
+        "fp": 47164,
+        "tn": 2525,
+        "tp": 39853
+      },
+      "domain_count": 27908,
+      "domain_macro_false_positive_rate": 0.9169691577497807,
+      "domain_macro_recall": 0.9835019227933163,
+      "f1": 0.6267968922021956,
+      "false_positive_rate": 0.9491839240073255,
+      "hardware": {
+        "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "logical_cpus": 12
+      },
+      "latency_ms_p50": 0.658,
+      "latency_ms_p95": 0.9036399999999999,
+      "latency_sample_count": 500,
+      "precision": 0.4579909672822552,
+      "recall": 0.9926769123471243,
+      "roc_auc": 0.6862206034093399,
+      "url_count": 89836
+    }
+  },
+  "dataset_sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d",
+  "internal_test_recheck": {
+    "confusion_matrix": {
+      "fn": 108,
+      "fp": 11,
+      "tn": 19291,
+      "tp": 15024
+    },
+    "f1": 0.996055292206716,
+    "false_positive_rate": 0.0005698891306600353,
+    "precision": 0.9992683737944795,
+    "recall": 0.992862807295797
+  },
+  "model_sha256": "c54eb19c32311ac0a9ca8478f37f0ce28fb9aab1016e0393438e0b59d90491c8",
+  "model_version": "url-1.0.0",
+  "reference_split_manifest_sha256": "cc36e1b0e91d3cf5825d78366af355dad48c8e5d05bc7f9620a0b32213be22b1",
+  "row_exclusions_by_label": {
+    "0": {
+      "duplicate_rows": 0,
+      "invalid_rows": 2,
+      "source_rows": 51453
+    },
+    "1": {
+      "duplicate_rows": 38,
+      "invalid_rows": 91,
+      "source_rows": 42335
+    }
+  },
+  "runtime_note": "Published artifact expects scikit-learn 1.6.1. This offline run used 1.9.0 and reproduced the published PhiUSIIL holdout confusion matrix and threshold metrics exactly.",
+  "runtime_scikit_learn_version": "1.9.0",
+  "source": {
+    "blob_sha": "d30029a537bc2e8e20fcb9df63e711389144c5a3",
+    "blob_url": "https://api.github.com/repos/aI-area/PhishDetecting/git/blobs/d30029a537bc2e8e20fcb9df63e711389144c5a3",
+    "commit": "aedc3dd65fd92a187f5c174cd8a93a89588a98f6",
+    "documentation": "https://github.com/aI-area/PhishDetecting/blob/main/dataset/README.md",
+    "file": "dataset/PhishTank.csv",
+    "name": "PhishDetecting PhishTank/Common Crawl",
+    "pinned_csv_url": "https://raw.githubusercontent.com/aI-area/PhishDetecting/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/PhishTank.csv"
+  },
+  "suffix_list_version": "tldextract-5.3.0-bundled-private",
+  "threshold": 0.21675979123749683
+}

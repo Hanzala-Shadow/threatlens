@@ -1,0 +1,48 @@
+{
+  "domain_overlap": 0,
+  "splits": {
+    "test": {
+      "class_counts": {
+        "0": 19302,
+        "1": 15132
+      },
+      "groups": 28244,
+      "sha256": "fc2cd21de4437ae24b6d07a4d210f2d4667ba453db223861bf6bb49d80ceaf30"
+    },
+    "train": {
+      "class_counts": {
+        "0": 96327,
+        "1": 71936
+      },
+      "groups": 141204,
+      "sha256": "7ebec1d29d3c79b7a96417b909187bf608d8e6e8c7012015c854d9cb7ed51396"
+    },
+    "validation": {
+      "class_counts": {
+        "0": 19221,
+        "1": 13218
+      },
+      "groups": 28248,
+      "sha256": "f2c7b8ab696c0c249fc4affe4213a98a7dcce3f9f9e6483558edddb4ce777050"
+    }
+  },
+  "test": {
+    "confusion_matrix": {
+      "fn": 108,
+      "fp": 11,
+      "tn": 19291,
+      "tp": 15024
+    },
+    "f1": 0.996055292206716,
+    "false_positive_rate": 0.0005698891306600353,
+    "hardware": {
+      "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "logical_cpus": 12
+    },
+    "latency_ms_p50": 0.5662499999999999,
+    "latency_ms_p95": 0.78243,
+    "latency_sample_count": 500,
+    "precision": 0.9992683737944795,
+    "recall": 0.992862807295797
+  }
+}

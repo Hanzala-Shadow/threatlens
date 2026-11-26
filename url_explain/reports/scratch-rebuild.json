@@ -1,0 +1,225 @@
+{
+  "candidate": {
+    "development_domains_sha256": "cc666ac60ad5accf7b1133cdb39f3cb857875222215f17ec8bb680057bf217fb",
+    "model_sha256": "85eefd45956e773f5684d5f7aa43e8bb79b6f69db8e70aeb5db16dce2d121f99",
+    "model_version": "url-rebuild-dev-1",
+    "normalizer_version": "url-normalizer-1.0.0",
+    "positive_class": 1,
+    "scikit_learn_version": "1.9.0",
+    "sources": {
+      "ebbu2017": {
+        "input_counts_by_label": {
+          "0": {
+            "cross_source_duplicates": 21,
+            "duplicate_rows": 6490,
+            "invalid_rows": 26,
+            "source_rows": 36400
+          },
+          "1": {
+            "duplicate_rows": 12214,
+            "invalid_rows": 235,
+            "source_rows": 37175
+          }
+        },
+        "sha256": "6103c4aa16bf79f1f9fac071646b00110c6ecc81010c9c1afed75b9a1b7eafee",
+        "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/ebbu2017.csv"
+      },
+      "phishtank_common_crawl": {
+        "input_counts_by_label": {
+          "0": {
+            "cross_source_duplicates": 21,
+            "duplicate_rows": 0,
+            "invalid_rows": 2,
+            "source_rows": 51453
+          },
+          "1": {
+            "duplicate_rows": 38,
+            "invalid_rows": 91,
+            "source_rows": 42335
+          }
+        },
+        "sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d",
+        "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/PhishTank.csv"
+      }
+    },
+    "suffix_list_version": "tldextract-5.3.0-bundled-private",
+    "threshold": 0.7447315004301027
+  },
+  "development_test": {
+    "ebbu2017": {
+      "average_precision": 0.9831335083739138,
+      "f1": 0.8915001098177027,
+      "false_positive_rate": 0.01707970529135968,
+      "fn": 886,
+      "fp": 102,
+      "precision": 0.9754866618601298,
+      "recall": 0.8208291203235591,
+      "roc_auc": 0.9853958174886916,
+      "tn": 5870,
+      "tp": 4059
+    },
+    "phishtank_common_crawl": {
+      "average_precision": 0.9841308988975376,
+      "f1": 0.6325611325611326,
+      "false_positive_rate": 0.005638732257437293,
+      "fn": 4510,
+      "fp": 58,
+      "precision": 0.9854636591478697,
+      "recall": 0.46576640606491354,
+      "roc_auc": 0.9888451942301402,
+      "tn": 10228,
+      "tp": 3932
+    }
+  },
+  "fresh_temporal_holdout": "pending",
+  "model": "character 3\u20135 gram TF-IDF with logistic regression and equal source-class weights",
+  "normalizer_version": "url-normalizer-1.0.0",
+  "partitions": {
+    "development_test": {
+      "domain_count": 10315,
+      "url_count": 29645,
+      "url_shape_by_source_and_label": {
+        "ebbu2017": {
+          "0": {
+            "deep": 5661,
+            "root": 311
+          },
+          "1": {
+            "deep": 4871,
+            "root": 74
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep": 9705,
+            "root": 581
+          },
+          "1": {
+            "deep": 6764,
+            "root": 1678
+          }
+        }
+      }
+    },
+    "train": {
+      "domain_count": 31098,
+      "url_count": 88935,
+      "url_shape_by_source_and_label": {
+        "ebbu2017": {
+          "0": {
+            "deep": 17017,
+            "root": 902
+          },
+          "1": {
+            "deep": 14527,
+            "root": 308
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep": 29175,
+            "root": 1683
+          },
+          "1": {
+            "deep": 17297,
+            "root": 8026
+          }
+        }
+      }
+    },
+    "validation": {
+      "domain_count": 10366,
+      "url_count": 29645,
+      "url_shape_by_source_and_label": {
+        "ebbu2017": {
+          "0": {
+            "deep": 5695,
+            "root": 277
+          },
+          "1": {
+            "deep": 4850,
+            "root": 96
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep": 9704,
+            "root": 582
+          },
+          "1": {
+            "deep": 3410,
+            "root": 5031
+          }
+        }
+      }
+    }
+  },
+  "scikit_learn_version": "1.9.0",
+  "seed": 42,
+  "sources": {
+    "ebbu2017": {
+      "input_counts_by_label": {
+        "0": {
+          "cross_source_duplicates": 21,
+          "duplicate_rows": 6490,
+          "invalid_rows": 26,
+          "source_rows": 36400
+        },
+        "1": {
+          "duplicate_rows": 12214,
+          "invalid_rows": 235,
+          "source_rows": 37175
+        }
+      },
+      "sha256": "6103c4aa16bf79f1f9fac071646b00110c6ecc81010c9c1afed75b9a1b7eafee",
+      "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/ebbu2017.csv"
+    },
+    "phishtank_common_crawl": {
+      "input_counts_by_label": {
+        "0": {
+          "cross_source_duplicates": 21,
+          "duplicate_rows": 0,
+          "invalid_rows": 2,
+          "source_rows": 51453
+        },
+        "1": {
+          "duplicate_rows": 38,
+          "invalid_rows": 91,
+          "source_rows": 42335
+        }
+      },
+      "sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d",
+      "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/PhishTank.csv"
+    }
+  },
+  "split_policy": "Five stratified domain folds over source and label. Fold 0 is development test, fold 1 is validation, and folds 2\u20134 are training.",
+  "suffix_list_version": "tldextract-5.3.0-bundled-private",
+  "threshold": 0.7447315004301027,
+  "validation": {
+    "ebbu2017": {
+      "average_precision": 0.9861603646455377,
+      "f1": 0.8940448569218871,
+      "false_positive_rate": 0.009879437374413932,
+      "fn": 900,
+      "fp": 59,
+      "precision": 0.9856272838002436,
+      "recall": 0.8180347755762232,
+      "roc_auc": 0.9876190316909562,
+      "tn": 5913,
+      "tp": 4046
+    },
+    "phishtank_common_crawl": {
+      "average_precision": 0.980120804411779,
+      "f1": 0.7157276288038565,
+      "false_positive_rate": 0.00816643982111608,
+      "fn": 3690,
+      "fp": 84,
+      "precision": 0.9826266804550156,
+      "recall": 0.5628480037910201,
+      "roc_auc": 0.9858583200710825,
+      "tn": 10202,
+      "tp": 4751
+    }
+  },
+  "validation_false_positive_budget_per_source": 0.01
+}

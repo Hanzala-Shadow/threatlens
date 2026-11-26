@@ -1,0 +1,698 @@
+{
+  "advances": false,
+  "bootstrap": {
+    "cutoffs_held_fixed": true,
+    "replicates": 1000,
+    "seed": 42,
+    "unit": "domain"
+  },
+  "calibration_benign": 18076,
+  "cutoffs": {
+    "0.01%": {
+      "hybrid": {
+        "boundary_ties": 1,
+        "cutoff": 0.9113698492282626,
+        "warnings": 1
+      },
+      "urlbert": {
+        "boundary_ties": 1,
+        "cutoff": 0.4326001405715943,
+        "warnings": 1
+      }
+    },
+    "0.1%": {
+      "hybrid": {
+        "boundary_ties": 1,
+        "cutoff": 0.7601070833059748,
+        "warnings": 18
+      },
+      "urlbert": {
+        "boundary_ties": 1,
+        "cutoff": 0.011707306839525701,
+        "warnings": 18
+      }
+    }
+  },
+  "deployed_hybrid_cutoff": 0.9929373059643841,
+  "evaluation_seconds": 131.2011066999985,
+  "hannousse_0.01%": "INCONCLUSIVE",
+  "phase_c3_reference": {
+    "bytes": 20645,
+    "path": "url_explain/reports/phase-c3-comparison-v1.json",
+    "sha256": "95a91942bd268a355e8e1549b184bf88624c22517378057d284700b79bcca610"
+  },
+  "results": {
+    "hannousse_v3": {
+      "all": {
+        "auc": {
+          "hybrid": 0.9531907500485921,
+          "urlbert": 0.90772343800565
+        },
+        "benign": 1954,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.7084749688170147,
+                  0.7995123013987127
+                ],
+                "urlbert": [
+                  0.9970997660666291,
+                  0.9995440990123446
+                ],
+                "urlbert_minus_hybrid": [
+                  0.19881891792043882,
+                  0.2899446289186902
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.030954879328436515,
+                  0.049510574342256336
+                ],
+                "urlbert": [
+                  0.9796222462494932,
+                  0.9906220536374323
+                ],
+                "urlbert_minus_hybrid": [
+                  0.934675221497817,
+                  0.9560967395543413
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 3106,
+                "recall": 0.7542496357455075,
+                "warning_rate": 0.03991811668372569,
+                "warnings": 78
+              },
+              "urlbert": {
+                "catches": 4112,
+                "recall": 0.9985429820301117,
+                "warning_rate": 0.9856704196519959,
+                "warnings": 1926
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.857915511688785,
+                  0.9022428556621851
+                ],
+                "urlbert": [
+                  0.9975026484575322,
+                  0.9997416925887522
+                ],
+                "urlbert_minus_hybrid": [
+                  0.09659049679644578,
+                  0.14058788874643735
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.07487437185929648,
+                  0.10052028987019491
+                ],
+                "urlbert": [
+                  0.9812108029361153,
+                  0.9917013523658336
+                ],
+                "urlbert_minus_hybrid": [
+                  0.8852024430679073,
+                  0.9131134634592563
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 3624,
+                "recall": 0.8800388538125303,
+                "warning_rate": 0.08751279426816785,
+                "warnings": 171
+              },
+              "urlbert": {
+                "catches": 4113,
+                "recall": 0.9987858183584264,
+                "warning_rate": 0.9866939611054247,
+                "warnings": 1928
+              }
+            }
+          }
+        },
+        "domains": 4533,
+        "positives": 4118
+      },
+      "deep": {
+        "auc": {
+          "hybrid": 0.932489166467489,
+          "urlbert": 0.9336218811377027
+        },
+        "benign": 177,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.7104086512474194,
+                  0.8179610566811159
+                ],
+                "urlbert": [
+                  0.9989484752891693,
+                  1.0
+                ],
+                "urlbert_minus_hybrid": [
+                  0.18175878608614918,
+                  0.28893038180640407
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.03888888888888889,
+                  0.15076870840689935
+                ],
+                "urlbert": [
+                  0.981725942312601,
+                  1.0
+                ],
+                "urlbert_minus_hybrid": [
+                  0.8378188581840268,
+                  0.9540360501567398
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 2496,
+                "recall": 0.7651747394236664,
+                "warning_rate": 0.0903954802259887,
+                "warnings": 16
+              },
+              "urlbert": {
+                "catches": 3261,
+                "recall": 0.9996934396076027,
+                "warning_rate": 0.9943502824858758,
+                "warnings": 176
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.8634920779896085,
+                  0.9128725958242679
+                ],
+                "urlbert": [
+                  1.0,
+                  1.0
+                ],
+                "urlbert_minus_hybrid": [
+                  0.08712740417573209,
+                  0.13650792201039152
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.09875294369514022,
+                  0.23119026284348862
+                ],
+                "urlbert": [
+                  1.0,
+                  1.0
+                ],
+                "urlbert_minus_hybrid": [
+                  0.7688097371565114,
+                  0.9012470563048598
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 2900,
+                "recall": 0.8890251379521765,
+                "warning_rate": 0.1638418079096045,
+                "warnings": 29
+              },
+              "urlbert": {
+                "catches": 3262,
+                "recall": 1.0,
+                "warning_rate": 1.0,
+                "warnings": 177
+              }
+            }
+          }
+        },
+        "domains": 2062,
+        "positives": 3262
+      },
+      "root": {
+        "auc": {
+          "hybrid": 0.9510838123688459,
+          "urlbert": 0.8802921809833858
+        },
+        "benign": 1777,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.6795959550662571,
+                  0.7451650632306145
+                ],
+                "urlbert": [
+                  0.9882625659952666,
+                  0.9988400411524839
+                ],
+                "urlbert_minus_hybrid": [
+                  0.24882257277606112,
+                  0.3142921565469481
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.02699397869383974,
+                  0.04379709461252375
+                ],
+                "urlbert": [
+                  0.9786631262941614,
+                  0.9903142154079121
+                ],
+                "urlbert_minus_hybrid": [
+                  0.9388996309633454,
+                  0.9593998565233511
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 610,
+                "recall": 0.7126168224299065,
+                "warning_rate": 0.03489026449071469,
+                "warnings": 62
+              },
+              "urlbert": {
+                "catches": 851,
+                "recall": 0.9941588785046729,
+                "warning_rate": 0.9848058525604952,
+                "warnings": 1750
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.8199749822481299,
+                  0.8711276560001854
+                ],
+                "urlbert": [
+                  0.988737144562456,
+                  0.9988262910798122
+                ],
+                "urlbert_minus_hybrid": [
+                  0.12280543416302483,
+                  0.17436520427703767
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.06773607799546894,
+                  0.09097365630406874
+                ],
+                "urlbert": [
+                  0.9794484156170513,
+                  0.9902804376425919
+                ],
+                "urlbert_minus_hybrid": [
+                  0.8930403434103711,
+                  0.9186953723362039
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 724,
+                "recall": 0.8457943925233645,
+                "warning_rate": 0.0799099606077659,
+                "warnings": 142
+              },
+              "urlbert": {
+                "catches": 851,
+                "recall": 0.9941588785046729,
+                "warning_rate": 0.9853685987619584,
+                "warnings": 1751
+              }
+            }
+          }
+        },
+        "domains": 2532,
+        "positives": 856
+      }
+    },
+    "urlphish_v2": {
+      "all": {
+        "auc": {
+          "hybrid": 0.9853720704047719,
+          "urlbert": 0.850673745851982
+        },
+        "benign": 89275,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.8730072896804741,
+                  0.8912253673037887
+                ],
+                "urlbert": [
+                  0.9965689350728949,
+                  0.9989811672230936
+                ],
+                "urlbert_minus_hybrid": [
+                  0.10663922172073034,
+                  0.12514976632791341
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.01639186199297829,
+                  0.018527462169861477
+                ],
+                "urlbert": [
+                  0.945440038852592,
+                  0.949124717328785
+                ],
+                "urlbert_minus_hybrid": [
+                  0.9276452711274897,
+                  0.9318704447247373
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 5338,
+                "recall": 0.8824599107290462,
+                "warning_rate": 0.017451694203304398,
+                "warnings": 1558
+              },
+              "urlbert": {
+                "catches": 6036,
+                "recall": 0.9978508844437097,
+                "warning_rate": 0.9473088770652478,
+                "warnings": 84571
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.937078823585211,
+                  0.9493904325569457
+                ],
+                "urlbert": [
+                  0.9982112654775064,
+                  0.9996711256122737
+                ],
+                "urlbert_minus_hybrid": [
+                  0.049480009537613605,
+                  0.06172528241278421
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.04924166604040405,
+                  0.0529696489683749
+                ],
+                "urlbert": [
+                  0.9522116627724635,
+                  0.9552860202782498
+                ],
+                "urlbert_minus_hybrid": [
+                  0.9002623422458889,
+                  0.9049832951087814
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 5709,
+                "recall": 0.9437923623739461,
+                "warning_rate": 0.05112293475217026,
+                "warnings": 4564
+              },
+              "urlbert": {
+                "catches": 6043,
+                "recall": 0.9990081005124815,
+                "warning_rate": 0.9537608513021563,
+                "warnings": 85147
+              }
+            }
+          }
+        },
+        "domains": 87562,
+        "positives": 6049
+      },
+      "deep": {
+        "auc": {
+          "hybrid": 0.9729897983582233,
+          "urlbert": 0.8872589581696061
+        },
+        "benign": 19461,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.8493915831367924,
+                  0.8776468605409187
+                ],
+                "urlbert": [
+                  1.0,
+                  1.0
+                ],
+                "urlbert_minus_hybrid": [
+                  0.12235313945908129,
+                  0.15060841686320756
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.03888823843713032,
+                  0.04557915762428582
+                ],
+                "urlbert": [
+                  0.9660350236642313,
+                  0.975557756942757
+                ],
+                "urlbert_minus_hybrid": [
+                  0.9227687281497801,
+                  0.9343114622735456
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 2467,
+                "recall": 0.8640980735551663,
+                "warning_rate": 0.04213555315759725,
+                "warnings": 820
+              },
+              "urlbert": {
+                "catches": 2855,
+                "recall": 1.0,
+                "warning_rate": 0.9709161913570731,
+                "warnings": 18895
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.9206877217318716,
+                  0.9407156991147425
+                ],
+                "urlbert": [
+                  1.0,
+                  1.0
+                ],
+                "urlbert_minus_hybrid": [
+                  0.059284300885257456,
+                  0.07931227826812835
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.08858786624618083,
+                  0.09834276172194079
+                ],
+                "urlbert": [
+                  0.9951041262823711,
+                  0.9983049645808072
+                ],
+                "urlbert_minus_hybrid": [
+                  0.8983415240134203,
+                  0.9085503941484887
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 2658,
+                "recall": 0.9309982486865149,
+                "warning_rate": 0.09357175890242023,
+                "warnings": 1821
+              },
+              "urlbert": {
+                "catches": 2855,
+                "recall": 1.0,
+                "warning_rate": 0.9970196803864139,
+                "warnings": 19403
+              }
+            }
+          }
+        },
+        "domains": 18526,
+        "positives": 2855
+      },
+      "root": {
+        "auc": {
+          "hybrid": 0.9922034134209624,
+          "urlbert": 0.8292248735565884
+        },
+        "benign": 69814,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.8867897590327283,
+                  0.910556305087555
+                ],
+                "urlbert": [
+                  0.9935792478715562,
+                  0.9981074931532077
+                ],
+                "urlbert_minus_hybrid": [
+                  0.08554266361292634,
+                  0.10908606350204338
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.009681945167619664,
+                  0.011552354130549912
+                ],
+                "urlbert": [
+                  0.9387539999367902,
+                  0.9427193536437706
+                ],
+                "urlbert_minus_hybrid": [
+                  0.9280096495520099,
+                  0.9322988139628403
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 2871,
+                "recall": 0.8988728866624922,
+                "warning_rate": 0.010570945655599163,
+                "warnings": 738
+              },
+              "urlbert": {
+                "catches": 3181,
+                "recall": 0.995929868503444,
+                "warning_rate": 0.940728220700719,
+                "warnings": 65676
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "hybrid": [
+                  0.9479155594145995,
+                  0.962762357178816
+                ],
+                "urlbert": [
+                  0.9965609661763801,
+                  0.9996784617578257
+                ],
+                "urlbert_minus_hybrid": [
+                  0.03572051402724402,
+                  0.05012922621708804
+                ]
+              },
+              "warning_rate": {
+                "hybrid": [
+                  0.037508568585244685,
+                  0.041244642826961324
+                ],
+                "urlbert": [
+                  0.9399661684363103,
+                  0.9436582695795888
+                ],
+                "urlbert_minus_hybrid": [
+                  0.9001896676077229,
+                  0.9048886574544364
+                ]
+              }
+            },
+            "metrics": {
+              "hybrid": {
+                "catches": 3051,
+                "recall": 0.9552285535378835,
+                "warning_rate": 0.039290113730770335,
+                "warnings": 2743
+              },
+              "urlbert": {
+                "catches": 3188,
+                "recall": 0.9981214777708203,
+                "warning_rate": 0.9417022373735927,
+                "warnings": 65744
+              }
+            }
+          }
+        },
+        "domains": 70744,
+        "positives": 3194
+      }
+    }
+  },
+  "training_record": {
+    "bytes": 2742,
+    "path": "url_explain/reports/phase-c4-training-v1.json",
+    "sha256": "72e07f68615e95864196a8de12895d7f977f453221877f1cf808989f8bf943ea"
+  },
+  "truncation": {
+    "calibration": {
+      "max_original_tokens": 23,
+      "rows": 18076,
+      "truncated": 0
+    },
+    "hannousse_v3": {
+      "max_original_tokens": 1047,
+      "rows": 6072,
+      "truncated": 5
+    },
+    "urlphish_v2": {
+      "max_original_tokens": 743,
+      "rows": 95324,
+      "truncated": 35
+    }
+  },
+  "warning_feasible_at_0.1%": {
+    "hannousse_v3": false,
+    "urlphish_v2": false
+  },
+  "worst_source_recall": {
+    "hybrid": 0.8800388538125303,
+    "urlbert": 0.9987858183584264
+  }
+}

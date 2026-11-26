@@ -1,0 +1,17 @@
+{
+  "conflicting_keys_excluded": 106,
+  "conflicting_observations_excluded": 274,
+  "duplicate_observations_collapsed": 118335,
+  "input_observations": 688101,
+  "invalid_observations_excluded": 6126,
+  "key_policy": "Normalized authority, path and query. HTTP, HTTPS and missing scheme collapse; empty root and slash collapse. Ports and nonempty queries are preserved.",
+  "keys_with_multiple_sources": 92984,
+  "output_rows": 563366,
+  "parquet_sha256": "1227cc0a078985b161ce7142fd3953fa1e10160089852af9f72e039d92630a4b",
+  "rows_by_label": {
+    "benign": 282335,
+    "malicious_unspecified": 200,
+    "phishing": 280237,
+    "unverified": 594
+  }
+}

@@ -1,0 +1,1961 @@
+{
+  "cutoffs": {
+    "hybrid": 0.9929373059643841,
+    "routed": 0.9885062575340271,
+    "tfidf": 0.21675979123749683
+  },
+  "historical_warning_counts_reproduced": true,
+  "inputs": {
+    "corrected_legitphish": {
+      "inputs": [
+        {
+          "bytes": 1816706,
+          "path": "../LegitPhish Dataset.zip",
+          "sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e"
+        },
+        {
+          "bytes": 1131,
+          "path": "url_explain/partitions/manifest.json",
+          "sha256": "cc36e1b0e91d3cf5825d78366af355dad48c8e5d05bc7f9620a0b32213be22b1"
+        },
+        {
+          "bytes": 1132802,
+          "path": "artifacts/url-rebuild-dev-2/development-domains.txt",
+          "sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a"
+        },
+        {
+          "bytes": 3026661,
+          "path": "artifacts/benign-deep-links/luda-benign-deep-links.csv",
+          "sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd"
+        },
+        {
+          "bytes": 10793,
+          "path": "url_explain/reports/dataset-integrity-a2.json",
+          "sha256": "8492131445e51105695c26e0bb5b6b9e27037643b6d6d8737af6b507681517c4"
+        }
+      ],
+      "sha256": "0c87e2939a5469930acfa7a8717018df71bd05d7c3f12ee5c1cb131731db58a8"
+    },
+    "urlphish_v2": {
+      "archive": {
+        "bytes": 3475005,
+        "path": "../URL-Phish A Feature-Engineered Dataset for Phishin.zip",
+        "sha256": "a715025decc8000e1fae4a5211160a5a15daccff590afdf9a28a30bde8dc6f4e"
+      },
+      "excluded_domain_corpus": {
+        "bytes": 45538615,
+        "path": "artifacts/threatlens-url-corpus.parquet",
+        "sha256": "03954ffd8104c5eaec6c1da5430657675351a63a5ba15d7f8b0522a9e9fac13b"
+      },
+      "intake": {
+        "0": {
+          "duplicates": 1825,
+          "eligible": 82357,
+          "eligible_deep": 17260,
+          "input": 100000,
+          "previous_domain": 15818
+        },
+        "1": {
+          "duplicates": 169,
+          "eligible": 6020,
+          "eligible_deep": 2835,
+          "input": 16600,
+          "invalid": 25,
+          "previous_domain": 10386
+        }
+      },
+      "sha256": "23cf7e15fd7f7e75c4b72d7a146f7b284eb6cd0d1cfb7ed10b75dbfab89915f0"
+    }
+  },
+  "results": {
+    "corrected_legitphish": {
+      "hybrid": {
+        "auc": 0.9861184646284503,
+        "benign_rows": 62,
+        "budgets": {
+          "0.01%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.7117116084970613,
+            "positive_catches": 33514,
+            "positive_recall": 0.5567479566748621,
+            "proxy_warnings": 0
+          },
+          "0.1%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.7117116084970613,
+            "positive_catches": 33514,
+            "positive_recall": 0.5567479566748621,
+            "proxy_warnings": 0
+          }
+        },
+        "positive_rows": 60196,
+        "sanitized_examples": {
+          "highest_scoring_benign": [
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.711712,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.583039,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "other_subdomain",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.311331,
+              "url_length": "under_40"
+            }
+          ],
+          "lowest_scoring_misses": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "other_subdomain",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.00102,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "other_subdomain",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.001138,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.002128,
+              "url_length": "40_to_79"
+            }
+          ]
+        },
+        "saved_cutoff_recall": 0.0025583095222273906,
+        "saved_cutoff_warning_rate": 0.0,
+        "strata": {
+          "digit_in_hostname": {
+            "no": {
+              "auc": 0.9937901539511171,
+              "benign": 59,
+              "benign_in_top_tail": 0,
+              "caught": 57,
+              "missed": 10675,
+              "positives": 10732,
+              "recall": 0.005311218784942229,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "yes": {
+              "auc": 0.8276591730012399,
+              "benign": 3,
+              "benign_in_top_tail": 0,
+              "caught": 97,
+              "missed": 49367,
+              "positives": 49464,
+              "recall": 0.0019610221575287077,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "hostname": {
+            "literal_ip": {
+              "auc": null,
+              "benign": 0,
+              "benign_in_top_tail": 0,
+              "caught": 11,
+              "missed": 48822,
+              "positives": 48833,
+              "recall": 0.00022525751029017264,
+              "warning_rate": null,
+              "warnings": 0
+            },
+            "other_subdomain": {
+              "auc": 0.9959970474676357,
+              "benign": 4,
+              "benign_in_top_tail": 0,
+              "caught": 16,
+              "missed": 8790,
+              "positives": 8806,
+              "recall": 0.0018169429934135816,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "registrable_host": {
+              "auc": 0.9592477813776588,
+              "benign": 31,
+              "benign_in_top_tail": 0,
+              "caught": 127,
+              "missed": 2163,
+              "positives": 2290,
+              "recall": 0.055458515283842796,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "www_host": {
+              "auc": 0.9850187265917603,
+              "benign": 27,
+              "benign_in_top_tail": 0,
+              "caught": 0,
+              "missed": 267,
+              "positives": 267,
+              "recall": 0.0,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "path_depth": {
+            "0": {
+              "auc": 0.9916267942583732,
+              "benign": 11,
+              "benign_in_top_tail": 0,
+              "caught": 38,
+              "missed": 114,
+              "positives": 152,
+              "recall": 0.25,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "1": {
+              "auc": 0.9794766232543045,
+              "benign": 19,
+              "benign_in_top_tail": 0,
+              "caught": 78,
+              "missed": 46303,
+              "positives": 46381,
+              "recall": 0.0016817231193807809,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "2": {
+              "auc": 0.9935151278131333,
+              "benign": 22,
+              "benign_in_top_tail": 0,
+              "caught": 19,
+              "missed": 12766,
+              "positives": 12785,
+              "recall": 0.0014861165428236213,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "3": {
+              "auc": 1.0,
+              "benign": 10,
+              "benign_in_top_tail": 0,
+              "caught": 19,
+              "missed": 859,
+              "positives": 878,
+              "recall": 0.02164009111617312,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "query": {
+            "none": {
+              "auc": 0.9861184051741052,
+              "benign": 62,
+              "benign_in_top_tail": 0,
+              "caught": 145,
+              "missed": 59866,
+              "positives": 60011,
+              "recall": 0.002416223692323074,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "nonempty": {
+              "auc": null,
+              "benign": 0,
+              "benign_in_top_tail": 0,
+              "caught": 9,
+              "missed": 176,
+              "positives": 185,
+              "recall": 0.04864864864864865,
+              "warning_rate": null,
+              "warnings": 0
+            }
+          },
+          "route": {
+            "deep": {
+              "auc": 0.9843193422862451,
+              "benign": 51,
+              "benign_in_top_tail": 0,
+              "caught": 116,
+              "missed": 59928,
+              "positives": 60044,
+              "recall": 0.0019319165944973685,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "root": {
+              "auc": 0.9916267942583732,
+              "benign": 11,
+              "benign_in_top_tail": 0,
+              "caught": 38,
+              "missed": 114,
+              "positives": 152,
+              "recall": 0.25,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "scheme": {
+            "http": {
+              "auc": 0.9959729912690285,
+              "benign": 2,
+              "benign_in_top_tail": 0,
+              "caught": 94,
+              "missed": 57517,
+              "positives": 57611,
+              "recall": 0.0016316328478936314,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "https": {
+              "auc": 0.9819922630560929,
+              "benign": 60,
+              "benign_in_top_tail": 0,
+              "caught": 60,
+              "missed": 2525,
+              "positives": 2585,
+              "recall": 0.02321083172147002,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "url_length": {
+            "40_to_79": {
+              "auc": 0.9933858710948493,
+              "benign": 34,
+              "benign_in_top_tail": 0,
+              "caught": 93,
+              "missed": 13492,
+              "positives": 13585,
+              "recall": 0.006845785793154214,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "80_plus": {
+              "auc": 1.0,
+              "benign": 10,
+              "benign_in_top_tail": 0,
+              "caught": 16,
+              "missed": 378,
+              "positives": 394,
+              "recall": 0.04060913705583756,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "under_40": {
+              "auc": 0.9777498900116119,
+              "benign": 18,
+              "benign_in_top_tail": 0,
+              "caught": 45,
+              "missed": 46172,
+              "positives": 46217,
+              "recall": 0.0009736676980331913,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          }
+        }
+      },
+      "routed": {
+        "auc": 0.9619050885387306,
+        "benign_rows": 62,
+        "budgets": {
+          "0.01%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.7777960300445557,
+            "positive_catches": 17950,
+            "positive_recall": 0.29819257093494583,
+            "proxy_warnings": 0
+          },
+          "0.1%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.7777960300445557,
+            "positive_catches": 17950,
+            "positive_recall": 0.29819257093494583,
+            "proxy_warnings": 0
+          }
+        },
+        "positive_rows": 60196,
+        "sanitized_examples": {
+          "highest_scoring_benign": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.777796,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.732225,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.565484,
+              "url_length": "under_40"
+            }
+          ],
+          "lowest_scoring_misses": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.0002,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.000236,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "other_subdomain",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.000249,
+              "url_length": "40_to_79"
+            }
+          ]
+        },
+        "saved_cutoff_recall": 0.01724367067579241,
+        "saved_cutoff_warning_rate": 0.0,
+        "strata": {
+          "digit_in_hostname": {
+            "no": {
+              "auc": 0.990745244698257,
+              "benign": 59,
+              "benign_in_top_tail": 0,
+              "caught": 612,
+              "missed": 10120,
+              "positives": 10732,
+              "recall": 0.05702571748043235,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "yes": {
+              "auc": 0.741407892608766,
+              "benign": 3,
+              "benign_in_top_tail": 0,
+              "caught": 426,
+              "missed": 49038,
+              "positives": 49464,
+              "recall": 0.00861232411450752,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "hostname": {
+            "literal_ip": {
+              "auc": null,
+              "benign": 0,
+              "benign_in_top_tail": 0,
+              "caught": 338,
+              "missed": 48495,
+              "positives": 48833,
+              "recall": 0.006921548952552577,
+              "warning_rate": null,
+              "warnings": 0
+            },
+            "other_subdomain": {
+              "auc": 0.9966500113558937,
+              "benign": 4,
+              "benign_in_top_tail": 0,
+              "caught": 402,
+              "missed": 8404,
+              "positives": 8806,
+              "recall": 0.04565069270951624,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "registrable_host": {
+              "auc": 0.9483448373010283,
+              "benign": 31,
+              "benign_in_top_tail": 0,
+              "caught": 269,
+              "missed": 2021,
+              "positives": 2290,
+              "recall": 0.11746724890829695,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "www_host": {
+              "auc": 0.9776668053821612,
+              "benign": 27,
+              "benign_in_top_tail": 0,
+              "caught": 29,
+              "missed": 238,
+              "positives": 267,
+              "recall": 0.10861423220973783,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "path_depth": {
+            "0": {
+              "auc": 0.9904306220095693,
+              "benign": 11,
+              "benign_in_top_tail": 0,
+              "caught": 69,
+              "missed": 83,
+              "positives": 152,
+              "recall": 0.45394736842105265,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "1": {
+              "auc": 0.9059358471424891,
+              "benign": 19,
+              "benign_in_top_tail": 0,
+              "caught": 231,
+              "missed": 46150,
+              "positives": 46381,
+              "recall": 0.00498048769970462,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "2": {
+              "auc": 0.993479574785793,
+              "benign": 22,
+              "benign_in_top_tail": 0,
+              "caught": 654,
+              "missed": 12131,
+              "positives": 12785,
+              "recall": 0.05115369573719202,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "3": {
+              "auc": 1.0,
+              "benign": 10,
+              "benign_in_top_tail": 0,
+              "caught": 84,
+              "missed": 794,
+              "positives": 878,
+              "recall": 0.09567198177676538,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "query": {
+            "none": {
+              "auc": 0.9618142587837392,
+              "benign": 62,
+              "benign_in_top_tail": 0,
+              "caught": 968,
+              "missed": 59043,
+              "positives": 60011,
+              "recall": 0.016130376097715417,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "nonempty": {
+              "auc": null,
+              "benign": 0,
+              "benign_in_top_tail": 0,
+              "caught": 70,
+              "missed": 115,
+              "positives": 185,
+              "recall": 0.3783783783783784,
+              "warning_rate": null,
+              "warnings": 0
+            }
+          },
+          "route": {
+            "deep": {
+              "auc": 0.9582237731545885,
+              "benign": 51,
+              "benign_in_top_tail": 0,
+              "caught": 969,
+              "missed": 59075,
+              "positives": 60044,
+              "recall": 0.016138165345413364,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "root": {
+              "auc": 0.9904306220095693,
+              "benign": 11,
+              "benign_in_top_tail": 0,
+              "caught": 69,
+              "missed": 83,
+              "positives": 152,
+              "recall": 0.45394736842105265,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "scheme": {
+            "http": {
+              "auc": 0.9906701845133742,
+              "benign": 2,
+              "benign_in_top_tail": 0,
+              "caught": 498,
+              "missed": 57113,
+              "positives": 57611,
+              "recall": 0.00864418253458541,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "https": {
+              "auc": 0.9815409413281754,
+              "benign": 60,
+              "benign_in_top_tail": 0,
+              "caught": 540,
+              "missed": 2045,
+              "positives": 2585,
+              "recall": 0.20889748549323017,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          },
+          "url_length": {
+            "40_to_79": {
+              "auc": 0.9931174089068826,
+              "benign": 34,
+              "benign_in_top_tail": 0,
+              "caught": 734,
+              "missed": 12851,
+              "positives": 13585,
+              "recall": 0.05403018034596982,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "80_plus": {
+              "auc": 1.0,
+              "benign": 10,
+              "benign_in_top_tail": 0,
+              "caught": 33,
+              "missed": 361,
+              "positives": 394,
+              "recall": 0.08375634517766498,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "under_40": {
+              "auc": 0.8993443970833245,
+              "benign": 18,
+              "benign_in_top_tail": 0,
+              "caught": 271,
+              "missed": 45946,
+              "positives": 46217,
+              "recall": 0.005863643248155441,
+              "warning_rate": 0.0,
+              "warnings": 0
+            }
+          }
+        }
+      },
+      "tfidf": {
+        "auc": 0.9634792473618436,
+        "benign_rows": 62,
+        "budgets": {
+          "0.01%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9999792520654391,
+            "positive_catches": 33,
+            "positive_recall": 0.0005482091833344409,
+            "proxy_warnings": 0
+          },
+          "0.1%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9999792520654391,
+            "positive_catches": 33,
+            "positive_recall": 0.0005482091833344409,
+            "proxy_warnings": 0
+          }
+        },
+        "positive_rows": 60196,
+        "sanitized_examples": {
+          "highest_scoring_benign": [
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "http",
+              "score": 0.999979,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "http",
+              "score": 0.999312,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.991899,
+              "url_length": "40_to_79"
+            }
+          ],
+          "lowest_scoring_misses": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "3",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.107744,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.125737,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "www_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.131503,
+              "url_length": "under_40"
+            }
+          ]
+        },
+        "saved_cutoff_recall": 0.9999169380025251,
+        "saved_cutoff_warning_rate": 0.8548387096774194,
+        "strata": {
+          "digit_in_hostname": {
+            "no": {
+              "auc": 0.9314532176857426,
+              "benign": 59,
+              "benign_in_top_tail": 0,
+              "caught": 10728,
+              "missed": 4,
+              "positives": 10732,
+              "recall": 0.9996272828922848,
+              "warning_rate": 0.847457627118644,
+              "warnings": 50
+            },
+            "yes": {
+              "auc": 0.6562483152730606,
+              "benign": 3,
+              "benign_in_top_tail": 0,
+              "caught": 49463,
+              "missed": 1,
+              "positives": 49464,
+              "recall": 0.9999797832767265,
+              "warning_rate": 1.0,
+              "warnings": 3
+            }
+          },
+          "hostname": {
+            "literal_ip": {
+              "auc": null,
+              "benign": 0,
+              "benign_in_top_tail": 0,
+              "caught": 48833,
+              "missed": 0,
+              "positives": 48833,
+              "recall": 1.0,
+              "warning_rate": null,
+              "warnings": 0
+            },
+            "other_subdomain": {
+              "auc": 0.9628094481035657,
+              "benign": 4,
+              "benign_in_top_tail": 0,
+              "caught": 8806,
+              "missed": 0,
+              "positives": 8806,
+              "recall": 1.0,
+              "warning_rate": 1.0,
+              "warnings": 4
+            },
+            "registrable_host": {
+              "auc": 0.7187209466121988,
+              "benign": 31,
+              "benign_in_top_tail": 0,
+              "caught": 2290,
+              "missed": 0,
+              "positives": 2290,
+              "recall": 1.0,
+              "warning_rate": 0.967741935483871,
+              "warnings": 30
+            },
+            "www_host": {
+              "auc": 0.8160632542655014,
+              "benign": 27,
+              "benign_in_top_tail": 0,
+              "caught": 262,
+              "missed": 5,
+              "positives": 267,
+              "recall": 0.9812734082397003,
+              "warning_rate": 0.7037037037037037,
+              "warnings": 19
+            }
+          },
+          "path_depth": {
+            "0": {
+              "auc": 0.9730861244019138,
+              "benign": 11,
+              "benign_in_top_tail": 0,
+              "caught": 151,
+              "missed": 1,
+              "positives": 152,
+              "recall": 0.993421052631579,
+              "warning_rate": 0.45454545454545453,
+              "warnings": 5
+            },
+            "1": {
+              "auc": 0.9418432457029251,
+              "benign": 19,
+              "benign_in_top_tail": 0,
+              "caught": 46378,
+              "missed": 3,
+              "positives": 46381,
+              "recall": 0.9999353183415622,
+              "warning_rate": 0.8947368421052632,
+              "warnings": 17
+            },
+            "2": {
+              "auc": 0.904088598144132,
+              "benign": 22,
+              "benign_in_top_tail": 0,
+              "caught": 12785,
+              "missed": 0,
+              "positives": 12785,
+              "recall": 1.0,
+              "warning_rate": 0.9545454545454546,
+              "warnings": 21
+            },
+            "3": {
+              "auc": 0.9191343963553531,
+              "benign": 10,
+              "benign_in_top_tail": 0,
+              "caught": 877,
+              "missed": 1,
+              "positives": 878,
+              "recall": 0.9988610478359908,
+              "warning_rate": 1.0,
+              "warnings": 10
+            }
+          },
+          "query": {
+            "none": {
+              "auc": 0.9641632904935171,
+              "benign": 62,
+              "benign_in_top_tail": 0,
+              "caught": 60006,
+              "missed": 5,
+              "positives": 60011,
+              "recall": 0.9999166819416441,
+              "warning_rate": 0.8548387096774194,
+              "warnings": 53
+            },
+            "nonempty": {
+              "auc": null,
+              "benign": 0,
+              "benign_in_top_tail": 0,
+              "caught": 185,
+              "missed": 0,
+              "positives": 185,
+              "recall": 1.0,
+              "warning_rate": null,
+              "warnings": 0
+            }
+          },
+          "route": {
+            "deep": {
+              "auc": 0.9570027731297702,
+              "benign": 51,
+              "benign_in_top_tail": 0,
+              "caught": 60040,
+              "missed": 4,
+              "positives": 60044,
+              "recall": 0.9999333821863966,
+              "warning_rate": 0.9411764705882353,
+              "warnings": 48
+            },
+            "root": {
+              "auc": 0.9730861244019138,
+              "benign": 11,
+              "benign_in_top_tail": 0,
+              "caught": 151,
+              "missed": 1,
+              "positives": 152,
+              "recall": 0.993421052631579,
+              "warning_rate": 0.45454545454545453,
+              "warnings": 5
+            }
+          },
+          "scheme": {
+            "http": {
+              "auc": 0.4042370380656472,
+              "benign": 2,
+              "benign_in_top_tail": 0,
+              "caught": 57611,
+              "missed": 0,
+              "positives": 57611,
+              "recall": 1.0,
+              "warning_rate": 1.0,
+              "warnings": 2
+            },
+            "https": {
+              "auc": 0.6016634429400386,
+              "benign": 60,
+              "benign_in_top_tail": 0,
+              "caught": 2580,
+              "missed": 5,
+              "positives": 2585,
+              "recall": 0.9980657640232108,
+              "warning_rate": 0.85,
+              "warnings": 51
+            }
+          },
+          "url_length": {
+            "40_to_79": {
+              "auc": 0.9248760527398299,
+              "benign": 34,
+              "benign_in_top_tail": 0,
+              "caught": 13582,
+              "missed": 3,
+              "positives": 13585,
+              "recall": 0.9997791682002208,
+              "warning_rate": 0.9705882352941176,
+              "warnings": 33
+            },
+            "80_plus": {
+              "auc": 0.9439086294416243,
+              "benign": 10,
+              "benign_in_top_tail": 0,
+              "caught": 394,
+              "missed": 0,
+              "positives": 394,
+              "recall": 1.0,
+              "warning_rate": 1.0,
+              "warnings": 10
+            },
+            "under_40": {
+              "auc": 0.9370626008226891,
+              "benign": 18,
+              "benign_in_top_tail": 0,
+              "caught": 46215,
+              "missed": 2,
+              "positives": 46217,
+              "recall": 0.9999567258800874,
+              "warning_rate": 0.5555555555555556,
+              "warnings": 10
+            }
+          }
+        }
+      }
+    },
+    "urlphish_v2": {
+      "hybrid": {
+        "auc": 0.9850044879966511,
+        "benign_rows": 82357,
+        "budgets": {
+          "0.01%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9978130028124267,
+            "positive_catches": 1882,
+            "positive_recall": 0.31262458471760796,
+            "proxy_warnings": 8
+          },
+          "0.1%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9913415950295905,
+            "positive_catches": 3545,
+            "positive_recall": 0.5888704318936877,
+            "proxy_warnings": 82
+          }
+        },
+        "positive_rows": 6020,
+        "sanitized_examples": {
+          "highest_scoring_benign": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "other_subdomain",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.999034,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "other_subdomain",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "https",
+              "score": 0.998934,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "other_subdomain",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.998765,
+              "url_length": "40_to_79"
+            }
+          ],
+          "lowest_scoring_misses": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "1",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.001398,
+              "url_length": "40_to_79"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.0025,
+              "url_length": "80_plus"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.002633,
+              "url_length": "80_plus"
+            }
+          ]
+        },
+        "saved_cutoff_recall": 0.5473421926910299,
+        "saved_cutoff_warning_rate": 0.0007042510047719076,
+        "strata": {
+          "digit_in_hostname": {
+            "no": {
+              "auc": 0.9830625960239389,
+              "benign": 80848,
+              "benign_in_top_tail": 71,
+              "caught": 1834,
+              "missed": 2138,
+              "positives": 3972,
+              "recall": 0.46173212487411885,
+              "warning_rate": 0.0006184444884227192,
+              "warnings": 50
+            },
+            "yes": {
+              "auc": 0.9803292872970508,
+              "benign": 1509,
+              "benign_in_top_tail": 11,
+              "caught": 1461,
+              "missed": 587,
+              "positives": 2048,
+              "recall": 0.71337890625,
+              "warning_rate": 0.005301524188204109,
+              "warnings": 8
+            }
+          },
+          "hostname": {
+            "literal_ip": {
+              "auc": 0.7222222222222223,
+              "benign": 6,
+              "benign_in_top_tail": 0,
+              "caught": 0,
+              "missed": 3,
+              "positives": 3,
+              "recall": 0.0,
+              "warning_rate": 0.0,
+              "warnings": 0
+            },
+            "other_subdomain": {
+              "auc": 0.9781658874270596,
+              "benign": 4328,
+              "benign_in_top_tail": 36,
+              "caught": 1186,
+              "missed": 599,
+              "positives": 1785,
+              "recall": 0.6644257703081232,
+              "warning_rate": 0.006931608133086876,
+              "warnings": 30
+            },
+            "registrable_host": {
+              "auc": 0.9705949798435348,
+              "benign": 17127,
+              "benign_in_top_tail": 26,
+              "caught": 2102,
+              "missed": 1993,
+              "positives": 4095,
+              "recall": 0.5133089133089133,
+              "warning_rate": 0.0009341974659893735,
+              "warnings": 16
+            },
+            "www_host": {
+              "auc": 0.955595467778498,
+              "benign": 60896,
+              "benign_in_top_tail": 20,
+              "caught": 7,
+              "missed": 130,
+              "positives": 137,
+              "recall": 0.051094890510948905,
+              "warning_rate": 0.00019705727798213348,
+              "warnings": 12
+            }
+          },
+          "path_depth": {
+            "0": {
+              "auc": 0.9920783362634464,
+              "benign": 65116,
+              "benign_in_top_tail": 22,
+              "caught": 2086,
+              "missed": 1100,
+              "positives": 3186,
+              "recall": 0.6547394852479598,
+              "warning_rate": 0.00023035813010627187,
+              "warnings": 15
+            },
+            "1": {
+              "auc": 0.975907521270782,
+              "benign": 10561,
+              "benign_in_top_tail": 35,
+              "caught": 760,
+              "missed": 917,
+              "positives": 1677,
+              "recall": 0.4531902206320811,
+              "warning_rate": 0.0021778240696903703,
+              "warnings": 23
+            },
+            "2": {
+              "auc": 0.9453129799277457,
+              "benign": 4430,
+              "benign_in_top_tail": 21,
+              "caught": 171,
+              "missed": 292,
+              "positives": 463,
+              "recall": 0.3693304535637149,
+              "warning_rate": 0.004063205417607223,
+              "warnings": 18
+            },
+            "3": {
+              "auc": 0.9857060518731988,
+              "benign": 2250,
+              "benign_in_top_tail": 4,
+              "caught": 278,
+              "missed": 416,
+              "positives": 694,
+              "recall": 0.40057636887608067,
+              "warning_rate": 0.0008888888888888889,
+              "warnings": 2
+            }
+          },
+          "query": {
+            "none": {
+              "auc": 0.9859105121736362,
+              "benign": 80817,
+              "benign_in_top_tail": 80,
+              "caught": 3207,
+              "missed": 2459,
+              "positives": 5666,
+              "recall": 0.5660077656194846,
+              "warning_rate": 0.0007052971528267567,
+              "warnings": 57
+            },
+            "nonempty": {
+              "auc": 0.979424389170152,
+              "benign": 1540,
+              "benign_in_top_tail": 2,
+              "caught": 88,
+              "missed": 266,
+              "positives": 354,
+              "recall": 0.24858757062146894,
+              "warning_rate": 0.0006493506493506494,
+              "warnings": 1
+            }
+          },
+          "route": {
+            "deep": {
+              "auc": 0.9716104765583329,
+              "benign": 17260,
+              "benign_in_top_tail": 60,
+              "caught": 1209,
+              "missed": 1626,
+              "positives": 2835,
+              "recall": 0.4264550264550265,
+              "warning_rate": 0.0024913093858632677,
+              "warnings": 43
+            },
+            "root": {
+              "auc": 0.9920752195208556,
+              "benign": 65097,
+              "benign_in_top_tail": 22,
+              "caught": 2086,
+              "missed": 1099,
+              "positives": 3185,
+              "recall": 0.654945054945055,
+              "warning_rate": 0.00023042536522420388,
+              "warnings": 15
+            }
+          },
+          "scheme": {
+            "http": {
+              "auc": 0.9876900675539061,
+              "benign": 55778,
+              "benign_in_top_tail": 56,
+              "caught": 697,
+              "missed": 405,
+              "positives": 1102,
+              "recall": 0.632486388384755,
+              "warning_rate": 0.0006633439707411524,
+              "warnings": 37
+            },
+            "https": {
+              "auc": 0.9868980517860764,
+              "benign": 26579,
+              "benign_in_top_tail": 26,
+              "caught": 2598,
+              "missed": 2320,
+              "positives": 4918,
+              "recall": 0.5282635217568117,
+              "warning_rate": 0.0007900974453515934,
+              "warnings": 21
+            }
+          },
+          "url_length": {
+            "40_to_79": {
+              "auc": 0.9856123848209067,
+              "benign": 6542,
+              "benign_in_top_tail": 39,
+              "caught": 1550,
+              "missed": 906,
+              "positives": 2456,
+              "recall": 0.6311074918566775,
+              "warning_rate": 0.004127178232956282,
+              "warnings": 27
+            },
+            "80_plus": {
+              "auc": 0.9827385399727508,
+              "benign": 746,
+              "benign_in_top_tail": 2,
+              "caught": 148,
+              "missed": 218,
+              "positives": 366,
+              "recall": 0.40437158469945356,
+              "warning_rate": 0.0013404825737265416,
+              "warnings": 1
+            },
+            "under_40": {
+              "auc": 0.9875354323803214,
+              "benign": 75069,
+              "benign_in_top_tail": 41,
+              "caught": 1597,
+              "missed": 1601,
+              "positives": 3198,
+              "recall": 0.4993746091307067,
+              "warning_rate": 0.0003996323382488111,
+              "warnings": 30
+            }
+          }
+        }
+      },
+      "routed": {
+        "auc": 0.9734708267308961,
+        "benign_rows": 82357,
+        "budgets": {
+          "0.01%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9997639656066895,
+            "positive_catches": 1118,
+            "positive_recall": 0.18571428571428572,
+            "proxy_warnings": 8
+          },
+          "0.1%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9987815618515015,
+            "positive_catches": 1932,
+            "positive_recall": 0.3209302325581395,
+            "proxy_warnings": 82
+          }
+        },
+        "positive_rows": 6020,
+        "sanitized_examples": {
+          "highest_scoring_benign": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "0",
+              "query": "nonempty",
+              "route": "root",
+              "scheme": "http",
+              "score": 0.999988,
+              "url_length": "80_plus"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "http",
+              "score": 0.999935,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "http",
+              "score": 0.999894,
+              "url_length": "under_40"
+            }
+          ],
+          "lowest_scoring_misses": [
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.000388,
+              "url_length": "80_plus"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.000428,
+              "url_length": "80_plus"
+            },
+            {
+              "digit_in_hostname": "yes",
+              "hostname": "registrable_host",
+              "path_depth": "2",
+              "query": "none",
+              "route": "deep",
+              "scheme": "https",
+              "score": 0.00047,
+              "url_length": "80_plus"
+            }
+          ]
+        },
+        "saved_cutoff_recall": 0.6372093023255814,
+        "saved_cutoff_warning_rate": 0.008803137559648845,
+        "strata": {
+          "digit_in_hostname": {
+            "no": {
+              "auc": 0.9695527431257872,
+              "benign": 80848,
+              "benign_in_top_tail": 72,
+              "caught": 2270,
+              "missed": 1702,
+              "positives": 3972,
+              "recall": 0.5715005035246727,
+              "warning_rate": 0.008101622798337621,
+              "warnings": 655
+            },
+            "yes": {
+              "auc": 0.959004760499503,
+              "benign": 1509,
+              "benign_in_top_tail": 10,
+              "caught": 1566,
+              "missed": 482,
+              "positives": 2048,
+              "recall": 0.7646484375,
+              "warning_rate": 0.04638833664678595,
+              "warnings": 70
+            }
+          },
+          "hostname": {
+            "literal_ip": {
+              "auc": 0.7777777777777779,
+              "benign": 6,
+              "benign_in_top_tail": 0,
+              "caught": 1,
+              "missed": 2,
+              "positives": 3,
+              "recall": 0.3333333333333333,
+              "warning_rate": 0.16666666666666666,
+              "warnings": 1
+            },
+            "other_subdomain": {
+              "auc": 0.9523111185324407,
+              "benign": 4328,
+              "benign_in_top_tail": 30,
+              "caught": 1292,
+              "missed": 493,
+              "positives": 1785,
+              "recall": 0.7238095238095238,
+              "warning_rate": 0.04390018484288355,
+              "warnings": 190
+            },
+            "registrable_host": {
+              "auc": 0.9398857903674859,
+              "benign": 17127,
+              "benign_in_top_tail": 43,
+              "caught": 2521,
+              "missed": 1574,
+              "positives": 4095,
+              "recall": 0.6156288156288157,
+              "warning_rate": 0.025807204997956443,
+              "warnings": 442
+            },
+            "www_host": {
+              "auc": 0.9432843023501118,
+              "benign": 60896,
+              "benign_in_top_tail": 9,
+              "caught": 22,
+              "missed": 115,
+              "positives": 137,
+              "recall": 0.16058394160583941,
+              "warning_rate": 0.00151077246452969,
+              "warnings": 92
+            }
+          },
+          "path_depth": {
+            "0": {
+              "auc": 0.9846604333173803,
+              "benign": 65116,
+              "benign_in_top_tail": 73,
+              "caught": 2531,
+              "missed": 655,
+              "positives": 3186,
+              "recall": 0.7944130571249215,
+              "warning_rate": 0.009060753117513361,
+              "warnings": 590
+            },
+            "1": {
+              "auc": 0.9639493073067237,
+              "benign": 10561,
+              "benign_in_top_tail": 0,
+              "caught": 679,
+              "missed": 998,
+              "positives": 1677,
+              "recall": 0.4048896839594514,
+              "warning_rate": 0.00558659217877095,
+              "warnings": 59
+            },
+            "2": {
+              "auc": 0.9338195788580705,
+              "benign": 4430,
+              "benign_in_top_tail": 6,
+              "caught": 217,
+              "missed": 246,
+              "positives": 463,
+              "recall": 0.468682505399568,
+              "warning_rate": 0.012415349887133182,
+              "warnings": 55
+            },
+            "3": {
+              "auc": 0.9761565802113352,
+              "benign": 2250,
+              "benign_in_top_tail": 3,
+              "caught": 409,
+              "missed": 285,
+              "positives": 694,
+              "recall": 0.5893371757925072,
+              "warning_rate": 0.009333333333333334,
+              "warnings": 21
+            }
+          },
+          "query": {
+            "none": {
+              "auc": 0.9748852699204363,
+              "benign": 80817,
+              "benign_in_top_tail": 80,
+              "caught": 3672,
+              "missed": 1994,
+              "positives": 5666,
+              "recall": 0.6480762442640311,
+              "warning_rate": 0.008760533056163925,
+              "warnings": 708
+            },
+            "nonempty": {
+              "auc": 0.9534540318438623,
+              "benign": 1540,
+              "benign_in_top_tail": 2,
+              "caught": 164,
+              "missed": 190,
+              "positives": 354,
+              "recall": 0.4632768361581921,
+              "warning_rate": 0.01103896103896104,
+              "warnings": 17
+            }
+          },
+          "route": {
+            "deep": {
+              "auc": 0.9603280055423742,
+              "benign": 17260,
+              "benign_in_top_tail": 9,
+              "caught": 1305,
+              "missed": 1530,
+              "positives": 2835,
+              "recall": 0.4603174603174603,
+              "warning_rate": 0.007821552723059096,
+              "warnings": 135
+            },
+            "root": {
+              "auc": 0.9846678892836386,
+              "benign": 65097,
+              "benign_in_top_tail": 73,
+              "caught": 2531,
+              "missed": 654,
+              "positives": 3185,
+              "recall": 0.7946624803767661,
+              "warning_rate": 0.009063397698818686,
+              "warnings": 590
+            }
+          },
+          "scheme": {
+            "http": {
+              "auc": 0.979443519581353,
+              "benign": 55778,
+              "benign_in_top_tail": 61,
+              "caught": 841,
+              "missed": 261,
+              "positives": 1102,
+              "recall": 0.7631578947368421,
+              "warning_rate": 0.00925095915952526,
+              "warnings": 516
+            },
+            "https": {
+              "auc": 0.9753690613728336,
+              "benign": 26579,
+              "benign_in_top_tail": 21,
+              "caught": 2995,
+              "missed": 1923,
+              "positives": 4918,
+              "recall": 0.6089873932492883,
+              "warning_rate": 0.007863350765642048,
+              "warnings": 209
+            }
+          },
+          "url_length": {
+            "40_to_79": {
+              "auc": 0.9785621932250345,
+              "benign": 6542,
+              "benign_in_top_tail": 17,
+              "caught": 1825,
+              "missed": 631,
+              "positives": 2456,
+              "recall": 0.7430781758957655,
+              "warning_rate": 0.01650871293182513,
+              "warnings": 108
+            },
+            "80_plus": {
+              "auc": 0.9706558842057458,
+              "benign": 746,
+              "benign_in_top_tail": 2,
+              "caught": 167,
+              "missed": 199,
+              "positives": 366,
+              "recall": 0.4562841530054645,
+              "warning_rate": 0.005361930294906166,
+              "warnings": 4
+            },
+            "under_40": {
+              "auc": 0.9745669568737225,
+              "benign": 75069,
+              "benign_in_top_tail": 63,
+              "caught": 1844,
+              "missed": 1354,
+              "positives": 3198,
+              "recall": 0.5766103814884302,
+              "warning_rate": 0.008165820778217373,
+              "warnings": 613
+            }
+          }
+        }
+      },
+      "tfidf": {
+        "auc": 0.4793534344056024,
+        "benign_rows": 82357,
+        "budgets": {
+          "0.01%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9999993408774166,
+            "positive_catches": 0,
+            "positive_recall": 0.0,
+            "proxy_warnings": 8
+          },
+          "0.1%": {
+            "boundary_ties": 1,
+            "diagnostic_threshold": 0.9999972831220595,
+            "positive_catches": 0,
+            "positive_recall": 0.0,
+            "proxy_warnings": 82
+          }
+        },
+        "positive_rows": 6020,
+        "sanitized_examples": {
+          "highest_scoring_benign": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "http",
+              "score": 1.0,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "http",
+              "score": 1.0,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "registrable_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "http",
+              "score": 1.0,
+              "url_length": "under_40"
+            }
+          ],
+          "lowest_scoring_misses": [
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "https",
+              "score": 0.000198,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "https",
+              "score": 0.00268,
+              "url_length": "under_40"
+            },
+            {
+              "digit_in_hostname": "no",
+              "hostname": "www_host",
+              "path_depth": "0",
+              "query": "none",
+              "route": "root",
+              "scheme": "https",
+              "score": 0.004913,
+              "url_length": "under_40"
+            }
+          ]
+        },
+        "saved_cutoff_recall": 0.9877076411960133,
+        "saved_cutoff_warning_rate": 0.7971149993321758,
+        "strata": {
+          "digit_in_hostname": {
+            "no": {
+              "auc": 0.42582515068371934,
+              "benign": 80848,
+              "benign_in_top_tail": 73,
+              "caught": 3907,
+              "missed": 65,
+              "positives": 3972,
+              "recall": 0.9836354481369587,
+              "warning_rate": 0.7965317633089254,
+              "warnings": 64398
+            },
+            "yes": {
+              "auc": 0.5018010427021207,
+              "benign": 1509,
+              "benign_in_top_tail": 9,
+              "caught": 2039,
+              "missed": 9,
+              "positives": 2048,
+              "recall": 0.99560546875,
+              "warning_rate": 0.828363154406892,
+              "warnings": 1250
+            }
+          },
+          "hostname": {
+            "literal_ip": {
+              "auc": 0.6666666666666666,
+              "benign": 6,
+              "benign_in_top_tail": 0,
+              "caught": 3,
+              "missed": 0,
+              "positives": 3,
+              "recall": 1.0,
+              "warning_rate": 1.0,
+              "warnings": 6
+            },
+            "other_subdomain": {
+              "auc": 0.4137291145663441,
+              "benign": 4328,
+              "benign_in_top_tail": 0,
+              "caught": 1768,
+              "missed": 17,
+              "positives": 1785,
+              "recall": 0.9904761904761905,
+              "warning_rate": 0.9600277264325323,
+              "warnings": 4155
+            },
+            "registrable_host": {
+              "auc": 0.4262438482091661,
+              "benign": 17127,
+              "benign_in_top_tail": 82,
+              "caught": 4089,
+              "missed": 6,
+              "positives": 4095,
+              "recall": 0.9985347985347985,
+              "warning_rate": 0.9907164126817306,
+              "warnings": 16968
+            },
+            "www_host": {
+              "auc": 0.2796722232663754,
+              "benign": 60896,
+              "benign_in_top_tail": 0,
+              "caught": 86,
+              "missed": 51,
+              "positives": 137,
+              "recall": 0.6277372262773723,
+              "warning_rate": 0.7310660798738834,
+              "warnings": 44519
+            }
+          },
+          "path_depth": {
+            "0": {
+              "auc": 0.5333251235411761,
+              "benign": 65116,
+              "benign_in_top_tail": 77,
+              "caught": 3127,
+              "missed": 59,
+              "positives": 3186,
+              "recall": 0.9814814814814815,
+              "warning_rate": 0.773604029731556,
+              "warnings": 50374
+            },
+            "1": {
+              "auc": 0.3198829504962425,
+              "benign": 10561,
+              "benign_in_top_tail": 5,
+              "caught": 1665,
+              "missed": 12,
+              "positives": 1677,
+              "recall": 0.9928443649373881,
+              "warning_rate": 0.8547486033519553,
+              "warnings": 9027
+            },
+            "2": {
+              "auc": 0.3812972614561039,
+              "benign": 4430,
+              "benign_in_top_tail": 0,
+              "caught": 461,
+              "missed": 2,
+              "positives": 463,
+              "recall": 0.9956803455723542,
+              "warning_rate": 0.9218961625282167,
+              "warnings": 4084
+            },
+            "3": {
+              "auc": 0.49295421069484463,
+              "benign": 2250,
+              "benign_in_top_tail": 0,
+              "caught": 693,
+              "missed": 1,
+              "positives": 694,
+              "recall": 0.9985590778097982,
+              "warning_rate": 0.9613333333333334,
+              "warnings": 2163
+            }
+          },
+          "query": {
+            "none": {
+              "auc": 0.483567656466123,
+              "benign": 80817,
+              "benign_in_top_tail": 82,
+              "caught": 5593,
+              "missed": 73,
+              "positives": 5666,
+              "recall": 0.9871161313095659,
+              "warning_rate": 0.7937810114208644,
+              "warnings": 64151
+            },
+            "nonempty": {
+              "auc": 0.28555469953775037,
+              "benign": 1540,
+              "benign_in_top_tail": 0,
+              "caught": 353,
+              "missed": 1,
+              "positives": 354,
+              "recall": 0.9971751412429378,
+              "warning_rate": 0.9720779220779221,
+              "warnings": 1497
+            }
+          },
+          "route": {
+            "deep": {
+              "auc": 0.36487965977344117,
+              "benign": 17260,
+              "benign_in_top_tail": 5,
+              "caught": 2820,
+              "missed": 15,
+              "positives": 2835,
+              "recall": 0.9947089947089947,
+              "warning_rate": 0.8859212050984936,
+              "warnings": 15291
+            },
+            "root": {
+              "auc": 0.5334024633544691,
+              "benign": 65097,
+              "benign_in_top_tail": 77,
+              "caught": 3126,
+              "missed": 59,
+              "positives": 3185,
+              "recall": 0.9814756671899529,
+              "warning_rate": 0.7735686744396824,
+              "warnings": 50357
+            }
+          },
+          "scheme": {
+            "http": {
+              "auc": 0.8280866839302474,
+              "benign": 55778,
+              "benign_in_top_tail": 82,
+              "caught": 1102,
+              "missed": 0,
+              "positives": 1102,
+              "recall": 1.0,
+              "warning_rate": 1.0,
+              "warnings": 55778
+            },
+            "https": {
+              "auc": 0.9606652528993458,
+              "benign": 26579,
+              "benign_in_top_tail": 0,
+              "caught": 4844,
+              "missed": 74,
+              "positives": 4918,
+              "recall": 0.9849532330215535,
+              "warning_rate": 0.37134579931524886,
+              "warnings": 9870
+            }
+          },
+          "url_length": {
+            "40_to_79": {
+              "auc": 0.5518161526075063,
+              "benign": 6542,
+              "benign_in_top_tail": 0,
+              "caught": 2452,
+              "missed": 4,
+              "positives": 2456,
+              "recall": 0.998371335504886,
+              "warning_rate": 0.9058391929073678,
+              "warnings": 5926
+            },
+            "80_plus": {
+              "auc": 0.6504819877232306,
+              "benign": 746,
+              "benign_in_top_tail": 0,
+              "caught": 366,
+              "missed": 0,
+              "positives": 366,
+              "recall": 1.0,
+              "warning_rate": 0.9973190348525469,
+              "warnings": 744
+            },
+            "under_40": {
+              "auc": 0.446353344916423,
+              "benign": 75069,
+              "benign_in_top_tail": 82,
+              "caught": 3128,
+              "missed": 70,
+              "positives": 3198,
+              "recall": 0.9781113195747342,
+              "warning_rate": 0.7856505348412793,
+              "warnings": 58978
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "phase-b3-v1"
+}

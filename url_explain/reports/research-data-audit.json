@@ -1,0 +1,2364 @@
+{
+  "catalog_intake": {
+    "awesome_selfhosted": {
+      "domains": 206,
+      "input_audit": {
+        "development_domain_overlap": 1451,
+        "duplicate": 43,
+        "root_or_empty_path": 1010,
+        "source_rows": 2731
+      },
+      "source": "https://github.com/awesome-selfhosted/awesome-selfhosted/blob/2a8926e0ac5014de75c00472319cdd6cb6a1f95d/README.md",
+      "source_blob": "109460c347e749ed555eddd8b3feae08c82f33bb"
+    },
+    "dmoz_directory": {
+      "domains": 317,
+      "input_audit": {
+        "development_domain_overlap": 596,
+        "duplicate": 25,
+        "invalid": 2,
+        "root_or_empty_path": 2490,
+        "source_rows": 3494
+      },
+      "source": "https://github.com/Anmol-Sharma/URL_CLASSIFICATION_SYSTEM/blob/bf6cd3b15fec925793fae1d6768837312effedb2/benign_url.csv",
+      "source_blob": "b2f5fdb30d120222a4f332b2c1b181854c26b1f5"
+    }
+  },
+  "cohorts": {
+    "awesome_selfhosted": {
+      "by_source_and_label": {
+        "awesome_selfhosted": {
+          "0": {
+            "deep_paths": 227,
+            "domains": 206,
+            "https": 225,
+            "median_url_length": 34.0,
+            "p95_url_length": 57.39999999999998,
+            "rows": 227,
+            "rows_in_top_10_domains": 21,
+            "with_query": 6
+          }
+        }
+      },
+      "conflicting_exact_urls": 0,
+      "domains": 206,
+      "exact_duplicate_rows": 0,
+      "rows": 227
+    },
+    "development_test": {
+      "by_source_and_label": {
+        "akamai_luda": {
+          "0": {
+            "deep_paths": 1641,
+            "domains": 1577,
+            "https": 0,
+            "median_url_length": 198.0,
+            "p95_url_length": 816.0,
+            "rows": 1641,
+            "rows_in_top_10_domains": 24,
+            "with_query": 23
+          }
+        },
+        "dated_phishtank": {
+          "1": {
+            "deep_paths": 672,
+            "domains": 1111,
+            "https": 1130,
+            "median_url_length": 38.0,
+            "p95_url_length": 81.0,
+            "rows": 1376,
+            "rows_in_top_10_domains": 70,
+            "with_query": 78
+          }
+        },
+        "ebbu2017": {
+          "0": {
+            "deep_paths": 5686,
+            "domains": 2547,
+            "https": 2029,
+            "median_url_length": 57.0,
+            "p95_url_length": 106.0,
+            "rows": 5972,
+            "rows_in_top_10_domains": 1305,
+            "with_query": 191
+          },
+          "1": {
+            "deep_paths": 4871,
+            "domains": 1769,
+            "https": 77,
+            "median_url_length": 58.0,
+            "p95_url_length": 215.0,
+            "rows": 4945,
+            "rows_in_top_10_domains": 511,
+            "with_query": 1010
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep_paths": 9709,
+            "domains": 3627,
+            "https": 9151,
+            "median_url_length": 52.0,
+            "p95_url_length": 107.0,
+            "rows": 10286,
+            "rows_in_top_10_domains": 1116,
+            "with_query": 1115
+          },
+          "1": {
+            "deep_paths": 6743,
+            "domains": 2586,
+            "https": 8200,
+            "median_url_length": 84.0,
+            "p95_url_length": 190.0,
+            "rows": 8442,
+            "rows_in_top_10_domains": 5592,
+            "with_query": 3872
+          }
+        },
+        "public_apis": {
+          "0": {
+            "deep_paths": 233,
+            "domains": 357,
+            "https": 361,
+            "median_url_length": 29.0,
+            "p95_url_length": 52.0,
+            "rows": 375,
+            "rows_in_top_10_domains": 28,
+            "with_query": 6
+          }
+        }
+      },
+      "conflicting_exact_urls": 0,
+      "domains": 13359,
+      "exact_duplicate_rows": 0,
+      "rows": 33037
+    },
+    "dmoz_directory": {
+      "by_source_and_label": {
+        "dmoz_directory": {
+          "0": {
+            "deep_paths": 381,
+            "domains": 317,
+            "https": 4,
+            "median_url_length": 42.0,
+            "p95_url_length": 67.0,
+            "rows": 381,
+            "rows_in_top_10_domains": 43,
+            "with_query": 9
+          }
+        }
+      },
+      "conflicting_exact_urls": 0,
+      "domains": 317,
+      "exact_duplicate_rows": 0,
+      "rows": 381
+    },
+    "legitphish": {
+      "by_source_and_label": {
+        "legitphish_v2": {
+          "0": {
+            "deep_paths": 65,
+            "domains": 34551,
+            "https": 34711,
+            "median_url_length": 27.0,
+            "p95_url_length": 36.0,
+            "rows": 34713,
+            "rows_in_top_10_domains": 82,
+            "with_query": 1
+          },
+          "1": {
+            "deep_paths": 60145,
+            "domains": 25672,
+            "https": 2612,
+            "median_url_length": 33.0,
+            "p95_url_length": 63.0,
+            "rows": 60300,
+            "rows_in_top_10_domains": 7102,
+            "with_query": 194
+          }
+        }
+      },
+      "conflicting_exact_urls": 0,
+      "domains": 60223,
+      "exact_duplicate_rows": 0,
+      "rows": 95013
+    },
+    "train": {
+      "by_source_and_label": {
+        "akamai_luda": {
+          "0": {
+            "deep_paths": 4979,
+            "domains": 4803,
+            "https": 0,
+            "median_url_length": 198.0,
+            "p95_url_length": 816.0,
+            "rows": 4979,
+            "rows_in_top_10_domains": 29,
+            "with_query": 85
+          }
+        },
+        "dated_phishtank": {
+          "1": {
+            "deep_paths": 2111,
+            "domains": 3313,
+            "https": 3322,
+            "median_url_length": 39.0,
+            "p95_url_length": 83.0,
+            "rows": 4127,
+            "rows_in_top_10_domains": 190,
+            "with_query": 302
+          }
+        },
+        "ebbu2017": {
+          "0": {
+            "deep_paths": 17026,
+            "domains": 7627,
+            "https": 6694,
+            "median_url_length": 54.0,
+            "p95_url_length": 103.0,
+            "rows": 17918,
+            "rows_in_top_10_domains": 3196,
+            "with_query": 940
+          },
+          "1": {
+            "deep_paths": 14514,
+            "domains": 5311,
+            "https": 343,
+            "median_url_length": 58.0,
+            "p95_url_length": 223.0,
+            "rows": 14836,
+            "rows_in_top_10_domains": 889,
+            "with_query": 3011
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep_paths": 29169,
+            "domains": 10877,
+            "https": 27561,
+            "median_url_length": 52.0,
+            "p95_url_length": 106.0,
+            "rows": 30858,
+            "rows_in_top_10_domains": 1721,
+            "with_query": 3702
+          },
+          "1": {
+            "deep_paths": 17421,
+            "domains": 7926,
+            "https": 24142,
+            "median_url_length": 33.0,
+            "p95_url_length": 108.0,
+            "rows": 25323,
+            "rows_in_top_10_domains": 11972,
+            "with_query": 3268
+          }
+        },
+        "public_apis": {
+          "0": {
+            "deep_paths": 693,
+            "domains": 1069,
+            "https": 1095,
+            "median_url_length": 29.0,
+            "p95_url_length": 53.0,
+            "rows": 1125,
+            "rows_in_top_10_domains": 45,
+            "with_query": 25
+          }
+        }
+      },
+      "conflicting_exact_urls": 0,
+      "domains": 40279,
+      "exact_duplicate_rows": 0,
+      "rows": 99166
+    },
+    "validation": {
+      "by_source_and_label": {
+        "akamai_luda": {
+          "0": {
+            "deep_paths": 1547,
+            "domains": 1478,
+            "https": 0,
+            "median_url_length": 198.0,
+            "p95_url_length": 816.0,
+            "rows": 1547,
+            "rows_in_top_10_domains": 23,
+            "with_query": 47
+          }
+        },
+        "dated_phishtank": {
+          "1": {
+            "deep_paths": 685,
+            "domains": 1109,
+            "https": 1108,
+            "median_url_length": 39.0,
+            "p95_url_length": 83.0,
+            "rows": 1375,
+            "rows_in_top_10_domains": 74,
+            "with_query": 106
+          }
+        },
+        "ebbu2017": {
+          "0": {
+            "deep_paths": 5661,
+            "domains": 2545,
+            "https": 2085,
+            "median_url_length": 56.0,
+            "p95_url_length": 106.0,
+            "rows": 5973,
+            "rows_in_top_10_domains": 1319,
+            "with_query": 159
+          },
+          "1": {
+            "deep_paths": 4863,
+            "domains": 1772,
+            "https": 84,
+            "median_url_length": 59.0,
+            "p95_url_length": 227.0,
+            "rows": 4945,
+            "rows_in_top_10_domains": 508,
+            "with_query": 1122
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep_paths": 9706,
+            "domains": 3630,
+            "https": 9199,
+            "median_url_length": 52.0,
+            "p95_url_length": 107.0,
+            "rows": 10286,
+            "rows_in_top_10_domains": 1150,
+            "with_query": 1153
+          },
+          "1": {
+            "deep_paths": 3307,
+            "domains": 2639,
+            "https": 8123,
+            "median_url_length": 37.0,
+            "p95_url_length": 83.0,
+            "rows": 8441,
+            "rows_in_top_10_domains": 4766,
+            "with_query": 478
+          }
+        },
+        "public_apis": {
+          "0": {
+            "deep_paths": 226,
+            "domains": 356,
+            "https": 362,
+            "median_url_length": 29.0,
+            "p95_url_length": 50.30000000000001,
+            "rows": 375,
+            "rows_in_top_10_domains": 29,
+            "with_query": 9
+          }
+        }
+      },
+      "conflicting_exact_urls": 0,
+      "domains": 13314,
+      "exact_duplicate_rows": 0,
+      "rows": 32942
+    }
+  },
+  "development_intake": {
+    "akamai_luda": {
+      "filtered_sample_sha256": "b9d68f41e4a89c529fb314237c1423de517b0e9e6da9dc82a3f5fd3151e207cd",
+      "source": "https://github.com/akamai/luda/blob/f20a2f8226bf6b8ef9590987fa5853587cffa356/test/data_demo.csv"
+    },
+    "dated_phishtank": {
+      "input_counts": {
+        "development_domain_overlap": 4468,
+        "duplicate": 4,
+        "invalid": 32,
+        "source_rows": 11382
+      },
+      "sha256": "61ab34b744c164368cef0b4c0b5df8b2e2389bc42f5d3df3d0fb195c720e2ede",
+      "source_url": "https://github.com/MinhLinhEdu/URLBlaclist_2025-07-01_to_2025-08-26/tree/8003ed8fd3ffa69296a72f586cc9c106d7d57c89",
+      "submission_dates": [
+        "2025-07-01T02:47:39+00:00",
+        "2025-08-26T02:00:12+00:00"
+      ]
+    },
+    "ebbu2017": {
+      "input_counts_by_label": {
+        "0": {
+          "cross_source_duplicates": 21,
+          "duplicate_rows": 6490,
+          "invalid_rows": 26,
+          "source_rows": 36400
+        },
+        "1": {
+          "duplicate_rows": 12214,
+          "invalid_rows": 235,
+          "source_rows": 37175
+        }
+      },
+      "sha256": "6103c4aa16bf79f1f9fac071646b00110c6ecc81010c9c1afed75b9a1b7eafee",
+      "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/ebbu2017.csv"
+    },
+    "phishtank_common_crawl": {
+      "input_counts_by_label": {
+        "0": {
+          "cross_source_duplicates": 21,
+          "duplicate_rows": 0,
+          "invalid_rows": 2,
+          "source_rows": 51453
+        },
+        "1": {
+          "duplicate_rows": 38,
+          "invalid_rows": 91,
+          "source_rows": 42335
+        }
+      },
+      "sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d",
+      "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/PhishTank.csv"
+    },
+    "public_apis": {
+      "input_counts": {
+        "development_domain_overlap": 596,
+        "duplicate": 9,
+        "source_rows": 2480
+      },
+      "sha256": "dbbb7fbe3ffaa3566eca9aed0156bf1551ac623c10e868b38715304744f0c45a",
+      "source_url": "https://github.com/public-apis/public-apis/blob/d6dab92da95c003e82e5b32c623bd2ad9d6a017f/README.md"
+    }
+  },
+  "development_pooled": {
+    "by_source_and_label": {
+      "akamai_luda": {
+        "0": {
+          "deep_paths": 8167,
+          "domains": 7858,
+          "https": 0,
+          "median_url_length": 198.0,
+          "p95_url_length": 816.0,
+          "rows": 8167,
+          "rows_in_top_10_domains": 33,
+          "with_query": 155
+        }
+      },
+      "dated_phishtank": {
+        "1": {
+          "deep_paths": 3468,
+          "domains": 5533,
+          "https": 5560,
+          "median_url_length": 39.0,
+          "p95_url_length": 83.0,
+          "rows": 6878,
+          "rows_in_top_10_domains": 220,
+          "with_query": 486
+        }
+      },
+      "ebbu2017": {
+        "0": {
+          "deep_paths": 28373,
+          "domains": 12719,
+          "https": 10808,
+          "median_url_length": 55.0,
+          "p95_url_length": 104.0,
+          "rows": 29863,
+          "rows_in_top_10_domains": 3655,
+          "with_query": 1290
+        },
+        "1": {
+          "deep_paths": 24248,
+          "domains": 8852,
+          "https": 504,
+          "median_url_length": 58.0,
+          "p95_url_length": 221.0,
+          "rows": 24726,
+          "rows_in_top_10_domains": 1052,
+          "with_query": 5143
+        }
+      },
+      "phishtank_common_crawl": {
+        "0": {
+          "deep_paths": 48584,
+          "domains": 18134,
+          "https": 45911,
+          "median_url_length": 52.0,
+          "p95_url_length": 106.0,
+          "rows": 51430,
+          "rows_in_top_10_domains": 2197,
+          "with_query": 5970
+        },
+        "1": {
+          "deep_paths": 27471,
+          "domains": 13151,
+          "https": 40465,
+          "median_url_length": 38.0,
+          "p95_url_length": 175.0,
+          "rows": 42206,
+          "rows_in_top_10_domains": 19823,
+          "with_query": 7618
+        }
+      },
+      "public_apis": {
+        "0": {
+          "deep_paths": 1152,
+          "domains": 1782,
+          "https": 1818,
+          "median_url_length": 29.0,
+          "p95_url_length": 52.299999999999955,
+          "rows": 1875,
+          "rows_in_top_10_domains": 55,
+          "with_query": 40
+        }
+      }
+    },
+    "conflicting_exact_urls": 0,
+    "domains": 66952,
+    "exact_duplicate_rows": 0,
+    "rows": 165145
+  },
+  "labels": {
+    "0": "benign",
+    "1": "phishing"
+  },
+  "legitphish_intake": {
+    "archive_sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e",
+    "population": {
+      "domain_count": 60223,
+      "url_count": 95013,
+      "url_shape_by_source_and_label": {
+        "legitphish_v2": {
+          "0": {
+            "deep": 65,
+            "root": 34648
+          },
+          "1": {
+            "deep": 60145,
+            "root": 155
+          }
+        }
+      }
+    },
+    "row_audit_by_label": {
+      "0": {
+        "development_domain": 2667,
+        "duplicate": 160,
+        "source_rows": 37540
+      },
+      "1": {
+        "development_domain": 1200,
+        "duplicate": 855,
+        "invalid_http_url": 1323,
+        "source_rows": 63678
+      }
+    },
+    "source": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+    "unlabeled_rows": 1
+  },
+  "lexical_patterns": {
+    "benign_catalogs": {
+      "awesome_selfhosted": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.07766990291262135,
+              "host_hyphen": 0.10679611650485436,
+              "https": 0.9902912621359223,
+              "length_at_least_80": 0.009708737864077669,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.02912621359223301,
+              "path_at_least_three_segments": 0.10436893203883495,
+              "path_digit": 0.05825242718446602,
+              "percent_escape_in_path_or_query": 0.0048543689320388345,
+              "subdomain_other_than_www": 0.3422330097087379
+            },
+            "domains": 206,
+            "rows": 227,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.0881057268722467,
+              "host_hyphen": 0.09691629955947137,
+              "https": 0.9911894273127754,
+              "length_at_least_80": 0.00881057268722467,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.02643171806167401,
+              "path_at_least_three_segments": 0.1013215859030837,
+              "path_digit": 0.05726872246696035,
+              "percent_escape_in_path_or_query": 0.004405286343612335,
+              "subdomain_other_than_www": 0.3436123348017621
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.07766990291262135,
+              "host_hyphen": 0.10679611650485436,
+              "https": 0.9902912621359223,
+              "length_at_least_80": 0.009708737864077669,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.02912621359223301,
+              "path_at_least_three_segments": 0.10436893203883495,
+              "path_digit": 0.05825242718446602,
+              "percent_escape_in_path_or_query": 0.0048543689320388345,
+              "subdomain_other_than_www": 0.3422330097087379
+            },
+            "domains": 206,
+            "rows": 227,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.0881057268722467,
+              "host_hyphen": 0.09691629955947137,
+              "https": 0.9911894273127754,
+              "length_at_least_80": 0.00881057268722467,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.02643171806167401,
+              "path_at_least_three_segments": 0.1013215859030837,
+              "path_digit": 0.05726872246696035,
+              "percent_escape_in_path_or_query": 0.004405286343612335,
+              "subdomain_other_than_www": 0.3436123348017621
+            }
+          }
+        }
+      },
+      "dmoz_directory": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.05573080967402733,
+              "host_hyphen": 0.10094637223974763,
+              "https": 0.010515247108307044,
+              "length_at_least_80": 0.00946372239747634,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.028391167192429023,
+              "path_at_least_three_segments": 0.204521556256572,
+              "path_digit": 0.1521205748335086,
+              "percent_escape_in_path_or_query": 0.0031545741324921135,
+              "subdomain_other_than_www": 0.19768664563617244
+            },
+            "domains": 317,
+            "rows": 381,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.05774278215223097,
+              "host_hyphen": 0.09448818897637795,
+              "https": 0.010498687664041995,
+              "length_at_least_80": 0.015748031496062992,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.023622047244094488,
+              "path_at_least_three_segments": 0.23622047244094488,
+              "path_digit": 0.16535433070866143,
+              "percent_escape_in_path_or_query": 0.0026246719160104987,
+              "subdomain_other_than_www": 0.1968503937007874
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.05573080967402733,
+              "host_hyphen": 0.10094637223974763,
+              "https": 0.010515247108307044,
+              "length_at_least_80": 0.00946372239747634,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.028391167192429023,
+              "path_at_least_three_segments": 0.204521556256572,
+              "path_digit": 0.1521205748335086,
+              "percent_escape_in_path_or_query": 0.0031545741324921135,
+              "subdomain_other_than_www": 0.19768664563617244
+            },
+            "domains": 317,
+            "rows": 381,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.05774278215223097,
+              "host_hyphen": 0.09448818897637795,
+              "https": 0.010498687664041995,
+              "length_at_least_80": 0.015748031496062992,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.023622047244094488,
+              "path_at_least_three_segments": 0.23622047244094488,
+              "path_digit": 0.16535433070866143,
+              "percent_escape_in_path_or_query": 0.0026246719160104987,
+              "subdomain_other_than_www": 0.1968503937007874
+            }
+          }
+        }
+      }
+    },
+    "development_pooled": {
+      "akamai_luda": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8705777551539832,
+              "host_hyphen": 0.011516925426317128,
+              "https": 0.0,
+              "length_at_least_80": 0.8444260626113514,
+              "literal_ip": 0.0017816238228556885,
+              "nonempty_query": 0.018579791295495036,
+              "path_at_least_three_segments": 0.3255069143972173,
+              "path_digit": 0.9031135997285145,
+              "percent_escape_in_path_or_query": 0.008886909306863495,
+              "subdomain_other_than_www": 0.014571137694069737
+            },
+            "domains": 7858,
+            "rows": 8167,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8691073833721072,
+              "host_hyphen": 0.011509734296559325,
+              "https": 0.0,
+              "length_at_least_80": 0.8444961430145709,
+              "literal_ip": 0.0017142157462960695,
+              "nonempty_query": 0.018978817191135054,
+              "path_at_least_three_segments": 0.3266805436512795,
+              "path_digit": 0.902289702461124,
+              "percent_escape_in_path_or_query": 0.009183298640871801,
+              "subdomain_other_than_www": 0.014693277825394882
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8705777551539832,
+              "host_hyphen": 0.011516925426317128,
+              "https": 0.0,
+              "length_at_least_80": 0.8444260626113514,
+              "literal_ip": 0.0017816238228556885,
+              "nonempty_query": 0.018579791295495036,
+              "path_at_least_three_segments": 0.3255069143972173,
+              "path_digit": 0.9031135997285145,
+              "percent_escape_in_path_or_query": 0.008886909306863495,
+              "subdomain_other_than_www": 0.014571137694069737
+            },
+            "domains": 7858,
+            "rows": 8167,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8691073833721072,
+              "host_hyphen": 0.011509734296559325,
+              "https": 0.0,
+              "length_at_least_80": 0.8444961430145709,
+              "literal_ip": 0.0017142157462960695,
+              "nonempty_query": 0.018978817191135054,
+              "path_at_least_three_segments": 0.3266805436512795,
+              "path_digit": 0.902289702461124,
+              "percent_escape_in_path_or_query": 0.009183298640871801,
+              "subdomain_other_than_www": 0.014693277825394882
+            }
+          }
+        }
+      },
+      "dated_phishtank": {
+        "all": {
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.4843044122774828,
+              "host_digit": 0.3840668563919965,
+              "host_hyphen": 0.4556002194082801,
+              "https": 0.8209256855560848,
+              "length_at_least_80": 0.0653551340520435,
+              "literal_ip": 0.001626604012289897,
+              "nonempty_query": 0.06465201314740443,
+              "path_at_least_three_segments": 0.1086074462317007,
+              "path_digit": 0.16347041716642297,
+              "percent_escape_in_path_or_query": 0.007645038857762515,
+              "subdomain_other_than_www": 0.32922465208747514
+            },
+            "domains": 5533,
+            "rows": 6878,
+            "url_weighted_rate": {
+              "deep_path": 0.5042163419598721,
+              "host_digit": 0.37365513230590286,
+              "host_hyphen": 0.46365222448386156,
+              "https": 0.8083745274789182,
+              "length_at_least_80": 0.061500436173306194,
+              "literal_ip": 0.00159930212271009,
+              "nonempty_query": 0.07066007560337308,
+              "path_at_least_three_segments": 0.12489095667345158,
+              "path_digit": 0.1756324512939808,
+              "percent_escape_in_path_or_query": 0.008432683919744112,
+              "subdomain_other_than_www": 0.3453038674033149
+            }
+          }
+        },
+        "deep": {
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.30796700016793144,
+              "host_hyphen": 0.336023253251047,
+              "https": 0.9216622322281348,
+              "length_at_least_80": 0.07200931232091691,
+              "literal_ip": 0.002148997134670487,
+              "nonempty_query": 0.07794591690544413,
+              "path_at_least_three_segments": 0.2159473495702005,
+              "path_digit": 0.3257487378905717,
+              "percent_escape_in_path_or_query": 0.01427548096602538,
+              "subdomain_other_than_www": 0.25003581661891117
+            },
+            "domains": 2792,
+            "rows": 3468,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.28027681660899656,
+              "host_hyphen": 0.3094002306805075,
+              "https": 0.9134948096885813,
+              "length_at_least_80": 0.07179930795847751,
+              "literal_ip": 0.002306805074971165,
+              "nonempty_query": 0.08160322952710496,
+              "path_at_least_three_segments": 0.24769319492502884,
+              "path_digit": 0.34832756632064593,
+              "percent_escape_in_path_or_query": 0.015859284890426758,
+              "subdomain_other_than_www": 0.2442329873125721
+            }
+          }
+        },
+        "root": {
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.43127880536971447,
+              "host_hyphen": 0.5918044077134986,
+              "https": 0.7386440159167432,
+              "length_at_least_80": 0.05559563892897226,
+              "literal_ip": 0.00101010101010101,
+              "nonempty_query": 0.049062049062049064,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0008417508417508417,
+              "subdomain_other_than_www": 0.3893939393939394
+            },
+            "domains": 2970,
+            "rows": 3410,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.4686217008797654,
+              "host_hyphen": 0.6205278592375366,
+              "https": 0.701466275659824,
+              "length_at_least_80": 0.05102639296187683,
+              "literal_ip": 0.0008797653958944282,
+              "nonempty_query": 0.059530791788856306,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0008797653958944282,
+              "subdomain_other_than_www": 0.44809384164222876
+            }
+          }
+        }
+      },
+      "ebbu2017": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.9088727646168523,
+              "host_digit": 0.05563955091375286,
+              "host_hyphen": 0.07685975606596052,
+              "https": 0.2691674422493237,
+              "length_at_least_80": 0.19378728369191098,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.039483074139759974,
+              "path_at_least_three_segments": 0.32894719215931884,
+              "path_digit": 0.3537676130423751,
+              "percent_escape_in_path_or_query": 0.03712235777344995,
+              "subdomain_other_than_www": 0.13477874745367355
+            },
+            "domains": 12719,
+            "rows": 29863,
+            "url_weighted_rate": {
+              "deep_path": 0.9501054816997623,
+              "host_digit": 0.03804038442219469,
+              "host_hyphen": 0.057462411680005356,
+              "https": 0.361919432073134,
+              "length_at_least_80": 0.1726551250711583,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.04319726752168235,
+              "path_at_least_three_segments": 0.32059739476944715,
+              "path_digit": 0.35555704383350634,
+              "percent_escape_in_path_or_query": 0.03636607172755584,
+              "subdomain_other_than_www": 0.24234001942202726
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.9694694692593145,
+              "host_digit": 0.08087160762273816,
+              "host_hyphen": 0.10898317262987528,
+              "https": 0.02608667294978495,
+              "length_at_least_80": 0.16529213730223818,
+              "literal_ip": 0.00937641211025757,
+              "nonempty_query": 0.09752325008533103,
+              "path_at_least_three_segments": 0.5576648467490912,
+              "path_digit": 0.25686265455006924,
+              "percent_escape_in_path_or_query": 0.021249890780436764,
+              "subdomain_other_than_www": 0.08619785738634883
+            },
+            "domains": 8852,
+            "rows": 24726,
+            "url_weighted_rate": {
+              "deep_path": 0.9806681226239586,
+              "host_digit": 0.09657850036398932,
+              "host_hyphen": 0.11267491709132088,
+              "https": 0.02038340208687212,
+              "length_at_least_80": 0.26526732993609964,
+              "literal_ip": 0.006309148264984227,
+              "nonempty_query": 0.20799967645393513,
+              "path_at_least_three_segments": 0.6244843484591118,
+              "path_digit": 0.2943864757744884,
+              "percent_escape_in_path_or_query": 0.028148507643775782,
+              "subdomain_other_than_www": 0.10470759524387285
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.054033405376441794,
+              "host_hyphen": 0.07604635958331943,
+              "https": 0.2717706345879876,
+              "length_at_least_80": 0.2112486787920163,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.038163669745900804,
+              "path_at_least_three_segments": 0.35989647351400084,
+              "path_digit": 0.38702289367446735,
+              "percent_escape_in_path_or_query": 0.04029548147551445,
+              "subdomain_other_than_www": 0.1383079098045221
+            },
+            "domains": 11687,
+            "rows": 28373,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.0365135868607479,
+              "host_hyphen": 0.055933457864871534,
+              "https": 0.3676030028548268,
+              "length_at_least_80": 0.1815105910548761,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.04261093292919325,
+              "path_at_least_three_segments": 0.337433475487259,
+              "path_digit": 0.3742290205477038,
+              "percent_escape_in_path_or_query": 0.03809960173404293,
+              "subdomain_other_than_www": 0.24706587248440418
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.0779897782917027,
+              "host_hyphen": 0.1046936763349314,
+              "https": 0.025741431305892352,
+              "length_at_least_80": 0.1699387340483377,
+              "literal_ip": 0.008822846528906431,
+              "nonempty_query": 0.09705852510223101,
+              "path_at_least_three_segments": 0.5735416266537237,
+              "path_digit": 0.2645340177580384,
+              "percent_escape_in_path_or_query": 0.021843856284012714,
+              "subdomain_other_than_www": 0.0793759997858589
+            },
+            "domains": 8614,
+            "rows": 24248,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.09291487957769713,
+              "host_hyphen": 0.11048333883206862,
+              "https": 0.02020785219399538,
+              "length_at_least_80": 0.2700428901352689,
+              "literal_ip": 0.0059386341141537445,
+              "nonempty_query": 0.21016166281755197,
+              "path_at_least_three_segments": 0.6367947871989442,
+              "path_digit": 0.30018970636753545,
+              "percent_escape_in_path_or_query": 0.028703398218409767,
+              "subdomain_other_than_www": 0.09662652589904322
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.06666157916157917,
+              "host_hyphen": 0.0810676977343644,
+              "https": 0.2538470017636684,
+              "length_at_least_80": 0.0035612535612535613,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.04893162393162393,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0035612535612535613,
+              "subdomain_other_than_www": 0.11711775878442546
+            },
+            "domains": 1404,
+            "rows": 1490,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.06711409395973154,
+              "host_hyphen": 0.08657718120805369,
+              "https": 0.2536912751677852,
+              "length_at_least_80": 0.004026845637583893,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.05436241610738255,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.003355704697986577,
+              "subdomain_other_than_www": 0.1523489932885906
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.22210813585884517,
+              "host_hyphen": 0.22782451842360457,
+              "https": 0.03502526412494258,
+              "length_at_least_80": 0.017684887459807074,
+              "literal_ip": 0.028938906752411574,
+              "nonempty_query": 0.102518756698821,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.3858520900321543
+            },
+            "domains": 311,
+            "rows": 478,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.2824267782426778,
+              "host_hyphen": 0.22384937238493724,
+              "https": 0.029288702928870293,
+              "length_at_least_80": 0.02301255230125523,
+              "literal_ip": 0.02510460251046025,
+              "nonempty_query": 0.09832635983263599,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.5146443514644351
+            }
+          }
+        }
+      },
+      "phishtank_common_crawl": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.8453604335334131,
+              "host_digit": 0.039717076205919216,
+              "host_hyphen": 0.06773838694731948,
+              "https": 0.7284313877143332,
+              "length_at_least_80": 0.2745154271758659,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.2788272567400069,
+              "path_at_least_three_segments": 0.37929107452257255,
+              "path_digit": 0.33865325486500064,
+              "percent_escape_in_path_or_query": 0.05751974355659845,
+              "subdomain_other_than_www": 0.028409414323209266
+            },
+            "domains": 18134,
+            "rows": 51430,
+            "url_weighted_rate": {
+              "deep_path": 0.9446626482597705,
+              "host_digit": 0.039568345323741004,
+              "host_hyphen": 0.05401516624538207,
+              "https": 0.8926890919696675,
+              "length_at_least_80": 0.12121329963056582,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.11608010888586429,
+              "path_at_least_three_segments": 0.7265798172272993,
+              "path_digit": 0.5109080303324908,
+              "percent_escape_in_path_or_query": 0.02358545595955668,
+              "subdomain_other_than_www": 0.23737118413377406
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.40120208867338203,
+              "host_digit": 0.4605458151492056,
+              "host_hyphen": 0.4318887474707218,
+              "https": 0.9238800549052266,
+              "length_at_least_80": 0.12957836206978082,
+              "literal_ip": 0.0018249562770891947,
+              "nonempty_query": 0.07316325005108074,
+              "path_at_least_three_segments": 0.05367025337936212,
+              "path_digit": 0.11717084778958425,
+              "percent_escape_in_path_or_query": 0.015745880531506686,
+              "subdomain_other_than_www": 0.12896476207810978
+            },
+            "domains": 13151,
+            "rows": 42206,
+            "url_weighted_rate": {
+              "deep_path": 0.6508790219400086,
+              "host_digit": 0.247026489124769,
+              "host_hyphen": 0.2708619627541108,
+              "https": 0.9587499407667156,
+              "length_at_least_80": 0.19096810879969672,
+              "literal_ip": 0.002558877884660949,
+              "nonempty_query": 0.18049566412358434,
+              "path_at_least_three_segments": 0.16765388807278586,
+              "path_digit": 0.39124768990190967,
+              "percent_escape_in_path_or_query": 0.016253613230346395,
+              "subdomain_other_than_www": 0.47000426479647445
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.039488630791958,
+              "host_hyphen": 0.06594371475395333,
+              "https": 0.6982081252773027,
+              "length_at_least_80": 0.3190107625212198,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.3098491058965141,
+              "path_at_least_three_segments": 0.4484338577686678,
+              "path_digit": 0.4004534856700229,
+              "percent_escape_in_path_or_query": 0.06579357931574756,
+              "subdomain_other_than_www": 0.029844731587876292
+            },
+            "domains": 15352,
+            "rows": 48584,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.039478017454305944,
+              "host_hyphen": 0.05263049563642351,
+              "https": 0.8928865470113617,
+              "length_at_least_80": 0.1263790548328668,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.11598468631648279,
+              "path_at_least_three_segments": 0.7691421043965091,
+              "path_digit": 0.5408364893792195,
+              "percent_escape_in_path_or_query": 0.02418491684505187,
+              "subdomain_other_than_www": 0.24997941709204677
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.502608460599446,
+              "host_hyphen": 0.48230279011772237,
+              "https": 0.931194291094423,
+              "length_at_least_80": 0.15697415093374437,
+              "literal_ip": 0.0027788069655427937,
+              "nonempty_query": 0.1329521109368129,
+              "path_at_least_three_segments": 0.13203236634922552,
+              "path_digit": 0.2884445568010604,
+              "percent_escape_in_path_or_query": 0.037313244254314815,
+              "subdomain_other_than_www": 0.1644397273701368
+            },
+            "domains": 5398,
+            "rows": 27471,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.1408394306723454,
+              "host_hyphen": 0.21018528630191838,
+              "https": 0.9720796476284081,
+              "length_at_least_80": 0.2567434749372065,
+              "literal_ip": 0.003603800371300644,
+              "nonempty_query": 0.23067962578719378,
+              "path_at_least_three_segments": 0.25758072148811473,
+              "path_digit": 0.601106621528157,
+              "percent_escape_in_path_or_query": 0.023224491281715262,
+              "subdomain_other_than_www": 0.45407884678388116
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.04066478076379067,
+              "host_hyphen": 0.07743988684582744,
+              "https": 0.8907944365865157,
+              "length_at_least_80": 0.03194247996228194,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.11262376237623763,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.01272984441301273,
+              "subdomain_other_than_www": 0.021923620933521924
+            },
+            "domains": 2828,
+            "rows": 2846,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.041110330288123685,
+              "host_hyphen": 0.07765284609978917,
+              "https": 0.8893183415319748,
+              "length_at_least_80": 0.03302881236823612,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.11770906535488405,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.013352073085031623,
+              "subdomain_other_than_www": 0.02213633169360506
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.42351940470829363,
+              "host_hyphen": 0.4040904167036903,
+              "https": 0.9181490555083228,
+              "length_at_least_80": 0.10845662391520094,
+              "literal_ip": 0.0011247188202949262,
+              "nonempty_query": 0.032185262358608864,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0009903127068680007,
+              "subdomain_other_than_www": 0.11474180066094587
+            },
+            "domains": 8002,
+            "rows": 14735,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.4449949100780455,
+              "host_hyphen": 0.3839837122497455,
+              "https": 0.93389888021717,
+              "length_at_least_80": 0.0683406854428232,
+              "literal_ip": 0.0006107906345436037,
+              "nonempty_query": 0.08693586698337293,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0032575500508992194,
+              "subdomain_other_than_www": 0.4996946046827282
+            }
+          }
+        }
+      },
+      "public_apis": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.6147586980920314,
+              "host_digit": 0.033740179573512906,
+              "host_hyphen": 0.08473625140291807,
+              "https": 0.9685746352413019,
+              "length_at_least_80": 0.013093901982790871,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.01823793490460157,
+              "path_at_least_three_segments": 0.038580246913580245,
+              "path_digit": 0.028058361391694726,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.2494388327721661
+            },
+            "domains": 1782,
+            "rows": 1875,
+            "url_weighted_rate": {
+              "deep_path": 0.6144,
+              "host_digit": 0.03253333333333333,
+              "host_hyphen": 0.08213333333333334,
+              "https": 0.9696,
+              "length_at_least_80": 0.016,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.021333333333333333,
+              "path_at_least_three_segments": 0.04,
+              "path_digit": 0.030933333333333334,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.256
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.03,
+              "host_hyphen": 0.06636363636363636,
+              "https": 0.9790909090909091,
+              "length_at_least_80": 0.006363636363636364,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.011060606060606062,
+              "path_at_least_three_segments": 0.06295454545454546,
+              "path_digit": 0.045909090909090906,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.1740909090909091
+            },
+            "domains": 1100,
+            "rows": 1152,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.028645833333333332,
+              "host_hyphen": 0.06336805555555555,
+              "https": 0.9800347222222222,
+              "length_at_least_80": 0.006076388888888889,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.011284722222222222,
+              "path_at_least_three_segments": 0.06510416666666667,
+              "path_digit": 0.050347222222222224,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.1753472222222222
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.03925470332850941,
+              "host_hyphen": 0.11432706222865413,
+              "https": 0.9522431259044862,
+              "length_at_least_80": 0.024602026049204053,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.030390738060781478,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.36975397973950797
+            },
+            "domains": 691,
+            "rows": 723,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.03872752420470263,
+              "host_hyphen": 0.11203319502074689,
+              "https": 0.9529737206085753,
+              "length_at_least_80": 0.0318118948824343,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.03734439834024896,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.38450899031811897
+            }
+          }
+        }
+      }
+    },
+    "development_test": {
+      "akamai_luda": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8820545339251744,
+              "host_hyphen": 0.008877615726062143,
+              "https": 0.0,
+              "length_at_least_80": 0.8468611287254281,
+              "literal_ip": 0.0031705770450221942,
+              "nonempty_query": 0.013633481293595434,
+              "path_at_least_three_segments": 0.32170788416825197,
+              "path_digit": 0.9156626506024096,
+              "percent_escape_in_path_or_query": 0.01046290424857324,
+              "subdomain_other_than_www": 0.013950538998097653
+            },
+            "domains": 1577,
+            "rows": 1641,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8817794028031688,
+              "host_hyphen": 0.009140767824497258,
+              "https": 0.0,
+              "length_at_least_80": 0.8470444850700792,
+              "literal_ip": 0.0030469226081657527,
+              "nonempty_query": 0.014015843997562462,
+              "path_at_least_three_segments": 0.3217550274223035,
+              "path_digit": 0.9152955514929921,
+              "percent_escape_in_path_or_query": 0.010968921389396709,
+              "subdomain_other_than_www": 0.01340645947592931
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8820545339251744,
+              "host_hyphen": 0.008877615726062143,
+              "https": 0.0,
+              "length_at_least_80": 0.8468611287254281,
+              "literal_ip": 0.0031705770450221942,
+              "nonempty_query": 0.013633481293595434,
+              "path_at_least_three_segments": 0.32170788416825197,
+              "path_digit": 0.9156626506024096,
+              "percent_escape_in_path_or_query": 0.01046290424857324,
+              "subdomain_other_than_www": 0.013950538998097653
+            },
+            "domains": 1577,
+            "rows": 1641,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.8817794028031688,
+              "host_hyphen": 0.009140767824497258,
+              "https": 0.0,
+              "length_at_least_80": 0.8470444850700792,
+              "literal_ip": 0.0030469226081657527,
+              "nonempty_query": 0.014015843997562462,
+              "path_at_least_three_segments": 0.3217550274223035,
+              "path_digit": 0.9152955514929921,
+              "percent_escape_in_path_or_query": 0.010968921389396709,
+              "subdomain_other_than_www": 0.01340645947592931
+            }
+          }
+        }
+      },
+      "dated_phishtank": {
+        "all": {
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.46809680968096806,
+              "host_digit": 0.3904395934098905,
+              "host_hyphen": 0.451014332202451,
+              "https": 0.828907890789079,
+              "length_at_least_80": 0.0490977669195491,
+              "literal_ip": 0.0009000900090009,
+              "nonempty_query": 0.049622819424799625,
+              "path_at_least_three_segments": 0.11414641464146415,
+              "path_digit": 0.16987698769876988,
+              "percent_escape_in_path_or_query": 0.0054005400540054005,
+              "subdomain_other_than_www": 0.320972097209721
+            },
+            "domains": 1111,
+            "rows": 1376,
+            "url_weighted_rate": {
+              "deep_path": 0.4883720930232558,
+              "host_digit": 0.38226744186046513,
+              "host_hyphen": 0.46002906976744184,
+              "https": 0.8212209302325582,
+              "length_at_least_80": 0.050872093023255814,
+              "literal_ip": 0.0007267441860465116,
+              "nonempty_query": 0.056686046511627904,
+              "path_at_least_three_segments": 0.1184593023255814,
+              "path_digit": 0.16061046511627908,
+              "percent_escape_in_path_or_query": 0.00436046511627907,
+              "subdomain_other_than_www": 0.3444767441860465
+            }
+          }
+        },
+        "deep": {
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.3126937165398704,
+              "host_hyphen": 0.3151591997745844,
+              "https": 0.932997557997558,
+              "length_at_least_80": 0.05494505494505494,
+              "literal_ip": 0.0018315018315018315,
+              "nonempty_query": 0.06913919413919414,
+              "path_at_least_three_segments": 0.2334859584859585,
+              "path_digit": 0.34871794871794876,
+              "percent_escape_in_path_or_query": 0.01098901098901099,
+              "subdomain_other_than_www": 0.2282051282051282
+            },
+            "domains": 546,
+            "rows": 672,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.28869047619047616,
+              "host_hyphen": 0.2916666666666667,
+              "https": 0.9285714285714286,
+              "length_at_least_80": 0.05654761904761905,
+              "literal_ip": 0.001488095238095238,
+              "nonempty_query": 0.06994047619047619,
+              "path_at_least_three_segments": 0.2425595238095238,
+              "path_digit": 0.3288690476190476,
+              "percent_escape_in_path_or_query": 0.008928571428571428,
+              "subdomain_other_than_www": 0.2425595238095238
+            }
+          }
+        },
+        "root": {
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.43303331025463493,
+              "host_hyphen": 0.5977382875605816,
+              "https": 0.7498653742595583,
+              "length_at_least_80": 0.04315716593584122,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.03292560966228171,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.3877221324717286
+            },
+            "domains": 619,
+            "rows": 704,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.4715909090909091,
+              "host_hyphen": 0.6207386363636364,
+              "https": 0.71875,
+              "length_at_least_80": 0.045454545454545456,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.04403409090909091,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.44176136363636365
+            }
+          }
+        }
+      },
+      "ebbu2017": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.9144977812313078,
+              "host_digit": 0.05744761640853405,
+              "host_hyphen": 0.07378202332880471,
+              "https": 0.2724199619539566,
+              "length_at_least_80": 0.1978213907004237,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.034110703160039044,
+              "path_at_least_three_segments": 0.3273040481220752,
+              "path_digit": 0.3640251437678499,
+              "percent_escape_in_path_or_query": 0.039480136773044225,
+              "subdomain_other_than_www": 0.1390777660999397
+            },
+            "domains": 2547,
+            "rows": 5972,
+            "url_weighted_rate": {
+              "deep_path": 0.9521098459477562,
+              "host_digit": 0.04336905559276624,
+              "host_hyphen": 0.055425318151373075,
+              "https": 0.3397521768251842,
+              "length_at_least_80": 0.19842598794373745,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.031982585398526456,
+              "path_at_least_three_segments": 0.33372404554588075,
+              "path_digit": 0.38094440723375755,
+              "percent_escape_in_path_or_query": 0.04102478231748158,
+              "subdomain_other_than_www": 0.2687541862022773
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.9720704310868246,
+              "host_digit": 0.07349615934559238,
+              "host_hyphen": 0.10846833551585322,
+              "https": 0.02753674392312041,
+              "length_at_least_80": 0.15805958173818524,
+              "literal_ip": 0.01243640474844545,
+              "nonempty_query": 0.09334978661865513,
+              "path_at_least_three_segments": 0.5680467453187169,
+              "path_digit": 0.2426114230165477,
+              "percent_escape_in_path_or_query": 0.017732092101792496,
+              "subdomain_other_than_www": 0.0849080728956365
+            },
+            "domains": 1769,
+            "rows": 4945,
+            "url_weighted_rate": {
+              "deep_path": 0.9850353892821031,
+              "host_digit": 0.0756319514661274,
+              "host_hyphen": 0.10596562184024266,
+              "https": 0.01557128412537917,
+              "length_at_least_80": 0.26430738119312436,
+              "literal_ip": 0.008493427704752275,
+              "nonempty_query": 0.20424671385237614,
+              "path_at_least_three_segments": 0.6400404448938322,
+              "path_digit": 0.2984833164812942,
+              "percent_escape_in_path_or_query": 0.016380182002022244,
+              "subdomain_other_than_www": 0.09666329625884731
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.058296086678396156,
+              "host_hyphen": 0.07388394792628104,
+              "https": 0.27834963050245204,
+              "length_at_least_80": 0.21482764998304707,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.03449301831805567,
+              "path_at_least_three_segments": 0.35562299667745617,
+              "path_digit": 0.39601713237856145,
+              "percent_escape_in_path_or_query": 0.04247243039345357,
+              "subdomain_other_than_www": 0.14513905309350986
+            },
+            "domains": 2354,
+            "rows": 5686,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.043264157580021105,
+              "host_hyphen": 0.054519873373197324,
+              "https": 0.34453042560675345,
+              "length_at_least_80": 0.2084066127330285,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.0318325712275765,
+              "path_at_least_three_segments": 0.3505100246218783,
+              "path_digit": 0.400105522335561,
+              "percent_escape_in_path_or_query": 0.042912416461484346,
+              "subdomain_other_than_www": 0.27576503693281745
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.0706904713104754,
+              "host_hyphen": 0.10316972317382236,
+              "https": 0.025384727061556332,
+              "length_at_least_80": 0.16270194193391033,
+              "literal_ip": 0.012195121951219513,
+              "nonempty_query": 0.09416915856383244,
+              "path_at_least_three_segments": 0.5836027747869313,
+              "path_digit": 0.24936803145959105,
+              "percent_escape_in_path_or_query": 0.018217789716047553,
+              "subdomain_other_than_www": 0.07735329904319452
+            },
+            "domains": 1722,
+            "rows": 4871,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.07308560870457811,
+              "host_hyphen": 0.10326421679326626,
+              "https": 0.01478135906384726,
+              "length_at_least_80": 0.26832272633956067,
+              "literal_ip": 0.008211866146581811,
+              "nonempty_query": 0.20652843358653253,
+              "path_at_least_three_segments": 0.6497639088482857,
+              "path_digit": 0.30301786080886883,
+              "percent_escape_in_path_or_query": 0.016629028946828165,
+              "subdomain_other_than_www": 0.09033052761239992
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.04681647940074907,
+              "host_hyphen": 0.07865168539325842,
+              "https": 0.23632958801498127,
+              "length_at_least_80": 0.0,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.025093632958801498,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.003745318352059925,
+              "subdomain_other_than_www": 0.09350811485642947
+            },
+            "domains": 267,
+            "rows": 286,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.045454545454545456,
+              "host_hyphen": 0.07342657342657342,
+              "https": 0.24475524475524477,
+              "length_at_least_80": 0.0,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.03496503496503497,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0034965034965034965,
+              "subdomain_other_than_www": 0.12937062937062938
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.20303030303030306,
+              "host_hyphen": 0.2767676767676768,
+              "https": 0.09090909090909091,
+              "length_at_least_80": 0.0,
+              "literal_ip": 0.01818181818181818,
+              "nonempty_query": 0.06363636363636363,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.41818181818181815
+            },
+            "domains": 55,
+            "rows": 74,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.24324324324324326,
+              "host_hyphen": 0.28378378378378377,
+              "https": 0.06756756756756757,
+              "length_at_least_80": 0.0,
+              "literal_ip": 0.02702702702702703,
+              "nonempty_query": 0.05405405405405406,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.5135135135135135
+            }
+          }
+        }
+      },
+      "phishtank_common_crawl": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.8436079684849503,
+              "host_digit": 0.037530738687159865,
+              "host_hyphen": 0.06169994879672299,
+              "https": 0.7212295436860401,
+              "length_at_least_80": 0.27534514062359927,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.26717668762451807,
+              "path_at_least_three_segments": 0.37889528204431594,
+              "path_digit": 0.33687654899390373,
+              "percent_escape_in_path_or_query": 0.05412036926951006,
+              "subdomain_other_than_www": 0.029608720729882607
+            },
+            "domains": 3627,
+            "rows": 10286,
+            "url_weighted_rate": {
+              "deep_path": 0.9439043359906669,
+              "host_digit": 0.029263076025665954,
+              "host_hyphen": 0.04404044332101886,
+              "https": 0.889655842893253,
+              "length_at_least_80": 0.12162162162162163,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.10839976667314796,
+              "path_at_least_three_segments": 0.7289519735562902,
+              "path_digit": 0.5113746840365545,
+              "percent_escape_in_path_or_query": 0.021679953334629593,
+              "subdomain_other_than_www": 0.2836865642621038
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.3885859060037169,
+              "host_digit": 0.46345714632935864,
+              "host_hyphen": 0.4443155452436195,
+              "https": 0.9245095551677649,
+              "length_at_least_80": 0.12252174833918157,
+              "literal_ip": 0.0015467904098994587,
+              "nonempty_query": 0.06667632422360381,
+              "path_at_least_three_segments": 0.04947545722474323,
+              "path_digit": 0.11494811568809084,
+              "percent_escape_in_path_or_query": 0.013012739417533743,
+              "subdomain_other_than_www": 0.12373932605088893
+            },
+            "domains": 2586,
+            "rows": 8442,
+            "url_weighted_rate": {
+              "deep_path": 0.798744373371239,
+              "host_digit": 0.1502013740819711,
+              "host_hyphen": 0.1513859275053305,
+              "https": 0.9713338071547026,
+              "length_at_least_80": 0.5967780146884625,
+              "literal_ip": 0.00047382136934375743,
+              "nonempty_query": 0.45865908552475715,
+              "path_at_least_three_segments": 0.6402511253257522,
+              "path_digit": 0.6419095001184554,
+              "percent_escape_in_path_or_query": 0.028192371475953566,
+              "subdomain_other_than_www": 0.7014925373134329
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.03694447721042744,
+              "host_hyphen": 0.06067462909396286,
+              "https": 0.6918405974509153,
+              "length_at_least_80": 0.32192487313098483,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.30016324167672337,
+              "path_at_least_three_segments": 0.44885001971924365,
+              "path_digit": 0.39924070264048295,
+              "percent_escape_in_path_or_query": 0.0626370278708403,
+              "subdomain_other_than_www": 0.032459448101660425
+            },
+            "domains": 3062,
+            "rows": 9709,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.02863322690287362,
+              "host_hyphen": 0.04253785147801009,
+              "https": 0.8905139561231846,
+              "length_at_least_80": 0.12730456277680502,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.10907405500051498,
+              "path_at_least_three_segments": 0.7722731486249871,
+              "path_digit": 0.5417653723349469,
+              "percent_escape_in_path_or_query": 0.022453393758368523,
+              "subdomain_other_than_www": 0.299412915851272
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.5270733467709994,
+              "host_hyphen": 0.5058536585365854,
+              "https": 0.9332179278414943,
+              "length_at_least_80": 0.15017028867509896,
+              "literal_ip": 0.000975609756097561,
+              "nonempty_query": 0.12358528076800075,
+              "path_at_least_three_segments": 0.1257174334644826,
+              "path_digit": 0.29177820222807066,
+              "percent_escape_in_path_or_query": 0.03136678079880763,
+              "subdomain_other_than_www": 0.14974641539991726
+            },
+            "domains": 1025,
+            "rows": 6743,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.08512531514162835,
+              "host_hyphen": 0.08334569182856295,
+              "https": 0.9860596173809877,
+              "length_at_least_80": 0.720599139848732,
+              "literal_ip": 0.00014830194275545008,
+              "nonempty_query": 0.5647337980127539,
+              "path_at_least_three_segments": 0.8015720005932078,
+              "path_digit": 0.803648227791784,
+              "percent_escape_in_path_or_query": 0.03470265460477532,
+              "subdomain_other_than_www": 0.8450244698205547
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.040280210157618214,
+              "host_hyphen": 0.06830122591943957,
+              "https": 0.8774080560420315,
+              "length_at_least_80": 0.024518388791593695,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.09019264448336252,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.008756567425569177,
+              "subdomain_other_than_www": 0.017513134851138354
+            },
+            "domains": 571,
+            "rows": 577,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.03986135181975736,
+              "host_hyphen": 0.06932409012131716,
+              "https": 0.8752166377816292,
+              "length_at_least_80": 0.025996533795493933,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.09705372616984402,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.008665511265164644,
+              "subdomain_other_than_www": 0.019064124783362217
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.4113121231025161,
+              "host_hyphen": 0.4117280099812851,
+              "https": 0.9195674776460803,
+              "length_at_least_80": 0.10272405905593678,
+              "literal_ip": 0.0018714909544603868,
+              "nonempty_query": 0.029631940112289458,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0009357454772301934,
+              "subdomain_other_than_www": 0.1091703056768559
+            },
+            "domains": 1603,
+            "rows": 1699,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.4084755738669806,
+              "host_hyphen": 0.4214243672748676,
+              "https": 0.912889935256033,
+              "length_at_least_80": 0.1053560918187169,
+              "literal_ip": 0.0017657445556209534,
+              "nonempty_query": 0.03766921718658034,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.002354326074161271,
+              "subdomain_other_than_www": 0.1318422601530312
+            }
+          }
+        }
+      },
+      "public_apis": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.6218487394957983,
+              "host_digit": 0.04201680672268908,
+              "host_hyphen": 0.08683473389355742,
+              "https": 0.9607843137254902,
+              "length_at_least_80": 0.015406162464985995,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.015406162464985995,
+              "path_at_least_three_segments": 0.04481792717086835,
+              "path_digit": 0.029411764705882353,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.2703081232492997
+            },
+            "domains": 357,
+            "rows": 375,
+            "url_weighted_rate": {
+              "deep_path": 0.6213333333333333,
+              "host_digit": 0.04,
+              "host_hyphen": 0.08266666666666667,
+              "https": 0.9626666666666667,
+              "length_at_least_80": 0.016,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.016,
+              "path_at_least_three_segments": 0.042666666666666665,
+              "path_digit": 0.029333333333333333,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.272
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.044642857142857144,
+              "host_hyphen": 0.0625,
+              "https": 0.9776785714285714,
+              "length_at_least_80": 0.017857142857142856,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.013392857142857142,
+              "path_at_least_three_segments": 0.07142857142857142,
+              "path_digit": 0.049107142857142856,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.18303571428571427
+            },
+            "domains": 224,
+            "rows": 233,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.04291845493562232,
+              "host_hyphen": 0.060085836909871244,
+              "https": 0.9785407725321889,
+              "length_at_least_80": 0.017167381974248927,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.012875536480686695,
+              "path_at_least_three_segments": 0.06866952789699571,
+              "path_digit": 0.04721030042918455,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.1759656652360515
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.0364963503649635,
+              "host_hyphen": 0.12408759124087591,
+              "https": 0.9343065693430657,
+              "length_at_least_80": 0.014598540145985401,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.021897810218978103,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.4124087591240876
+            },
+            "domains": 137,
+            "rows": 142,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.035211267605633804,
+              "host_hyphen": 0.11971830985915492,
+              "https": 0.9366197183098591,
+              "length_at_least_80": 0.014084507042253521,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.02112676056338028,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.4295774647887324
+            }
+          }
+        }
+      }
+    },
+    "method": "Compare within each source, class and depth slice. Domain-weighted rates average the URL-level fractions per registrable domain.",
+    "reused_legitphish": {
+      "legitphish_v2": {
+        "all": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.001712444405854148,
+              "host_digit": 0.026927256414101947,
+              "host_hyphen": 0.07675215294386954,
+              "https": 0.999942114555295,
+              "length_at_least_80": 0.0003569602423470618,
+              "literal_ip": 0.0,
+              "nonempty_query": 2.8942722352464474e-05,
+              "path_at_least_three_segments": 0.00030872237175962107,
+              "path_digit": 0.0007380394199878441,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.010659209968926041
+            },
+            "domains": 34551,
+            "rows": 34713,
+            "url_weighted_rate": {
+              "deep_path": 0.0018724973352922537,
+              "host_digit": 0.02722323049001815,
+              "host_hyphen": 0.07680119839829459,
+              "https": 0.9999423846973756,
+              "length_at_least_80": 0.0003744994670584507,
+              "literal_ip": 0.0,
+              "nonempty_query": 2.880765131218852e-05,
+              "path_at_least_three_segments": 0.0003744994670584507,
+              "path_digit": 0.00077780658542909,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.0145478639126552
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.9941797808247638,
+              "host_digit": 0.9709591751939167,
+              "host_hyphen": 0.008991587142323908,
+              "https": 0.020911729527361637,
+              "length_at_least_80": 0.002941723259699327,
+              "literal_ip": 0.961981925833593,
+              "nonempty_query": 0.0018631773801803405,
+              "path_at_least_three_segments": 0.010048369854969688,
+              "path_digit": 0.045601847298805384,
+              "percent_escape_in_path_or_query": 0.002453564537900221,
+              "subdomain_other_than_www": 0.007975890124729327
+            },
+            "domains": 25672,
+            "rows": 60300,
+            "url_weighted_rate": {
+              "deep_path": 0.9974295190713102,
+              "host_digit": 0.82106135986733,
+              "host_hyphen": 0.019535655058043118,
+              "https": 0.0433167495854063,
+              "length_at_least_80": 0.006567164179104477,
+              "literal_ip": 0.8098341625207297,
+              "nonempty_query": 0.003217247097844113,
+              "path_at_least_three_segments": 0.014776119402985075,
+              "path_digit": 0.24809286898839136,
+              "percent_escape_in_path_or_query": 0.008208955223880597,
+              "subdomain_other_than_www": 0.1474129353233831
+            }
+          }
+        },
+        "deep": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.06557377049180328,
+              "host_hyphen": 0.03278688524590164,
+              "https": 0.9672131147540983,
+              "length_at_least_80": 0.1885245901639344,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.0,
+              "path_at_least_three_segments": 0.18032786885245902,
+              "path_digit": 0.4344262295081967,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.04918032786885246
+            },
+            "domains": 61,
+            "rows": 65,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.06153846153846154,
+              "host_hyphen": 0.03076923076923077,
+              "https": 0.9692307692307692,
+              "length_at_least_80": 0.18461538461538463,
+              "literal_ip": 0.0,
+              "nonempty_query": 0.0,
+              "path_at_least_three_segments": 0.2,
+              "path_digit": 0.4153846153846154,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.046153846153846156
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.9747076732977406,
+              "host_hyphen": 0.006654077699241445,
+              "https": 0.01966249737203417,
+              "length_at_least_80": 0.0027238145799083637,
+              "literal_ip": 0.967558672569839,
+              "nonempty_query": 0.0018348740235861656,
+              "path_at_least_three_segments": 0.010107030949213723,
+              "path_digit": 0.04587067705683495,
+              "percent_escape_in_path_or_query": 0.0024678881329379177,
+              "subdomain_other_than_www": 0.006886222281160181
+            },
+            "domains": 25523,
+            "rows": 60145,
+            "url_weighted_rate": {
+              "deep_path": 1.0,
+              "host_digit": 0.822312744201513,
+              "host_hyphen": 0.01857178485327126,
+              "https": 0.04282982791586998,
+              "length_at_least_80": 0.006484329536952365,
+              "literal_ip": 0.8118713109984205,
+              "nonempty_query": 0.0032089117964918114,
+              "path_at_least_three_segments": 0.014814199019037326,
+              "path_digit": 0.24873223044309586,
+              "percent_escape_in_path_or_query": 0.008230110566131849,
+              "subdomain_other_than_www": 0.14726078643278742
+            }
+          }
+        },
+        "root": {
+          "0": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.026855790466853262,
+              "host_hyphen": 0.07682100180795606,
+              "https": 1.0,
+              "length_at_least_80": 2.8990549080999593e-05,
+              "literal_ip": 0.0,
+              "nonempty_query": 2.8990549080999593e-05,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.010609179286340531
+            },
+            "domains": 34494,
+            "rows": 34648,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.027158854767951972,
+              "host_hyphen": 0.07688755483722004,
+              "https": 1.0,
+              "length_at_least_80": 2.8861694758716232e-05,
+              "literal_ip": 0.0,
+              "nonempty_query": 2.8861694758716232e-05,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.014488570768875548
+            }
+          },
+          "1": {
+            "domain_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.33774834437086093,
+              "host_hyphen": 0.40397350993377484,
+              "https": 0.23178807947019867,
+              "length_at_least_80": 0.039735099337748346,
+              "literal_ip": 0.019867549668874173,
+              "nonempty_query": 0.006622516556291391,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.19205298013245034
+            },
+            "domains": 151,
+            "rows": 155,
+            "url_weighted_rate": {
+              "deep_path": 0.0,
+              "host_digit": 0.33548387096774196,
+              "host_hyphen": 0.3935483870967742,
+              "https": 0.23225806451612904,
+              "length_at_least_80": 0.03870967741935484,
+              "literal_ip": 0.01935483870967742,
+              "nonempty_query": 0.0064516129032258064,
+              "path_at_least_three_segments": 0.0,
+              "path_digit": 0.0,
+              "percent_escape_in_path_or_query": 0.0,
+              "subdomain_other_than_www": 0.2064516129032258
+            }
+          }
+        }
+      }
+    }
+  },
+  "long_path_overlap_definition": "Exact path and query equality for paths at least 12 characters long, ignoring scheme and hostname. A shared pattern does not by itself identify a campaign.",
+  "partition_overlap": {
+    "awesome_selfhosted / dmoz_directory": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "development_test / awesome_selfhosted": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "development_test / dmoz_directory": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "development_test / legitphish": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "legitphish / awesome_selfhosted": {
+      "domains": 3,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "legitphish / dmoz_directory": {
+      "domains": 19,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "train / awesome_selfhosted": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 1
+    },
+    "train / development_test": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 1145
+    },
+    "train / dmoz_directory": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 1
+    },
+    "train / legitphish": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "train / validation": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 1273
+    },
+    "validation / awesome_selfhosted": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "validation / development_test": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 782
+    },
+    "validation / dmoz_directory": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 0
+    },
+    "validation / legitphish": {
+      "domains": 0,
+      "exact_urls": 0,
+      "shared_long_path_and_query_patterns": 1
+    }
+  },
+  "scope": "Rows eligible under the existing research cohort preparation functions",
+  "shortcut_diagnostics": {
+    "development_test_training_source_majority": {
+      "accuracy": 0.5947876623180071,
+      "balanced_accuracy": 0.546602993971415,
+      "benign": 18274,
+      "false_positive_rate": 0.0,
+      "false_positives": 0,
+      "phishing": 14763,
+      "recall": 0.09320598794283005,
+      "true_positives": 1376
+    },
+    "non_root_path": {
+      "awesome_selfhosted": {
+        "accuracy": 0.0,
+        "balanced_accuracy": null,
+        "benign": 227,
+        "false_positive_rate": 1.0,
+        "false_positives": 227,
+        "phishing": 0,
+        "recall": null,
+        "true_positives": 0
+      },
+      "development_test": {
+        "accuracy": 0.4023065048279202,
+        "balanced_accuracy": 0.4436059218709864,
+        "benign": 18274,
+        "false_positive_rate": 0.9450038305789646,
+        "false_positives": 17269,
+        "phishing": 14763,
+        "recall": 0.8322156743209375,
+        "true_positives": 12286
+      },
+      "development_test_by_source": {
+        "akamai_luda": {
+          "accuracy": 0.0,
+          "balanced_accuracy": null,
+          "benign": 1641,
+          "false_positive_rate": 1.0,
+          "false_positives": 1641,
+          "phishing": 0,
+          "recall": null,
+          "true_positives": 0
+        },
+        "dated_phishtank": {
+          "accuracy": 0.4883720930232558,
+          "balanced_accuracy": null,
+          "benign": 0,
+          "false_positive_rate": null,
+          "false_positives": 0,
+          "phishing": 1376,
+          "recall": 0.4883720930232558,
+          "true_positives": 672
+        },
+        "ebbu2017": {
+          "accuracy": 0.47238252267106345,
+          "balanced_accuracy": 0.5164627716671735,
+          "benign": 5972,
+          "false_positive_rate": 0.9521098459477562,
+          "false_positives": 5686,
+          "phishing": 4945,
+          "recall": 0.9850353892821031,
+          "true_positives": 4871
+        },
+        "phishtank_common_crawl": {
+          "accuracy": 0.39085860743272105,
+          "balanced_accuracy": 0.427420018690286,
+          "benign": 10286,
+          "false_positive_rate": 0.9439043359906669,
+          "false_positives": 9709,
+          "phishing": 8442,
+          "recall": 0.798744373371239,
+          "true_positives": 6743
+        },
+        "public_apis": {
+          "accuracy": 0.37866666666666665,
+          "balanced_accuracy": null,
+          "benign": 375,
+          "false_positive_rate": 0.6213333333333333,
+          "false_positives": 233,
+          "phishing": 0,
+          "recall": null,
+          "true_positives": 0
+        }
+      },
+      "dmoz_directory": {
+        "accuracy": 0.0,
+        "balanced_accuracy": null,
+        "benign": 381,
+        "false_positive_rate": 1.0,
+        "false_positives": 381,
+        "phishing": 0,
+        "recall": null,
+        "true_positives": 0
+      },
+      "legitphish": {
+        "accuracy": 0.9976845273804638,
+        "balanced_accuracy": 0.9977785108680091,
+        "benign": 34713,
+        "false_positive_rate": 0.0018724973352922537,
+        "false_positives": 65,
+        "phishing": 60300,
+        "recall": 0.9974295190713102,
+        "true_positives": 60145
+      },
+      "train": {
+        "accuracy": 0.37370671399471594,
+        "balanced_accuracy": 0.4118386444083508,
+        "benign": 54880,
+        "false_positive_rate": 0.9450983965014578,
+        "false_positives": 51867,
+        "phishing": 44286,
+        "recall": 0.7687756853181592,
+        "true_positives": 34046
+      },
+      "validation": {
+        "accuracy": 0.3004067755448971,
+        "balanced_accuracy": 0.32857459142534245,
+        "benign": 18181,
+        "false_positive_rate": 0.9427424234090535,
+        "false_positives": 17140,
+        "phishing": 14761,
+        "recall": 0.5998916062597385,
+        "true_positives": 8855
+      }
+    }
+  }
+}
