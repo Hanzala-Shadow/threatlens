@@ -1,0 +1,5 @@
+**
+!scanner/
+!scanner/docker/
+!scanner/docker/mobsf_gunicorn.py
+!scanner/docker/mobsf_entrypoint.sh
