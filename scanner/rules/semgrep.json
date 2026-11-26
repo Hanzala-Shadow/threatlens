@@ -1,0 +1,21 @@
+{
+  "rules": [
+    {
+      "id": "threatlens.python-shell-call",
+      "languages": ["python"],
+      "severity": "WARNING",
+      "message": "A shell command is constructed or executed; review its input sources.",
+      "pattern-either": [
+        {"pattern": "os.system(...)"},
+        {"pattern": "subprocess.$FUNC(..., shell=True, ...)"}
+      ]
+    },
+    {
+      "id": "threatlens.python-eval",
+      "languages": ["python"],
+      "severity": "WARNING",
+      "message": "Dynamic evaluation can execute code; review its input sources.",
+      "pattern": "eval(...)"
+    }
+  ]
+}

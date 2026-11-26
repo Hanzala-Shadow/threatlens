@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "job_id": null,
+  "request_id": null,
+  "operation": "scanner.scan",
+  "status": "error",
+  "duration_ms": 0,
+  "result": null,
+  "warnings": [],
+  "error": {
+    "code": "INVALID_INPUT",
+    "message": "Request does not match scanner contract.",
+    "retryable": false
+  }
+}

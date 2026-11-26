@@ -1,0 +1,99 @@
+{
+  "semgrep": {
+    "version": "1.182.1",
+    "rules": "rules/semgrep.json",
+    "rules_sha256": "ba57e0066e15180325e73421fe6bb826e16537b7581cc6621bedb9c7d5277a40",
+    "coverage": [
+      "Python os.system calls",
+      "Python subprocess calls with shell=True",
+      "Python eval calls"
+    ],
+    "source": "https://github.com/semgrep/semgrep/releases/tag/v1.182.1"
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "rules": "rules/gitleaks.toml",
+    "rules_sha256": "418c14c070fdd2c01445d607b15bfa10d91b6a22e866eb234fceaa197a96397d",
+    "coverage": [
+      "Generic API credential assignments",
+      "GitHub token patterns"
+    ],
+    "darwin_x64_archive_sha256": "dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709",
+    "source": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1"
+  },
+  "limitations": [
+    "Repository rules cover documented Python code and credential demo patterns only.",
+    "Semgrep is pinned for Intel macOS compatibility.",
+    "MobSF findings cover dangerous manifest permissions, not component/code findings or dynamic behavior.",
+    "Offline advisory and signature snapshots are frozen: results do not include later updates until operators provision and validate new snapshots.",
+    "The standalone Compose isolation was verified with controlled fixtures; this prototype is not a general-purpose hostile-file sandbox."
+  ],
+  "osv_scanner": {
+    "version": "2.3.0",
+    "darwin_amd64_sha256": "ffdd31e58db21089900516687bb2ac8c4d95e7b0e6cf5884e400c094584a89fa",
+    "source": "https://github.com/google/osv-scanner/releases/tag/v2.3.0",
+    "advisory_source": "https://osv.dev/",
+    "offline_database_source": "https://osv-vulnerabilities.storage.googleapis.com/<ECOSYSTEM>/all.zip",
+    "configuration": "rules/osv.toml",
+    "configuration_sha256": "a509e74db88be2152a95ff4c0f7a466a1d022d85b7855ff7f04a7024ae352de2",
+    "coverage": [
+      "Explicit supported lockfiles and pinned requirements only",
+      "No call analysis or transitive dependency resolution",
+      "Offline by default; server-owned snapshot revision recorded in check version"
+    ]
+  },
+  "mobsf": {
+    "version": "4.4.2",
+    "source": "https://github.com/MobSF/Mobile-Security-Framework-MobSF/releases/tag/v4.4.2",
+    "coverage": [
+      "Static dangerous Android manifest permissions only",
+      "Report MD5, SHA-256 and version validation",
+      "Private dedicated instance with scan deletion"
+    ],
+    "live_verification": "Passed dedicated Docker static scan of team-owned org.threatlens.demo APK on 2026-11-16; READ_SMS permission retained and scan files/records deleted."
+  },
+  "clamav": {
+    "version": "1.5.4",
+    "source": "https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.5.4",
+    "macos_universal_package_sha256": "df7fa753e2f9f67f3bc99b2a40a3be7ef559088c68ad6bdf66b4b5764e965bd6",
+    "database_daily_revision": "28183",
+    "database_files": {
+      "bytecode-339.cvd.sign": "94eb76eff8cf3ab90ec3a67992727e84f9be257f294d72504228e89fa566592f",
+      "bytecode.cvd": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb",
+      "daily-28183.cvd.sign": "b6249a7963785272e0cd849f8737dc320e75fdbb3ad55536253d4815d2e59fc2",
+      "daily.cvd": "a99edfb87ac6246137214caa2b3f238297e02f376954f64096392d4b1e773731",
+      "main-63.cvd.sign": "c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2",
+      "main.cvd": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
+    },
+    "configuration": [
+      "CLAMSCAN_BIN selects the server-owned executable",
+      "CLAMAV_DATABASE_DIR and CLAMAV_DATABASE_REVISION select and pin an explicit local database",
+      "FreshClam runs separately; mount the pinned snapshot read-only in deployment"
+    ],
+    "coverage": [
+      "Signature detection only; no proof that unflagged artifacts are safe",
+      "Incomplete scans, encrypted content and limit alerts are errors"
+    ],
+    "live_verification": [
+      "Benign file: no finding",
+      "Standard EICAR string: detected",
+      "ZIP containing EICAR: detected"
+    ]
+  },
+  "deployment": {
+    "architecture": "linux/amd64",
+    "request_seconds": 300,
+    "tool_seconds": {
+      "semgrep": 60,
+      "gitleaks": 60,
+      "osv_scanner": 60,
+      "clamav": 60,
+      "mobsf": 180
+    },
+    "mobsf_cleanup_seconds": 5,
+    "worker_concurrency": 1,
+    "minimum_recommended_docker_memory_gib": 7,
+    "verified_docker_memory_bytes": 7532244992,
+    "acceptance_date": "2026-11-16"
+  }
+}
