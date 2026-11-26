@@ -1,0 +1,78 @@
+{
+  "model_version": "message-0.18.0",
+  "model_sha256": "0a12a62e4328007ad3e55f70069b5c532851521b05c36f4fd5f8150e35f10283",
+  "threshold": 0.7956291762774095,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "source_commit": "06c620e712310ee5d001443af088cca64574afc8",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+  "mlflow_run_id": null,
+  "feature_set": "nli_lexical",
+  "training_scope": "broader",
+  "weak_negative_training": true,
+  "evaluation_stage": "pending_internal_evaluation",
+  "reserved_cohorts": {
+    "data/phishfuzzer-external-0.17.0": {
+      "manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+      "messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+      "lineage_sha256": "e4d918e4ea5476c7d3f519fc1277abb79e33540ef4e23434e5d0108b81a3b795",
+      "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+      "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+      "role": "Frozen unscored cohort; excluded from fitting and threshold selection."
+    }
+  },
+  "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+  "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+  "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+  "fitting_device": "cpu",
+  "nli_preprocessing_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "nli_statement_preprocessing_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+  "semantic_preprocessing_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+  "encoder": {
+    "repository": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "licence": "MIT (publisher model card)",
+    "files": {
+      "config.json": "79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d",
+      "model.safetensors": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+      "tokenizer.json": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+      "tokenizer_config.json": "86139ce1f39e814bcdb99a6fe30c0c4983911508aad07417e616d994fb74eb25",
+      "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "README.md": "f28aebb1babf603b5c5c107670645f2b00e09a2e9a39132293ad0a9a7ab6fa34"
+    },
+    "parent_provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+    "kind": "frozen_statement_nli_message_intent",
+    "hypotheses": [
+      "You must disclose your password.",
+      "You must share your security code.",
+      "You must pay a fee before you receive money.",
+      "You must open a link to avoid your account being suspended.",
+      "A payment has already been completed.",
+      "You should not share security codes.",
+      "You are being informed about your account.",
+      "You are discussing a routine work matter."
+    ],
+    "provider_code_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "base_feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "inference_dtype": "float32",
+    "pair_batch_size": 32,
+    "window_policy": "256-token pairs; head and tail above 192 premise tokens.",
+    "aggregation": "Mean relation probabilities, max entailment and min contradiction.",
+    "feature_cache": "Score unique projected text in token-length order; restore every row.",
+    "use": "Unchanged pretrained weights; downstream training/development fit the classifier.",
+    "limitations": [
+      "Statements were studied on authored diagnostics, not independent accuracy data.",
+      "NLI relation scores can be wrong and are not phishing probabilities.",
+      "Encoder pretraining overlap, source labels and transfer remain unaudited."
+    ]
+  },
+  "semantic_dependency_versions": {
+    "torch": "2.10.0",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0"
+  }
+}

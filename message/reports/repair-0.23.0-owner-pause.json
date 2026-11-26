@@ -1,0 +1,109 @@
+{
+  "accuracy_inference_repeated_for_shutdown": false,
+  "candidate_release_blocked": true,
+  "children_found_after_ui_interrupt": [],
+  "first_frozen_suite_complete": false,
+  "interrupted_cohort": "contact_internal",
+  "interrupted_cohort_predictions_exist": false,
+  "interrupted_cohort_report_exists": false,
+  "known_failed_gates": [
+    "sms_recall",
+    "exais_false_positive_rate"
+  ],
+  "mlflow_run_id": "04d6fb927f304bbb97800d5d40d8c11a",
+  "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "model_version": "message-0.23.0",
+  "owner_stop_mechanism": "Colab Runtime Interrupt execution, followed by targeted child-process audit",
+  "partial_in_memory_contact_scores_recoverability": "No durability claim; incomplete cohort has no completed result unless original report and predictions exist.",
+  "private_prediction_file_inventory_only": {
+    "current_internal.json": {
+      "bytes": 422513,
+      "sha256": "ac62f489e0d7f95c06ec1cb613ee583657a6eb0f91b2ad7c2b4915b64f546ebc"
+    },
+    "email.json": {
+      "bytes": 295272,
+      "sha256": "7a86a623bc12afe042b162d977a889f990d6d85bcecc5a35096c0f0cfa4cfa3a"
+    },
+    "exais.json": {
+      "bytes": 343482,
+      "sha256": "4b125f9bcb21d40b5f985cd7d0c23689f2e402b1da5533c8c981a662d1aaacc5"
+    },
+    "financial_internal.json": {
+      "bytes": 52330,
+      "sha256": "9b2b9934b659a40b23a88300a90cf62964a9672fc5947d72ac2f560c7da2f24a"
+    },
+    "notification_internal.json": {
+      "bytes": 11465,
+      "sha256": "036642930d58301ed397e48989feef19a5859ef5de0da36d12a874b3fc181afc"
+    },
+    "previous_internal.json": {
+      "bytes": 745819,
+      "sha256": "39e84f626eddead07b896c72ebe98f0c0ea21a893fda376e05b8860ce8ecaa04"
+    },
+    "regional.json": {
+      "bytes": 98522,
+      "sha256": "2adce890cfbb3bd88b9899b62391099854d61ddd4011d3cd5a86c741b33ee02c"
+    },
+    "roman_internal.json": {
+      "bytes": 13227,
+      "sha256": "acef53f72f946c7e9bd0862bc0b2cf34d67e30de6709681bf179a281e6857361"
+    },
+    "sms.json": {
+      "bytes": 770759,
+      "sha256": "80ac850c74e6a3f59821c01ec94293f684c9478b11991cc82ba1379cf8387961"
+    }
+  },
+  "recorded_utc": "2026-11-10T17:00:33.423242+00:00",
+  "remaining_active_threatlens_processes": 0,
+  "reports": {
+    "current_internal": {
+      "bytes": 1647,
+      "sha256": "e43e3750511cd98ab02128baa21b79df458800982d7a964b7e9d015d035cf903"
+    },
+    "email": {
+      "bytes": 664,
+      "sha256": "1f226e715bb13e81b2c740a6f9a2ebbda0c21a3d12348350cd90aeac7412cb59"
+    },
+    "exais": {
+      "bytes": 628,
+      "sha256": "db1e51b93a17f7fb27217a096116c827955018c8b9dd7ba6bf88f6a85d29fb6d"
+    },
+    "financial": {
+      "bytes": 5654,
+      "sha256": "7f1d0edb5c43da77d0235e6ee6e89a31be4e6688976a03e8a5e5c63fb8bf7c8c"
+    },
+    "financial_internal": {
+      "bytes": 616,
+      "sha256": "72ca5bfb7102a4e498e64ad198450021e3ae8131433f17b8c601330118723cff"
+    },
+    "notification_internal": {
+      "bytes": 610,
+      "sha256": "0f1c81e86c215747cd152171414cbc6c8507f77fa67d33bc4cd54aeed7524079"
+    },
+    "previous_internal": {
+      "bytes": 671,
+      "sha256": "6700a85607fc93b9a314b7f14be722e40749479242d061e076afa2aea6a535af"
+    },
+    "regional": {
+      "bytes": 671,
+      "sha256": "4343f3b96de80b0f16674a20222629e43afb80ea2b25c3d93997250c6585568d"
+    },
+    "roman_internal": {
+      "bytes": 610,
+      "sha256": "b352374d74a0b1f04ded3fa31f4bc27c01ac1e2b49b3a8565b7f37dfc6945d15"
+    },
+    "sms": {
+      "bytes": 677,
+      "sha256": "2d03f3495925ff4fdcf9c29bb9f7cf7b572b418816b48ee64f3432be6bec0f9b"
+    }
+  },
+  "reserved_manual_email_scored": false,
+  "resume_requires_explicit_owner_instruction": true,
+  "runtime_reset_or_deleted": false,
+  "status": "owner_requested_pause",
+  "suite_summary_exists": false,
+  "temporary_dvc_credential_file_absent": true,
+  "temporary_kernel_credential_variables_cleared": true,
+  "threshold": 0.7245554776806629,
+  "verification_source_commit": "36cc130ca48d7c0767452b753a27c277ce704e52"
+}

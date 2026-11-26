@@ -1,0 +1,43 @@
+{
+  "mlflow_run_id": "0f1d2b22321e410ca533b94ee47d8589",
+  "validation_mlflow_run_id": "50e59f4785c34e938dda26c4be18ca59",
+  "dvc_remote": "s3://dvc",
+  "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
+  "uploaded_objects": 42,
+  "fresh_model_retrieval": "passed",
+  "retrieved_model_version": "message-0.13.0",
+  "model_sha256": "83c4fbb962aaf3fac507a93f1571536f83d0bf8a61f83e68a800e8bd81f4720d",
+  "credentials_removed_from_runtime_config": true,
+  "verification_evidence": [
+    "artifacts/verification-message-0.13.0/current_internal.json",
+    "artifacts/verification-message-0.13.0/financial.json",
+    "artifacts/verification-message-0.13.0/notification_internal.json",
+    "artifacts/verification-message-0.13.0/financial_internal.json",
+    "artifacts/verification-message-0.13.0/roman_internal.json",
+    "artifacts/verification-message-0.13.0/email.json",
+    "artifacts/verification-message-0.13.0/sms.json",
+    "artifacts/verification-message-0.13.0/regional.json",
+    "artifacts/verification-message-0.13.0/previous_internal.json",
+    "artifacts/verification-message-0.13.0/exais.json",
+    "artifacts/verification-message-0.13.0/indian.json",
+    "artifacts/verification-message-0.13.0/english.json",
+    "artifacts/verification-message-0.13.0/malawi.json",
+    "artifacts/verification-message-0.13.0/summary.json",
+    "artifacts/proof-message-0.13.0/service-proof.json",
+    "artifacts/semantic-smoke-message-0.13.0.json",
+    "artifacts/cpu-batching-message-0.13.0.json",
+    "artifacts/adapted-encoder-0.13.0/training.json",
+    "artifacts/contact-diagnostic-message-0.13.0.json"
+  ],
+  "additional_data": [
+    "data/indian-external-0.13.0",
+    "data/english-external-0.13.0",
+    "data/malawi-external-0.13.0",
+    "artifacts/adapted-encoder-0.13.0"
+  ],
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "logical_cpus": 2,
+    "openblas_threads": "2"
+  }
+}

@@ -1,0 +1,6 @@
+outs:
+- md5: 9ed3dfd0aaef6800783c472ea99e1d91.dir
+  size: 3685481
+  nfiles: 6
+  hash: md5
+  path: message-0.9.0

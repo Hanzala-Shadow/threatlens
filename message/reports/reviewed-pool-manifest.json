@@ -1,0 +1,63 @@
+{
+  "source": {
+    "name": "pakistan-sms.csv",
+    "dataset_id": "pakistan_reviewed_sms_v1",
+    "url": "https://raw.githubusercontent.com/rafiyz/Spam-SMS/d3c4fda00b4b1a31d7ab9940a464189db28ba42e/sms.csv",
+    "sha256": "4c830e5f522cf232c10123af000a4d0db6f89767cdac3b04c176fd5a2c960770",
+    "record": "https://github.com/rafiyz/Spam-SMS",
+    "publication": "https://doi.org/10.1155/acis/4685873",
+    "authors": "Zaman et al. (2026)",
+    "licence": "Public academic research data; no explicit redistribution licence in repository.",
+    "annotation": "Paper reports two independent reviewers, adjudication, and Cohen kappa 0.91.",
+    "collection_dates": "Not established by the published data description."
+  },
+  "dataset_id": "pakistan_reviewed_sms_v1",
+  "conversion": {
+    "published_class_counts": {
+      "fraud": 1119,
+      "Promotional": 1499,
+      "Normal": 2999
+    },
+    "exact_label_conflicts": 2
+  },
+  "reference_sha256": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+  "overlap_references": {
+    "data/broader-0.4.0/processed/messages.csv": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45"
+  },
+  "excluded_reference_or_conflicting_rows": {
+    "frozen_evaluation_overlap": 305
+  },
+  "reference_group_overlap": 0,
+  "training_holdout_group_overlap": 0,
+  "split": "First of five stratified group folds; seed 42; frozen before new fitting.",
+  "frozen_for_model_version": "message-0.6.0",
+  "label_review": "Paper reports two independent reviewers, adjudication, and Cohen kappa 0.91. No new ThreatLens human reannotation claimed.",
+  "source_commit": "9a427a534f8f8a90479831d958335149958ed0fd",
+  "limitations": [
+    "Approximate campaign grouping can miss duplicates.",
+    "Publisher annotation and consent claims have not received a new independent audit.",
+    "Collection dates and repository redistribution licence remain unresolved.",
+    "Rendered screenshots are controlled Latin-script inputs, not genuine device captures.",
+    "Paired renderings share a message and are not independent observations.",
+    "The historical Mendeley benchmark remains unchanged with its original labels."
+  ],
+  "training_sha256": "44a9777b13aaf415e7c7600a3a4f80efe42e66867dcdaf10e7204392c51741ce",
+  "training_class_counts": {
+    "0": 2796,
+    "1": 866
+  },
+  "training_source_counts": {
+    "pakistan_normal": 1848,
+    "pakistan_fraud": 866,
+    "pakistan_promotional": 948
+  },
+  "evaluation_manifest_sha256": "12126127c89c21bd9ea28e161c8227cd7b710499503dd2e6a9525fec8a8dd727",
+  "evaluation_class_counts": {
+    "0": 470,
+    "1": 215
+  },
+  "evaluation_promotional_rows": 238
+}

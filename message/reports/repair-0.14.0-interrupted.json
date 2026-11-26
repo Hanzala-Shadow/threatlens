@@ -1,0 +1,582 @@
+{
+  "status": "interrupted_before_model_publication",
+  "evidence_source": "Saved Colab cell output; runtime files are not independently verified after disconnect",
+  "source_commit": "0262e87d286314b57fe0f17cf9ed3a3714dce278",
+  "prepared_snapshot_observed": {
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "group_overlap": 0,
+    "splits": {
+      "train": {
+        "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "class_counts": {
+          "0": 49581,
+          "1": 7775
+        },
+        "source_class_counts": {
+          "imc25_smishing:1": 3982,
+          "fintech_safe:0": 988,
+          "pakistan_fraud:1": 245,
+          "enron_legitimate:0": 3768,
+          "smishdetect_english:1": 198,
+          "notification_synthetic_v2:0": 200,
+          "fintech_fraud:1": 509,
+          "ncsu_gateway_phishing:1": 2163,
+          "notification_synthetic_v2:1": 200,
+          "smishdetect_english:0": 278,
+          "nazario_phishing:1": 342,
+          "roman_training:1": 136,
+          "pakistan_normal:0": 536,
+          "pakistan_promotional:0": 225,
+          "roman_training:0": 153,
+          "nus_weak_negative:0": 29287,
+          "finee_weak_negative_phone:0": 2865,
+          "finee_weak_negative_number:0": 1355,
+          "finee_weak_negative_url:0": 5627,
+          "finee_weak_negative:0": 2857,
+          "finee_weak_negative_email:0": 1442
+        },
+        "groups": 43048
+      },
+      "validation": {
+        "sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+        "class_counts": {
+          "0": 1328,
+          "1": 3581
+        },
+        "source_class_counts": {
+          "ncsu_gateway_phishing:1": 2262,
+          "enron_legitimate:0": 829,
+          "nazario_phishing:1": 78,
+          "fintech_safe:0": 181,
+          "imc25_smishing:1": 931,
+          "fintech_fraud:1": 145,
+          "notification_synthetic_v2:0": 40,
+          "pakistan_fraud:1": 53,
+          "pakistan_normal:0": 114,
+          "pakistan_promotional:0": 62,
+          "notification_synthetic_v2:1": 40,
+          "smishdetect_english:1": 44,
+          "smishdetect_english:0": 56,
+          "roman_training:1": 28,
+          "roman_training:0": 46
+        },
+        "groups": 2368
+      },
+      "test": {
+        "sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+        "class_counts": {
+          "0": 1418,
+          "1": 1525
+        },
+        "source_class_counts": {
+          "fintech_safe:0": 254,
+          "pakistan_normal:0": 100,
+          "enron_legitimate:0": 844,
+          "ncsu_gateway_phishing:1": 368,
+          "imc25_smishing:1": 813,
+          "fintech_fraud:1": 109,
+          "nazario_phishing:1": 95,
+          "smishdetect_english:1": 38,
+          "roman_training:1": 33,
+          "smishdetect_english:0": 61,
+          "notification_synthetic_v2:1": 40,
+          "pakistan_promotional:0": 60,
+          "roman_training:0": 59,
+          "notification_synthetic_v2:0": 40,
+          "pakistan_fraud:1": 29
+        },
+        "groups": 2323
+      }
+    },
+    "conversation_development": {
+      "rows": 10930,
+      "sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+      "source_counts": {
+        "nus_weak_negative": 7361,
+        "finee_weak_negative_url": 1411,
+        "finee_weak_negative_number": 367,
+        "finee_weak_negative": 711,
+        "finee_weak_negative_phone": 741,
+        "finee_weak_negative_email": 339
+      }
+    },
+    "contact_independent_trial": {
+      "base_manifest_sha256": "1d7fb9a4e1f14b76ec336b233a29c36506482aecd446ea0b7ff49924bf94c528",
+      "base_input": "data/contact-0.13.0",
+      "accounting": {
+        "reference_rows": 64781,
+        "fitting_rows_before": 68310,
+        "weak_development_rows_before": 10934,
+        "weak_development_rows_after": 10930,
+        "removed_fitting_rows": {
+          "protected_reference_overlap": 812,
+          "conflicting_projected_labels": 2,
+          "weak_development_overlap": 2288
+        },
+        "fitting_rows_after": 65208,
+        "method": "Contact-independent text; supplied family links; MinHash128/Jaccard >=0.85"
+      },
+      "original_partition_audit": {
+        "populations": {
+          "train": 68310,
+          "validation": 4255,
+          "test": 4268,
+          "weak": 10934
+        },
+        "empty_projected_messages": {
+          "train": 1,
+          "validation": 0,
+          "test": 1,
+          "weak": 0
+        },
+        "cross_partition": {
+          "train__validation": {
+            "groups": 30,
+            "rows": {
+              "train": 55,
+              "validation": 45
+            }
+          },
+          "train__test": {
+            "groups": 23,
+            "rows": {
+              "train": 450,
+              "test": 125
+            }
+          },
+          "validation__test": {
+            "groups": 3,
+            "rows": {
+              "validation": 3,
+              "test": 5
+            }
+          },
+          "train__weak": {
+            "groups": 226,
+            "rows": {
+              "train": 2288,
+              "weak": 1554
+            }
+          },
+          "validation__weak": {
+            "groups": 0,
+            "rows": {}
+          },
+          "test__weak": {
+            "groups": 0,
+            "rows": {}
+          }
+        },
+        "role": "Pre-fit projection audit; original predictions and cohort membership unchanged."
+      },
+      "group_lineage_sha256": "5ea4b9fc0e3ff27e7f74a4fcff0146c2f0e3bcd9eeb0a597a73aa868148063ec",
+      "pool_policy": "Only the previous fitting split; previous gold validation/test remain protected.",
+      "current_internal_role": "New group split from previously observed fitting corpus; not independent acceptance.",
+      "preserved_internal_test": "data/contact-0.13.0/splits/test.csv",
+      "feature_policy": "Remove normalized destination/numeric tokens; preserve action wording and extracted service destinations."
+    }
+  },
+  "encoder_training_observed": {
+    "completed": true,
+    "source_commit": "0262e87d286314b57fe0f17cf9ed3a3714dce278",
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "bd3f2f2ea39c15886c5891657ad1c26635189fb2cad64c40c27991d636132347",
+    "train_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+    "contact_independent_features": true,
+    "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "selected_epoch": 2,
+    "history": [
+      {
+        "epoch": 1,
+        "training_loss": 0.11219248960043146,
+        "development_loss": 0.05300716246501215,
+        "development_head": {
+          "precision": 0.9927109615923746,
+          "recall": 0.9888299357721307,
+          "f1": 0.9907666480134303,
+          "false_positive_rate": 0.01957831325301205,
+          "confusion_matrix": [
+            [
+              1302,
+              26
+            ],
+            [
+              40,
+              3541
+            ]
+          ],
+          "denominators": {
+            "precision": 3567,
+            "recall": 3581,
+            "false_positive_rate": 1328,
+            "sample_count": 4909
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "training_loss": 0.019563065636084596,
+        "development_loss": 0.04679667480619285,
+        "development_head": {
+          "precision": 0.9980253878702398,
+          "recall": 0.9879921809550405,
+          "f1": 0.9929834409205726,
+          "false_positive_rate": 0.005271084337349397,
+          "confusion_matrix": [
+            [
+              1321,
+              7
+            ],
+            [
+              43,
+              3538
+            ]
+          ],
+          "denominators": {
+            "precision": 3545,
+            "recall": 3581,
+            "false_positive_rate": 1328,
+            "sample_count": 4909
+          }
+        }
+      }
+    ],
+    "successful_optimizer_steps": 3583,
+    "gradient_scale_reductions": 3,
+    "seconds": 548.4555833189988
+  },
+  "development_candidates_observed": [
+    {
+      "feature_set": "intent_word_char",
+      "C": 1,
+      "class_weight": null,
+      "threshold": 0.5263774756697178,
+      "targets_met": true,
+      "worst_channel_f1": 0.9333333333333333
+    },
+    {
+      "feature_set": "intent_word_char",
+      "C": 1,
+      "class_weight": "balanced",
+      "threshold": 0.7085457210662031,
+      "targets_met": true,
+      "worst_channel_f1": 0.9333333333333333
+    },
+    {
+      "feature_set": "intent_word_char",
+      "C": 4,
+      "class_weight": null,
+      "threshold": 0.45044922465297593,
+      "targets_met": true,
+      "worst_channel_f1": 0.9433962264150944
+    },
+    {
+      "feature_set": "intent_word_char",
+      "C": 4,
+      "class_weight": "balanced",
+      "threshold": 0.6062893538881128,
+      "targets_met": true,
+      "worst_channel_f1": 0.9433962264150944
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 0.1,
+      "class_weight": null,
+      "threshold": 0.2408392560545211,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "threshold": 0.4739340981419612,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 1,
+      "class_weight": null,
+      "threshold": 0.23931669394030866,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 1,
+      "class_weight": "balanced",
+      "threshold": 0.49555662852516474,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 4,
+      "class_weight": null,
+      "threshold": 0.23866758580022493,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    },
+    {
+      "feature_set": "intent_lexical",
+      "C": 4,
+      "class_weight": "balanced",
+      "threshold": 0.47184793272704023,
+      "targets_met": true,
+      "worst_channel_f1": 0.9541284403669725
+    }
+  ],
+  "frozen_model_output_captured": true,
+  "external_evaluation_completed": false,
+  "model_artifact_verified": false,
+  "encoder_checkpoint_durably_stored": false,
+  "reason": "Colab disconnected the active runtime; primary account GPU reconnection refused because of usage limits.",
+  "attempt": 1,
+  "runtime_recovery_check": {
+    "python": "3.13.18",
+    "project_exists": false,
+    "environment_exists": false,
+    "encoder_14_exists": false,
+    "model_14_exists": false
+  },
+  "release_status": "interrupted_unverified",
+  "next_step": "Retry from the pinned pretrained base after GPU access is authorized and available; use durable staged checkpoints.",
+  "frozen_model_manifest_observed": {
+    "model_version": "message-0.14.0",
+    "model_sha256": "5ff07bf2e97ef69ec920d1d086e420463b8bdcdcc9802e7718aa5662fe1e19ee",
+    "threshold": 0.47184793272704023,
+    "positive_class": 1,
+    "sklearn_version": "1.7.2",
+    "source_commit": "0262e87d286314b57fe0f17cf9ed3a3714dce278",
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "bd3f2f2ea39c15886c5891657ad1c26635189fb2cad64c40c27991d636132347",
+    "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+    "mlflow_run_id": null,
+    "feature_set": "intent_lexical",
+    "training_scope": "broader",
+    "weak_negative_training": true,
+    "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "semantic_preprocessing_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+    "encoder": {
+      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "licence": "Apache-2.0",
+      "files": {
+        "config.json": "808081fc16d1fde2504536a154d39f57ab8b058b443b77cd361c695323780c47",
+        "model.safetensors": "28c95d1e3e2118ed19967e15efcf7a4393519269e89d2a61e1e0e745fc547f18",
+        "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+        "tokenizer_config.json": "5036ea374ffedd706e3bef33e2e0d6953cb868ef8a490e76e32ba0faa37a6b9b",
+        "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "README.md": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23"
+      },
+      "use": "Adapted on recorded training groups; frozen during downstream model selection.",
+      "pooling": "Attention-mask mean, head/tail window mean, L2 normalization",
+      "window_policy": "First and last 126 wordpieces; lexical features retain the full text.",
+      "supervised_training": {
+        "completed": true,
+        "source_commit": "0262e87d286314b57fe0f17cf9ed3a3714dce278",
+        "training_code_sha256": "2111a6fa7db69c283963979c1e2a9ec1df2db01c4ee856725eaac29ef2917a25",
+        "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+        "split_manifest_sha256": "bd3f2f2ea39c15886c5891657ad1c26635189fb2cad64c40c27991d636132347",
+        "train_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "base_manifest_sha256": "1629626002b1ffc575918122137e9bccc1823be1e06e0b14de15c10b68c0ea6a",
+        "contact_independent_features": true,
+        "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+        "epochs": 2,
+        "batch_size": 32,
+        "seed": 43,
+        "encoder_learning_rate": 2e-05,
+        "head_learning_rate": 0.005,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "schedule": "10 percent linear warmup, then linear decay",
+        "warmup_steps": 358,
+        "precision": "CUDA float16 autocast with gradient scaling; float32 saved parameters",
+        "pooling_inference_max_difference": 0,
+        "pooling_probe_count": 3,
+        "pooling_probe_long_messages": 1,
+        "checkpoint_selection": "Lowest gold-development head cross-entropy over fixed epochs",
+        "validation_threshold": 0.5,
+        "test_evaluated": false,
+        "external_evaluated": false,
+        "training_rows": 57356,
+        "development_rows": 4909,
+        "weak_labels": "Confidence-weighted training only; never gold validation/test",
+        "weighting": {
+          "confidence_weighted_class_totals": [
+            33228.5,
+            11155
+          ],
+          "class_multipliers": [
+            0.6678528973622041,
+            1.9893993724787091
+          ]
+        },
+        "gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "selected_epoch": 2,
+        "history": [
+          {
+            "epoch": 1,
+            "training_loss": 0.11219248960043146,
+            "development_loss": 0.05300716246501215,
+            "development_head": {
+              "precision": 0.9927109615923746,
+              "recall": 0.9888299357721307,
+              "f1": 0.9907666480134303,
+              "false_positive_rate": 0.01957831325301205,
+              "confusion_matrix": [
+                [
+                  1302,
+                  26
+                ],
+                [
+                  40,
+                  3541
+                ]
+              ],
+              "denominators": {
+                "precision": 3567,
+                "recall": 3581,
+                "false_positive_rate": 1328,
+                "sample_count": 4909
+              }
+            }
+          },
+          {
+            "epoch": 2,
+            "training_loss": 0.019563065636084596,
+            "development_loss": 0.04679667480619285,
+            "development_head": {
+              "precision": 0.9980253878702398,
+              "recall": 0.9879921809550405,
+              "f1": 0.9929834409205726,
+              "false_positive_rate": 0.005271084337349397,
+              "confusion_matrix": [
+                [
+                  1321,
+                  7
+                ],
+                [
+                  43,
+                  3538
+                ]
+              ],
+              "denominators": {
+                "precision": 3545,
+                "recall": 3581,
+                "false_positive_rate": 1328,
+                "sample_count": 4909
+              }
+            }
+          }
+        ],
+        "gradient_scale_reductions": 3,
+        "successful_optimizer_steps": 3583,
+        "seconds": 548.4555833189988,
+        "training_head_sha256": "be53e551ae66e6fc2858ae320d1edf05ebd1c535be5dac571b118ea046a8274e"
+      }
+    },
+    "semantic_dependency_versions": {
+      "torch": "2.10.0",
+      "transformers": "5.22.2",
+      "huggingface-hub": "2.4.0",
+      "safetensors": "0.8.0"
+    }
+  },
+  "internal_metrics_observed": {
+    "selected_feature_set": "intent_lexical",
+    "selected_C": 4,
+    "selected_class_weight": "balanced",
+    "test": {
+      "precision": 0.9953271028037384,
+      "recall": 0.9777049180327869,
+      "f1": 0.986437313926563,
+      "false_positive_rate": 0.004936530324400564,
+      "confusion_matrix": [
+        [
+          1411,
+          7
+        ],
+        [
+          34,
+          1491
+        ]
+      ],
+      "denominators": {
+        "precision": 1498,
+        "recall": 1525,
+        "false_positive_rate": 1418,
+        "sample_count": 2943
+      }
+    },
+    "test_channels": {
+      "email": {
+        "precision": 0.979381443298969,
+        "recall": 1,
+        "f1": 0.9895833333333334,
+        "false_positive_rate": 0.002369668246445498,
+        "confusion_matrix": [
+          [
+            842,
+            2
+          ],
+          [
+            0,
+            95
+          ]
+        ],
+        "denominators": {
+          "precision": 97,
+          "recall": 95,
+          "false_positive_rate": 844,
+          "sample_count": 939
+        }
+      },
+      "sms": {
+        "precision": 0.9964311206281228,
+        "recall": 0.9762237762237762,
+        "f1": 0.9862239491345814,
+        "false_positive_rate": 0.008710801393728223,
+        "confusion_matrix": [
+          [
+            569,
+            5
+          ],
+          [
+            34,
+            1396
+          ]
+        ],
+        "denominators": {
+          "precision": 1401,
+          "recall": 1430,
+          "false_positive_rate": 574,
+          "sample_count": 2004
+        }
+      }
+    },
+    "latency": {
+      "median_ms": 61.36313550086925,
+      "p95_ms": 215.73581130178346,
+      "sample_count": 500,
+      "processor": "x86_64",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.11.14",
+      "batch_size": 1
+    }
+  },
+  "internal_metrics_reproduced_from_recovered_model": false,
+  "observations_limit": "The cached cell output records the frozen pipeline and internal metrics, but weights were not recovered or independently reloaded. External verification had started without a captured completed report. These observations do not approve a model.",
+  "mlflow_receipt": {
+    "run_id": "6e524a7e5d17494fa5ac3d83851db27f",
+    "status": "KILLED",
+    "acceptance_status": "interrupted_unverified",
+    "model_artifact_verified": false,
+    "evidence_kind": "saved_notebook_output_only"
+  }
+}

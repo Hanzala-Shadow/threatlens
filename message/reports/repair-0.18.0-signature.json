@@ -1,0 +1,16 @@
+{
+  "input": {
+    "type": "list[string]",
+    "example": [
+      "Team meeting at noon."
+    ]
+  },
+  "output": {
+    "type": "float",
+    "range": [
+      0,
+      1
+    ],
+    "positive_class": 1
+  }
+}

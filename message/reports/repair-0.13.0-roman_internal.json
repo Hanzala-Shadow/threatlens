@@ -1,0 +1,27 @@
+{
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "false_positive_rate": 0.0,
+  "confusion_matrix": [
+    [
+      44,
+      0
+    ],
+    [
+      0,
+      41
+    ]
+  ],
+  "denominators": {
+    "precision": 41,
+    "recall": 41,
+    "false_positive_rate": 44,
+    "sample_count": 85
+  },
+  "model_version": "message-0.13.0",
+  "model_sha256": "83c4fbb962aaf3fac507a93f1571536f83d0bf8a61f83e68a800e8bd81f4720d",
+  "threshold": 0.7142851096330088,
+  "dataset_sha256": "1df57edf7c4184721c1a4d95d10dacc9c110e3573604e79cdce4c94d72619721",
+  "role": "Group-held-out internal subset; not independent acceptance."
+}

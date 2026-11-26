@@ -1,0 +1,24 @@
+{
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "train_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+  "training_rows": 57356,
+  "development_rows": 4909,
+  "model_verified_for_release": false,
+  "model_version": "message-0.20.0",
+  "model_sha256": "97850e14c3903c183a28053e0894b3b9bc67bb9ed5de4427d1593074d03bafe7",
+  "model_fitted_source_commit": "89b6d66a53b9d806df6702321d9b180803328f7a",
+  "evaluation_stage": "pending_internal_evaluation",
+  "status": "stored_pending_verification",
+  "uploaded_objects": 4,
+  "storage_synchronized": true,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "reserved_manual_email_scored": false,
+  "credentials_written_to_files": false,
+  "dvc_pointers": {
+    "data/intent-0.14.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: intent-0.14.0\n",
+    "artifacts/message-0.20.0.dvc": "outs:\n- md5: e7e1c703d1129098af536bc210ed2ab3.dir\n  size: 453890959\n  nfiles: 13\n  hash: md5\n  path: message-0.20.0\n"
+  },
+  "use": "Preserve and commit this exact selected model or failed-development report before any held-out evaluation. This is not acceptance evidence."
+}

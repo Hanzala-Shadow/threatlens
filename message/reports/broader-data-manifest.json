@@ -1,0 +1,183 @@
+{
+  "seed": 42,
+  "dataset_sha256": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+  "sources": [
+    {
+      "name": "imc25.csv",
+      "url": "https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/dataset/final_dataset_output.csv",
+      "sha256": "1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64",
+      "licence": "CC-BY-4.0",
+      "authors": "Agarwal, Papasavva, Suarez-Tangil, and Vasek (2025)",
+      "record": "https://doi.org/10.1145/3730567.3764431"
+    },
+    {
+      "name": "nus.zip",
+      "url": "https://raw.githubusercontent.com/kite1988/nus-sms-corpus/bf0a365170d324e61e4025edf363d400f1edd1a6/smsCorpus_en_xml_2015.03.09_all.zip",
+      "sha256": "bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc",
+      "licence": "Public research corpus; no explicit redistribution licence. Research only.",
+      "authors": "Tao Chen and Min-Yen Kan (2013)",
+      "record": "https://github.com/kite1988/nus-sms-corpus",
+      "label_note": "Personal conversation assumed benign; weak training labels and optional development diagnostic, never gold evaluation labels."
+    },
+    {
+      "name": "train-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset/resolve/9d7c131cc63187c54dfd069d8070776c82f0be45/data/train-00000-of-00001.parquet",
+      "sha256": "9fb92ea7e185297f4dd66442a7ed5f11ffc82d501c1ca2ea38385f430b9fe18e",
+      "licence": "MIT (dataset card)",
+      "authors": "Shariul Islam (2025)",
+      "record": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "label_note": "Explicit normal/promo/smish labels; collection method unspecified."
+    },
+    {
+      "name": "validation-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset/resolve/9d7c131cc63187c54dfd069d8070776c82f0be45/data/validation-00000-of-00001.parquet",
+      "sha256": "a6a652087bbc328618cc39720a3ec66be53e106d9184dcf83791bc4da705a1fc",
+      "licence": "MIT (dataset card)",
+      "authors": "Shariul Islam (2025)",
+      "record": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "label_note": "Explicit normal/promo/smish labels; collection method unspecified."
+    },
+    {
+      "name": "test-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset/resolve/9d7c131cc63187c54dfd069d8070776c82f0be45/data/test-00000-of-00001.parquet",
+      "sha256": "2719d61aaf82b4b38e256e7e0d5ecee4a19588a7f522b863c713a435d0dffa31",
+      "licence": "MIT (dataset card)",
+      "authors": "Shariul Islam (2025)",
+      "record": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "label_note": "Explicit normal/promo/smish labels; collection method unspecified."
+    },
+    {
+      "name": "phishing_messages.csv",
+      "url": "https://raw.githubusercontent.com/wspr-ncsu/sms-phishing/a4f18cedc9909cbf8234eea3c2028080a1e95cd4/phishing_messages.csv",
+      "sha256": "d125c394af792faeb2b71b3f7100cad3b4cece02aff78cb4ec1fb9e7db90f230",
+      "licence": "MIT",
+      "authors": "Nahapetyan et al. (IEEE Symposium on Security and Privacy, 2024)",
+      "record": "https://github.com/wspr-ncsu/sms-phishing",
+      "label_note": "Public gateway messages marked phishing by VirusTotal or APWG; language unverified."
+    },
+    {
+      "name": "pakistan-sms.csv",
+      "dataset_id": "pakistan_reviewed_sms_v1",
+      "url": "https://raw.githubusercontent.com/rafiyz/Spam-SMS/d3c4fda00b4b1a31d7ab9940a464189db28ba42e/sms.csv",
+      "sha256": "4c830e5f522cf232c10123af000a4d0db6f89767cdac3b04c176fd5a2c960770",
+      "record": "https://github.com/rafiyz/Spam-SMS",
+      "publication": "https://doi.org/10.1155/acis/4685873",
+      "authors": "Zaman et al. (2026)",
+      "licence": "Public academic research data; no explicit redistribution licence in repository.",
+      "annotation": "Paper reports two independent reviewers, adjudication, and Cohen kappa 0.91.",
+      "collection_dates": "Not established by the published data description."
+    }
+  ],
+  "source_commit": "9a427a534f8f8a90479831d958335149958ed0fd",
+  "reviewed_sms": {
+    "source": {
+      "name": "pakistan-sms.csv",
+      "dataset_id": "pakistan_reviewed_sms_v1",
+      "url": "https://raw.githubusercontent.com/rafiyz/Spam-SMS/d3c4fda00b4b1a31d7ab9940a464189db28ba42e/sms.csv",
+      "sha256": "4c830e5f522cf232c10123af000a4d0db6f89767cdac3b04c176fd5a2c960770",
+      "record": "https://github.com/rafiyz/Spam-SMS",
+      "publication": "https://doi.org/10.1155/acis/4685873",
+      "authors": "Zaman et al. (2026)",
+      "licence": "Public academic research data; no explicit redistribution licence in repository.",
+      "annotation": "Paper reports two independent reviewers, adjudication, and Cohen kappa 0.91.",
+      "collection_dates": "Not established by the published data description."
+    },
+    "training_sha256": "44a9777b13aaf415e7c7600a3a4f80efe42e66867dcdaf10e7204392c51741ce",
+    "evaluation_manifest_sha256": "12126127c89c21bd9ea28e161c8227cd7b710499503dd2e6a9525fec8a8dd727"
+  },
+  "excluded_imc_categories": [
+    "spam",
+    "wrong number",
+    "empty/unknown"
+  ],
+  "exact_label_conflicts_removed": 0,
+  "quarantined_rows": {
+    "frozen_evaluation_overlap": 3311,
+    "weak_duplicate_of_explicit_group": 23,
+    "conflicting_group_labels": 48
+  },
+  "evaluation_references": {
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a"
+  },
+  "group_overlap": 0,
+  "grouping": "canonical entities; combined templates; MinHash128 5-word Jaccard >=0.85",
+  "weak_negative_policy": "NUS conversations assumed benign; training weight 0.5. Optional group-held-out development diagnostic uses assumed labels, not gold truth. No NUS examples enter the test or external evaluation.",
+  "conversation_development": {
+    "rows": 7365,
+    "sha256": "ec28562092d83de6c3a537e02356849034f63ef4ad41f03b98ef0a39cfc9567c",
+    "label_policy": "Assumed benign; weak-label model-selection diagnostic only."
+  },
+  "weak_negative_sample_limit": 40000,
+  "gateway_sample_limit": 10000,
+  "gateway_policy": "Body only; sender, destination, identifiers and timestamps discarded. 15-1000 characters and >=95% ASCII; no manual language verification. Content-hash sampling before overlap exclusions.",
+  "splits": {
+    "train": {
+      "sha256": "760ebdce15c33c1de5b784b95e4d8ca5e73ba3332efe660e8255678f3a6badf5",
+      "class_counts": {
+        "1": 20715,
+        "0": 42336
+      },
+      "source_class_counts": {
+        "ncsu_gateway_phishing:1": 8158,
+        "imc25_smishing:1": 10417,
+        "enron_legitimate:0": 10245,
+        "pakistan_normal:0": 1350,
+        "pakistan_fraud:1": 650,
+        "smishdetect_english:1": 540,
+        "nazario_phishing:1": 950,
+        "smishdetect_english:0": 750,
+        "pakistan_promotional:0": 686,
+        "nus_weak_negative:0": 29305
+      },
+      "groups": 55084
+    },
+    "validation": {
+      "sha256": "6683769351b12b879d4e5ed21282dd0aaaa5d1c3bf211d03e7e4774b829ee594",
+      "class_counts": {
+        "1": 3167,
+        "0": 2345
+      },
+      "source_class_counts": {
+        "imc25_smishing:1": 2021,
+        "ncsu_gateway_phishing:1": 772,
+        "nazario_phishing:1": 203,
+        "enron_legitimate:0": 1801,
+        "smishdetect_english:1": 79,
+        "pakistan_promotional:0": 132,
+        "pakistan_normal:0": 271,
+        "pakistan_fraud:1": 92,
+        "smishdetect_english:0": 141
+      },
+      "groups": 4905
+    },
+    "test": {
+      "sha256": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+      "class_counts": {
+        "1": 3139,
+        "0": 2062
+      },
+      "source_class_counts": {
+        "imc25_smishing:1": 1683,
+        "ncsu_gateway_phishing:1": 1039,
+        "enron_legitimate:0": 1568,
+        "pakistan_promotional:0": 130,
+        "pakistan_normal:0": 227,
+        "pakistan_fraud:1": 124,
+        "nazario_phishing:1": 206,
+        "smishdetect_english:0": 137,
+        "smishdetect_english:1": 87
+      },
+      "groups": 4290
+    }
+  },
+  "limitations": [
+    "Research only: NUS has no explicit redistribution licence or phishing annotations.",
+    "SmishDetect collection and annotation methods are not established by its card.",
+    "Campaign grouping can miss duplicates; source-label confounding remains possible.",
+    "External SMS results are already observed; regression evidence only."
+  ]
+}

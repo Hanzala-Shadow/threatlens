@@ -1,0 +1,6 @@
+outs:
+- md5: dacd2f5ed85e275df7406072cb79f363.dir
+  size: 450159982
+  nfiles: 9
+  hash: md5
+  path: nli-encoder-0.16.0

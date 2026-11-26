@@ -1,0 +1,43 @@
+{
+  "model_version": "message-0.24.0",
+  "source_commit": "85df7764ca2169c130843dafdea5a5396919ff1e",
+  "policy_sha256": "57468f52f02be893a594c323fb9bbc7c2f8701bbb4b82fa638bf2d08cac0f4be",
+  "launcher_sha256": "08075d2052fcbf7cd320db9a77423fe9df2befc817059b0c1bbf928d29229bbb",
+  "retrieved_at_utc": "2026-11-10T22:22:20.539966+00:00",
+  "copied_original_files": {
+    "splits/train.csv": {
+      "sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+      "size": 18412209,
+      "origin": "unchanged completed TRAIN audit cloud root"
+    },
+    "splits/manifest.json": {
+      "sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+      "size": 19761,
+      "origin": "unchanged completed TRAIN audit cloud root"
+    }
+  },
+  "retrieved_original_files": {
+    "splits/validation.csv": {
+      "sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+      "md5": "423adf47b0c25fef0384298128aac7f3",
+      "size": 2489315
+    },
+    "development-conversations.csv": {
+      "sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+      "md5": "79edff3b6b3f4002e5fe0f3b6e66ad01",
+      "size": 2190511
+    }
+  },
+  "directory_md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir",
+  "directory_object_size": 21052,
+  "directory_object_gets": 1,
+  "data_object_gets": 2,
+  "whole_directory_pulled": false,
+  "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+  "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+  "cache_reused_read_only": "/content/threatlens-cpu-training-preparation-20261111/artifacts/nli-cache-0.18.0",
+  "provider_reused_read_only": "/content/threatlens-cpu-training-preparation-20261111/artifacts/nli-encoder-0.18.0",
+  "provider_feature_calls": 0,
+  "test_external_reserved_csv_reads": 0,
+  "environment_modified": false
+}

@@ -1,0 +1,9 @@
+{
+  "parent_model_version": "message-0.14.0",
+  "parent_model_sha256": "d32598f4301c322f0d47b5aac4b822cc5b84bdd1da3656ebc698519120d7739d",
+  "model_version": "message-0.15.0",
+  "development_false_positive_maximum": 0.005,
+  "stress_prevalences": [0.01, 0.05, 0.1],
+  "ranking": "Pass original development gates and the stricter explicit-negative budget; maximize weakest-population recall, overall recall, overall precision, then threshold.",
+  "use": "Reuse frozen weights. Select on development only. Prevalence values are sensitivity scenarios, not estimated deployment frequencies or acceptance criteria."
+}

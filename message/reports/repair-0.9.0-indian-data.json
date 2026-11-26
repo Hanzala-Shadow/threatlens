@@ -1,0 +1,81 @@
+{
+  "dataset_id": "smisdroid_indian_test_v1",
+  "source": "https://github.com/iritikrajput/smisdroid",
+  "source_revision": "c74137dbd620f01428aee9649a6f3d4237a075f5",
+  "source_url": "https://raw.githubusercontent.com/iritikrajput/smisdroid/c74137dbd620f01428aee9649a6f3d4237a075f5/model_training/testcase/test.csv",
+  "source_sha256": "9d7dfcb0df188309700f942956b373e5cb9ce9a5c37dc1ee16893756e08ef84a",
+  "publisher_category_counts": {
+    "benign": 1364,
+    "phishing_link": 383,
+    "account_block_scam": 154,
+    "fake_payment_portal": 311,
+    "impersonation": 390,
+    "kyc_scam": 398
+  },
+  "labels": "benign=0; five explicitly named financial fraud categories=1",
+  "exact_conflicts": 0,
+  "exclusions": {
+    "reference_rows": 342731,
+    "reference_overlap_rows_removed": 0,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "retained_rows": 2888,
+  "class_counts": {
+    "1": 1636,
+    "0": 1252
+  },
+  "group_counts": {
+    "1": 500,
+    "0": 415
+  },
+  "messages_sha256": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+  "frozen_model": {
+    "model_version": "message-0.9.0",
+    "model_sha256": "d3ea7e1d3530d842de9f96286e8756784acbf27e650ab691634f33cddf5b3c22",
+    "threshold": 0.9213585852125333,
+    "positive_class": 1,
+    "sklearn_version": "1.7.2",
+    "source_commit": "caf380a282d686d5b44db0d1a2c252eeafca1111",
+    "dataset_sha256": "1ada3435e44f2d6954c172181d24f86509188634141bab29f42585cd2b47377c",
+    "split_manifest_sha256": "9fbe9781a3870fea704cff53888228d9b62f8bfea7e863dc0f85a2dc02a72590",
+    "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+    "mlflow_run_id": null,
+    "feature_set": "financial_word_char",
+    "training_scope": "broader",
+    "weak_negative_training": true,
+    "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e"
+  },
+  "references": {
+    "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+    "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+    "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/broader-0.6.0/processed/messages.csv": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "data/repair-0.7.0/processed/messages.csv": "f11789540e5dec9cb4def6e08ad78c228f61eacf00ee2c98ccaff0c41961ae1e",
+    "data/repair-0.8.0/processed/messages.csv": "06e016c0e8558d8847b43171397ac47fccac4f748b6cbfb50429385c9300bb31",
+    "data/repair-0.9.0/processed/messages.csv": "1ada3435e44f2d6954c172181d24f86509188634141bab29f42585cd2b47377c"
+  },
+  "role": "Post-fit, separate-source publisher-labelled text evaluation; never fitted.",
+  "limitations": [
+    "Publisher describes curated financial messages; collection/generation are unaudited.",
+    "No independent human annotation review or explicit data redistribution licence found.",
+    "Private research evaluation only; no claim of representative real-world accuracy.",
+    "Approximate grouping can miss related campaigns."
+  ]
+}

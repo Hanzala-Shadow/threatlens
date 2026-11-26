@@ -1,0 +1,6 @@
+outs:
+- md5: 6f2c5cd1b8e21076d7d810247fab5543.dir
+  size: 75212076
+  nfiles: 155
+  hash: md5
+  path: verification-0.16.0

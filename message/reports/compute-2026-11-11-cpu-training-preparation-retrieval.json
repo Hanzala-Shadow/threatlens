@@ -1,0 +1,22 @@
+{
+  "stage": "cpu-training-preparation-2026-11-11",
+  "source_commit": "2d81aba5aa2992feaacd60ae09368fac17f517e8",
+  "policy_sha256": "80440ec6ec7cdae7b543e61270d4dd165e17297760376f3f25746ef46a968c4e",
+  "observed_at_utc": "2026-11-10T21:05:44.709197+00:00",
+  "empty_cache_before_pull": true,
+  "cache_files_before_pull": 0,
+  "objects": {
+    "cache": "0162e1bafb70c6fd2cb285610f3f07cb.dir",
+    "provider": "645af64dd1a6bd77a219583021227b8c.dir"
+  },
+  "allowed_pointers": [
+    "artifacts/nli-cache-0.18.0.dvc",
+    "artifacts/nli-encoder-0.18.0.dvc"
+  ],
+  "dataset_csv_reads": 0,
+  "provider_feature_calls": 0,
+  "classifier_fits": 0,
+  "accuracy_evaluations": 0,
+  "model_runs": 0,
+  "launcher_sha256": "ea9dfe9fd51483ba2780f82e3d3478a65a43abc9a626acc22d802a89975e6e29"
+}

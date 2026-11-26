@@ -1,0 +1,15 @@
+{
+  "status": "passed_cpu_pending_gpu_parity",
+  "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+  "provider_code_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+  "source_commit": "edd230114578d5cd349abf0ca369097543e20654",
+  "cases": 3,
+  "feature_dimensions": 40,
+  "cached_uncached_max_difference": 0.0,
+  "reordered_duplicate_max_difference": 0.0,
+  "tail_request_retained": true,
+  "inference_dtype": "float32",
+  "elapsed_seconds": 33.884671018997324,
+  "test_evaluated": false,
+  "external_evaluated": false
+}

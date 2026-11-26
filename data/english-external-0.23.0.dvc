@@ -1,0 +1,6 @@
+outs:
+- md5: 3d2e5b2ee27b460dbed2d5b060285a29.dir
+  size: 203694
+  nfiles: 4
+  hash: md5
+  path: english-external-0.23.0

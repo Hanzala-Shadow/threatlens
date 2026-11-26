@@ -1,0 +1,90 @@
+{
+  "model_version": "message-0.25.0",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "threshold": 0.6577501916311822,
+  "internal_policy_sha256": "83946f519c9c3aaf309a71c29e1a6cec9ea705e4dd970e1df4df81f7f01613c0",
+  "model_bound_reservation_sha256": "71363d74ae1b727ee49d554897222b60e4e2a9c9563eeda2821a9e565b317e5b",
+  "fresh_recovery_sha256": "2fd4b0377173e68ab2f703d21e235dee8e8308bdc88a9dce5af603de38023442",
+  "original_internal_test_sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+  "populations": {
+    "all": {
+      "precision": 0.9936930623686054,
+      "recall": 0.9298360655737705,
+      "f1": 0.9607046070460704,
+      "false_positive_rate": 0.006346967559943582,
+      "confusion_matrix": [
+        [
+          1409,
+          9
+        ],
+        [
+          107,
+          1418
+        ]
+      ],
+      "denominators": {
+        "precision": 1427,
+        "recall": 1525,
+        "false_positive_rate": 1418,
+        "sample_count": 2943
+      },
+      "targets_met": true
+    },
+    "email": {
+      "precision": 0.9479166666666666,
+      "recall": 0.9578947368421052,
+      "f1": 0.9528795811518325,
+      "false_positive_rate": 0.005924170616113744,
+      "confusion_matrix": [
+        [
+          839,
+          5
+        ],
+        [
+          4,
+          91
+        ]
+      ],
+      "denominators": {
+        "precision": 96,
+        "recall": 95,
+        "false_positive_rate": 844,
+        "sample_count": 939
+      },
+      "targets_met": true
+    },
+    "sms": {
+      "precision": 0.9969947407963937,
+      "recall": 0.9279720279720279,
+      "f1": 0.9612459253893517,
+      "false_positive_rate": 0.006968641114982578,
+      "confusion_matrix": [
+        [
+          570,
+          4
+        ],
+        [
+          103,
+          1327
+        ]
+      ],
+      "denominators": {
+        "precision": 1331,
+        "recall": 1430,
+        "false_positive_rate": 574,
+        "sample_count": 2004
+      },
+      "targets_met": true
+    }
+  },
+  "internal_targets_met": true,
+  "status": "pending_separate_external_protocol",
+  "reserved_scored": false,
+  "external_scored": false,
+  "model_run_created": false,
+  "release_accepted": false,
+  "limitations": [
+    "Original group-held-out internal set, not independent human acceptance.",
+    "Publisher labels and development sources do not establish genuine-device performance."
+  ]
+}

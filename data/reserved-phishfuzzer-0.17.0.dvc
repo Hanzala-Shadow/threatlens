@@ -1,0 +1,6 @@
+outs:
+- md5: 1cb7131bab5c1a6ba8a6683937960d75.dir
+  size: 8407253
+  nfiles: 4
+  hash: md5
+  path: reserved-phishfuzzer-0.17.0

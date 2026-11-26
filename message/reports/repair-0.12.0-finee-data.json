@@ -1,0 +1,34 @@
+{
+  "repository": "https://huggingface.co/datasets/Ranjit0034/finee-dataset",
+  "revision": "1ba5f56f22ee8fa28bbb77eac367dad9e078d877",
+  "file": "data/train.jsonl",
+  "sha256": "008cb55b8de5b4ab0e48c2cbb8b665e8bc277e46d309848adccb552515a791a2",
+  "bytes": 197977234,
+  "rows": 137267,
+  "licence": "Apache-2.0 (publisher dataset card)",
+  "author": "Ranjit Behera (2026)",
+  "role": "Assumed-benign transaction notifications; weak training/development only",
+  "limitations": [
+    "Entity-extraction corpus, without independently reviewed phishing/benign labels.",
+    "Publisher reports mostly grammar/Markov-generated examples and a small real component.",
+    "Generation, anonymization, and annotation claims are not independently audited.",
+    "Only the published train file is used; no claim of independent acceptance accuracy."
+  ],
+  "url": "https://huggingface.co/datasets/Ranjit0034/finee-dataset/resolve/1ba5f56f22ee8fa28bbb77eac367dad9e078d877/data/train.jsonl",
+  "accounting": {
+    "publisher_rows": 137267,
+    "non_latin_script_excluded": 37941,
+    "distinct_records": 96706,
+    "retained_before_overlap": 20000
+  },
+  "overlap": {
+    "reference_rows": 114774,
+    "reference_overlap_rows_removed": 0,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "fitting_rows": 15306,
+  "diagnostic_rows": 4694,
+  "retained_sha256": "1b8eea22d8a5f7e2a70e2100388355dad1d3227be25ae3b978a7122e51ab8937"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "dtype": "float32",
+  "source_commit": "d61b3bac36a95e0acf924eb770f377c91393963a",
+  "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+  "cache_code_sha256": "56ab1f5214bc49574b0bc74d864373b875b69169d7bb6bd8fd8e089086ce84f8",
+  "training_rows": 66,
+  "training_unique_projected_inputs": 66,
+  "gold_development_rows": 2,
+  "weak_development_rows": 4,
+  "chunk_size": 32,
+  "train_shards": 3,
+  "cached_uncached_max_absolute_difference": {
+    "train": 0.0,
+    "validation": 0.0,
+    "weak": 0.0
+  },
+  "test_embedded": false,
+  "external_embedded": false,
+  "classifier_fitted": false,
+  "use": "Feature numerical parity only; does not establish model accuracy."
+}

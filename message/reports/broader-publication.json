@@ -1,0 +1,22 @@
+{
+  "mlflow_run_id": "75707a10bb664df790926657dbf95630",
+  "validation_mlflow_run_id": "ea7eecf866a54a309b3e77c2ac1ca411",
+  "dvc_remote": "s3://dvc",
+  "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
+  "uploaded_objects": 154,
+  "fresh_model_retrieval": "passed",
+  "retrieved_model_version": "message-0.6.0",
+  "model_sha256": "8af84be84cfd1b9d9fd7e9eface95c226481d5e82c8a058ea91b9da5d6be3ab1",
+  "credentials_removed_from_runtime_config": true,
+  "verification_evidence": [
+    "artifacts/email-regression-0.6.0.json",
+    "artifacts/sms-text-regression-0.6.0.json",
+    "artifacts/proof-message-0.6.0/service-proof.json",
+    "artifacts/development-history.json"
+  ],
+  "hardware": {
+    "cpu_model": "AMD EPYC 7B12",
+    "logical_cpus": 2,
+    "openblas_threads": "2"
+  }
+}

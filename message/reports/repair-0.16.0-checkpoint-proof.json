@@ -1,0 +1,12 @@
+{
+  "status": "stored_verification_evidence",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "source_commit": "ef8785fe6e33ac68163b5c7c683bc6cff06f5c3c",
+  "uploaded_objects": 8,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "artifacts/proof-message-0.16.0.dvc": "outs:\n- md5: 8e8411db07fef27dce69940b9f4fe301.dir\n  size: 25818\n  nfiles: 5\n  hash: md5\n  path: proof-message-0.16.0\n",
+    "artifacts/cpu-batching-message-0.16.0.json.dvc": "outs:\n- md5: 20f556f1b8cb09cffcb1343756c41622\n  size: 430\n  hash: md5\n  path: cpu-batching-message-0.16.0.json\n",
+    "artifacts/nli-authored-diagnosis-message-0.16.0.json.dvc": "outs:\n- md5: 7af71cdd5ecb0ce660568550f8f7075b\n  size: 5921\n  hash: md5\n  path: nli-authored-diagnosis-message-0.16.0.json\n"
+  }
+}

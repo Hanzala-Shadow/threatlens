@@ -1,0 +1,27 @@
+{
+  "precision": 0.9895833333333334,
+  "recall": 1.0,
+  "f1": 0.9947643979057592,
+  "false_positive_rate": 0.001075268817204301,
+  "confusion_matrix": [
+    [
+      1858,
+      2
+    ],
+    [
+      0,
+      190
+    ]
+  ],
+  "denominators": {
+    "precision": 192,
+    "recall": 190,
+    "false_positive_rate": 1860,
+    "sample_count": 2050
+  },
+  "model_version": "message-0.6.0",
+  "model_sha256": "8af84be84cfd1b9d9fd7e9eface95c226481d5e82c8a058ea91b9da5d6be3ab1",
+  "threshold": 0.5948973281925909,
+  "dataset_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+  "source_commit": "9a427a534f8f8a90479831d958335149958ed0fd"
+}

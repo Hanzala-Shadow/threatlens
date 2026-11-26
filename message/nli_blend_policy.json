@@ -1,0 +1,19 @@
+{
+  "model_version": "message-0.20.0",
+  "hypothesis": "Retaining lexical features may recover the email and notification development separation missing from the NLI-only 0.19 trial, while a fixed convex blend allows nonlinear NLI interactions. This is an unproven development-only hypothesis.",
+  "input_snapshot": "Unchanged data/intent-0.14.0 and protected exclusions",
+  "feature_provider": "Unchanged 0.18 statement provider and verified training/development cache; lexical basis fitted on training text only",
+  "nli_columns": 40,
+  "histogram_weight": [0.1, 0.25, 0.5],
+  "linear_C": [1.0, 4.0],
+  "class_weight": [null, "balanced"],
+  "tree_parameters": {"max_depth": 3, "l2_regularization": 10.0},
+  "fixed_tree_parameters": "Unchanged NliHistogramClassifier: 200 iterations, learning rate 0.1, minimum leaf 30, 63 bins, no early stopping, seed 43",
+  "linear_parameters": "LogisticRegression on lexical plus forty NLI columns, max_iter=1000, seed=42",
+  "candidate_count": 12,
+  "training_weights": "Unchanged source-confidence weights are forwarded to both components; selected class balancing multiplies them.",
+  "blend": "Convex average of two independently fitted class probabilities. No fitted meta-classifier, in-sample stacking labels, new data, or altered feature provider.",
+  "selection": "Existing development threshold gates, explicit channel and weak-source gates, then weakest-channel F1, aggregate F1 and precision. Exact ties retain the first candidate. No regression or blind labels are used.",
+  "evaluation": "Freeze and privately back up a selected model before any held-out scoring. If all candidates fail development, preserve selection.json only. The reserved175 set stays unscored until every earlier gate passes.",
+  "compute": "Colab CPU only; unchanged cached NLI features, no encoder training or GPU allocation"
+}

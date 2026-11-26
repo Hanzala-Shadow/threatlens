@@ -1,0 +1,6 @@
+outs:
+- md5: f4092eb0b81e73060d809ca7b202c970.dir
+  size: 411340
+  nfiles: 4
+  hash: md5
+  path: malawi-external-0.22.0

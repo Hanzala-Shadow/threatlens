@@ -1,0 +1,77 @@
+{
+  "version": "message-0.25.0",
+  "stage": "first_fixed_external_verification",
+  "status": "precommitted_before_implementation_or_external_scoring",
+  "purpose": "Evaluate the already frozen .25 model on the pre-existing external and regression cohorts in a fixed order. This stage cannot select a model, change its threshold, score the reserved 175, or establish independent acceptance.",
+  "scope_basis": "The cohort names and gates come from the existing verification code and protected cohort manifests. Previous model held-out labels, scores, errors and outcomes do not choose this model, its parameters, this order or these gates.",
+  "fixed_model": {
+    "pipeline_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+    "threshold": 0.6577501916311822,
+    "pretest_manifest_sha256": "bf64b30e25f4e2d951b631f145e69ff3e4f389539314630298641dc57515ff87",
+    "model_pointer_sha256": "eb5294ecefada95f8be232078ed2373e9363d60994abc8af3b33a021b92ceda7",
+    "training_data_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "semantic_lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "required_prior_evidence": {
+    "model_bound_unscored_reservation_sha256": "71363d74ae1b727ee49d554897222b60e4e2a9c9563eeda2821a9e565b317e5b",
+    "first_internal_policy_sha256": "83946f519c9c3aaf309a71c29e1a6cec9ea705e4dd970e1df4df81f7f01613c0",
+    "first_internal_report_sha256": "69211391884c8cd466045e6befb9e537ec84ac17276fd2fde108ee8c78ff0dd1",
+    "first_internal_recovery_sha256": "2fd4b0377173e68ab2f703d21e235dee8e8308bdc88a9dce5af603de38023442",
+    "require_internal_all_email_sms_targets_met": true,
+    "require_reserved_scored_false": true
+  },
+  "fixed_source_pointers": {
+    "data/verification-0.23.0.dvc": "14d8672ce9f3fa0e3c4c11ec0dd078bd8031f9cdf47217ed5b5eb0b4baee7c04",
+    "data/splits.dvc": "d20466a8dc812220506c779967f9799e74c3032a60627ba84bed50f710ef20db",
+    "data/independent.dvc": "6631ed4012d77a9c48c0ab25058c781cffe146f3bf8a4eed2c619d62422dd0c0",
+    "data/pakistan.dvc": "e022d7385a677298843698512f2d6bc3d338c42f41a1cc53ed0900f691706fe8",
+    "data/broader-0.6.0.dvc": "094e47a73d95bbee9dd90170480de8ef79dda1fd5834b8615570e4ca1573a8e8",
+    "data/contact-0.13.0.dvc": "444014a9b4a90ba63b869c0e6723197ef01147646e6c386c5846f0d539abfbb3",
+    "data/indian-external-0.23.0.dvc": "2f09081a4ffdfd46da8480463c5b047ee90247b36d39e93d6b921acc65a7c8a6",
+    "data/malawi-external-0.23.0.dvc": "d55cca81bf37ecef6f43247579bf95fbdb80d24789307c160843f5b869315c80",
+    "data/bangladesh-external-0.23.0.dvc": "72a63fd44a8617ce238d28d640d55218227d5b7a81d0465cdd64fc053dabc7fe",
+    "data/english-external-0.23.0.dvc": "ae41f8d4b645d814bb0344f3411f6d1bf39d43c3feb261a629a37241b980c561",
+    "data/nest-external-0.23.0.dvc": "274d558f467ee155eb2a958b105347b40356603f24a16a2e31e5451f81ba6833"
+  },
+  "ordered_cohorts": [
+    {"name": "financial", "kind": "text_and_controlled_ocr", "path": "data/verification-0.23.0/evaluation", "manifest_sha256": "bc349acaa7bcbeda64e00ba90085d22c4f3c3df82a5efb3aa29efc245901afd1", "gates": ["text", "screenshots"]},
+    {"name": "email", "kind": "text", "path": "data/splits/test.csv", "input_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45", "gates": ["all"]},
+    {"name": "sms", "kind": "text", "path": "data/independent/messages.csv", "input_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438", "gates": ["all"]},
+    {"name": "regional", "kind": "text", "path": "data/pakistan/evaluation/messages.csv", "input_sha256": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3", "gates": ["all"]},
+    {"name": "previous_internal", "kind": "text_regression", "path": "data/broader-0.6.0/splits/test.csv", "input_sha256": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f", "gates": ["all"]},
+    {"name": "exais", "kind": "negative_only", "path": "data/verification-0.23.0/exais/messages.csv", "input_sha256": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174", "gates": ["legitimate_fpr_only"]},
+    {"name": "contact_internal", "kind": "text_regression", "path": "data/contact-0.13.0/splits/test.csv", "input_sha256": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0", "gates": ["all"]},
+    {"name": "indian", "kind": "text", "path": "data/indian-external-0.23.0", "manifest_sha256": "615d4be049fc553d3e9abe8feebde672e989fc6de42907d8ba54f8a1664e960f", "messages_sha256": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185", "gates": ["all"]},
+    {"name": "malawi", "kind": "text_with_source_subsets", "path": "data/malawi-external-0.23.0", "manifest_sha256": "36d4d22a22f55c1e2fb6442a868419b53f2708ea084686eb66a9538e90f43f9e", "messages_sha256": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229", "gates": ["all", "malawi_human", "malawi_telco_legitimate_fpr_only"]},
+    {"name": "bangladesh", "kind": "text_with_group_representatives", "path": "data/bangladesh-external-0.23.0", "manifest_sha256": "e931acdca99502bfaea4f4b7455215668939a7b517bd24cb0e64274807f924d0", "messages_sha256": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1", "gates": ["all", "group_representatives"]},
+    {"name": "english", "kind": "text", "path": "data/english-external-0.23.0", "manifest_sha256": "afa2b33f2b8ee0cc214cc3afcc49dfc448042192d322d1e2d9c19eb4adf6d136", "messages_sha256": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5", "gates": ["all"]},
+    {"name": "nest", "kind": "text_group_representatives_and_controlled_ocr", "path": "data/nest-external-0.23.0", "manifest_sha256": "c40b7817e78122d95a5bbd8dde47cf81ccb40d48541dc9bd14bbd6edaafc7d11", "messages_sha256": "fff53fb4a75d327dd3926866287b6d1975950627489b2f0bb8f57098bb5dfc06", "gates": ["all", "group_representatives", "screenshots"]}
+  ],
+  "gate_policy": {
+    "precision_minimum": 0.9,
+    "recall_minimum": 0.85,
+    "legitimate_false_positive_rate_maximum": 0.05,
+    "zero_denominator": "Every relevant gate fails when its denominator is zero; negative-only checks require a nonzero legitimate denominator and do not claim recall or precision.",
+    "point_estimates": "Apply the unchanged targets to each listed populated cohort and subtype independently. OCR screenshots require every image to yield a nonempty score; count empty OCR as an error.",
+    "all_pass_required": true
+  },
+  "ordered_work": [
+    "Before any external inference, verify the exact first .25 internal report, model-bound unscored reservation, pretest manifest, model/policy hashes, unchanged original cohort pointers and each allowlisted input's actual DVC MD5, size and SHA-256. Never use a .23 model-bound manifest as .25 model authority.",
+    "Use a fresh private cloud output root and CPU with the pinned dependency lock. Fetch only the fixed original inputs needed for each cohort. Do not retrieve old predictions or scores and do not score the original internal test again.",
+    "Score each cohort in the fixed order once at the frozen threshold; privately checkpoint every completed first cohort before the next. Continue the fixed list after a numerical failure to preserve a complete first assessment, but stop on integrity or execution failure. A started cohort with no durable completion marker is indeterminate and must not be automatically repeated.",
+    "Privately preserve original per-cohort thin aggregates, limitations, retrieval evidence and any cloud-only row predictions. Commit and synchronize each original first receipt and pointer to both existing private mirrors before reading that cohort's original aggregate Content/Raw. Verify actual individual byte sizes, MD5 and SHA-256 before copying original thin proof bytes into the mirrors.",
+    "After all fixed cohorts have completed, write one summary from their original aggregates and unchanged gate definitions. Failure of any gate blocks .25 reserved scoring and release; passing allows only a separate precommitted reserved-source protocol and remaining independent review. No model rerun, refit, threshold adjustment or acceptance claim follows."
+  ],
+  "not_in_this_stage": [
+    "The already completed .25 original internal test, including any repeat inference for internal source subsets",
+    "The reserved 175 messages or their row-level predictions",
+    "New candidate fitting, development reselection, feature, label, weight, provider or threshold changes",
+    "Model tracking run, release or independent acceptance claim"
+  ],
+  "release_limitations": [
+    "The three earlier internal source subsets were not separately scored in the first .25 internal stage; this protocol neither replays its 2,943 rows nor claims those subset gates passed. Any necessary nonduplicate evidence remains a separate prerequisite.",
+    "Publisher labels and existing regression cohorts are not independent ThreatLens human adjudication.",
+    "Controlled OCR renderings are not genuine device captures. Real CPU HTTP, OCR and QR endpoint proof, independent human labels and review, genuine device captures and the original reserved-source gate remain required."
+  ]
+}

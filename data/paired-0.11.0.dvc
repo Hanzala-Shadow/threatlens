@@ -1,0 +1,6 @@
+outs:
+- md5: 95012ed60d768bafaa052f2f4c4e7d42.dir
+  size: 57159872
+  nfiles: 138
+  hash: md5
+  path: paired-0.11.0

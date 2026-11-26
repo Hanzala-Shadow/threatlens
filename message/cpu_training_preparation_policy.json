@@ -1,0 +1,61 @@
+{
+  "stage": "cpu-training-preparation-2026-11-11",
+  "purpose": "Restore unchanged training/development feature-cache and frozen-provider objects into a fresh CPU workspace after provider runtime loss, and verify their integrity without dataset CSV reads, inference or fitting.",
+  "motivation": {
+    "runtime_inventory": "message/reports/compute-2026-11-11-cpu-fallback-inventory.json",
+    "runtime_inventory_sha256": "bd19c967b946d4ed55af99d1f3df49b4e1e104c163899a2d9fcec0192c54e1d4",
+    "cache_metadata": "message/reports/repair-0.18.0-cache-manifest.json",
+    "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+    "loader_inspection": "The existing nli_cache.load fingerprint path calls finetune.validated_data, which opens train, validation and test CSVs for split validation. This recovery stage instead verifies only the already preserved cache/provider bytes and probability invariants. It makes no claim that earlier fitting used test labels for model selection.",
+    "inspected_finetune_code_sha256": "2111a6fa7db69c283963979c1e2a9ec1df2db01c4ee856725eaac29ef2917a25"
+  },
+  "python_version": "3.11.14",
+  "dependency_lock": {
+    "path": "message/requirements-semantic.lock",
+    "sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "objects": {
+    "cache": {
+      "pointer": "artifacts/nli-cache-0.18.0.dvc",
+      "pointer_sha256": "57e2f1e0e9970e30492abc1932b0ab883943a4ae1c2c74429931ae58984f7c9b",
+      "directory": "artifacts/nli-cache-0.18.0",
+      "md5": "0162e1bafb70c6fd2cb285610f3f07cb.dir",
+      "files": 74,
+      "bytes": 22955604,
+      "manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462"
+    },
+    "provider": {
+      "pointer": "artifacts/nli-encoder-0.18.0.dvc",
+      "pointer_sha256": "1590687cb9e82056b10bc3f6e7e6b13d09ed6cc4ec9bb00f9d935c7c079a3449",
+      "directory": "artifacts/nli-encoder-0.18.0",
+      "md5": "645af64dd1a6bd77a219583021227b8c.dir",
+      "files": 9,
+      "bytes": 450160315,
+      "manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87"
+    }
+  },
+  "cache_populations": {
+    "train": {"rows": 57356, "unique_inputs": 54885, "shards": 54, "matrix_sha256": "a840c252c893d10492a516cb275e43304ec49433db537e13ec37167dcd0a0a79"},
+    "validation": {"rows": 4909, "unique_inputs": 4518, "shards": 5, "matrix_sha256": "8f214d55abd1e3f016bbcfd630d9ae31c26b432677290d203dd871f68ec67ae7"},
+    "weak": {"rows": 10930, "unique_inputs": 10763, "shards": 11, "matrix_sha256": "2ce6d5ab2a3708256e9c09efab026ab53538b57eb86a46cb4bd3ccb031966744"}
+  },
+  "feature_columns": 40,
+  "feature_dtype": "float32",
+  "chunk_size": 1024,
+  "probability_sum_tolerance": 0.00001,
+  "cache_runtime_versions": {"numpy": "2.2.6", "torch": "2.10.0", "transformers": "5.22.2", "tokenizers": "0.23.3", "safetensors": "0.8.0"},
+  "frozen_code": {
+    "nli_cache.py": "56ab1f5214bc49574b0bc74d864373b875b69169d7bb6bd8fd8e089086ce84f8",
+    "nli_statements.py": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "nli_features.py": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "financial_features.py": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "features.py": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f"
+  },
+  "verification": "Use a new cloud checkout, isolated environment and actual empty DVC cache. Pull only the two pinned object directories. Independently verify each .dir object MD5, every referenced file MD5, exact file membership/count/total size and original manifest SHA. Verify original cache fingerprints and all consolidated/shard float32 matrices, dimensions, finite [0,1] probabilities and three-class sums. Validate provider manifest and asset SHA values without constructing an encoder. Report only original byte bindings, counts and integrity status; export no arrays or weights.",
+  "execution_budget": {"classifier_candidates": 0, "classifier_fits": 0, "provider_feature_calls": 0, "accuracy_evaluations": 0, "dataset_csv_reads": 0, "threshold_searches": 0, "model_runs": 0},
+  "forbidden": ["Calling nli_cache.load/prepare, finetune.validated_data, model deserialization, embeddings or training/evaluation entry points", "Retrieving training-data, verification, model or reserved directories during this stage", "Reading dataset text, labels, predictions or held-out feature matrices", "Changing original data/cache/provider/feature/policy bytes or old version-bound guards", "Selecting classifier features, weights, candidates or thresholds from this integrity report"],
+  "stopping_rule": "Stop on any code/dependency/manifest/object/array mismatch and preserve the failure with first bytes intact. Repair failed retrieval/publication only; never regenerate a missing or mismatched feature shard or repeat a successful integrity stage. No model artifact or held-out scoring is permitted.",
+  "preservation": "Write the first integrity aggregate once, checkpoint it privately, then commit and mirror its original thin receipt/pointer before retrieving the original aggregate. Token use is hidden and memory/environment only, cleared when the stage ends. No new MLflow model run.",
+  "future_work": "This stage restores compute inputs only. A fresh classifier requires its own separately committed training/development-only hypothesis, fixed budget, failed-selection/report-only conditions, private freeze and original verification. Existing .90 precision/.85 recall/.05 legitimate-FPR and independent acceptance requirements stay unchanged. All rejected candidates remain blocked."
+}

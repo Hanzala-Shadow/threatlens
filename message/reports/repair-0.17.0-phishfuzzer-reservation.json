@@ -1,0 +1,38 @@
+{
+  "record": "https://github.com/DataPhish/PhishFuzzer",
+  "paper": "https://arxiv.org/abs/2511.21448v5",
+  "revision": "2dd52fdc47589b15d8e2a35a1aa6e9e8bd68aae5",
+  "file": "PhishFuzzer_emails_original_seed_v1.json",
+  "bytes": 8218997,
+  "sha256": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+  "licence": "CC BY-NC 4.0; third-party source terms remain applicable (publisher)",
+  "authors": "Toth, Gruschka and Bisztray (2026)",
+  "source_counts": {
+    "publisher_rows": 3300,
+    "manual_rows": 300,
+    "eligible_rows_before_deduplication": 178,
+    "exclusions": {
+      "non_english": 35,
+      "ordinary_spam": 85,
+      "unverified_creator": 2,
+      "public_aggregation": 3000
+    },
+    "exact_conflicts": 0,
+    "unique_rows": 176
+  },
+  "candidate_class_counts": {
+    "1": 89,
+    "0": 87
+  },
+  "candidates_sha256": "13b699c4372afc23c0e99f964c59e6583d828a3b098afc8c380da3f0eb94bfd4",
+  "lineage_sha256": "c14b50719181f02d7aa5cedd9284d437e41abb11f5bc5d84350d3ca914d72041",
+  "selection_code_sha256": "628434f3830df3c42c6fd77f8f0a293ec93d8c5055903da3c4d34f415cf26282",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "reservation_source_commit": "33e49c5d4cdc324f185b6fd93cc04deaa617f237",
+  "quarantine_status": "pending_before_any_prediction",
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "fitting_use": "excluded",
+  "role": "Reserve original publisher source and deterministic candidates before any model predictions."
+}

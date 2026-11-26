@@ -1,0 +1,16 @@
+{
+  "status": "stored_frozen_unscored_cohort",
+  "model_version": "message-0.17.0",
+  "model_sha256": "64854d0fd5b318236c5f7594d8eab31451139b8c73521082b2d832e83ebd06ab",
+  "threshold": 0.8061479955438224,
+  "cohort_manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+  "messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+  "retained_rows": 175,
+  "uploaded_objects": 4,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "data/phishfuzzer-external-0.17.0.dvc": "outs:\n- md5: bd9804631dd3a547daab43b0941cb6f4.dir\n  size: 8420875\n  nfiles: 4\n  hash: md5\n  path: phishfuzzer-external-0.17.0\n"
+  },
+  "test_evaluated": false,
+  "external_evaluated": false
+}

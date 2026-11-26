@@ -1,0 +1,15 @@
+{
+  "status": "passed_recovery_before_continuation",
+  "time_utc": "2026-11-09T20:20:20.657790+00:00",
+  "source_commit": "9e9069cd02adaafd4bdec518da81edeccea07176",
+  "model_sha256": "0a12a62e4328007ad3e55f70069b5c532851521b05c36f4fd5f8150e35f10283",
+  "threshold": 0.7956291762774095,
+  "mlflow_run_id": "40325eb23b40489ab2f98308335f4495",
+  "original_stop_audit_sha256": "12f2800de7b22a030718163e1a85728769d8dd75648228f8d082fed0d1f978dd",
+  "completed_reports_recovered_unchanged": 5,
+  "protected_evaluation_references_verified": 30,
+  "accuracy_recomputed": false,
+  "reserved_175": "unscored",
+  "credentials_removed": true,
+  "note": "Model and original evidence restored in a separate Colab checkout; no accuracy inference or acceptance claim."
+}

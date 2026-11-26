@@ -1,0 +1,20 @@
+{
+  "model_version": "message-0.22.0",
+  "hypothesis": "The original development selection can pass a channel precision point target with little finite-sample margin: 0.21 development email had 78 true positives and 8 false positives. A fixed uncertainty filter on every gold channel may reject fragile choices. This is a development-only hypothesis, not an acceptance claim.",
+  "input_snapshot": "Unchanged training/development groups, protected exclusions and verified CPU NLI cache. No internal, regression or blind labels enter fitting or selection.",
+  "histogram_weight": [0.1],
+  "linear_C": [1.0, 4.0],
+  "class_weight": [null, "balanced"],
+  "source_balance_power": [0.0, 0.5, 1.0],
+  "family_prefixes": {"finee_weak_negative": "finee_weak_negative", "fintech_": "fintech", "pakistan_": "pakistan", "notification_synthetic": "notification"},
+  "candidate_count": 12,
+  "nli_columns": 40,
+  "tree_parameters": {"max_depth": 3, "l2_regularization": 10.0},
+  "wilson_z": 1.959963984540054,
+  "confidence_populations": ["all", "email", "sms"],
+  "development_filter": "In addition to every unchanged point gate, require two-sided 95% Wilson lower bounds for precision and recall and upper bound for legitimate FPR to meet the existing targets in all gold development rows and separately email/SMS. Zero denominators fail. Weak and authored subset gates remain unchanged.",
+  "selection": "Unchanged midpoint threshold candidates and ranking: feasible gates, weakest-channel F1, aggregate F1 and precision; exact ties retain first candidate. Filter and z are fixed before fitting, never chosen against internal or regression labels.",
+  "training": "Fresh twelve source-balanced blend fits under the original 0.21 training-weight formula and confidence weights. Frozen source-balance code, feature/provider/blend/tree code and parameters remain unchanged. Never recalibrate or rewrite a rejected model.",
+  "evaluation": "CPU cached train/development only, deferred evaluation, no tracking during fitting. If none passes, preserve selection.json only. Power-zero controls do not advance to held-out scoring. Freeze, privately back up and commit exact selected non-control metadata before first internal scoring. Reserved175 stays unscored until all earlier gates pass and exact model membership is committed.",
+  "limitations": "Wilson bounds are an additional development heuristic. Correlated campaigns, source shift and uncertain labels limit binomial interpretations. Acceptance gates and independent human/device requirements remain unchanged."
+}

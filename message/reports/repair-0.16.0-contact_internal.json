@@ -1,0 +1,33 @@
+{
+  "precision": 0.981214504150284,
+  "recall": 0.9529062367416207,
+  "f1": 0.9668532070598365,
+  "false_positive_rate": 0.02250130821559393,
+  "confusion_matrix": [
+    [
+      1868,
+      43
+    ],
+    [
+      111,
+      2246
+    ]
+  ],
+  "denominators": {
+    "precision": 2289,
+    "recall": 2357,
+    "false_positive_rate": 1911,
+    "sample_count": 4268
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "dataset_sha256": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 1,
+    "gpu_cpu_max_score_difference": 7.75104959438444e-07,
+    "boundary_margin": 0.0002
+  },
+  "role": "Previous group-held-out internal regression."
+}

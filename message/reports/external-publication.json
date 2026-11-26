@@ -1,0 +1,18 @@
+{
+  "dataset_id": "roman_urdu_external_v1",
+  "model_version": "message-0.6.0",
+  "model_sha256": "8af84be84cfd1b9d9fd7e9eface95c226481d5e82c8a058ea91b9da5d6be3ab1",
+  "model_run_id": "75707a10bb664df790926657dbf95630",
+  "validation_run_id": "e764268d12b14f2ca6a8ca9c6460d1c9",
+  "uploaded_objects": 135,
+  "synchronized_targets": [
+    "data/roman-urdu-external",
+    "data/broader-0.4.0"
+  ],
+  "dvc_synchronization": "passed",
+  "runtime_credentials_removed": true,
+  "source_commit": "c81bd8789d884789830f4f84dcbf502ba0588eab",
+  "dataset_manifest_sha256": "6d7b7acdc77a26c99817b7530258e3402bbdf6e1860ee51f0d58c4ffd2d074be",
+  "report_sha256": "fd9a32f53ef7c9ca743f11397b45d2074c3b9049f9b6332ca1044da303d88e0e",
+  "unchanged_model_artifact": true
+}

@@ -1,0 +1,32 @@
+{
+  "models": {
+    "message-0.7.0": "8fc2d444451949888aea6d930670e89f",
+    "message-0.8.0": "cafd60e144d4419fb59ff2abf67f3b52"
+  },
+  "publication": {
+    "mlflow_run_id": "cafd60e144d4419fb59ff2abf67f3b52",
+    "validation_mlflow_run_id": "fc2373b472ad4e8da623a3029e95cb41",
+    "dvc_remote": "s3://dvc",
+    "dvc_endpoint": "https://dagshub.com/Hanzala-Shadow/threatlens.s3",
+    "uploaded_objects": 153,
+    "fresh_model_retrieval": "passed",
+    "retrieved_model_version": "message-0.8.0",
+    "model_sha256": "24afb37acfbb5a3a241e45f78a09daf37af7ac5a824c247992bae02bd3874b4e",
+    "credentials_removed_from_runtime_config": true,
+    "verification_evidence": [
+      "artifacts/verification-message-0.8.0/roman_internal.json",
+      "artifacts/verification-message-0.8.0/email.json",
+      "artifacts/verification-message-0.8.0/sms.json",
+      "artifacts/verification-message-0.8.0/regional.json",
+      "artifacts/verification-message-0.8.0/previous_internal.json",
+      "artifacts/verification-message-0.8.0/exais.json",
+      "artifacts/verification-message-0.8.0/summary.json",
+      "artifacts/proof-message-0.8.0/service-proof.json"
+    ],
+    "hardware": {
+      "cpu_model": "AMD EPYC 7B12",
+      "logical_cpus": 2,
+      "openblas_threads": "2"
+    }
+  }
+}

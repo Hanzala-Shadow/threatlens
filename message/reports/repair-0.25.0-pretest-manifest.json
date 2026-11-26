@@ -1,0 +1,227 @@
+{
+  "model_version": "message-0.25.0",
+  "classifier_family": "lexical_nli_conditional_linear",
+  "training_objective_experiment": "conditional_lexical_nli_interactions",
+  "experiment_protocol_sha256": "448e9083ba374a2620c64388997d637b02f5a52eafa84b72c8a2b813d944be43",
+  "conditional_code": {
+    "conditional_nli.py": "066378044ebaf29212995ae3d8041c5607f24d6251bb8bc0e0288ef9925912ae",
+    "conditional_nli_train.py": "a723f511826c5506d6b293fcd52ccb53d59a42470acf1bdc384aa0dd2623d033",
+    "multiview_train.py": "51aa265331cf9f6c0384777377272044313c2c5df200d72c668f251da07c21aa",
+    "model.py": "66d9b52fb4e883e6222cd655870d817436be903b0c1dc66ace6813e7277589a6",
+    "train.py": "c7622a2083de7f04650d5a622ee3ba95b61e3eb00ac299171a72c05ac68490aa"
+  },
+  "frozen_code": {
+    "nli_statements.py": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "nli_features.py": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "financial_features.py": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "features.py": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "semantic.py": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+    "nli_blend.py": "262377712d3bcf1bcf4956688eb8a1815c55244c4e617385070826c2f600887f",
+    "nli_histogram.py": "920d965d8b8f2ca93396abffd9248ee4622dcb22f53e60ec9920efdbf1240c21",
+    "source_balance.py": "9c2678247fe39372a4ada724bf14618aad2ed58f7925dbc2fee7322ff0e2e834",
+    "row_count_balance.py": "30d35b31593237ba1b9943c1deb1dd6aeb10b72503f75154c5607c9e00ea77cb",
+    "channel_stability.py": "ff74d50798fef8849cd6026b901ce0537e3295279f8e826f4039dfab5b4f4efe",
+    "channel_stability_policy.json": "2132a08f1d884259c89fa8dcccca61211826c631949e31edfd214876d013bd61",
+    "selection.py": "ecc1ab5c10ce1b7590b04707dd3ba5a03db9deb268cca9f7643c2aaefe3b89a7",
+    "acceptance.json": "6ff3225fed54a1fb269a578019282d18b753cc6e9c4c14d43212f4aba83a22f7"
+  },
+  "input_snapshot": {
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "data_pointer": {
+      "path": "data/intent-0.14.0.dvc",
+      "sha256": "c0f649d7acbb90cca15aa3e6b44cfdfcf6a18aa28b1bfd2a8f13c87b4e456f79",
+      "md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir"
+    },
+    "cache_pointer": {
+      "path": "artifacts/nli-cache-0.18.0.dvc",
+      "sha256": "57e2f1e0e9970e30492abc1932b0ab883943a4ae1c2c74429931ae58984f7c9b",
+      "md5": "0162e1bafb70c6fd2cb285610f3f07cb.dir"
+    },
+    "provider_pointer": {
+      "path": "artifacts/nli-encoder-0.18.0.dvc",
+      "sha256": "1590687cb9e82056b10bc3f6e7e6b13d09ed6cc4ec9bb00f9d935c7c079a3449",
+      "md5": "645af64dd1a6bd77a219583021227b8c.dir"
+    },
+    "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+    "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+    "populations": {
+      "train": {
+        "rows": 57356,
+        "input_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "matrix_sha256": "a840c252c893d10492a516cb275e43304ec49433db537e13ec37167dcd0a0a79"
+      },
+      "validation": {
+        "rows": 4909,
+        "input_sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+        "matrix_sha256": "8f214d55abd1e3f016bbcfd630d9ae31c26b432677290d203dd871f68ec67ae7"
+      },
+      "weak": {
+        "rows": 10930,
+        "input_sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+        "matrix_sha256": "2ce6d5ab2a3708256e9c09efab026ab53538b57eb86a46cb4bd3ccb031966744"
+      }
+    },
+    "training_source_counts": {
+      "imc25_smishing": 3982,
+      "fintech_safe": 988,
+      "pakistan_fraud": 245,
+      "enron_legitimate": 3768,
+      "smishdetect_english": 476,
+      "notification_synthetic_v2": 400,
+      "fintech_fraud": 509,
+      "ncsu_gateway_phishing": 2163,
+      "nazario_phishing": 342,
+      "roman_training": 289,
+      "pakistan_normal": 536,
+      "pakistan_promotional": 225,
+      "nus_weak_negative": 29287,
+      "finee_weak_negative_phone": 2865,
+      "finee_weak_negative_number": 1355,
+      "finee_weak_negative_url": 5627,
+      "finee_weak_negative": 2857,
+      "finee_weak_negative_email": 1442
+    },
+    "original_confidence_weight_policy": {
+      "fintech_": 5.0,
+      "roman_training": 5.0,
+      "nus_weak_negative": 0.5,
+      "notification_synthetic": 5.0,
+      "notification_synthetic_v2": 5.0,
+      "finee_weak_negative": 0.5
+    },
+    "original_total_weight": 44383.5,
+    "original_reserved_exclusion_evidence": {
+      "data/phishfuzzer-external-0.17.0": {
+        "manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+        "messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+        "lineage_sha256": "e4d918e4ea5476c7d3f519fc1277abb79e33540ef4e23434e5d0108b81a3b795",
+        "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+        "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+        "role": "Frozen unscored cohort; excluded from fitting and threshold selection."
+      }
+    }
+  },
+  "input_snapshot_sha256": "5ccae0c3caff1481ecf6656168cd894b5ada72e0cb9a5d459e9def2c5a46f64c",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "lock_sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef",
+  "source_commit": "ddce169d26af379a5f40010f755af7a60ddb58e2",
+  "fitting_device": "cpu",
+  "conditional_parameters": {
+    "C": 4.0,
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "fit_evidence": {
+    "original_rows": 57356,
+    "original_class_counts": [
+      49581,
+      7775
+    ],
+    "original_total_weight": 44383.5,
+    "original_weight_sha256": "618c9e78ba0594a81e3f706d179ae1bef92aaab7c84ca5cd7deb3b6d7011e720",
+    "original_features": 200040,
+    "interaction_features": 600040
+  },
+  "fit_evidence_sha256": "8eeb9926f817b5b4a564d9ad2c8361e2bb131cdc9ee90707832338d5573ef197",
+  "channel_stability": {
+    "z": 1.959963984540054,
+    "targets_met": true,
+    "populations": {
+      "all": {
+        "precision_lower": 0.9966437029650305,
+        "recall_lower": 0.9652375400525011,
+        "false_positive_rate_upper": 0.008783474248100092,
+        "predicted_positives": 3483,
+        "true_positives": 3478,
+        "false_positives": 5,
+        "positive_labels": 3581,
+        "negative_labels": 1328
+      },
+      "email": {
+        "precision_lower": 0.9101541722024686,
+        "recall_lower": 0.8929155395249817,
+        "false_positive_rate_upper": 0.008753451533848511,
+        "predicted_positives": 77,
+        "true_positives": 75,
+        "false_positives": 2,
+        "positive_labels": 78,
+        "negative_labels": 829
+      },
+      "sms": {
+        "precision_lower": 0.9974134027142332,
+        "recall_lower": 0.9654008195020617,
+        "false_positive_rate_upper": 0.01752499953388424,
+        "predicted_positives": 3406,
+        "true_positives": 3403,
+        "false_positives": 3,
+        "positive_labels": 3503,
+        "negative_labels": 499
+      }
+    },
+    "role": "Gold development filter only; not independent acceptance"
+  },
+  "development_targets_met": true,
+  "worst_channel_f1": 0.9333333333333333,
+  "evaluation_stage": "pending_internal_evaluation",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "threshold": 0.6577501916311822,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "mlflow_run_id": null,
+  "feature_set": "lexical_nli_conditional",
+  "encoder": {
+    "repository": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "licence": "MIT (publisher model card)",
+    "files": {
+      "config.json": "79862295be1538a947e0f56d495ef8d658c3eaebcfb42c7ad96229d195ca745d",
+      "model.safetensors": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+      "tokenizer.json": "098c131bb4423163db239755e309facaa6850059f850f9f3d88a78344a4b631c",
+      "tokenizer_config.json": "86139ce1f39e814bcdb99a6fe30c0c4983911508aad07417e616d994fb74eb25",
+      "special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "README.md": "f28aebb1babf603b5c5c107670645f2b00e09a2e9a39132293ad0a9a7ab6fa34"
+    },
+    "parent_provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+    "kind": "frozen_statement_nli_message_intent",
+    "hypotheses": [
+      "You must disclose your password.",
+      "You must share your security code.",
+      "You must pay a fee before you receive money.",
+      "You must open a link to avoid your account being suspended.",
+      "A payment has already been completed.",
+      "You should not share security codes.",
+      "You are being informed about your account.",
+      "You are discussing a routine work matter."
+    ],
+    "provider_code_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "base_feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "inference_dtype": "float32",
+    "pair_batch_size": 32,
+    "window_policy": "256-token pairs; head and tail above 192 premise tokens.",
+    "aggregation": "Mean relation probabilities, max entailment and min contradiction.",
+    "feature_cache": "Score unique projected text in token-length order; restore every row.",
+    "use": "Unchanged pretrained weights; downstream training/development fit the classifier.",
+    "limitations": [
+      "Statements were studied on authored diagnostics, not independent accuracy data.",
+      "NLI relation scores can be wrong and are not phishing probabilities.",
+      "Encoder pretraining overlap, source labels and transfer remain unaudited."
+    ]
+  },
+  "semantic_dependency_versions": {
+    "torch": "2.10.0",
+    "transformers": "5.22.2",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0"
+  },
+  "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+  "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+  "intent_preprocessing_sha256": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+  "nli_preprocessing_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "nli_statement_preprocessing_sha256": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+  "semantic_preprocessing_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3"
+}

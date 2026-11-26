@@ -1,0 +1,2508 @@
+{
+  "model_version": "message-0.11.0",
+  "source_commit": "6d95186680516959d8dea5c84189987601cc4bf3",
+  "threshold_rule": "Meet development targets overall and for both channels; then maximize weakest-channel F1, aggregate F1, precision, and threshold.",
+  "candidates": [
+    {
+      "feature_set": "financial_word_char",
+      "C": 1.0,
+      "class_weight": null,
+      "weak_negative_training": true,
+      "threshold": 0.6286887983429277,
+      "validation": {
+        "precision": 0.9962911451089476,
+        "recall": 0.9433713784021072,
+        "f1": 0.9691093573844419,
+        "false_positive_rate": 0.004046535154274153,
+        "confusion_matrix": [
+          [
+            1969,
+            8
+          ],
+          [
+            129,
+            2149
+          ]
+        ],
+        "denominators": {
+          "precision": 2157,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.9637305699481865,
+      "channels": {
+        "email": {
+          "precision": 0.9836065573770492,
+          "recall": 0.9523809523809523,
+          "f1": 0.967741935483871,
+          "false_positive_rate": 0.0016625103906899418,
+          "confusion_matrix": [
+            [
+              1201,
+              2
+            ],
+            [
+              6,
+              120
+            ]
+          ],
+          "denominators": {
+            "precision": 122,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9970515970515971,
+          "recall": 0.9428438661710037,
+          "f1": 0.9691903510866969,
+          "false_positive_rate": 0.007751937984496124,
+          "confusion_matrix": [
+            [
+              768,
+              6
+            ],
+            [
+              123,
+              2029
+            ]
+          ],
+          "denominators": {
+            "precision": 2035,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9489795918367347,
+        "recall": 0.9789473684210527,
+        "f1": 0.9637305699481865,
+        "false_positive_rate": 0.021367521367521368,
+        "confusion_matrix": [
+          [
+            229,
+            5
+          ],
+          [
+            2,
+            93
+          ]
+        ],
+        "denominators": {
+          "precision": 98,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ],
+        "denominators": {
+          "precision": 68,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.001493550577053632,
+        "confusion_matrix": [
+          [
+            7354,
+            11
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 11,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9916911045943304,
+        "recall": 0.9428438661710037,
+        "f1": 0.9666507860886137,
+        "false_positive_rate": 0.0020887086865708318,
+        "confusion_matrix": [
+          [
+            8122,
+            17
+          ],
+          [
+            123,
+            2029
+          ]
+        ],
+        "denominators": {
+          "precision": 2046,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "financial_word_char",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "weak_negative_training": true,
+      "threshold": 0.7375985622645566,
+      "validation": {
+        "precision": 0.9967350746268657,
+        "recall": 0.9381035996488147,
+        "f1": 0.9665309814563546,
+        "false_positive_rate": 0.0035407182599898838,
+        "confusion_matrix": [
+          [
+            1970,
+            7
+          ],
+          [
+            141,
+            2137
+          ]
+        ],
+        "denominators": {
+          "precision": 2144,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.9633507853403142,
+      "channels": {
+        "email": {
+          "precision": 0.9834710743801653,
+          "recall": 0.9444444444444444,
+          "f1": 0.9635627530364372,
+          "false_positive_rate": 0.0016625103906899418,
+          "confusion_matrix": [
+            [
+              1201,
+              2
+            ],
+            [
+              7,
+              119
+            ]
+          ],
+          "denominators": {
+            "precision": 121,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9975284231339595,
+          "recall": 0.9377323420074349,
+          "f1": 0.9667065868263474,
+          "false_positive_rate": 0.006459948320413436,
+          "confusion_matrix": [
+            [
+              769,
+              5
+            ],
+            [
+              134,
+              2018
+            ]
+          ],
+          "denominators": {
+            "precision": 2023,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9583333333333334,
+        "recall": 0.968421052631579,
+        "f1": 0.9633507853403142,
+        "false_positive_rate": 0.017094017094017096,
+        "confusion_matrix": [
+          [
+            230,
+            4
+          ],
+          [
+            3,
+            92
+          ]
+        ],
+        "denominators": {
+          "precision": 96,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ],
+        "denominators": {
+          "precision": 68,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0013577732518669382,
+        "confusion_matrix": [
+          [
+            7355,
+            10
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 10,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9926217412690606,
+        "recall": 0.9377323420074349,
+        "f1": 0.9643966547192354,
+        "false_positive_rate": 0.0018429782528566164,
+        "confusion_matrix": [
+          [
+            8124,
+            15
+          ],
+          [
+            134,
+            2018
+          ]
+        ],
+        "denominators": {
+          "precision": 2033,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "financial_word_char",
+      "C": 4.0,
+      "class_weight": null,
+      "weak_negative_training": true,
+      "threshold": 0.6221498065413101,
+      "validation": {
+        "precision": 0.9968109339407745,
+        "recall": 0.9604916593503073,
+        "f1": 0.9783143304270064,
+        "false_positive_rate": 0.0035407182599898838,
+        "confusion_matrix": [
+          [
+            1970,
+            7
+          ],
+          [
+            90,
+            2188
+          ]
+        ],
+        "denominators": {
+          "precision": 2195,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.96875,
+      "channels": {
+        "email": {
+          "precision": 0.983739837398374,
+          "recall": 0.9603174603174603,
+          "f1": 0.9718875502008032,
+          "false_positive_rate": 0.0016625103906899418,
+          "confusion_matrix": [
+            [
+              1201,
+              2
+            ],
+            [
+              5,
+              121
+            ]
+          ],
+          "denominators": {
+            "precision": 123,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9975868725868726,
+          "recall": 0.9605018587360595,
+          "f1": 0.9786931818181818,
+          "false_positive_rate": 0.006459948320413436,
+          "confusion_matrix": [
+            [
+              769,
+              5
+            ],
+            [
+              85,
+              2067
+            ]
+          ],
+          "denominators": {
+            "precision": 2072,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9587628865979382,
+        "recall": 0.9789473684210527,
+        "f1": 0.96875,
+        "false_positive_rate": 0.017094017094017096,
+        "confusion_matrix": [
+          [
+            230,
+            4
+          ],
+          [
+            2,
+            93
+          ]
+        ],
+        "denominators": {
+          "precision": 97,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ],
+        "denominators": {
+          "precision": 68,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0019008825526137135,
+        "confusion_matrix": [
+          [
+            7351,
+            14
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 14,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9908916586768935,
+        "recall": 0.9605018587360595,
+        "f1": 0.9754601226993865,
+        "false_positive_rate": 0.0023344391202850473,
+        "confusion_matrix": [
+          [
+            8120,
+            19
+          ],
+          [
+            85,
+            2067
+          ]
+        ],
+        "denominators": {
+          "precision": 2086,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "financial_word_char",
+      "C": 4.0,
+      "class_weight": "balanced",
+      "weak_negative_training": true,
+      "threshold": 0.6809932792851718,
+      "validation": {
+        "precision": 0.9963603275705186,
+        "recall": 0.961369622475856,
+        "f1": 0.9785522788203753,
+        "false_positive_rate": 0.004046535154274153,
+        "confusion_matrix": [
+          [
+            1969,
+            8
+          ],
+          [
+            88,
+            2190
+          ]
+        ],
+        "denominators": {
+          "precision": 2198,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.96875,
+      "channels": {
+        "email": {
+          "precision": 0.984,
+          "recall": 0.9761904761904762,
+          "f1": 0.9800796812749004,
+          "false_positive_rate": 0.0016625103906899418,
+          "confusion_matrix": [
+            [
+              1201,
+              2
+            ],
+            [
+              3,
+              123
+            ]
+          ],
+          "denominators": {
+            "precision": 125,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9971056439942113,
+          "recall": 0.9605018587360595,
+          "f1": 0.9784615384615385,
+          "false_positive_rate": 0.007751937984496124,
+          "confusion_matrix": [
+            [
+              768,
+              6
+            ],
+            [
+              85,
+              2067
+            ]
+          ],
+          "denominators": {
+            "precision": 2073,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9587628865979382,
+        "recall": 0.9789473684210527,
+        "f1": 0.96875,
+        "false_positive_rate": 0.017094017094017096,
+        "confusion_matrix": [
+          [
+            230,
+            4
+          ],
+          [
+            2,
+            93
+          ]
+        ],
+        "denominators": {
+          "precision": 97,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ],
+        "denominators": {
+          "precision": 68,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0017651052274270196,
+        "confusion_matrix": [
+          [
+            7352,
+            13
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 13,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9908916586768935,
+        "recall": 0.9605018587360595,
+        "f1": 0.9754601226993865,
+        "false_positive_rate": 0.0023344391202850473,
+        "confusion_matrix": [
+          [
+            8120,
+            19
+          ],
+          [
+            85,
+            2067
+          ]
+        ],
+        "denominators": {
+          "precision": 2086,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "semantic_lexical",
+      "C": 0.1,
+      "class_weight": null,
+      "weak_negative_training": true,
+      "threshold": 0.7042201488983201,
+      "validation": {
+        "precision": 0.9904625655698617,
+        "recall": 0.9117647058823529,
+        "f1": 0.9494857142857143,
+        "false_positive_rate": 0.010116337885685382,
+        "confusion_matrix": [
+          [
+            1957,
+            20
+          ],
+          [
+            201,
+            2077
+          ]
+        ],
+        "denominators": {
+          "precision": 2097,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.944270205066345,
+      "channels": {
+        "email": {
+          "precision": 0.967741935483871,
+          "recall": 0.9523809523809523,
+          "f1": 0.96,
+          "false_positive_rate": 0.0033250207813798837,
+          "confusion_matrix": [
+            [
+              1199,
+              4
+            ],
+            [
+              6,
+              120
+            ]
+          ],
+          "denominators": {
+            "precision": 124,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9918905220476432,
+          "recall": 0.9093866171003717,
+          "f1": 0.9488484848484848,
+          "false_positive_rate": 0.020671834625323,
+          "confusion_matrix": [
+            [
+              758,
+              16
+            ],
+            [
+              195,
+              1957
+            ]
+          ],
+          "denominators": {
+            "precision": 1973,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.912621359223301,
+        "recall": 0.9894736842105263,
+        "f1": 0.9494949494949495,
+        "false_positive_rate": 0.038461538461538464,
+        "confusion_matrix": [
+          [
+            225,
+            9
+          ],
+          [
+            1,
+            94
+          ]
+        ],
+        "denominators": {
+          "precision": 103,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 0.9852941176470589,
+        "f1": 0.9925925925925926,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            1,
+            67
+          ]
+        ],
+        "denominators": {
+          "precision": 67,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1": 0.9836065573770492,
+        "false_positive_rate": 0.03333333333333333,
+        "confusion_matrix": [
+          [
+            87,
+            3
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 93,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0027155465037338763,
+        "confusion_matrix": [
+          [
+            7345,
+            20
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 20,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9819367787255394,
+        "recall": 0.9093866171003717,
+        "f1": 0.944270205066345,
+        "false_positive_rate": 0.0044231478068558795,
+        "confusion_matrix": [
+          [
+            8103,
+            36
+          ],
+          [
+            195,
+            1957
+          ]
+        ],
+        "denominators": {
+          "precision": 1993,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "semantic_lexical",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "weak_negative_training": true,
+      "threshold": 0.7750129203366865,
+      "validation": {
+        "precision": 0.9895437262357415,
+        "recall": 0.9139596136962248,
+        "f1": 0.9502510269283432,
+        "false_positive_rate": 0.01112797167425392,
+        "confusion_matrix": [
+          [
+            1955,
+            22
+          ],
+          [
+            196,
+            2082
+          ]
+        ],
+        "denominators": {
+          "precision": 2104,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.94485913797255,
+      "channels": {
+        "email": {
+          "precision": 0.96,
+          "recall": 0.9523809523809523,
+          "f1": 0.9561752988047809,
+          "false_positive_rate": 0.004156275976724855,
+          "confusion_matrix": [
+            [
+              1198,
+              5
+            ],
+            [
+              6,
+              120
+            ]
+          ],
+          "denominators": {
+            "precision": 125,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9914098029307731,
+          "recall": 0.9117100371747212,
+          "f1": 0.9498910675381264,
+          "false_positive_rate": 0.021963824289405683,
+          "confusion_matrix": [
+            [
+              757,
+              17
+            ],
+            [
+              190,
+              1962
+            ]
+          ],
+          "denominators": {
+            "precision": 1979,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.912621359223301,
+        "recall": 0.9894736842105263,
+        "f1": 0.9494949494949495,
+        "false_positive_rate": 0.038461538461538464,
+        "confusion_matrix": [
+          [
+            225,
+            9
+          ],
+          [
+            1,
+            94
+          ]
+        ],
+        "denominators": {
+          "precision": 103,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 0.9852941176470589,
+        "f1": 0.9925925925925926,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            1,
+            67
+          ]
+        ],
+        "denominators": {
+          "precision": 67,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1": 0.9836065573770492,
+        "false_positive_rate": 0.03333333333333333,
+        "confusion_matrix": [
+          [
+            87,
+            3
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 93,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.002987101154107264,
+        "confusion_matrix": [
+          [
+            7343,
+            22
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 22,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9805097451274363,
+        "recall": 0.9117100371747212,
+        "f1": 0.94485913797255,
+        "false_positive_rate": 0.004791743457427202,
+        "confusion_matrix": [
+          [
+            8100,
+            39
+          ],
+          [
+            190,
+            1962
+          ]
+        ],
+        "denominators": {
+          "precision": 2001,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "semantic_lexical",
+      "C": 1.0,
+      "class_weight": null,
+      "weak_negative_training": true,
+      "threshold": 0.7489487694916961,
+      "validation": {
+        "precision": 0.9967487227124942,
+        "recall": 0.9420544337137841,
+        "f1": 0.9686301060708644,
+        "false_positive_rate": 0.0035407182599898838,
+        "confusion_matrix": [
+          [
+            1970,
+            7
+          ],
+          [
+            132,
+            2146
+          ]
+        ],
+        "denominators": {
+          "precision": 2153,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.9637305699481865,
+      "channels": {
+        "email": {
+          "precision": 0.983739837398374,
+          "recall": 0.9603174603174603,
+          "f1": 0.9718875502008032,
+          "false_positive_rate": 0.0016625103906899418,
+          "confusion_matrix": [
+            [
+              1201,
+              2
+            ],
+            [
+              5,
+              121
+            ]
+          ],
+          "denominators": {
+            "precision": 123,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9975369458128078,
+          "recall": 0.9409851301115242,
+          "f1": 0.9684361549497847,
+          "false_positive_rate": 0.006459948320413436,
+          "confusion_matrix": [
+            [
+              769,
+              5
+            ],
+            [
+              127,
+              2025
+            ]
+          ],
+          "denominators": {
+            "precision": 2030,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9489795918367347,
+        "recall": 0.9789473684210527,
+        "f1": 0.9637305699481865,
+        "false_positive_rate": 0.021367521367521368,
+        "confusion_matrix": [
+          [
+            229,
+            5
+          ],
+          [
+            2,
+            93
+          ]
+        ],
+        "denominators": {
+          "precision": 98,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 0.9852941176470589,
+        "f1": 0.9925925925925926,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            1,
+            67
+          ]
+        ],
+        "denominators": {
+          "precision": 67,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.001493550577053632,
+        "confusion_matrix": [
+          [
+            7354,
+            11
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 11,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9921607055365017,
+        "recall": 0.9409851301115242,
+        "f1": 0.9658955401860243,
+        "false_positive_rate": 0.001965843469713724,
+        "confusion_matrix": [
+          [
+            8123,
+            16
+          ],
+          [
+            127,
+            2025
+          ]
+        ],
+        "denominators": {
+          "precision": 2041,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "semantic_lexical",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "weak_negative_training": true,
+      "threshold": 0.8447660748514924,
+      "validation": {
+        "precision": 0.997184420459878,
+        "recall": 0.9328358208955224,
+        "f1": 0.9639374007711499,
+        "false_positive_rate": 0.0030349013657056147,
+        "confusion_matrix": [
+          [
+            1971,
+            6
+          ],
+          [
+            153,
+            2125
+          ]
+        ],
+        "denominators": {
+          "precision": 2131,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.9612068965517241,
+      "channels": {
+        "email": {
+          "precision": 0.9915966386554622,
+          "recall": 0.9365079365079365,
+          "f1": 0.963265306122449,
+          "false_positive_rate": 0.0008312551953449709,
+          "confusion_matrix": [
+            [
+              1202,
+              1
+            ],
+            [
+              8,
+              118
+            ]
+          ],
+          "denominators": {
+            "precision": 119,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9975149105367793,
+          "recall": 0.9326208178438662,
+          "f1": 0.9639769452449568,
+          "false_positive_rate": 0.006459948320413436,
+          "confusion_matrix": [
+            [
+              769,
+              5
+            ],
+            [
+              145,
+              2007
+            ]
+          ],
+          "denominators": {
+            "precision": 2012,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9489795918367347,
+        "recall": 0.9789473684210527,
+        "f1": 0.9637305699481865,
+        "false_positive_rate": 0.021367521367521368,
+        "confusion_matrix": [
+          [
+            229,
+            5
+          ],
+          [
+            2,
+            93
+          ]
+        ],
+        "denominators": {
+          "precision": 98,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 0.9852941176470589,
+        "f1": 0.9925925925925926,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            1,
+            67
+          ]
+        ],
+        "denominators": {
+          "precision": 67,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.001629327902240326,
+        "confusion_matrix": [
+          [
+            7353,
+            12
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 12,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.991600790513834,
+        "recall": 0.9326208178438662,
+        "f1": 0.9612068965517241,
+        "false_positive_rate": 0.0020887086865708318,
+        "confusion_matrix": [
+          [
+            8122,
+            17
+          ],
+          [
+            145,
+            2007
+          ]
+        ],
+        "denominators": {
+          "precision": 2024,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "semantic_lexical",
+      "C": 4.0,
+      "class_weight": null,
+      "weak_negative_training": true,
+      "threshold": 0.7973622518846333,
+      "validation": {
+        "precision": 0.9986143187066975,
+        "recall": 0.9490781387181738,
+        "f1": 0.9732162952959712,
+        "false_positive_rate": 0.0015174506828528073,
+        "confusion_matrix": [
+          [
+            1974,
+            3
+          ],
+          [
+            116,
+            2162
+          ]
+        ],
+        "denominators": {
+          "precision": 2165,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.9707630140242453,
+      "channels": {
+        "email": {
+          "precision": 0.9917355371900827,
+          "recall": 0.9523809523809523,
+          "f1": 0.97165991902834,
+          "false_positive_rate": 0.0008312551953449709,
+          "confusion_matrix": [
+            [
+              1202,
+              1
+            ],
+            [
+              6,
+              120
+            ]
+          ],
+          "denominators": {
+            "precision": 121,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9990215264187867,
+          "recall": 0.9488847583643123,
+          "f1": 0.9733079122974261,
+          "false_positive_rate": 0.002583979328165375,
+          "confusion_matrix": [
+            [
+              772,
+              2
+            ],
+            [
+              110,
+              2042
+            ]
+          ],
+          "denominators": {
+            "precision": 2044,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.9787234042553191,
+        "recall": 0.968421052631579,
+        "f1": 0.9735449735449735,
+        "false_positive_rate": 0.008547008547008548,
+        "confusion_matrix": [
+          [
+            232,
+            2
+          ],
+          [
+            3,
+            92
+          ]
+        ],
+        "denominators": {
+          "precision": 94,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ],
+        "denominators": {
+          "precision": 68,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.001493550577053632,
+        "confusion_matrix": [
+          [
+            7354,
+            11
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 11,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9936739659367396,
+        "recall": 0.9488847583643123,
+        "f1": 0.9707630140242453,
+        "false_positive_rate": 0.0015972478191424008,
+        "confusion_matrix": [
+          [
+            8126,
+            13
+          ],
+          [
+            110,
+            2042
+          ]
+        ],
+        "denominators": {
+          "precision": 2055,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    },
+    {
+      "feature_set": "semantic_lexical",
+      "C": 4.0,
+      "class_weight": "balanced",
+      "weak_negative_training": true,
+      "threshold": 0.8807599421039829,
+      "validation": {
+        "precision": 0.99860853432282,
+        "recall": 0.9451273046532046,
+        "f1": 0.9711321605773567,
+        "false_positive_rate": 0.0015174506828528073,
+        "confusion_matrix": [
+          [
+            1974,
+            3
+          ],
+          [
+            125,
+            2153
+          ]
+        ],
+        "denominators": {
+          "precision": 2156,
+          "recall": 2278,
+          "false_positive_rate": 1977,
+          "sample_count": 4255
+        }
+      },
+      "targets_met": true,
+      "worst_channel_f1": 0.9672131147540983,
+      "channels": {
+        "email": {
+          "precision": 1.0,
+          "recall": 0.9365079365079365,
+          "f1": 0.9672131147540983,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": [
+            [
+              1203,
+              0
+            ],
+            [
+              8,
+              118
+            ]
+          ],
+          "denominators": {
+            "precision": 118,
+            "recall": 126,
+            "false_positive_rate": 1203,
+            "sample_count": 1329
+          }
+        },
+        "sms": {
+          "precision": 0.9985279685966634,
+          "recall": 0.945631970260223,
+          "f1": 0.9713603818615751,
+          "false_positive_rate": 0.003875968992248062,
+          "confusion_matrix": [
+            [
+              771,
+              3
+            ],
+            [
+              117,
+              2035
+            ]
+          ],
+          "denominators": {
+            "precision": 2038,
+            "recall": 2152,
+            "false_positive_rate": 774,
+            "sample_count": 2926
+          }
+        }
+      },
+      "reviewed_regional_sms": {
+        "precision": 0.968421052631579,
+        "recall": 0.968421052631579,
+        "f1": 0.968421052631579,
+        "false_positive_rate": 0.01282051282051282,
+        "confusion_matrix": [
+          [
+            231,
+            3
+          ],
+          [
+            3,
+            92
+          ]
+        ],
+        "denominators": {
+          "precision": 95,
+          "recall": 95,
+          "false_positive_rate": 234,
+          "sample_count": 329
+        }
+      },
+      "financial_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            326,
+            0
+          ],
+          [
+            0,
+            175
+          ]
+        ],
+        "denominators": {
+          "precision": 175,
+          "recall": 175,
+          "false_positive_rate": 326,
+          "sample_count": 501
+        }
+      },
+      "roman_sms": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            68
+          ]
+        ],
+        "denominators": {
+          "precision": 68,
+          "recall": 68,
+          "false_positive_rate": 42,
+          "sample_count": 110
+        }
+      },
+      "notification_examples": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            90,
+            0
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "denominators": {
+          "precision": 90,
+          "recall": 90,
+          "false_positive_rate": 90,
+          "sample_count": 180
+        }
+      },
+      "conversation_diagnostic": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "false_positive_rate": 0.0012219959266802445,
+        "confusion_matrix": [
+          [
+            7356,
+            9
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "denominators": {
+          "precision": 9,
+          "recall": 0,
+          "false_positive_rate": 7365,
+          "sample_count": 7365
+        }
+      },
+      "sms_with_weak_conversations": {
+        "precision": 0.9941377625793845,
+        "recall": 0.945631970260223,
+        "f1": 0.9692783996189569,
+        "false_positive_rate": 0.001474382602285293,
+        "confusion_matrix": [
+          [
+            8127,
+            12
+          ],
+          [
+            117,
+            2035
+          ]
+        ],
+        "denominators": {
+          "precision": 2047,
+          "recall": 2152,
+          "false_positive_rate": 8139,
+          "sample_count": 10291
+        }
+      },
+      "selection_label_policy": "Explicit channel gates plus separate group-held-out conversations assumed benign. Weak labels cannot dilute explicit false positives and do not establish acceptance."
+    }
+  ],
+  "selected_class_weight": null,
+  "selected_feature_set": "semantic_lexical",
+  "selected_C": 4.0,
+  "weak_negative_training": true,
+  "training_source_counts": {
+    "ncsu_gateway_phishing": 5325,
+    "fintech_safe": 1423,
+    "imc25_smishing": 5968,
+    "pakistan_normal": 750,
+    "pakistan_fraud": 327,
+    "enron_legitimate": 5463,
+    "smishdetect_english": 677,
+    "notification_synthetic_v2": 560,
+    "fintech_fraud": 763,
+    "nazario_phishing": 516,
+    "roman_training": 455,
+    "pakistan_promotional": 347,
+    "nus_weak_negative": 29305
+  },
+  "training_weight_policy": {
+    "fintech_": 5.0,
+    "roman_training": 5.0,
+    "nus_weak_negative": 0.5,
+    "notification_synthetic": 5.0,
+    "notification_synthetic_v2": 5.0
+  },
+  "test": {
+    "precision": 0.9933862433862434,
+    "recall": 0.9558761137038608,
+    "f1": 0.9742702702702702,
+    "false_positive_rate": 0.007849293563579277,
+    "confusion_matrix": [
+      [
+        1896,
+        15
+      ],
+      [
+        104,
+        2253
+      ]
+    ],
+    "denominators": {
+      "precision": 2268,
+      "recall": 2357,
+      "false_positive_rate": 1911,
+      "sample_count": 4268
+    }
+  },
+  "majority_baseline": {
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        1911,
+        0
+      ],
+      [
+        2357,
+        0
+      ]
+    ],
+    "denominators": {
+      "precision": 0,
+      "recall": 2357,
+      "false_positive_rate": 1911,
+      "sample_count": 4268
+    }
+  },
+  "latency": {
+    "median_ms": 60.61117800027205,
+    "p95_ms": 226.87913854983842,
+    "sample_count": 500,
+    "processor": "x86_64",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.11.14",
+    "batch_size": 1
+  },
+  "data": {
+    "seed": 42,
+    "dataset_sha256": "699a176a2679e24fd3aeaae4a8a092ad6fef1314c983e910634e4242eac48748",
+    "sources": [
+      {
+        "author": "Kaif Anwar",
+        "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+        "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+        "licence": "No explicit redistribution licence; private research only.",
+        "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+        "limitations": "University data; collection, generation, consent and annotation unverified.",
+        "name": "pakistani_fintech_sms_30k_diverse.csv",
+        "sha256": "c74dcca01ea3bb388e4567720e62cc3eba0b9de160794f793052081abc8bb1a8",
+        "role": "training and development only",
+        "text_column": "Message",
+        "label_column": "Label",
+        "counts": {
+          "0": 25500,
+          "1": 4500
+        },
+        "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_30k_diverse.csv"
+      },
+      {
+        "author": "Kaif Anwar",
+        "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+        "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+        "licence": "No explicit redistribution licence; private research only.",
+        "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+        "limitations": "University data; collection, generation, consent and annotation unverified.",
+        "name": "pakistani_fintech_sms_dataset.csv",
+        "sha256": "b25e0fb5b8b923fb9329f01f9da77992010bbb36b7ba8c0f1ecdcdac790cb085",
+        "role": "new evaluation only; never fitting or selection",
+        "text_column": "text",
+        "label_column": "label",
+        "counts": {
+          "0": 3061,
+          "1": 1939
+        },
+        "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_dataset.csv"
+      },
+      {
+        "record": "https://github.com/AbayomiAlli/SMS-Spam-Dataset",
+        "authors": "Onashoga, Abayomi-Alli, Sodiya and Ojo (2015)",
+        "url": "https://raw.githubusercontent.com/AbayomiAlli/SMS-Spam-Dataset/228408132fe5ab4edd884e8111c693bc1eabe385/ExAIS_SMS%20Spam%20Dataset.zip",
+        "sha256": "5911f5bb8ec6a6bf29068de1a44f27cad660d2334a446f2e3cf11220d8bdf222",
+        "licence": "Public consented research corpus; no explicit redistribution licence.",
+        "role": "HAM-only external false-positive check; SPAM is not a phishing label."
+      },
+      {
+        "dataset_id": "roman_urdu_external_v1",
+        "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+        "author": "Ghufran Siddiq",
+        "record": "https://zenodo.org/records/21810885",
+        "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+        "publication_date": "2026-08-05",
+        "licence": "CC BY 4.0 (Zenodo API metadata)",
+        "md5": "c75f4d913d9e83da4da1e60e5b095593",
+        "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+        "annotation": "Publisher labels; collection and independent annotation audit not established."
+      }
+    ],
+    "source_commit": "6d95186680516959d8dea5c84189987601cc4bf3",
+    "base_manifest_sha256": "9fbe9781a3870fea704cff53888228d9b62f8bfea7e863dc0f85a2dc02a72590",
+    "new_source_exact_conflicts": {
+      "training": 0,
+      "external": 0
+    },
+    "combined_exact_conflicts": 0,
+    "new_evaluation_overlap": {
+      "reference_rows": 186977,
+      "reference_overlap_rows_removed": 1993,
+      "conflicting_group_rows_removed": 0,
+      "remaining_reference_group_overlap": 0,
+      "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+    },
+    "training_quarantine": {
+      "reference_rows": 39633,
+      "reference_overlap_rows_removed": 0,
+      "conflicting_group_rows_removed": 0,
+      "remaining_reference_group_overlap": 0,
+      "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+    },
+    "evaluation_references": {
+      "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+      "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+      "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+      "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+      "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+      "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+      "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+      "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+      "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+      "data/repair-0.9.0/splits/test.csv": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+      "data/indian-external-0.9.0/messages.csv": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+      "data/paired-0.11.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "data/paired-0.11.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "data/paired-0.11.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174"
+    },
+    "group_overlap": 0,
+    "grouping": "Financial/contact templates plus complete controlled receipt families",
+    "training_weight_policy": {
+      "fintech_": 5.0,
+      "roman_training": 5.0,
+      "nus_weak_negative": 0.5,
+      "notification_synthetic": 5.0,
+      "notification_synthetic_v2": 5.0
+    },
+    "financial_group_cap": 10,
+    "conversation_development": {
+      "rows": 7365,
+      "sha256": "ec28562092d83de6c3a537e02356849034f63ef4ad41f03b98ef0a39cfc9567c"
+    },
+    "splits": {
+      "train": {
+        "sha256": "e6eeb045e96731cc467a29aad13619851e6e893539be272ddf34b66340160f22",
+        "class_counts": {
+          "1": 13656,
+          "0": 38223
+        },
+        "source_class_counts": {
+          "ncsu_gateway_phishing:1": 5325,
+          "fintech_safe:0": 1423,
+          "imc25_smishing:1": 5968,
+          "pakistan_normal:0": 750,
+          "pakistan_fraud:1": 327,
+          "enron_legitimate:0": 5463,
+          "smishdetect_english:1": 280,
+          "notification_synthetic_v2:0": 280,
+          "fintech_fraud:1": 763,
+          "notification_synthetic_v2:1": 280,
+          "nazario_phishing:1": 516,
+          "smishdetect_english:0": 397,
+          "roman_training:1": 197,
+          "pakistan_promotional:0": 347,
+          "roman_training:0": 258,
+          "nus_weak_negative:0": 29305
+        },
+        "groups": 44646
+      },
+      "validation": {
+        "sha256": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+        "class_counts": {
+          "0": 1977,
+          "1": 2278
+        },
+        "source_class_counts": {
+          "enron_legitimate:0": 1203,
+          "smishdetect_english:1": 66,
+          "fintech_fraud:1": 175,
+          "imc25_smishing:1": 1187,
+          "fintech_safe:0": 326,
+          "smishdetect_english:0": 82,
+          "ncsu_gateway_phishing:1": 471,
+          "notification_synthetic_v2:0": 90,
+          "roman_training:1": 68,
+          "pakistan_normal:0": 142,
+          "notification_synthetic_v2:1": 90,
+          "pakistan_promotional:0": 92,
+          "pakistan_fraud:1": 95,
+          "nazario_phishing:1": 126,
+          "roman_training:0": 42
+        },
+        "groups": 3339
+      },
+      "test": {
+        "sha256": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+        "class_counts": {
+          "1": 2357,
+          "0": 1911
+        },
+        "source_class_counts": {
+          "ncsu_gateway_phishing:1": 533,
+          "enron_legitimate:0": 1128,
+          "fintech_safe:0": 328,
+          "nazario_phishing:1": 113,
+          "fintech_fraud:1": 180,
+          "imc25_smishing:1": 1277,
+          "notification_synthetic_v2:0": 70,
+          "pakistan_normal:0": 164,
+          "pakistan_fraud:1": 82,
+          "pakistan_promotional:0": 94,
+          "notification_synthetic_v2:1": 70,
+          "smishdetect_english:0": 83,
+          "roman_training:1": 41,
+          "smishdetect_english:1": 61,
+          "roman_training:0": 44
+        },
+        "groups": 3320
+      }
+    },
+    "exais": {
+      "published_counts": {
+        "SPAM": 2350,
+        "HAM": 2890
+      },
+      "exact_conflicts": 0,
+      "retained_rows": 2391
+    },
+    "limitations": [
+      "All original external labels and cohorts stay unchanged and outside fitting.",
+      "Previously observed datasets are regression evidence, not fresh blind acceptance.",
+      "Authored training controls are not real-user messages or independent acceptance data.",
+      "Approximate grouping and unaudited publisher labels require independent review."
+    ],
+    "observed_source_reclassified": {
+      "source": {
+        "dataset_id": "roman_urdu_external_v1",
+        "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+        "author": "Ghufran Siddiq",
+        "record": "https://zenodo.org/records/21810885",
+        "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+        "publication_date": "2026-08-05",
+        "licence": "CC BY 4.0 (Zenodo API metadata)",
+        "md5": "c75f4d913d9e83da4da1e60e5b095593",
+        "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+        "annotation": "Publisher labels; collection and independent annotation audit not established."
+      },
+      "original_manifest_sha256": "6d7b7acdc77a26c99817b7530258e3402bbdf6e1860ee51f0d58c4ffd2d074be",
+      "original_messages_sha256": "637fc05b3f19641a9869d5bdb09bb73c67fb8b5527b51c81aeef8a935011cf1c",
+      "reason": "Prior benchmark was observed and failed; now training/development only.",
+      "policy": "Never report whole-corpus fitting scores as independent acceptance."
+    },
+    "roman_group_cap": 10,
+    "financial_feature_candidates": true,
+    "augmentation": {
+      "seed": 43,
+      "records_sha256": "204ebee4d86327b40ee6b7132c3840621684c7ca8e637f47371921576b4d9081",
+      "families_sha256": "b5f84b4e6d27a6bf1331a9452efdfad5bfca18532310e71a80b95599f3efdde0",
+      "pairs_sha256": "2368077aa0e1d5aa29a2e480921423da520886e76200d10e27ad8a25d67f9c7f",
+      "rows_before_quarantine": 2112,
+      "combined_exact_conflicts": 0,
+      "families_removed_after_any_overlap": [],
+      "retained_families": 44,
+      "family_split_overlap": 0,
+      "maximum_per_family_per_label": 10,
+      "pair_policy": "Keep each receipt and its fraudulent-action version together.",
+      "destinations": "Neutral URLs/help numbers occur identically in matched label pairs.",
+      "label_policy": "Authored receipts and fraudulent-request contrasts; training only",
+      "correction": "Both labels of each receipt family share one split, with balanced caps."
+    }
+  },
+  "release_status": "pending_independent_review",
+  "review_requirements": [
+    "Two human-reviewed failure examples.",
+    "Modern held-out messages and OCR-text validation.",
+    "Team agreement on acceptable false positives and missed phishing."
+  ],
+  "score_note": "Uncalibrated phishing class score; does not establish safety.",
+  "compute": "Colab GPU frozen-encoder features; CPU Logistic Regression and inference",
+  "candidate_encoder": {
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "licence": "Apache-2.0",
+    "files": {
+      "config.json": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e",
+      "model.safetensors": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+      "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+      "tokenizer_config.json": "5036ea374ffedd706e3bef33e2e0d6953cb868ef8a490e76e32ba0faa37a6b9b",
+      "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "README.md": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23"
+    },
+    "use": "Frozen pretrained encoder; no external evaluation examples used for fitting.",
+    "pooling": "Attention-mask mean, head/tail window mean, L2 normalization",
+    "window_policy": "First and last 126 wordpieces; lexical features retain the full text."
+  },
+  "candidate_encoder_code_sha256": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+  "candidate_compute": "Colab Tesla T4 frozen features; CPU classifiers",
+  "test_channels": {
+    "email": {
+      "precision": 1.0,
+      "recall": 0.9734513274336283,
+      "f1": 0.9865470852017937,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          1128,
+          0
+        ],
+        [
+          3,
+          110
+        ]
+      ],
+      "denominators": {
+        "precision": 110,
+        "recall": 113,
+        "false_positive_rate": 1128,
+        "sample_count": 1241
+      }
+    },
+    "sms": {
+      "precision": 0.9930491195551436,
+      "recall": 0.9549910873440285,
+      "f1": 0.9736483416628805,
+      "false_positive_rate": 0.019157088122605363,
+      "confusion_matrix": [
+        [
+          768,
+          15
+        ],
+        [
+          101,
+          2143
+        ]
+      ],
+      "denominators": {
+        "precision": 2158,
+        "recall": 2244,
+        "false_positive_rate": 783,
+        "sample_count": 3027
+      }
+    }
+  }
+}

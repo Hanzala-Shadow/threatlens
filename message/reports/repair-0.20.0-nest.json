@@ -1,0 +1,141 @@
+{
+  "precision": 0.6756756756756757,
+  "recall": 0.7246376811594203,
+  "f1": 0.6993006993006993,
+  "false_positive_rate": 0.3157894736842105,
+  "confusion_matrix": [
+    [
+      52,
+      24
+    ],
+    [
+      19,
+      50
+    ]
+  ],
+  "denominators": {
+    "precision": 74,
+    "recall": 69,
+    "false_positive_rate": 76,
+    "sample_count": 145
+  },
+  "model_version": "message-0.20.0",
+  "model_sha256": "97850e14c3903c183a28053e0894b3b9bc67bb9ed5de4427d1593074d03bafe7",
+  "threshold": 0.7749011605400795,
+  "source_commit": "61a0ddd5253f808a72dc9f0280b2c420965d79fb",
+  "text": {
+    "precision": 0.6756756756756757,
+    "recall": 0.7246376811594203,
+    "f1": 0.6993006993006993,
+    "false_positive_rate": 0.3157894736842105,
+    "confusion_matrix": [
+      [
+        52,
+        24
+      ],
+      [
+        19,
+        50
+      ]
+    ],
+    "denominators": {
+      "precision": 74,
+      "recall": 69,
+      "false_positive_rate": 76,
+      "sample_count": 145
+    }
+  },
+  "screenshots": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6,
+    "f1": 0.631578947368421,
+    "false_positive_rate": 0.3,
+    "confusion_matrix": [
+      [
+        28,
+        12
+      ],
+      [
+        16,
+        24
+      ]
+    ],
+    "denominators": {
+      "precision": 36,
+      "recall": 40,
+      "false_positive_rate": 40,
+      "sample_count": 80
+    }
+  },
+  "ocr": {
+    "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+    "normalized_character_error_rate": 0.005162955792191029,
+    "edit_errors": 96,
+    "reference_characters": 18594,
+    "unscored_images": 0,
+    "median_ms": 4058.8912230014103,
+    "p95_ms": 6830.532610745286,
+    "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+  },
+  "screenshot_targets_met": false,
+  "acceptance_status": "failed_numerical_targets",
+  "dataset_sha256": "fff53fb4a75d327dd3926866287b6d1975950627489b2f0bb8f57098bb5dfc06",
+  "group_representatives": {
+    "precision": 0.6756756756756757,
+    "recall": 0.7246376811594203,
+    "f1": 0.6993006993006993,
+    "false_positive_rate": 0.3157894736842105,
+    "confusion_matrix": [
+      [
+        52,
+        24
+      ],
+      [
+        19,
+        50
+      ]
+    ],
+    "denominators": {
+      "precision": 74,
+      "recall": 69,
+      "false_positive_rate": 76,
+      "sample_count": 145
+    }
+  },
+  "role": "Observed NEST email and controlled OCR regression; never fitted.",
+  "record": "https://www.kaggle.com/datasets/emilywinokur/synthetic-email-corpus",
+  "limitations": [
+    "Messages are synthetic examples from a fictitious enterprise.",
+    "Publisher reports human review; ThreatLens has not adjudicated its labels.",
+    "Some labels require sender, URL or attachment context beyond a body-only score.",
+    "Small theme populations and related templates limit statistical generalization.",
+    "Encoder pretraining contamination and missed related campaigns remain possible.",
+    "Light/dark pairs are controlled OCR tests of 40 messages, not device captures."
+  ],
+  "input_policy": "Literal body only; subject, sender, labels, themes and cue annotations are not classifier inputs.",
+  "retained_class_counts": {
+    "1": 69,
+    "0": 76
+  },
+  "class_group_counts": {
+    "1": 69,
+    "0": 76
+  },
+  "cohort_manifest_sha256": "2c71aca0ba46d6162268587271274d185a11a4385077b63f0a70f5d44bb9aef0",
+  "wilson_95_intervals": {
+    "precision": [
+      0.5626529887491833,
+      0.7713592509223566
+    ],
+    "recall": [
+      0.609527027856669,
+      0.8160547836815831
+    ],
+    "false_positive_rate": [
+      0.22230854157063415,
+      0.42699646345336384
+    ]
+  },
+  "interval_note": "Uncertainty diagnostic only; agreed point-estimate targets remain unchanged.",
+  "representative_policy": "First content hash per campaign and label, selected independently of scores."
+}

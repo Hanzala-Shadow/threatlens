@@ -1,0 +1,48 @@
+{
+  "model_version": "message-0.12.0",
+  "model_sha256": "a8a55c16a73fc01d8c7daed7e9cb95d7adb2016db300366e4604a60b24ea2941",
+  "threshold": 0.48621398132487315,
+  "checks": {
+    "financial_text": true,
+    "financial_screenshots": true,
+    "current_internal": true,
+    "email": true,
+    "sms": false,
+    "regional": true,
+    "previous_internal": true,
+    "current_internal_email": true,
+    "current_internal_sms": true,
+    "roman_internal": true,
+    "notification_internal": true,
+    "financial_internal": true,
+    "exais_false_positives": false,
+    "indian": false,
+    "english": true
+  },
+  "numerical_targets_met": false,
+  "release_status": "failed_numerical_targets",
+  "report_sha256": {
+    "current_internal": "c13756696bd968401c78876363ecadfcef5131ba784b9739723a5135cd58eaca",
+    "financial": "dc108e4b3a48fe3c3cdd5d2ac1f91fbf4334f2774a775e1fc3241b03b3fe9d55",
+    "roman_internal": "5042bae9a9999f0da81d530a6c803cdb5634fb87380f5da2527477bb73ce379e",
+    "notification_internal": "c12723765cb4d6adf33f6a0f077b739900ef23ec48752e302c2e4a9fd57a6b8f",
+    "financial_internal": "e2d800bf40f92c4db4405a6180a2afc7101ac767cf9437c0c1c214ca3726a9b2",
+    "email": "1b5829aeced6664820b957ecd9a5cc1d71549c673d55231dd7f1361db4f4f6a3",
+    "sms": "1b726ed418849b309dda115ebde91d8d115c450925a849e016ca8e91f56185bc",
+    "regional": "74441f7abea90d6b03183b4594412988e36179e1547df5aae2cd23fd534a55ba",
+    "previous_internal": "c8b81e70128980b865a90404d8f056bb98ffea0f39a4b7c461eaed1319956c9e",
+    "exais": "92e0c2fab2910da39cd348a54459781b1bc3b87dbe57271ec907ad20a8fb10c2",
+    "indian": "82028a3246d11b64a43b4b611a4b57d8e75b0413188ade8a0d7aa69607672b3f",
+    "english": "b064970a2a4cb0c09c12c4be9224441d13837aa37b72553d0ce83b58e0268fe2"
+  },
+  "notes": [
+    "The saved artifact reproduces its recorded current internal test and both channels.",
+    "Current financial, notification and Roman subsets are reported separately.",
+    "No reserved external examples enter fitting, features or threshold selection.",
+    "Financial holdout comes from a separate file of the same author as added training.",
+    "ExAIS is a separate-source negative-only check; it cannot establish phishing recall.",
+    "Roman Urdu is retired into training/development when reclassification is set.",
+    "Source rights, independent human labels and genuine device captures remain pending.",
+    "Observed separate-source Indian text regression; unchanged and never fitted."
+  ]
+}
