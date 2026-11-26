@@ -8,6 +8,24 @@ This is my URL-only phishing research module on `feature/url-explain`.
 
 The main comparison prioritizes source-diverse URLBERT for phishing recall while retaining the frozen hostname + path hybrid as the low-warning reference. The historical development results and their limits are documented in the research report.
 
+## Registered C8 service integration (local verification pending)
+
+The URL API can load the registered C8 URLBERT mixture from a trusted local
+MLflow `loadable_model` directory. In a separate Python 3.12 environment,
+install `requirements-c8-service.in`, set `URL_MODEL_DIR` to that directory,
+and start `uvicorn url_explain.app:app`. The loader reads the saved threshold,
+checks it against the frozen C8 mixture report, probes one reserved-domain URL,
+and leaves `/healthz` unavailable if loading fails. The service does not
+silently substitute the lexical model when C8 was configured.
+
+The registered model expects a `normalized_url` column and returns
+`phishing_probability` and `warning`. The model contains executable Python
+serialization, so obtain and mount it only from the trusted private registry.
+The packaged artifact was created on Windows; its Linux load and prediction
+must be checked in the private target environment before deployment. The
+historical C8 external warning rates remain above the research advancement
+budget; this serving path does not change that result.
+
 <details>
 <summary>Existing service, baseline evaluation and local usage documentation</summary>
 

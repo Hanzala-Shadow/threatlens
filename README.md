@@ -20,9 +20,10 @@ Each owner develops and tests their service independently, then opens a pull req
 - `CONTRIBUTING.md` defines repository and review rules.
 - `contracts/` defines strict message request, response, and shared evidence types.
 - `data/README.md` records corpus selection, label policy, and privacy limits.
-- `message/README.md` on the message branch contains installation, training, and local verification commands.
+- `message/README.md`, `url_explain/README.md`, and `scanner/README.md` contain service-specific verification commands.
+- `integration/README.md` describes the private model preflight needed before container work.
 
-The detailed implementation guide controls service interfaces and task ownership. The proposal gives the broader project direction. Team integration and AWS deployment begin after the independent services pass their handoff checks.
+The detailed implementation guide controls service interfaces and task ownership. The proposal gives the broader project direction. This branch combines the three service implementations for local integration checks; container and AWS deployment require separate runtime acceptance.
 
 ## Repositories and tracking
 
@@ -36,6 +37,10 @@ Git stores source, dependency locks, schemas, small examples, and sanitized eval
 
 ## Current stage
 
-The message branch contains the standalone text, email, OCR, and QR service. Models through `message-0.17.0` remain rejected. The larger multilingual classifier failed several cross-source checks. Its completed first summary and fourteen hash-verified reports are preserved; Colab terminated its runtime before final upload, leaving two subset reports and row-level predictions unavailable. The recovered checkpoint passes fresh CPU retrieval/inference, and MLflow explicitly records the failure and evidence gaps. The next experiment uses eight shorter intent statements with the smaller frozen encoder. All 195 implementation checks and actual CPU provider/cache checks pass. CPU fitting is running because both Colab accounts exhausted GPU quota. A separate resumable cache prepares training/development features for later CPU trials. Training snapshots and targets remain unchanged, and a separately reserved 175-message email cohort remains unscored. No model is accepted for team integration or deployment.
+The selected message service artifact is the provisional, CPU-compatible `message-0.12.0` word/character TF-IDF Logistic Regression model. Its publisher-labelled 284-message English check passed the coursework thresholds, but broader historical SMS and legitimate-message cohorts failed them. The DVC model artifact is private; source-level tests do not substitute for loading it in the intended runtime. See [Deliverable 1 evidence](deliverable1/README.md) and [message validation](message/reports/repair-validation.md).
 
-All failed trials, frozen dataset roles, and private DVC/MLflow retrieval checks are preserved in `message/reports/` on `feature/message-image`. The previously observed Roman Urdu benchmark was explicitly retired into training/development for version 0.8.0; its fitting scores are not independent acceptance evidence. See `data/README.md` for provenance, label limits, and the protected evaluation policy.
+The selected URL research path is the registered C.8 source-diverse URLBERT mixture. Its historical URL-Phish v2 and Hannousse v3 recalls were 72.03% and 71.10%, with legitimate false-warning rates of 7.32% and 12.18%. It did not meet the earlier 0.1% research warning cap. The service has a fail-closed loader for the registered artifact; the private Windows-packaged artifact still needs a Linux CPU load check. See the [URL research report](url_explain/reports/threatlens-ml-research-final.md).
+
+The scanner source includes bounded APK, repository ZIP, and file adapters, pinned tooling, and a historical full-engine acceptance report. Local deterministic tests and a repository scan with Semgrep and Gitleaks pass; current live coverage remains partial until the pinned OSV and ClamAV snapshots and MobSF runtime are present. See [scanner setup](scanner/README.md).
+
+All three services have been assembled for source-level integration. Private artifact loading, complete scanner runtime checks, measured CPU latency and memory, and containers remain to be verified. A reserved 175-message email cohort remains unscored. No production release is claimed.

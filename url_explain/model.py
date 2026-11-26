@@ -27,6 +27,10 @@ class URLModel:
 
 def load_model(directory):
     directory = Path(directory)
+    if (directory / "MLmodel").is_file():
+        from .c8_serving import load_c8
+
+        return load_c8(directory)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("format") == "urlbert-host-path":
         from .hybrid_serving import load_hybrid
