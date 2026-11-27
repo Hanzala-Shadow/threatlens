@@ -17,6 +17,9 @@ directories and checked without rerunning any evaluation cohort. The message
 preflight used scikit-learn 1.7.2. The C.8 preflight used the pinned CPU-only
 PyTorch 2.13.0 and service dependencies. The C.8 download was left intact;
 two relative symlink aliases addressed its Windows-style MLflow paths.
+Transformers also warned that the saved `bos_token_id` and `eos_token_id`
+exceed its 8,192-token vocabulary. The harmless-URL prediction completed, but
+the warning needs review before container or deployment acceptance.
 
 The scanner's actual source archive was also scanned: Semgrep returned `ok`
 with no findings. The other engines were unavailable in that first pass. The
