@@ -8,7 +8,7 @@ This is my URL-only phishing research module on `feature/url-explain`.
 
 The main comparison prioritizes source-diverse URLBERT for phishing recall while retaining the frozen hostname + path hybrid as the low-warning reference. The historical development results and their limits are documented in the research report.
 
-## Registered C8 service integration (local verification pending)
+## Registered C8 service integration
 
 The URL API can load the registered C8 URLBERT mixture from a trusted local
 MLflow `loadable_model` directory. In a separate Python 3.12 environment,
@@ -21,8 +21,10 @@ silently substitute the lexical model when C8 was configured.
 The registered model expects a `normalized_url` column and returns
 `phishing_probability` and `warning`. The model contains executable Python
 serialization, so obtain and mount it only from the trusted private registry.
-The packaged artifact was created on Windows; its Linux load and prediction
-must be checked in the private target environment before deployment. The
+The packaged artifact was created on Windows and needs two local relative-path
+aliases on Linux; [integration preparation](../integration/README.md) documents
+that step. A local Linux CPU load and harmless-URL prediction passed, while
+container and deployment checks remain. The
 historical C8 external warning rates remain above the research advancement
 budget; this serving path does not change that result.
 
