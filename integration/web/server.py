@@ -19,6 +19,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
+from .explanations import describe
 from .monitoring import Monitor, load_baseline
 
 STATIC = Path(__file__).with_name("static")
@@ -440,6 +441,7 @@ class GatewayHandler(BaseHTTPRequestHandler):
                     "message": message,
                     "links": classify_links(message, job_id),
                 }
+                answer["explanation"] = describe(answer)
                 self._post_score = response_score(answer)
                 self.reply(200, answer)
             elif route.path == "/api/url" and not route.query:
@@ -451,6 +453,7 @@ class GatewayHandler(BaseHTTPRequestHandler):
                     "url", "/v1/url/classify", envelope(str(uuid.uuid4()), {"url": url.strip()})
                 )
                 answer = {"kind": "url", "url": result}
+                answer["explanation"] = describe(answer)
                 self._post_score = response_score(answer)
                 self.reply(200, answer)
             elif route.path == "/api/upload":
@@ -487,6 +490,7 @@ class GatewayHandler(BaseHTTPRequestHandler):
                         answer = {"kind": "scan", "scan": result}
                 finally:
                     shutil.rmtree(directory, ignore_errors=True)
+                answer["explanation"] = describe(answer)
                 self._post_score = response_score(answer)
                 self.reply(200, answer)
             elif route.path == "/api/repository" and not route.query:
@@ -512,14 +516,13 @@ class GatewayHandler(BaseHTTPRequestHandler):
                     )
                 finally:
                     shutil.rmtree(directory, ignore_errors=True)
-                self.reply(
-                    200,
-                    {
-                        "kind": "scan",
-                        "scan": result,
-                        "repository": {"name": f"{owner}/{repo}", "commit": sha},
-                    },
-                )
+                answer = {
+                    "kind": "scan",
+                    "scan": result,
+                    "repository": {"name": f"{owner}/{repo}", "commit": sha},
+                }
+                answer["explanation"] = describe(answer)
+                self.reply(200, answer)
             else:
                 raise GatewayError("API route not found.", 404)
         except GatewayError as exc:

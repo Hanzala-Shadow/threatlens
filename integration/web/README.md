@@ -4,6 +4,11 @@ The page at port 8080 presents the running message, URL, and scanner services
 through one local-only gateway. It has no JavaScript package or external asset
 dependency. The browser never calls the model ports directly. The gateway and
 all three APIs bind to `127.0.0.1`; Caddy publishes only the HTTPS page.
+Every result includes a plain-language description grounded in the recorded
+evidence. The optional on-instance [local explanation model](../llm/README.md)
+writes a short overview from checked finding categories and guidance;
+individual finding descriptions remain deterministic. Explanations never
+change scores, thresholds, scanner checks, or findings.
 
 | Input | Route | Service behavior |
 | --- | --- | --- |
@@ -35,7 +40,7 @@ curl -fsS http://127.0.0.1:8080/api/health
 Install Caddy from its official package repository, then install the included
 `Caddyfile` at `/etc/caddy/Caddyfile` and reload the `caddy` service. The AWS
 security group must allow inbound TCP 80 and 443 from `0.0.0.0/0` so Caddy can
-obtain and renew a public TLS certificate. Keep 8080, 8011, 8012, and 8013
+obtain and renew a public TLS certificate. Keep 8080, 8011, 8012, 8013, and 8014
 closed. The public URL is `https://13-211-83-120.sslip.io/`, backed by the
 Elastic IP address `13.211.83.120` allocated to `threatlens-staging` in
 `ap-southeast-2`. Plain HTTP requests to that IP redirect to the HTTPS name.

@@ -10,6 +10,7 @@ Group=ubuntu
 WorkingDirectory=/home/ubuntu/threatlens-runtime
 ExecStart=/usr/bin/python3 -m integration.web.server --port 8080 --jobs /home/ubuntu/threatlens-private/jobs
 Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=THREATLENS_LLM_URL=http://127.0.0.1:8014/v1/chat/completions
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true

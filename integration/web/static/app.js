@@ -150,6 +150,28 @@ function addScore(card, score) {
   card.append(row, track, node('p', 'result-note', `Model ${score.model_version}. This score is a screening signal, not a safety guarantee.`));
 }
 
+function addExplanation(card, explanation) {
+  if (!explanation?.summary) return;
+  const section = node('section', 'explanation-panel');
+  section.append(node('h4', 'subheading', 'WHAT THIS RESULT MEANS'),
+    node('p', 'explanation-summary', explanation.summary));
+  if (Array.isArray(explanation.details) && explanation.details.length) {
+    const list = node('ul', 'explanation-list');
+    explanation.details.forEach((detail) => {
+      const item = node('li');
+      item.append(node('strong', '', `${detail.finding_id} · `),
+        node('span', '', `${detail.reason} ${detail.action}`));
+      list.append(item);
+    });
+    section.append(list);
+  }
+  section.append(node('p', 'result-note', explanation.note || 'Review the underlying evidence.'));
+  section.append(node('p', 'explanation-mode', explanation.mode === 'local_llm'
+    ? `Overview written by local ${explanation.model}; finding descriptions follow checked rules.`
+    : 'Explanation based on the recorded model and scanner evidence.'));
+  card.append(section);
+}
+
 function addFindings(card, findings) {
   if (!Array.isArray(findings) || !findings.length) return;
   card.append(node('h4', 'subheading', `FINDINGS · ${findings.length}`));
@@ -178,6 +200,7 @@ function renderMessage(body) {
     response?.status === 'partial' ? 'partial' : score?.label || 'ok',
     response?.duration_ms != null ? `${response.duration_ms} ms · ${score?.model_version || 'Extraction only'}` : '');
   addScore(card, score);
+  addExplanation(card, body.explanation);
   const extracted = response?.result?.extracted_text;
   if (extracted && extracted.length && extracted.length < 500) {
     card.append(node('h4', 'subheading', 'TEXT REVIEWED'), node('p', 'result-note', extracted));
@@ -208,6 +231,7 @@ function renderUrl(body) {
   const card = makeCard('LINK CLASSIFICATION', 'URL analysis', score?.label || response?.status || 'ok',
     response?.duration_ms != null ? `${response.duration_ms} ms · ${score?.model_version || 'URL model'}` : '');
   addScore(card, score);
+  addExplanation(card, body.explanation);
   addFindings(card, score?.findings);
   addWarnings(card, response?.warnings);
   return [card];
@@ -226,6 +250,7 @@ function renderScan(body) {
   if (body.repository) {
     card.append(node('p', 'repo-provenance', `${body.repository.name} · commit ${body.repository.commit}`));
   }
+  addExplanation(card, body.explanation);
   if (Array.isArray(result.checks)) {
     card.append(node('h4', 'subheading', 'CHECK COVERAGE'));
     result.checks.forEach((check) => {
