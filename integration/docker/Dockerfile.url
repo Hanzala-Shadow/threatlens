@@ -1,0 +1,28 @@
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_DEFAULT_TIMEOUT=120 HOME=/tmp
+
+WORKDIR /app
+COPY url_explain/requirements-c8-service.in /app/url_explain/requirements-c8-service.in
+RUN python -m pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cpu 'torch==2.13.0+cpu' \
+    && python -m pip install --no-cache-dir \
+    -r /app/url_explain/requirements-c8-service.in
+
+COPY contracts/__init__.py contracts/models.py /app/contracts/
+COPY url_explain/app.py url_explain/c8_serving.py \
+    url_explain/explain.py url_explain/model.py url_explain/schemas.py \
+    url_explain/urls.py /app/url_explain/
+COPY url_explain/reports/phase-c8-comparison-v1.json /app/url_explain/reports/
+RUN groupadd --gid 10001 threatlens \
+    && useradd --uid 10001 --gid 10001 --no-create-home \
+       --home-dir /tmp --shell /usr/sbin/nologin threatlens \
+    && chmod -R a=rX /app
+USER 10001:10001
+
+ENV URL_MODEL_DIR=/private/c8-url-model EXPLAIN_PROVIDER=template \
+    MLFLOW_TRACKING_URI=file:///tmp/mlruns \
+    HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+EXPOSE 8013
+CMD ["python", "-m", "uvicorn", "url_explain.app:app", "--host", "0.0.0.0", "--port", "8013"]

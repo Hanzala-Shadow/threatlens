@@ -1,0 +1,53 @@
+# ThreatLens gateway monitoring
+
+The web gateway publishes Prometheus text at `127.0.0.1:8080/internal/metrics`.
+Its counters and latency histogram use only fixed route and status categories.
+Input length and primary model-score histograms contain five bins; submitted
+text, URLs, repository names, IP addresses, and row scores are never exported.
+The public Caddy route returns 404 for `/internal/*`.
+
+On the EC2 host, from the runtime checkout:
+
+```sh
+sudo docker compose -f integration/monitoring/compose.yaml up -d
+curl -fsS http://127.0.0.1:8080/internal/metrics | head
+curl -fsS http://127.0.0.1:9090/-/healthy
+curl -fsS 'http://127.0.0.1:9090/api/v1/alerts'
+```
+
+Prometheus keeps seven days of samples with a 150 MB TSDB cap and listens only
+on loopback. Its container has a 384 MB memory limit. Use an SSH tunnel to
+inspect its UI without opening a security-group port:
+
+```sh
+ssh -L 9090:127.0.0.1:9090 ubuntu@13.211.83.120
+```
+
+Then open `http://127.0.0.1:9090/alerts`. The rules cover gateway 5xx rate,
+p95 latency, and input/prediction distribution drift. Alert state is visible
+locally in Prometheus; no external notification destination is configured.
+
+Drift alerts require an explicit frozen reference. In an authorized private
+environment containing the selected 0.12.0 model and the complete DVC-restored
+`data/coverage-0.12.0` snapshot, run:
+
+```sh
+python -m integration.web.build_drift_baseline \
+  --model-dir artifacts/message-0.12.0 \
+  --data-dir data/coverage-0.12.0 \
+  --output "$HOME/threatlens-private/drift-baseline.json"
+```
+
+The builder verifies the dataset and split manifest, scores the previously
+frozen validation role, and writes only aggregate bin counts with mode 0600.
+It does not change the classifier or threshold. To enable alerts, add
+`--drift-baseline /home/ubuntu/threatlens-private/drift-baseline.json` to the
+web service's `ExecStart`, then restart the service. Until that file exists,
+metrics work but drift gauges and alerts remain absent. The current builder
+provides a message reference only; URL and scan inputs need their own reviewed
+reference before those route-level drift alerts are valid.
+
+The drift statistic is population stability index over the latest 50 requests,
+with an alert threshold of 0.2 and no labels. This detects distribution shift,
+not reduced accuracy. A drift alert should initiate review of new labeled data;
+it must never auto-promote a model on its own.

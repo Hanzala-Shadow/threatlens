@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>ThreatLens — Security analysis workspace</title>
+  <meta name="description" content="Analyze suspicious messages, URLs, APKs, files, and public GitHub repositories in a live ThreatLens demo.">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="ThreatLens home">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 9v11c0 9.2-5.7 14.8-15 17C10.7 34.8 5 29.2 5 20V9L20 3Z" stroke="currentColor" stroke-width="2"/><path d="M12 20h5l2-5 3 10 2-5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Threat<span class="brand-accent">Lens</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#workspace">Workspace</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <div class="header-end"><span class="private-pill"><span class="lock-icon" aria-hidden="true">◆</span> Live demo</span></div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> SECURITY ANALYSIS WORKSPACE</span>
+          <h1 id="hero-title">See the signal.<br><em>Stay ahead of the risk.</em></h1>
+          <p>One place to examine suspicious messages, links, applications, and code. Submit an input and see what each ThreatLens service found.</p>
+          <a class="hero-link" href="#workspace">Start an analysis <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="visual-grid"></div>
+          <div class="visual-card visual-card-main">
+            <div class="visual-card-top"><span class="visual-dot"></span><span>THREAT SIGNAL</span><span class="visual-bars">▮▮▯</span></div>
+            <div class="visual-wave"><svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 62 C25 61 29 25 49 27 S73 64 90 62 S112 36 131 42 S154 74 172 54 S192 13 211 28 S236 65 252 59 S277 20 296 36 S321 69 337 54 S361 25 379 35 S396 50 400 40" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+            <div class="visual-card-bottom"><span>ANALYSIS ACTIVE</span><span>01 / 03</span></div>
+          </div>
+          <div class="visual-card visual-card-small"><span class="small-icon">◈</span><span><strong>Multiple inputs</strong><small>One clear view</small></span><span class="small-arrow">↗</span></div>
+          <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div>
+        </div>
+      </section>
+
+      <section id="workspace" class="workspace-section" aria-labelledby="workspace-title">
+        <div class="section-intro">
+          <div><span class="section-kicker">01 / WORKSPACE</span><h2 id="workspace-title">What would you like to analyze?</h2></div>
+          <p>Choose an input type. ThreatLens will route it to the matching model or scanner.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="workbench">
+            <div class="workbench-head"><div><span class="overline">NEW ANALYSIS</span><h3>Submit an input</h3></div><span class="step-badge">STEP 01</span></div>
+            <div class="tabs" role="tablist" aria-label="Input type">
+              <button class="tab active" id="tab-message" role="tab" aria-controls="panel-message" aria-selected="true" data-tab="message"><span class="tab-icon" aria-hidden="true">☷</span> Message</button>
+              <button class="tab" id="tab-url" role="tab" aria-controls="panel-url" aria-selected="false" data-tab="url" tabindex="-1"><span class="tab-icon" aria-hidden="true">↗</span> URL</button>
+              <button class="tab" id="tab-file" role="tab" aria-controls="panel-file" aria-selected="false" data-tab="file" tabindex="-1"><span class="tab-icon" aria-hidden="true">▤</span> File upload</button>
+              <button class="tab" id="tab-github" role="tab" aria-controls="panel-github" aria-selected="false" data-tab="github" tabindex="-1"><span class="tab-icon" aria-hidden="true">⌘</span> GitHub repo</button>
+            </div>
+
+            <form id="form-message" class="input-form" data-form="message">
+              <div id="panel-message" role="tabpanel" aria-labelledby="tab-message" class="input-panel">
+                <label for="message-text" class="field-label">Message text <span>SMS, email body, or chat</span></label>
+                <textarea id="message-text" name="message" rows="8" maxlength="262144" placeholder="Paste the message you want to examine here…" required></textarea>
+                <p class="field-help">Links found in the text are also checked by the URL model. For a screenshot or .eml file, use File upload.</p>
+              </div>
+              <div class="form-footer"><span class="footer-hint"><span class="hint-dot"></span> Text is processed by on-instance services over HTTPS</span><button class="submit-button" type="submit">Analyze message <span aria-hidden="true">→</span></button></div>
+            </form>
+
+            <form id="form-url" class="input-form" data-form="url" hidden>
+              <div id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="input-panel">
+                <label for="url-input" class="field-label">Website or link <span>HTTP or HTTPS</span></label>
+                <div class="text-input-wrap"><span aria-hidden="true">↗</span><input id="url-input" name="url" type="url" maxlength="2048" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/sign-in" required></div>
+                <div class="context-note"><span class="note-icon">i</span><p>The URL model examines the address pattern. It does not open or visit the submitted site.</p></div>
+              </div>
+              <div class="form-footer"><span class="footer-hint"><span class="hint-dot"></span> One URL per analysis</span><button class="submit-button" type="submit">Analyze URL <span aria-hidden="true">→</span></button></div>
+            </form>
+
+            <form id="form-file" class="input-form" data-form="file" hidden>
+              <div id="panel-file" role="tabpanel" aria-labelledby="tab-file" class="input-panel">
+                <label for="file-kind" class="field-label">What are you uploading?</label>
+                <select id="file-kind" name="kind">
+                  <option value="image">Message screenshot · PNG or JPEG · 10 MB</option>
+                  <option value="eml">Email file · .eml · 2 MB</option>
+                  <option value="apk">Android application · .apk · 100 MB</option>
+                  <option value="repo_zip">Repository archive · .zip · 50 MB</option>
+                  <option value="file">Other file · 25 MB</option>
+                </select>
+                <label id="drop-zone" class="drop-zone" for="file-input">
+                  <span class="upload-mark" aria-hidden="true">⇧</span>
+                  <strong>Choose a file or drag it here</strong>
+                  <span id="file-name">Your upload is removed from the staging area after analysis.</span>
+                  <input id="file-input" type="file" accept=".png,.jpg,.jpeg" required>
+                </label>
+                <p class="field-help">APK and repository ZIP scans may take a few minutes. The uploaded copy is removed after the response.</p>
+              </div>
+              <div class="form-footer"><span class="footer-hint"><span class="hint-dot"></span> File type determines the checks run</span><button class="submit-button" type="submit">Analyze file <span aria-hidden="true">→</span></button></div>
+            </form>
+
+            <form id="form-github" class="input-form" data-form="github" hidden>
+              <div id="panel-github" role="tabpanel" aria-labelledby="tab-github" class="input-panel">
+                <label for="github-input" class="field-label">Public GitHub repository link</label>
+                <div class="text-input-wrap"><span aria-hidden="true">⌘</span><input id="github-input" name="repository" type="url" maxlength="512" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repository" required></div>
+                <div class="context-note"><span class="note-icon">i</span><p>ThreatLens resolves the repository to a specific commit and scans its source archive. Public repository roots and full commit links are supported; private repositories are not.</p></div>
+              </div>
+              <div class="form-footer"><span class="footer-hint"><span class="hint-dot"></span> GitHub repository scan</span><button class="submit-button" type="submit">Scan repository <span aria-hidden="true">→</span></button></div>
+            </form>
+          </div>
+
+          <aside class="side-panel" aria-label="Workspace information">
+            <div class="side-top"><span class="side-kicker">SYSTEM STATUS</span><span id="overall-status" class="status-count">Checking…</span></div>
+            <h3>Analysis engines</h3>
+            <p class="side-copy">Each input is routed to a purpose-built service.</p>
+            <div class="service-list">
+              <div class="service-row"><span class="service-icon">☷</span><span><strong>Message intelligence</strong><small>Text, email &amp; image OCR</small></span><span class="service-led" id="status-message" aria-label="Checking"></span></div>
+              <div class="service-row"><span class="service-icon">↗</span><span><strong>Link classification</strong><small>URL pattern analysis</small></span><span class="service-led" id="status-url" aria-label="Checking"></span></div>
+              <div class="service-row"><span class="service-icon">▤</span><span><strong>Security scanner</strong><small>APK, code &amp; file checks</small></span><span class="service-led" id="status-scanner" aria-label="Checking"></span></div>
+            </div>
+            <div class="side-divider"></div>
+            <div class="privacy-block"><span class="privacy-icon">◇</span><div><strong>HTTPS demo</strong><p>This page is public. Model and scanner ports stay closed to the internet; uploads are staged only during analysis.</p></div></div>
+            <div class="side-footer"><span>THREATLENS / LIVE DEMO</span><span>v1.0</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="results" class="results-section" aria-labelledby="results-title">
+        <div class="section-intro results-intro"><div><span class="section-kicker">02 / FINDINGS</span><h2 id="results-title">Analysis results</h2></div><button id="clear-results" class="text-button" type="button" hidden>Clear results ↗</button></div>
+        <div id="result-content" class="results-empty" role="status" aria-live="polite">
+          <div class="empty-art" aria-hidden="true"><span>⌁</span><i></i><b></b></div>
+          <h3>Clarity starts with one input.</h3><p>Choose a category above and run an analysis. The results will appear here.</p>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="method-section" aria-labelledby="method-title">
+        <div class="section-intro"><div><span class="section-kicker">03 / METHOD</span><h2 id="method-title">How ThreatLens works</h2></div><p>Different signals, one readable response.</p></div>
+        <div class="method-grid"><article><span>01</span><h3>Provide an input</h3><p>Paste text or a URL, upload a supported file, or submit a public GitHub repository.</p></article><article><span>02</span><h3>Route to the right engine</h3><p>Message and URL models score patterns; the scanner runs checks suited to the file type.</p></article><article><span>03</span><h3>Review the evidence</h3><p>See model signals, completed checks, findings, and any limitations in one place.</p></article></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span class="footer-brand">Threat<span>Lens</span></span><p>Security signals support your review. A low-risk result does not guarantee safety.</p><span>LIVE DEMONSTRATION</span></footer>
+  </div>
+</body>
+</html>

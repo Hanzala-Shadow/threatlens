@@ -121,12 +121,14 @@ def scan_api(artifact, work_dir):
                 if not isinstance(permission, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]{0,199}", permission):
                     raise ValueError("Invalid permission")
                 protection = details["status"]
-                if protection not in ("dangerous", "normal", "signature", "signatureOrSystem"):
+                if protection not in ("dangerous", "normal", "signature", "signatureOrSystem", "unknown"):
                     raise ValueError("Invalid protection level")
-                if protection != "dangerous":
+                if protection not in ("dangerous", "unknown"):
                     continue
                 findings.append(Finding(id="scan-1", source="mobsf", rule_id=permission,
-                    severity="medium", title="APK requests a dangerous Android permission",
+                    severity="medium" if protection == "dangerous" else "unknown",
+                    title=("APK requests a dangerous Android permission" if protection == "dangerous"
+                           else "APK requests an Android permission with unknown protection level"),
                     evidence={"kind": "permission", "value": permission,
                               "path": "AndroidManifest.xml", "line": None, "bbox": None}))
         except httpx.TimeoutException:

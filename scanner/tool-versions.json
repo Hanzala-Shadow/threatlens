@@ -56,12 +56,12 @@
     "version": "1.5.4",
     "source": "https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.5.4",
     "macos_universal_package_sha256": "df7fa753e2f9f67f3bc99b2a40a3be7ef559088c68ad6bdf66b4b5764e965bd6",
-    "database_daily_revision": "28183",
+    "database_daily_revision": "28194",
     "database_files": {
       "bytecode-339.cvd.sign": "94eb76eff8cf3ab90ec3a67992727e84f9be257f294d72504228e89fa566592f",
       "bytecode.cvd": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb",
-      "daily-28183.cvd.sign": "b6249a7963785272e0cd849f8737dc320e75fdbb3ad55536253d4815d2e59fc2",
-      "daily.cvd": "a99edfb87ac6246137214caa2b3f238297e02f376954f64096392d4b1e773731",
+      "daily-28194.cvd.sign": "456435ffddde4f9cba2f7da99fc2b7dd7dbd74535f35d2a7040ac27b39c412e5",
+      "daily.cvd": "88beb774b475593ce7e785234ab9f7731c236a44103f05b1e42f12489f1de312",
       "main-63.cvd.sign": "c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2",
       "main.cvd": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"
     },

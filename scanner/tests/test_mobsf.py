@@ -18,7 +18,7 @@ def artifact(tmp_path):
     return artifact
 
 
-def server(monkeypatch, artifact, failure=None, dangerous=True):
+def server(monkeypatch, artifact, failure=None, dangerous=True, unknown=False):
     digest = hashlib.md5(artifact.read_bytes()).hexdigest()
     monkeypatch.setenv("MOBSF_URL", "http://127.0.0.1:8000")
     monkeypatch.setenv("MOBSF_API_KEY", "private-api-key")
@@ -43,6 +43,8 @@ def server(monkeypatch, artifact, failure=None, dangerous=True):
                 "permissions": {"android.permission.READ_SMS": {"status": "dangerous" if dangerous else "normal", "description": "private source text"}}},
             "delete_scan": {"deleted": "yes"},
         }[path]
+        if path == "report_json" and unknown:
+            data["permissions"]["android.permission.READ_CELL_BROADCASTS"] = {"status": "unknown"}
         if path == "report_json":
             if failure == "version":
                 data["version"] = "0.0.0"
@@ -72,6 +74,17 @@ def test_permission_and_benign(artifact, tmp_path, monkeypatch, dangerous):
         assert findings[0].evidence.path == "AndroidManifest.xml"
     assert "private" not in str((check, findings))
     assert calls == ["/api/v1/upload", "/api/v1/scan", "/api/v1/report_json", "/api/v1/delete_scan"]
+
+
+def test_unknown_permission_does_not_discard_confirmed_finding(artifact, tmp_path, monkeypatch):
+    calls = server(monkeypatch, artifact, unknown=True)
+    check, findings = mobsf.scan_api(artifact, tmp_path)
+    assert check.status == "ok"
+    assert {(f.rule_id, f.severity) for f in findings} == {
+        ("android.permission.READ_SMS", "medium"),
+        ("android.permission.READ_CELL_BROADCASTS", "unknown"),
+    }
+    assert calls[-1] == "/api/v1/delete_scan"
 
 
 @pytest.mark.parametrize("failure", ["timeout", "http", "redirect", "version", "hash", "permissions", "oversized", "malformed", "cleanup"])
