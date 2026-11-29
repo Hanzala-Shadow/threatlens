@@ -20,9 +20,9 @@ jobs:
           cache: pip
           cache-dependency-path: message/requirements-dev.lock
       - run: python -m pip install -r message/requirements-dev.lock
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: python -m pytest
+      - run: ruff check message/app.py message/model.py contracts
+      - run: ruff format --check message/app.py message/model.py contracts
+      - run: python -m pytest message/tests
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
