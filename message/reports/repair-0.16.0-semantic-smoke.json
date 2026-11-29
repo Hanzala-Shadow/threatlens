@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+  "feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "source_commit": "3d37673acdc971224d73fb1156c29ebc1acd0c51",
+  "cases": 3,
+  "feature_dimensions": 30,
+  "gpu_cpu_max_difference": 1.125037670135498e-06,
+  "tail_request_retained": true,
+  "gpu": "Tesla T4",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

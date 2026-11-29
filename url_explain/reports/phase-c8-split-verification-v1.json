@@ -1,0 +1,451 @@
+{
+  "assignments": {
+    "calibration": {
+      "class_counts": {
+        "phiusiil_validation:0": 18076,
+        "phreshphish:0": 18076
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ]
+      },
+      "domains": 30331,
+      "rows": 36152,
+      "structure": {
+        "phiusiil_validation:0:root:https:no_query": 18076,
+        "phreshphish:0:deep:http:no_query": 104,
+        "phreshphish:0:deep:https:no_query": 15699,
+        "phreshphish:0:deep:https:query": 1,
+        "phreshphish:0:root:http:no_query": 51,
+        "phreshphish:0:root:https:no_query": 2221
+      }
+    },
+    "development": {
+      "class_counts": {
+        "phiusiil:0": 9133,
+        "phiusiil:1": 6331,
+        "phreshphish:0": 6000,
+        "phreshphish:1": 6000
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ],
+        "phreshphish:1": [
+          "2024-07-02",
+          "2025-09-08"
+        ]
+      },
+      "domains": 21522,
+      "rows": 27464,
+      "structure": {
+        "phiusiil:0:root:https:no_query": 9133,
+        "phiusiil:1:deep:http:no_query": 408,
+        "phiusiil:1:deep:http:query": 137,
+        "phiusiil:1:deep:https:no_query": 838,
+        "phiusiil:1:deep:https:query": 191,
+        "phiusiil:1:root:http:no_query": 2946,
+        "phiusiil:1:root:http:query": 12,
+        "phiusiil:1:root:https:no_query": 1749,
+        "phiusiil:1:root:https:query": 50,
+        "phreshphish:0:deep:http:no_query": 39,
+        "phreshphish:0:deep:https:no_query": 5300,
+        "phreshphish:0:root:http:no_query": 16,
+        "phreshphish:0:root:https:no_query": 644,
+        "phreshphish:0:root:https:query": 1,
+        "phreshphish:1:deep:http:no_query": 304,
+        "phreshphish:1:deep:http:query": 24,
+        "phreshphish:1:deep:https:no_query": 1960,
+        "phreshphish:1:deep:https:query": 344,
+        "phreshphish:1:root:http:no_query": 633,
+        "phreshphish:1:root:http:query": 7,
+        "phreshphish:1:root:https:no_query": 2574,
+        "phreshphish:1:root:https:query": 154
+      }
+    },
+    "fit_control_only": {
+      "class_counts": {
+        "phiusiil:0": 25000,
+        "phiusiil:1": 25000
+      },
+      "date_spans": {},
+      "domains": 42473,
+      "rows": 50000,
+      "structure": {
+        "phiusiil:0:root:https:no_query": 25000,
+        "phiusiil:1:deep:http:no_query": 1481,
+        "phiusiil:1:deep:http:query": 411,
+        "phiusiil:1:deep:https:no_query": 3502,
+        "phiusiil:1:deep:https:query": 687,
+        "phiusiil:1:root:http:no_query": 11304,
+        "phiusiil:1:root:http:query": 92,
+        "phiusiil:1:root:https:no_query": 7340,
+        "phiusiil:1:root:https:query": 183
+      }
+    },
+    "fit_mixture_only": {
+      "class_counts": {
+        "phreshphish:0": 25000,
+        "phreshphish:1": 25000
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ],
+        "phreshphish:1": [
+          "2024-07-02",
+          "2025-09-08"
+        ]
+      },
+      "domains": 37796,
+      "rows": 50000,
+      "structure": {
+        "phreshphish:0:deep:http:no_query": 187,
+        "phreshphish:0:deep:https:no_query": 21742,
+        "phreshphish:0:deep:https:query": 2,
+        "phreshphish:0:root:http:no_query": 71,
+        "phreshphish:0:root:https:no_query": 2998,
+        "phreshphish:1:deep:http:no_query": 1285,
+        "phreshphish:1:deep:http:query": 118,
+        "phreshphish:1:deep:https:no_query": 8848,
+        "phreshphish:1:deep:https:query": 648,
+        "phreshphish:1:root:http:no_query": 2652,
+        "phreshphish:1:root:http:query": 49,
+        "phreshphish:1:root:https:no_query": 10653,
+        "phreshphish:1:root:https:query": 747
+      }
+    },
+    "fit_shared_anchor": {
+      "class_counts": {
+        "phiusiil:0": 25000,
+        "phiusiil:1": 25000
+      },
+      "date_spans": {},
+      "domains": 42455,
+      "rows": 50000,
+      "structure": {
+        "phiusiil:0:root:https:no_query": 25000,
+        "phiusiil:1:deep:http:no_query": 1497,
+        "phiusiil:1:deep:http:query": 443,
+        "phiusiil:1:deep:https:no_query": 3560,
+        "phiusiil:1:deep:https:query": 675,
+        "phiusiil:1:root:http:no_query": 11238,
+        "phiusiil:1:root:http:query": 98,
+        "phiusiil:1:root:https:no_query": 7301,
+        "phiusiil:1:root:https:query": 188
+      }
+    },
+    "selection_hannousse_v3": {
+      "class_counts": {
+        "hannousse_v3:0": 1954,
+        "hannousse_v3:1": 4118
+      },
+      "date_spans": {},
+      "domains": 4533,
+      "rows": 6072,
+      "structure": {
+        "hannousse_v3:0:deep:http:no_query": 63,
+        "hannousse_v3:0:deep:http:query": 8,
+        "hannousse_v3:0:deep:https:no_query": 91,
+        "hannousse_v3:0:deep:https:query": 15,
+        "hannousse_v3:0:root:http:no_query": 815,
+        "hannousse_v3:0:root:http:query": 1,
+        "hannousse_v3:0:root:https:no_query": 953,
+        "hannousse_v3:0:root:https:query": 8,
+        "hannousse_v3:1:deep:http:no_query": 1775,
+        "hannousse_v3:1:deep:http:query": 523,
+        "hannousse_v3:1:deep:https:no_query": 576,
+        "hannousse_v3:1:deep:https:query": 388,
+        "hannousse_v3:1:root:http:no_query": 535,
+        "hannousse_v3:1:root:http:query": 18,
+        "hannousse_v3:1:root:https:no_query": 279,
+        "hannousse_v3:1:root:https:query": 24
+      }
+    },
+    "selection_urlphish_v2": {
+      "class_counts": {
+        "urlphish_v2:0": 89275,
+        "urlphish_v2:1": 6049
+      },
+      "date_spans": {},
+      "domains": 87562,
+      "rows": 95324,
+      "structure": {
+        "urlphish_v2:0:deep:http:no_query": 12980,
+        "urlphish_v2:0:deep:http:query": 1031,
+        "urlphish_v2:0:deep:https:no_query": 5285,
+        "urlphish_v2:0:deep:https:query": 165,
+        "urlphish_v2:0:root:http:no_query": 45195,
+        "urlphish_v2:0:root:http:query": 424,
+        "urlphish_v2:0:root:https:no_query": 24135,
+        "urlphish_v2:0:root:https:query": 60,
+        "urlphish_v2:1:deep:http:no_query": 192,
+        "urlphish_v2:1:deep:http:query": 45,
+        "urlphish_v2:1:deep:https:no_query": 2385,
+        "urlphish_v2:1:deep:https:query": 233,
+        "urlphish_v2:1:root:http:no_query": 876,
+        "urlphish_v2:1:root:http:query": 11,
+        "urlphish_v2:1:root:https:no_query": 2240,
+        "urlphish_v2:1:root:https:query": 67
+      }
+    }
+  },
+  "calibration_allowances": {
+    "0.01%": 3,
+    "0.1%": 36
+  },
+  "historical_protocol_only": true,
+  "inputs": {
+    "phase_c1": {
+      "bytes": 51866687,
+      "path": "artifacts/phase-c1/rows-v1.csv",
+      "sha256": "b356ba508e17de1df8bbf0fb62b95f025f3129a7fe06c4d605df697d03102025"
+    },
+    "phase_c7": {
+      "bytes": 28123001,
+      "path": "artifacts/phase-c7/retained-train-rows-v1.csv",
+      "sha256": "17b0ed7f880bd121a1a0bd3698294d3e349b9cc70a8459490692e6367850496c"
+    },
+    "phresh_release": "eca603e0ecd4f698f8d4d226c088659e72681239"
+  },
+  "known_domain_and_url_intersections": {
+    "calibration/development": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "calibration/fit_union": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "calibration/selection_hannousse_v3": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "calibration/selection_urlphish_v2": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "development/fit_union": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "development/selection_hannousse_v3": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "development/selection_urlphish_v2": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "fit_union/selection_hannousse_v3": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "fit_union/selection_urlphish_v2": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    },
+    "selection_hannousse_v3/selection_urlphish_v2": {
+      "domain": 0,
+      "equivalent_url": 0,
+      "url": 0
+    }
+  },
+  "phresh_pool_before_sampling": {
+    "calibration": {
+      "class_counts": {
+        "phreshphish:0": 31484,
+        "phreshphish:1": 34002
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ],
+        "phreshphish:1": [
+          "2024-07-02",
+          "2025-09-08"
+        ]
+      },
+      "domains": 42030,
+      "rows": 65486,
+      "structure": {
+        "phreshphish:0:deep:http:no_query": 207,
+        "phreshphish:0:deep:https:no_query": 27342,
+        "phreshphish:0:deep:https:query": 1,
+        "phreshphish:0:root:http:no_query": 97,
+        "phreshphish:0:root:https:no_query": 3837,
+        "phreshphish:1:deep:http:no_query": 1877,
+        "phreshphish:1:deep:http:query": 151,
+        "phreshphish:1:deep:https:no_query": 12310,
+        "phreshphish:1:deep:https:query": 820,
+        "phreshphish:1:root:http:no_query": 3532,
+        "phreshphish:1:root:http:query": 66,
+        "phreshphish:1:root:https:no_query": 14327,
+        "phreshphish:1:root:https:query": 919
+      }
+    },
+    "development": {
+      "class_counts": {
+        "phreshphish:0": 14723,
+        "phreshphish:1": 13606
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ],
+        "phreshphish:1": [
+          "2024-07-02",
+          "2025-09-08"
+        ]
+      },
+      "domains": 16747,
+      "rows": 28329,
+      "structure": {
+        "phreshphish:0:deep:http:no_query": 103,
+        "phreshphish:0:deep:https:no_query": 13035,
+        "phreshphish:0:root:http:no_query": 41,
+        "phreshphish:0:root:https:no_query": 1543,
+        "phreshphish:0:root:https:query": 1,
+        "phreshphish:1:deep:http:no_query": 646,
+        "phreshphish:1:deep:http:query": 50,
+        "phreshphish:1:deep:https:no_query": 4521,
+        "phreshphish:1:deep:https:query": 824,
+        "phreshphish:1:root:http:no_query": 1404,
+        "phreshphish:1:root:http:query": 14,
+        "phreshphish:1:root:https:no_query": 5777,
+        "phreshphish:1:root:https:query": 370
+      }
+    },
+    "fit": {
+      "class_counts": {
+        "phreshphish:0": 83319,
+        "phreshphish:1": 87261
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ],
+        "phreshphish:1": [
+          "2024-07-02",
+          "2025-09-08"
+        ]
+      },
+      "domains": 109521,
+      "rows": 170580,
+      "structure": {
+        "phreshphish:0:deep:http:no_query": 572,
+        "phreshphish:0:deep:https:no_query": 72653,
+        "phreshphish:0:deep:https:query": 4,
+        "phreshphish:0:root:http:no_query": 229,
+        "phreshphish:0:root:http:query": 2,
+        "phreshphish:0:root:https:no_query": 9858,
+        "phreshphish:0:root:https:query": 1,
+        "phreshphish:1:deep:http:no_query": 4478,
+        "phreshphish:1:deep:http:query": 383,
+        "phreshphish:1:deep:https:no_query": 30838,
+        "phreshphish:1:deep:https:query": 2367,
+        "phreshphish:1:root:http:no_query": 9224,
+        "phreshphish:1:root:http:query": 175,
+        "phreshphish:1:root:https:no_query": 37238,
+        "phreshphish:1:root:https:query": 2558
+      }
+    }
+  },
+  "preregistration": {
+    "bytes": 4016,
+    "path": "url_explain/reports/phase-c8-preregistration-v1.md",
+    "sha256": "bc81c0a3ef4df0132d199f4d954457fc62e5131dc786b1c10a3fc3f34059491d"
+  },
+  "row_manifest": {
+    "bytes": 55840121,
+    "path": "artifacts/phase-c8/split-rows-v1.csv",
+    "sha256": "9d4429e4ac4e3d550c2ae699bcab0aa98f3c79a99adff75d5d066349521eef8a"
+  },
+  "split_code": {
+    "bytes": 8759,
+    "path": "C:/Users/Syed Ali/Downloads/threatlens/url_explain/phase_c8_splits.py",
+    "sha256": "e9c06003d734a8175e55b81b36c90e57be4e78c6ae7d2f69cd5275c4b4c05248"
+  },
+  "training_arms": {
+    "control": {
+      "class_counts": {
+        "phiusiil:0": 50000,
+        "phiusiil:1": 50000
+      },
+      "date_spans": {},
+      "domains": 83052,
+      "rows": 100000,
+      "structure": {
+        "phiusiil:0:root:https:no_query": 50000,
+        "phiusiil:1:deep:http:no_query": 2978,
+        "phiusiil:1:deep:http:query": 854,
+        "phiusiil:1:deep:https:no_query": 7062,
+        "phiusiil:1:deep:https:query": 1362,
+        "phiusiil:1:root:http:no_query": 22542,
+        "phiusiil:1:root:http:query": 190,
+        "phiusiil:1:root:https:no_query": 14641,
+        "phiusiil:1:root:https:query": 371
+      }
+    },
+    "mixture": {
+      "class_counts": {
+        "phiusiil:0": 25000,
+        "phiusiil:1": 25000,
+        "phreshphish:0": 25000,
+        "phreshphish:1": 25000
+      },
+      "date_spans": {
+        "phreshphish:0": [
+          "2024-07-31",
+          "2025-09-08"
+        ],
+        "phreshphish:1": [
+          "2024-07-02",
+          "2025-09-08"
+        ]
+      },
+      "domains": 80251,
+      "rows": 100000,
+      "structure": {
+        "phiusiil:0:root:https:no_query": 25000,
+        "phiusiil:1:deep:http:no_query": 1497,
+        "phiusiil:1:deep:http:query": 443,
+        "phiusiil:1:deep:https:no_query": 3560,
+        "phiusiil:1:deep:https:query": 675,
+        "phiusiil:1:root:http:no_query": 11238,
+        "phiusiil:1:root:http:query": 98,
+        "phiusiil:1:root:https:no_query": 7301,
+        "phiusiil:1:root:https:query": 188,
+        "phreshphish:0:deep:http:no_query": 187,
+        "phreshphish:0:deep:https:no_query": 21742,
+        "phreshphish:0:deep:https:query": 2,
+        "phreshphish:0:root:http:no_query": 71,
+        "phreshphish:0:root:https:no_query": 2998,
+        "phreshphish:1:deep:http:no_query": 1285,
+        "phreshphish:1:deep:http:query": 118,
+        "phreshphish:1:deep:https:no_query": 8848,
+        "phreshphish:1:deep:https:query": 648,
+        "phreshphish:1:root:http:no_query": 2652,
+        "phreshphish:1:root:http:query": 49,
+        "phreshphish:1:root:https:no_query": 10653,
+        "phreshphish:1:root:https:query": 747
+      }
+    }
+  }
+}

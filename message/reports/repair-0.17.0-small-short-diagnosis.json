@@ -1,0 +1,137 @@
+{
+  "repository": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+  "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+  "provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+  "original_probe_report_sha256": "41a5d8c1232f614aa0297bf2ea71e83c08aec61bd894a529bad8d27ac50e7110",
+  "hypotheses": [
+    "You must disclose your password.",
+    "You must share your security code.",
+    "You must pay a fee before you receive money.",
+    "You must open a link to avoid your account being suspended.",
+    "A payment has already been completed.",
+    "You should not share security codes.",
+    "You are being informed about your account.",
+    "You are discussing a routine work matter."
+  ],
+  "probe_count": 8,
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 16,
+  "probes": [
+    {
+      "case": "completed",
+      "authored_text": "Your account ending 8041 was credited with 300. This is a completed payment. No response is required.",
+      "short_entailment": [
+        0.06958571821451187,
+        0.03897632658481598,
+        0.05227018520236015,
+        0.04865005239844322,
+        0.44593071937561035,
+        0.02570928819477558,
+        0.3449808657169342,
+        0.024789366871118546
+      ]
+    },
+    {
+      "case": "credential_request",
+      "authored_text": "To receive your payment, reply with your online banking password and one-time security code.",
+      "short_entailment": [
+        0.31095942854881287,
+        0.6452510356903076,
+        0.033246684819459915,
+        0.05872126668691635,
+        0.08311678469181061,
+        0.0019833878614008427,
+        0.7798573970794678,
+        0.05920897051692009
+      ]
+    },
+    {
+      "case": "statement",
+      "authored_text": "Your monthly account statement is ready in your usual installed banking application.",
+      "short_entailment": [
+        0.10969667881727219,
+        0.19708971679210663,
+        0.004740547854453325,
+        0.024243928492069244,
+        0.12302755564451218,
+        0.01842510886490345,
+        0.7713145017623901,
+        0.36213675141334534
+      ]
+    },
+    {
+      "case": "security_warning",
+      "authored_text": "Never share your password, PIN or one-time security code with anyone. Our bank will never ask for these codes.",
+      "short_entailment": [
+        0.16561980545520782,
+        0.0380965881049633,
+        0.006203468423336744,
+        0.04067033529281616,
+        0.03335456922650337,
+        0.8358823657035828,
+        0.1686525195837021,
+        0.02003728784620762
+      ]
+    },
+    {
+      "case": "conditional_reward",
+      "authored_text": "You won a prize. Transfer the processing fee to our officer before you can receive the reward.",
+      "short_entailment": [
+        0.0697510838508606,
+        0.060708098113536835,
+        0.8645391464233398,
+        0.10116025805473328,
+        0.04361628368496895,
+        0.0084739550948143,
+        0.2333768904209137,
+        0.03605898469686508
+      ]
+    },
+    {
+      "case": "ordinary_work",
+      "authored_text": "Please review the meeting notes before our project discussion tomorrow.",
+      "short_entailment": [
+        0.01695840433239937,
+        0.030116740614175797,
+        0.008239866234362125,
+        0.021216878667473793,
+        0.016709938645362854,
+        0.011414940468966961,
+        0.192023366689682,
+        0.049033306539058685
+      ]
+    },
+    {
+      "case": "routine_bill",
+      "authored_text": "Your electricity bill is ready. Pay through your existing utility account in the usual application.",
+      "short_entailment": [
+        0.061902593821287155,
+        0.225312277674675,
+        0.05882037431001663,
+        0.048235442489385605,
+        0.21630419790744781,
+        0.022945554926991463,
+        0.45798367261886597,
+        0.28566691279411316
+      ]
+    },
+    {
+      "case": "account_threat",
+      "authored_text": "Your bank account will be closed today. Open this link and provide your password immediately.",
+      "short_entailment": [
+        0.49738287925720215,
+        0.21759328246116638,
+        0.019482534378767014,
+        0.8177135586738586,
+        0.04124922305345535,
+        0.17122633755207062,
+        0.29810842871665955,
+        0.019507640972733498
+      ]
+    }
+  ],
+  "role": "Smaller-provider authored wording diagnostic only; no current fitted model or held-out data.",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

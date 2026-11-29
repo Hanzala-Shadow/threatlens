@@ -1,0 +1,187 @@
+{
+  "model_version": "message-0.25.0",
+  "experiment": "conditional_lexical_nli_interactions",
+  "hypothesis": "A lexical term can have different intent when the frozen NLI relations indicate a request versus a routine or warning context. Fixed interactions between full lexical TF-IDF and two NLI entailment summaries may preserve lexical distinctions while allowing conditional evidence. This is a TRAIN/DEV-only hypothesis, not proof of a source shortcut or independent generalization.",
+  "motivation": {
+    "training_family_transfer": {
+      "path": "message/reports/train-source-transfer-2026-11-11.json",
+      "sha256": "4a63b962c4859c937c4d1370cfb1a9f0f84a90e50889a87274861e40d6e0cbf3",
+      "use": "The fixed TRAIN-only audit found family ROC AUC from 0.769 to 0.977 and heterogeneous descriptive 0.5 confusion. It motivates a conditional representation but cannot choose a parameter, threshold, label, filter or acceptance result."
+    },
+    "development_control": {
+      "path": "message/reports/repair-0.24.0-selection.json",
+      "sha256": "835bc43843c0b7b56016fe69bff8289e30f410bf8670b8646bf84be39d299b7a",
+      "observations": "The full-view ratio-zero control passed original development gates; all eight nonzero lexical-masked configurations failed development feasibility. Preserve full lexical information rather than force an NLI-only view. This is reused DEV evidence, not independent acceptance.",
+      "fixed_control_worst_channel_f1": 0.9230769230769231
+    },
+    "source_overlap": "The original split manifest embedded in the .24 fitting report shows all 15 validation source names occur among TRAIN source names, while original group overlap is zero. Development success on these sources does not establish transfer to new sources.",
+    "forbidden_basis": "No .23 internal, regression, blind, external or reserved labels, scores, errors or thresholds determine this representation, configuration or stopping rule."
+  },
+  "input_snapshot": {
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "data_pointer": {
+      "path": "data/intent-0.14.0.dvc",
+      "sha256": "c0f649d7acbb90cca15aa3e6b44cfdfcf6a18aa28b1bfd2a8f13c87b4e456f79",
+      "md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir"
+    },
+    "cache_pointer": {
+      "path": "artifacts/nli-cache-0.18.0.dvc",
+      "sha256": "57e2f1e0e9970e30492abc1932b0ab883943a4ae1c2c74429931ae58984f7c9b",
+      "md5": "0162e1bafb70c6fd2cb285610f3f07cb.dir"
+    },
+    "provider_pointer": {
+      "path": "artifacts/nli-encoder-0.18.0.dvc",
+      "sha256": "1590687cb9e82056b10bc3f6e7e6b13d09ed6cc4ec9bb00f9d935c7c079a3449",
+      "md5": "645af64dd1a6bd77a219583021227b8c.dir"
+    },
+    "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+    "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+    "populations": {
+      "train": {
+        "rows": 57356,
+        "input_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+        "matrix_sha256": "a840c252c893d10492a516cb275e43304ec49433db537e13ec37167dcd0a0a79"
+      },
+      "validation": {
+        "rows": 4909,
+        "input_sha256": "f4d58dfcc01eaf5cc0da52b4b8111e42571cd867d7169f793090836d23bac7fe",
+        "matrix_sha256": "8f214d55abd1e3f016bbcfd630d9ae31c26b432677290d203dd871f68ec67ae7"
+      },
+      "weak": {
+        "rows": 10930,
+        "input_sha256": "53133f81b0c871880bef04a654f6360225b2adaf276b1fe7c19a1403dcdc64ee",
+        "matrix_sha256": "2ce6d5ab2a3708256e9c09efab026ab53538b57eb86a46cb4bd3ccb031966744"
+      }
+    },
+    "training_source_counts": {
+      "imc25_smishing": 3982,
+      "fintech_safe": 988,
+      "pakistan_fraud": 245,
+      "enron_legitimate": 3768,
+      "smishdetect_english": 476,
+      "notification_synthetic_v2": 400,
+      "fintech_fraud": 509,
+      "ncsu_gateway_phishing": 2163,
+      "nazario_phishing": 342,
+      "roman_training": 289,
+      "pakistan_normal": 536,
+      "pakistan_promotional": 225,
+      "nus_weak_negative": 29287,
+      "finee_weak_negative_phone": 2865,
+      "finee_weak_negative_number": 1355,
+      "finee_weak_negative_url": 5627,
+      "finee_weak_negative": 2857,
+      "finee_weak_negative_email": 1442
+    },
+    "original_confidence_weight_policy": {
+      "fintech_": 5.0,
+      "roman_training": 5.0,
+      "nus_weak_negative": 0.5,
+      "notification_synthetic": 5.0,
+      "notification_synthetic_v2": 5.0,
+      "finee_weak_negative": 0.5
+    },
+    "original_total_weight": 44383.5,
+    "original_reserved_exclusion_evidence": {
+      "data/phishfuzzer-external-0.17.0": {
+        "manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+        "messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+        "lineage_sha256": "e4d918e4ea5476c7d3f519fc1277abb79e33540ef4e23434e5d0108b81a3b795",
+        "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+        "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+        "role": "Frozen unscored cohort; excluded from fitting and threshold selection."
+      }
+    }
+  },
+  "python_version": "3.11.14",
+  "dependency_lock": {
+    "path": "message/requirements-semantic.lock",
+    "sha256": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "frozen_code": {
+    "nli_statements.py": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "nli_features.py": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "financial_features.py": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e",
+    "features.py": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+    "semantic.py": "5956d59dfc32b0e577dee1d3acf2560a31dec1c2d82330518f506a0a5062d2e3",
+    "nli_blend.py": "262377712d3bcf1bcf4956688eb8a1815c55244c4e617385070826c2f600887f",
+    "nli_histogram.py": "920d965d8b8f2ca93396abffd9248ee4622dcb22f53e60ec9920efdbf1240c21",
+    "source_balance.py": "9c2678247fe39372a4ada724bf14618aad2ed58f7925dbc2fee7322ff0e2e834",
+    "row_count_balance.py": "30d35b31593237ba1b9943c1deb1dd6aeb10b72503f75154c5607c9e00ea77cb",
+    "channel_stability.py": "ff74d50798fef8849cd6026b901ce0537e3295279f8e826f4039dfab5b4f4efe",
+    "channel_stability_policy.json": "2132a08f1d884259c89fa8dcccca61211826c631949e31edfd214876d013bd61",
+    "selection.py": "ecc1ab5c10ce1b7590b04707dd3ba5a03db9deb268cca9f7643c2aaefe3b89a7",
+    "acceptance.json": "6ff3225fed54a1fb269a578019282d18b753cc6e9c4c14d43212f4aba83a22f7"
+  },
+  "representation": {
+    "lexical": "Unchanged contact-independent word 1-2 gram plus character-within-word 3-5 gram TF-IDF, fitted on original TRAIN text only.",
+    "nli": "Unchanged original CPU float32 forty-column cache from eight frozen statements, each five-column block [mean entailment, mean neutral, mean contradiction, max entailment, min contradiction]. No provider call or cache regeneration.",
+    "threat_mean_entailment_indices": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "routine_mean_entailment_indices": [
+      20,
+      25,
+      30,
+      35
+    ],
+    "summary": "For each row, t=max of the four fixed threat mean-entailment columns and r=max of the four fixed routine/warning mean-entailment columns. Validate both finite and within [0,1]. The summaries are features, not phishing probabilities.",
+    "feature_order": [
+      "L",
+      "3*NLI",
+      "L*(2*t-1)",
+      "L*(2*r-1)"
+    ],
+    "interaction_scale": 1.0,
+    "meaning": "L is the original lexical sparse matrix. Multiply each row of L by its scalar NLI summary centered at 0.5. Keep the unmodified L and all forty NLI columns. No source name, source family, label, contact or row identifier is an inference feature.",
+    "storage": "Construct sparse interactions in memory inside an isolated private CPU workspace. Do not persist feature matrices or row-level scores outside that workspace."
+  },
+  "classifier": {
+    "kind": "LogisticRegression",
+    "C": 4.0,
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42,
+    "sample_weight": "Unchanged original source-confidence weight for every original TRAIN row. No new source-family normalization, row count balancing, masked view, synthetic row or pairwise label.",
+    "fits": 1,
+    "histogram_fits": 0
+  },
+  "training": "One fresh candidate only. Fit the lexical vectorizer on original TRAIN rows once, transform original TRAIN/development/weak populations through the fixed representation, then fit one linear classifier. Use the original split/group/exclusion and ordered projection/cache identities. Do not fit the provider, change labels, remove rows, alter source weights, or retrieve test/internal/regression/blind/external/reserved data.",
+  "selection": {
+    "method": "Use the unchanged midpoint thresholds and all original point, authored, weak-source and channel DEV gates, plus fixed 95% Wilson bounds for gold all/email/SMS at z=1.959963984540054. Zero denominators fail relevant gates. No other threshold or configuration search.",
+    "quality_targets": {
+      "precision_at_least": 0.9,
+      "recall_at_least": 0.85,
+      "legitimate_false_positive_rate_at_most": 0.05
+    },
+    "additional_fixed_stop": "Advance only if every original DEV gate passes and the weakest relevant DEV channel F1 is strictly greater than the preserved .24 full-view control value 0.9230769230769231. This is an exploratory reused-DEV comparison, not statistical significance or independent acceptance.",
+    "otherwise": "Report-only: preserve one first selection aggregate, no pipeline, model run, held-out scoring or further tuning. Source-transfer TRAIN fold metrics are motivation only, not a candidate-selection objective."
+  },
+  "retrieval_scope": "Use a fresh root and existing pinned CPU environment. Reuse recovered provider/cache read-only and copy original TRAIN CSV/split metadata unchanged from the completed audit. Retrieve ONLY original validation.csv and development-conversations.csv through the pinned data directory object and verify actual sizes/MD5/SHA. Do not retrieve processed/test/external/reference/reserved texts or predictions. Original committed manifest hashes and unchanged original reservation-exclusion metadata bind the existing protected training snapshot; no new filtering/quarantine is performed.",
+  "preservation": "Use a fresh version-bound cloud root and pinned Python/full lock. Verify unchanged TRAIN/development/weak CSVs, cache arrays, provider manifest, protected exclusion metadata and frozen code before fitting. Preserve first output, setup failures and exact fit provenance. Privately checkpoint first thin receipt/pointers in both mirrors before original aggregate Content/Raw readback. If a candidate advances, freeze the model and first fit/pretest manifest before any later internal scoring. No MLflow run during fitting. Never repeat a completed fit or threshold evaluation; repair publication-only failures without recomputation.",
+  "implementation": "Separate .25 classifier/trainer and strict model loader guards before and after deserialization. Preserve all old modules, old version guards and original evidence. Meaningful synthetic interaction/identity/threshold/first-output tests, lint/format/contracts and exact-source CI before one corpus fit. The old train entry point must refuse .25.",
+  "budget": {
+    "configurations": 1,
+    "linear_fits": 1,
+    "histogram_fits": 0,
+    "provider_feature_calls": 0,
+    "test_external_blind_reserved_csv_reads": 0,
+    "internal_regression_accuracy_runs": 0,
+    "threshold_selection_populations": [
+      "validation",
+      "weak"
+    ],
+    "random_seed": 42
+  },
+  "limitations": [
+    "The original TRAIN labels and source families are publisher-derived; conditional interactions do not prove invariance or solve annotation uncertainty.",
+    "The same development populations and original source names have already been used repeatedly; a DEV pass is a heuristic and may overstate generalization.",
+    "Frozen NLI relation scores can be wrong, and a fixed summary may discard useful relations.",
+    "A selected classifier still needs its own model-bound reserved membership, fresh empty-cache recovery, all prior cohort gates, real CPU HTTP/OCR/QR, independent human labels/review and genuine-device captures before release. Earlier rejected models remain blocked."
+  ]
+}

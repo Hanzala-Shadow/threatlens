@@ -1,0 +1,6 @@
+outs:
+- md5: 27a4de4a008e16ed6849e4bd4f3d05e4.dir
+  size: 10923
+  nfiles: 2
+  hash: md5
+  path: train-source-transfer-2026-11-11

@@ -1,0 +1,6 @@
+outs:
+- md5: 35681e344250fa84105d74c8a492d11f.dir
+  size: 484798559
+  nfiles: 8
+  hash: md5
+  path: multilingual-encoder

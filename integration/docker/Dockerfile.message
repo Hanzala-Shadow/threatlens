@@ -1,0 +1,27 @@
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 HOME=/tmp \
+    PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libgl1 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=wheels / /tmp/wheels/
+RUN --network=none python -m pip install --no-cache-dir --no-index \
+    --find-links=/tmp/wheels --require-hashes -r /tmp/wheels/requirements-linux.lock \
+    && rm -rf /tmp/wheels
+
+COPY contracts/__init__.py contracts/models.py /app/contracts/
+COPY message/*.py /app/message/
+RUN chmod -R a=rX /app
+USER 10001:10001
+
+ENV MESSAGE_MODEL_DIR=/private/message-0.12.0 \
+    OCR_DET_DIR=/private/ocr/PP-OCRv5_mobile_det \
+    OCR_REC_DIR=/private/ocr/en_PP-OCRv5_mobile_rec \
+    JOBS_ROOT=/data/jobs
+EXPOSE 8011
+CMD ["python", "-m", "uvicorn", "message.app:app", "--host", "0.0.0.0", "--port", "8011"]

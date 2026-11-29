@@ -1,0 +1,72 @@
+{
+  "source_sha256": "394d542e27dcef57321bc69f0f93b03e5965531f616eb3d3c79416cc60a30765",
+  "reservation_manifest_sha256": "f486364ea2d0e5694110f9d37c2a648bde77a8606331ba325b6982daca2fc2ce",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "selection_code_sha256": "628434f3830df3c42c6fd77f8f0a293ec93d8c5055903da3c4d34f415cf26282",
+  "quarantine_code_sha256": "4e75a2a8986c36ed74e9890a67ad946dab91eba56470a173326cf9c64cb423f3",
+  "references": {
+    "data/broader-0.6.0/splits/test.csv": "06f8725fdfacfe1e4f924c04fcd33e8e2b64dc77d4e5d0af0b3046593b3d569f",
+    "data/splits/test.csv": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a",
+    "data/repair-0.7.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.7.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.7.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.7.0/splits/test.csv": "5de4976499a842711f0c339e329fcbc217011f960b80d00239df23a93f1db2ea",
+    "data/repair-0.8.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.8.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.8.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.8.0/splits/test.csv": "d3a0cfb07325ce6a3477802e44961fdba770bc066e9a946be67c14180eccfa9d",
+    "data/repair-0.9.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/repair-0.9.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/repair-0.9.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/repair-0.9.0/splits/test.csv": "c3f1a30a79b5dc65005d6e5050428683083468f08da6ce6aed2ec966aeaca12b",
+    "data/indian-external-0.9.0/messages.csv": "dc7d2fbc87b5f4905eb23e938aa4507b1c10ff3b44b6e5e34ab900ecd4f90185",
+    "data/paired-0.11.0/evaluation/messages.csv": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "data/paired-0.11.0/evaluation/ordinary-spam.csv": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "data/paired-0.11.0/exais/messages.csv": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+    "data/paired-0.11.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/english-external-0.12.0/messages.csv": "746eac2050b3bd16e2ccd809ae5ffe8e303c28dbc5d8ff760c95eb9dbe6f33e5",
+    "data/coverage-0.12.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+    "data/coverage-0.12.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/malawi-external-0.13.0/messages.csv": "1b559181d3c19558f31d9579d257ea98c212e1ecd1a35d361225a2fb5ca44229",
+    "data/contact-0.13.0/splits/test.csv": "212592a12ef91e232a902c5f58b68a3a990905cdb139f6519ca5828f424cbab0",
+    "data/contact-0.13.0/splits/validation.csv": "146da2987257b0efcf50b0a7b79288704dfb1d3a3c55218632d933c6247151a2",
+    "data/bangladesh-external-0.14.0/messages.csv": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1",
+    "data/intent-0.14.0/processed/messages.csv": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "data/processed/messages.csv": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+    "data/broader-0.4.0/processed/messages.csv": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+    "data/broader-0.6.0/processed/messages.csv": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "data/roman-urdu-external/messages.csv": "637fc05b3f19641a9869d5bdb09bb73c67fb8b5527b51c81aeef8a935011cf1c",
+    "data/nest-external-0.16.0/messages.csv": "fff53fb4a75d327dd3926866287b6d1975950627489b2f0bb8f57098bb5dfc06"
+  },
+  "candidate_rows": 176,
+  "retained_rows": 175,
+  "retained_class_counts": {
+    "1": 88,
+    "0": 87
+  },
+  "class_group_counts": {
+    "0": 87,
+    "1": 86
+  },
+  "quarantine": {
+    "reference_rows": 318099,
+    "fitting_rows_before": 176,
+    "weak_development_rows_before": 0,
+    "weak_development_rows_after": 0,
+    "removed_fitting_rows": {
+      "protected_reference_overlap": 1
+    },
+    "fitting_rows_after": 175,
+    "method": "Contact-independent text; supplied family links; MinHash128/Jaccard >=0.85"
+  },
+  "retained_messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+  "model_fitted": false,
+  "test_evaluated": false,
+  "external_evaluated": false,
+  "role": "Separate-source overlap audit before classifier selection; no predictions."
+}

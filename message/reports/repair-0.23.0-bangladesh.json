@@ -1,0 +1,66 @@
+{
+  "precision": 0.6714285714285714,
+  "recall": 0.9475806451612904,
+  "f1": 0.7859531772575251,
+  "false_positive_rate": 0.688622754491018,
+  "confusion_matrix": [
+    [
+      52,
+      115
+    ],
+    [
+      13,
+      235
+    ]
+  ],
+  "denominators": {
+    "precision": 350,
+    "recall": 248,
+    "false_positive_rate": 167,
+    "sample_count": 415
+  },
+  "model_version": "message-0.23.0",
+  "model_sha256": "1974ddab77fecba9a47ae348b8d701e7f466965583ba9830a0113be0dd62ab91",
+  "threshold": 0.7245554776806629,
+  "dataset_sha256": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1",
+  "role": "Observed separate-source Bangladesh financial regression; unchanged and never fitted.",
+  "record": "https://data.mendeley.com/datasets/znsk27yk3h/2",
+  "limitations": [
+    "Latin script is not manual verification of English language.",
+    "Publisher describes consented, anonymized, manually labelled financial messages; collection and annotation are unaudited here.",
+    "Scam labels cover financial fraud beyond credential phishing.",
+    "Encoder pretraining contamination and missed related campaigns remain possible."
+  ],
+  "retained_class_counts": {
+    "0": 167,
+    "1": 248
+  },
+  "class_group_counts": {
+    "0": 165,
+    "1": 247
+  },
+  "group_representatives": {
+    "precision": 0.6743515850144092,
+    "recall": 0.9473684210526315,
+    "f1": 0.7878787878787878,
+    "false_positive_rate": 0.6848484848484848,
+    "confusion_matrix": [
+      [
+        52,
+        113
+      ],
+      [
+        13,
+        234
+      ]
+    ],
+    "denominators": {
+      "precision": 347,
+      "recall": 247,
+      "false_positive_rate": 165,
+      "sample_count": 412
+    }
+  },
+  "representative_policy": "First content hash per campaign and label, selected independently of scores.",
+  "cohort_manifest_sha256": "e931acdca99502bfaea4f4b7455215668939a7b517bd24cb0e64274807f924d0"
+}

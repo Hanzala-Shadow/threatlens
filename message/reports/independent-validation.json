@@ -1,0 +1,143 @@
+{
+  "model_version": "message-0.1.0",
+  "model_sha256": "2cb37557f9f6341f8a4220a4699589a19bdf81bbc6a02ae3f0d5c30200286d82",
+  "threshold": 0.48449803848468975,
+  "source_commit": "f55500a113b4b18480f31e04f9f7ba19b0a2c985",
+  "dataset_manifest_sha256": "dee879d62aaf21717159987e73632d118215744bbea3a6e90014e031d78fc857",
+  "dataset": {
+    "source": {
+      "title": "SMS PHISHING DATASET FOR MACHINE LEARNING AND PATTERN RECOGNITION",
+      "authors": "Sandhya Mishra and Devpriya Soni",
+      "doi": "10.17632/f45bkkt8pr.1",
+      "record": "https://data.mendeley.com/datasets/f45bkkt8pr/1",
+      "download": "https://data.mendeley.com/public-api/zip/f45bkkt8pr/download/1",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "csv_sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e"
+    },
+    "conversion": {
+      "source_counts": {
+        "ham": 4844,
+        "smishing": 638,
+        "spam": 489
+      },
+      "rejected": {
+        "duplicate": 140
+      },
+      "exact_conflicts": 34
+    },
+    "overlap_check": {
+      "reference_rows": 17024,
+      "overlapping_external_rows_removed": 0,
+      "contradictory_external_groups_removed": 11,
+      "contradictory_external_rows_removed": 25,
+      "remaining_reference_group_overlap": 0,
+      "method": "combined template groups; MinHash128 candidates; 5-word Jaccard >=0.85",
+      "limitation": "Approximate campaign detection can miss near duplicates."
+    },
+    "reference_sha256": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+    "binary_class_counts": {
+      "0": 4834,
+      "1": 515
+    },
+    "binary_groups": 5193,
+    "ordinary_spam_rows": 423,
+    "messages_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "ordinary_spam_sha256": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "screenshots_sha256": "63ff4cad20ef7dd05a0103d740cc9afd1511878b2d964522084d7aa3183c2448",
+    "screenshots": {
+      "images": 120,
+      "unique_messages": 60,
+      "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    "source_commit": "f55500a113b4b18480f31e04f9f7ba19b0a2c985",
+    "use": "External evaluation only; never fit vectorizer, model, or threshold on these rows.",
+    "label_review": "Source-author labels; no independent human reannotation has been claimed.",
+    "limitations": [
+      "Historical SMS; does not establish modern email or multilingual accuracy.",
+      "Author labels are based on collection sources; ambiguous labels need adjudication.",
+      "Rendered screenshots measure controlled OCR, not real phone capture quality.",
+      "Two renderings of each message are paired observations, not independent messages."
+    ]
+  },
+  "text": {
+    "precision": 0.7175572519083969,
+    "recall": 0.1825242718446602,
+    "f1": 0.29102167182662536,
+    "false_positive_rate": 0.0076541166735622675,
+    "confusion_matrix": [
+      [
+        4797,
+        37
+      ],
+      [
+        421,
+        94
+      ]
+    ],
+    "denominators": {
+      "precision": 131,
+      "recall": 515,
+      "false_positive_rate": 4834,
+      "sample_count": 5349
+    }
+  },
+  "screenshots": {
+    "precision": 1.0,
+    "recall": 0.06666666666666667,
+    "f1": 0.125,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        60,
+        0
+      ],
+      [
+        56,
+        4
+      ]
+    ],
+    "denominators": {
+      "precision": 4,
+      "recall": 60,
+      "false_positive_rate": 60,
+      "sample_count": 120
+    }
+  },
+  "ocr": {
+    "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+    "normalized_character_error_rate": 0.0016198704103671706,
+    "edit_errors": 24,
+    "reference_characters": 14816,
+    "unscored_images": 0,
+    "median_ms": 1897.8015039999718,
+    "p95_ms": 2796.18005095017,
+    "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+  },
+  "ordinary_spam": {
+    "rows": 423,
+    "flagged": 4,
+    "note": "Challenge set only; no binary phishing ground truth assigned."
+  },
+  "targets": {
+    "precision_minimum": 0.9,
+    "recall_minimum": 0.85,
+    "false_positive_rate_maximum": 0.05,
+    "evaluation_population": "independent reviewed messages and screenshot text",
+    "approved_by": "project owner",
+    "approved_on": "2026-11-08",
+    "status": "provisional",
+    "release_requires": [
+      "Frozen model and threshold",
+      "Zero training/evaluation group overlap",
+      "Independent review set with both classes and documented provenance",
+      "All three metric targets met on that set with reported denominators",
+      "Two reviewed failure examples",
+      "Passing standalone text, email, OCR, QR, and failure-case proof"
+    ]
+  },
+  "text_targets_met": false,
+  "screenshot_targets_met": false,
+  "acceptance_status": "failed_numerical_targets",
+  "mlflow_run_id": "aab997673978422c942382ebab1de1d6"
+}

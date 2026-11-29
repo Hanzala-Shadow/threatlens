@@ -1,0 +1,72 @@
+{
+  "precision": 0.6505376344086021,
+  "recall": 0.9758064516129032,
+  "f1": 0.7806451612903226,
+  "false_positive_rate": 0.7784431137724551,
+  "confusion_matrix": [
+    [
+      37,
+      130
+    ],
+    [
+      6,
+      242
+    ]
+  ],
+  "denominators": {
+    "precision": 372,
+    "recall": 248,
+    "false_positive_rate": 167,
+    "sample_count": 415
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "dataset_sha256": "0ff6b36f098eb6cde1319e2441070ebb278f2921e9d4631207d0e764de64f9c1",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 0,
+    "gpu_cpu_max_score_difference": 0.0,
+    "boundary_margin": 0.0002
+  },
+  "role": "Observed separate-source Bangladesh financial regression; unchanged and never fitted.",
+  "record": "https://data.mendeley.com/datasets/znsk27yk3h/2",
+  "limitations": [
+    "Latin script is not manual verification of English language.",
+    "Publisher describes consented, anonymized, manually labelled financial messages; collection and annotation are unaudited here.",
+    "Scam labels cover financial fraud beyond credential phishing.",
+    "Encoder pretraining contamination and missed related campaigns remain possible."
+  ],
+  "retained_class_counts": {
+    "0": 167,
+    "1": 248
+  },
+  "class_group_counts": {
+    "0": 165,
+    "1": 247
+  },
+  "group_representatives": {
+    "precision": 0.6531165311653117,
+    "recall": 0.9757085020242915,
+    "f1": 0.7824675324675324,
+    "false_positive_rate": 0.7757575757575758,
+    "confusion_matrix": [
+      [
+        37,
+        128
+      ],
+      [
+        6,
+        241
+      ]
+    ],
+    "denominators": {
+      "precision": 369,
+      "recall": 247,
+      "false_positive_rate": 165,
+      "sample_count": 412
+    }
+  },
+  "representative_policy": "First content hash per campaign and label, selected independently of scores.",
+  "cohort_manifest_sha256": "fd0a193cfdca2332881bee9fbfcad1d50e14a5661d8887fb57105cb9557d7868"
+}

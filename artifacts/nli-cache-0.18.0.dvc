@@ -1,0 +1,6 @@
+outs:
+- md5: 0162e1bafb70c6fd2cb285610f3f07cb.dir
+  size: 22955604
+  nfiles: 74
+  hash: md5
+  path: nli-cache-0.18.0

@@ -1,0 +1,6 @@
+outs:
+- md5: ac398619f3fcce73492979cb7e8fc7c3.dir
+  size: 26001
+  nfiles: 3
+  hash: md5
+  path: cpu-training-preparation-2026-11-11

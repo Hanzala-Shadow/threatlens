@@ -1,0 +1,33 @@
+{
+  "precision": 0.0,
+  "recall": null,
+  "f1": 0.0,
+  "false_positive_rate": 0.28439983270598074,
+  "confusion_matrix": [
+    [
+      1711,
+      680
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "denominators": {
+    "precision": 680,
+    "recall": 0,
+    "false_positive_rate": 2391,
+    "sample_count": 2391
+  },
+  "model_version": "message-0.16.0",
+  "model_sha256": "949a0382ef6d63f29559032fdd5c8dca0c9c522316a2d942fc1ab20450ded932",
+  "threshold": 0.5470898012926098,
+  "dataset_sha256": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+  "scoring_compute": {
+    "device": "cuda",
+    "cpu_boundary_cases": 1,
+    "gpu_cpu_max_score_difference": 7.75104959438444e-07,
+    "boundary_margin": 0.0002
+  },
+  "role": "Observed external negative-only false-positive check."
+}

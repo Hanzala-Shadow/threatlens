@@ -1,0 +1,27 @@
+{
+  "precision": 0.0,
+  "recall": null,
+  "f1": 0.0,
+  "false_positive_rate": 0.18276871601840233,
+  "confusion_matrix": [
+    [
+      1954,
+      437
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "denominators": {
+    "precision": 437,
+    "recall": 0,
+    "false_positive_rate": 2391,
+    "sample_count": 2391
+  },
+  "model_version": "message-0.18.0",
+  "model_sha256": "0a12a62e4328007ad3e55f70069b5c532851521b05c36f4fd5f8150e35f10283",
+  "threshold": 0.7956291762774095,
+  "dataset_sha256": "245974e1d02d031a8de6e310e81b71dc6cdb204ea703e66d84ff37b6906ea174",
+  "role": "Observed external negative-only false-positive check."
+}

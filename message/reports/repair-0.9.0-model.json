@@ -1,0 +1,17 @@
+{
+  "model_version": "message-0.9.0",
+  "model_sha256": "d3ea7e1d3530d842de9f96286e8756784acbf27e650ab691634f33cddf5b3c22",
+  "threshold": 0.9213585852125333,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "source_commit": "caf380a282d686d5b44db0d1a2c252eeafca1111",
+  "dataset_sha256": "1ada3435e44f2d6954c172181d24f86509188634141bab29f42585cd2b47377c",
+  "split_manifest_sha256": "9fbe9781a3870fea704cff53888228d9b62f8bfea7e863dc0f85a2dc02a72590",
+  "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+  "mlflow_run_id": "9dfe3483a7e0496cae9775cb15f6d329",
+  "feature_set": "financial_word_char",
+  "training_scope": "broader",
+  "weak_negative_training": true,
+  "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f",
+  "financial_preprocessing_sha256": "19a1f3babedc4fee907a89e631bdcbff9b11683161b4a44676d141025ee1395e"
+}

@@ -1,0 +1,693 @@
+{
+  "bootstrap": {
+    "cutoffs_held_fixed": true,
+    "replicates": 1000,
+    "seed": 42,
+    "unit": "domain"
+  },
+  "calibration_rows": 18076,
+  "candidate_artifact": {
+    "bytes": 443160,
+    "path": "artifacts/phase-c2/catboost-structural-v1.cbm",
+    "sha256": "445e1d4ee72b7b562ae17330d05b499156a1dcdc91b2a877223de464f7afb942"
+  },
+  "catboost_advances": false,
+  "catboost_primary_warning_feasibility": {
+    "hannousse_v3": false,
+    "urlphish_v2": false
+  },
+  "comparison_code": {
+    "bytes": 9923,
+    "path": "C:/Users/Syed Ali/Downloads/threatlens/url_explain/phase_c3_comparison.py",
+    "sha256": "cbbe1ba86b49aca74f5ffe5191400576574ee94d11d2b288ca521e7386762ddf"
+  },
+  "cutoffs": {
+    "0.01%": {
+      "catboost": {
+        "cutoff": 0.8617456423627817,
+        "warnings": 1
+      },
+      "hybrid": {
+        "boundary_ties": 1,
+        "cutoff": 0.9113698492282626,
+        "warnings": 1
+      }
+    },
+    "0.1%": {
+      "catboost": {
+        "cutoff": 0.34238746164136147,
+        "warnings": 18
+      },
+      "hybrid": {
+        "boundary_ties": 1,
+        "cutoff": 0.7601070833059748,
+        "warnings": 18
+      }
+    }
+  },
+  "deployed_hybrid_cutoff": 0.9929373059643841,
+  "hannousse_strict_budget_feasibility": "INCONCLUSIVE",
+  "hybrid_manifest": {
+    "bytes": 1051,
+    "path": "artifacts/manifest.json",
+    "sha256": "f7d79e95ffe79682df33ea9a15b3a5832621c26e652b4aa23ce8d8a890f9a471"
+  },
+  "results": {
+    "hannousse_v3": {
+      "all": {
+        "auc": {
+          "catboost": 0.43291851486570926,
+          "hybrid": 0.9531907500485921
+        },
+        "benign": 1954,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9886666262532396,
+                  0.9946544640169113
+                ],
+                "catboost_minus_hybrid": [
+                  0.1931412139630216,
+                  0.2831597238646224
+                ],
+                "hybrid": [
+                  0.7084749688170147,
+                  0.7995123013987127
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9792925664773104,
+                  0.9900523560209424
+                ],
+                "catboost_minus_hybrid": [
+                  0.9341096880647443,
+                  0.9555467763200718
+                ],
+                "hybrid": [
+                  0.030954879328436515,
+                  0.049510574342256336
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 4085,
+                "recall": 0.9919864011656144,
+                "warning_rate": 0.9851586489252815,
+                "warnings": 1925
+              },
+              "hybrid": {
+                "catches": 3106,
+                "recall": 0.7542496357455075,
+                "warning_rate": 0.03991811668372569,
+                "warnings": 78
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9891875450378019,
+                  0.9950840551167742
+                ],
+                "catboost_minus_hybrid": [
+                  0.09102035305020197,
+                  0.13437009371013647
+                ],
+                "hybrid": [
+                  0.857915511688785,
+                  0.9022428556621851
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9795193838998354,
+                  0.9902214330116128
+                ],
+                "catboost_minus_hybrid": [
+                  0.8833553755209149,
+                  0.911338283750521
+                ],
+                "hybrid": [
+                  0.07487437185929648,
+                  0.10052028987019491
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 4087,
+                "recall": 0.9924720738222438,
+                "warning_rate": 0.9851586489252815,
+                "warnings": 1925
+              },
+              "hybrid": {
+                "catches": 3624,
+                "recall": 0.8800388538125303,
+                "warning_rate": 0.08751279426816785,
+                "warnings": 171
+              }
+            }
+          }
+        },
+        "domains": 4533,
+        "positives": 4118
+      },
+      "deep": {
+        "auc": {
+          "catboost": 0.3046162452760256,
+          "hybrid": 0.932489166467489
+        },
+        "benign": 177,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.1820389433188842,
+                  0.28959134875258064
+                ],
+                "hybrid": [
+                  0.7104086512474194,
+                  0.8179610566811159
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.8492312915931006,
+                  0.9611111111111111
+                ],
+                "hybrid": [
+                  0.03888888888888889,
+                  0.15076870840689935
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 3262,
+                "recall": 1.0,
+                "warning_rate": 1.0,
+                "warnings": 177
+              },
+              "hybrid": {
+                "catches": 2496,
+                "recall": 0.7651747394236664,
+                "warning_rate": 0.0903954802259887,
+                "warnings": 16
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.08712740417573209,
+                  0.13650792201039152
+                ],
+                "hybrid": [
+                  0.8634920779896085,
+                  0.9128725958242679
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.7688097371565114,
+                  0.9012470563048598
+                ],
+                "hybrid": [
+                  0.09875294369514022,
+                  0.23119026284348862
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 3262,
+                "recall": 1.0,
+                "warning_rate": 1.0,
+                "warnings": 177
+              },
+              "hybrid": {
+                "catches": 2900,
+                "recall": 0.8890251379521765,
+                "warning_rate": 0.1638418079096045,
+                "warnings": 29
+              }
+            }
+          }
+        },
+        "domains": 2062,
+        "positives": 3262
+      },
+      "root": {
+        "auc": {
+          "catboost": 0.39572036773097574,
+          "hybrid": 0.9510838123688459
+        },
+        "benign": 1777,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9476699089748571,
+                  0.9739535058057504
+                ],
+                "catboost_minus_hybrid": [
+                  0.21187629078893022,
+                  0.2831661811624358
+                ],
+                "hybrid": [
+                  0.6795959550662571,
+                  0.7451650632306145
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9770943315461238,
+                  0.9893738986164747
+                ],
+                "catboost_minus_hybrid": [
+                  0.9377794522016744,
+                  0.9585672962774056
+                ],
+                "hybrid": [
+                  0.02699397869383974,
+                  0.04379709461252375
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 823,
+                "recall": 0.9614485981308412,
+                "warning_rate": 0.983680360157569,
+                "warnings": 1748
+              },
+              "hybrid": {
+                "catches": 610,
+                "recall": 0.7126168224299065,
+                "warning_rate": 0.03489026449071469,
+                "warnings": 62
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9510008827109167,
+                  0.9754624438461045
+                ],
+                "catboost_minus_hybrid": [
+                  0.09023227321641507,
+                  0.14769603977817028
+                ],
+                "hybrid": [
+                  0.8199749822481299,
+                  0.8711276560001854
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9774113046790557,
+                  0.9889752481312079
+                ],
+                "catboost_minus_hybrid": [
+                  0.8909332574104366,
+                  0.917268285211402
+                ],
+                "hybrid": [
+                  0.06773607799546894,
+                  0.09097365630406874
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 825,
+                "recall": 0.9637850467289719,
+                "warning_rate": 0.983680360157569,
+                "warnings": 1748
+              },
+              "hybrid": {
+                "catches": 724,
+                "recall": 0.8457943925233645,
+                "warning_rate": 0.0799099606077659,
+                "warnings": 142
+              }
+            }
+          }
+        },
+        "domains": 2532,
+        "positives": 856
+      }
+    },
+    "urlphish_v2": {
+      "all": {
+        "auc": {
+          "catboost": 0.6676325744310014,
+          "hybrid": 0.9853720704047719
+        },
+        "benign": 89275,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9586135277408454,
+                  0.9677171170192096
+                ],
+                "catboost_minus_hybrid": [
+                  0.07102625564827383,
+                  0.09106156699595529
+                ],
+                "hybrid": [
+                  0.8730072896804741,
+                  0.8912253673037887
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9359466149746263,
+                  0.9400419054382033
+                ],
+                "catboost_minus_hybrid": [
+                  0.9182437683539315,
+                  0.922859694853203
+                ],
+                "hybrid": [
+                  0.01639186199297829,
+                  0.018527462169861477
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 5828,
+                "recall": 0.963465035543065,
+                "warning_rate": 0.9381461775413049,
+                "warnings": 83753
+              },
+              "hybrid": {
+                "catches": 5338,
+                "recall": 0.8824599107290462,
+                "warning_rate": 0.017451694203304398,
+                "warnings": 1558
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9717923895254141,
+                  0.9799506980012255
+                ],
+                "catboost_minus_hybrid": [
+                  0.025124355587302166,
+                  0.039417842201336394
+                ],
+                "hybrid": [
+                  0.937078823585211,
+                  0.9493904325569457
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9362236177501286,
+                  0.9403298259189828
+                ],
+                "catboost_minus_hybrid": [
+                  0.8842592700230123,
+                  0.8900639709696273
+                ],
+                "hybrid": [
+                  0.04924166604040405,
+                  0.0529696489683749
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 5904,
+                "recall": 0.9760290957183005,
+                "warning_rate": 0.9383253990478857,
+                "warnings": 83769
+              },
+              "hybrid": {
+                "catches": 5709,
+                "recall": 0.9437923623739461,
+                "warning_rate": 0.05112293475217026,
+                "warnings": 4564
+              }
+            }
+          }
+        },
+        "domains": 87562,
+        "positives": 6049
+      },
+      "deep": {
+        "auc": {
+          "catboost": 0.7308185907942338,
+          "hybrid": 0.9729897983582233
+        },
+        "benign": 19461,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.12235313945908129,
+                  0.15060841686320756
+                ],
+                "hybrid": [
+                  0.8493915831367924,
+                  0.8776468605409187
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.9544208423757142,
+                  0.9611117615628697
+                ],
+                "hybrid": [
+                  0.03888823843713032,
+                  0.04557915762428582
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 2855,
+                "recall": 1.0,
+                "warning_rate": 1.0,
+                "warnings": 19461
+              },
+              "hybrid": {
+                "catches": 2467,
+                "recall": 0.8640980735551663,
+                "warning_rate": 0.04213555315759725,
+                "warnings": 820
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.059284300885257456,
+                  0.07931227826812835
+                ],
+                "hybrid": [
+                  0.9206877217318716,
+                  0.9407156991147425
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  1.0,
+                  1.0
+                ],
+                "catboost_minus_hybrid": [
+                  0.9016572382780592,
+                  0.9114121337538191
+                ],
+                "hybrid": [
+                  0.08858786624618083,
+                  0.09834276172194079
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 2855,
+                "recall": 1.0,
+                "warning_rate": 1.0,
+                "warnings": 19461
+              },
+              "hybrid": {
+                "catches": 2658,
+                "recall": 0.9309982486865149,
+                "warning_rate": 0.09357175890242023,
+                "warnings": 1821
+              }
+            }
+          }
+        },
+        "domains": 18526,
+        "positives": 2855
+      },
+      "root": {
+        "auc": {
+          "catboost": 0.5636440778618503,
+          "hybrid": 0.9922034134209624
+        },
+        "benign": 69814,
+        "budgets": {
+          "0.01%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9222497015307765,
+                  0.9395237484202176
+                ],
+                "catboost_minus_hybrid": [
+                  0.01807846962290669,
+                  0.04582909367336002
+                ],
+                "hybrid": [
+                  0.8867897590327283,
+                  0.910556305087555
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9181167917069597,
+                  0.9236715136123522
+                ],
+                "catboost_minus_hybrid": [
+                  0.9074592945982533,
+                  0.9132309872132334
+                ],
+                "hybrid": [
+                  0.009681945167619664,
+                  0.011552354130549912
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 2973,
+                "recall": 0.9308077645585473,
+                "warning_rate": 0.9209041166528203,
+                "warnings": 64292
+              },
+              "hybrid": {
+                "catches": 2871,
+                "recall": 0.8988728866624922,
+                "warning_rate": 0.010570945655599163,
+                "warnings": 738
+              }
+            }
+          },
+          "0.1%": {
+            "domain_clustered_intervals_95": {
+              "recall": {
+                "catboost": [
+                  0.9466870167681097,
+                  0.961929127225063
+                ],
+                "catboost_minus_hybrid": [
+                  -0.010804907429392264,
+                  0.009805953631452655
+                ],
+                "hybrid": [
+                  0.9479155594145995,
+                  0.962762357178816
+                ]
+              },
+              "warning_rate": {
+                "catboost": [
+                  0.9186884863340634,
+                  0.9238610095515065
+                ],
+                "catboost_minus_hybrid": [
+                  0.8786670817955128,
+                  0.8852085410563952
+                ],
+                "hybrid": [
+                  0.037508568585244685,
+                  0.041244642826961324
+                ]
+              }
+            },
+            "metrics": {
+              "catboost": {
+                "catches": 3049,
+                "recall": 0.9546023794614903,
+                "warning_rate": 0.9211332970464376,
+                "warnings": 64308
+              },
+              "hybrid": {
+                "catches": 3051,
+                "recall": 0.9552285535378835,
+                "warning_rate": 0.039290113730770335,
+                "warnings": 2743
+              }
+            }
+          }
+        },
+        "domains": 70744,
+        "positives": 3194
+      }
+    }
+  },
+  "row_manifest": {
+    "bytes": 51866687,
+    "path": "artifacts/phase-c1/rows-v1.csv",
+    "sha256": "b356ba508e17de1df8bbf0fb62b95f025f3129a7fe06c4d605df697d03102025"
+  },
+  "trainer_record": {
+    "bytes": 1766,
+    "path": "url_explain/reports/phase-c2-catboost-v1.json",
+    "sha256": "f82fb2385244768f18b59aefc6cec8d1122bda9b4b2a7acc89bd864d205462b0"
+  },
+  "worst_source_recall": {
+    "catboost": 0.9760290957183005,
+    "hybrid": 0.8800388538125303
+  }
+}

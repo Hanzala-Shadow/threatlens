@@ -1,0 +1,76 @@
+{
+  "status": "first_external_cohort_complete",
+  "cohort": "financial",
+  "model_version": "message-0.25.0",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "threshold": 0.6577501916311822,
+  "external_policy_sha256": "17de44b23dcb52ce4383c00bf6ef7f08f2e018ce6014d4fa72eb40fdfb48b71e",
+  "model_bound_reservation_sha256": "71363d74ae1b727ee49d554897222b60e4e2a9c9563eeda2821a9e565b317e5b",
+  "first_internal_report_sha256": "69211391884c8cd466045e6befb9e537ec84ac17276fd2fde108ee8c78ff0dd1",
+  "input_sha256": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+  "cohort_manifest_sha256": "bc349acaa7bcbeda64e00ba90085d22c4f3c3df82a5efb3aa29efc245901afd1",
+  "populations": {
+    "all": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          154,
+          0
+        ],
+        [
+          0,
+          277
+        ]
+      ],
+      "denominators": {
+        "precision": 277,
+        "recall": 277,
+        "false_positive_rate": 154,
+        "sample_count": 431
+      },
+      "targets_met": true
+    },
+    "screenshots": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "denominators": {
+        "precision": 60,
+        "recall": 60,
+        "false_positive_rate": 60,
+        "sample_count": 120
+      },
+      "images": 120,
+      "empty_ocr": 0,
+      "targets_met": true,
+      "capture_role": "controlled rendering; not a genuine device capture"
+    }
+  },
+  "all_fixed_targets_met": true,
+  "reserved_scored": false,
+  "model_run_created": false,
+  "release_accepted": false,
+  "limitations": [
+    "Observed Roman Urdu corpus is reclassified training/development, not acceptance data.",
+    "New financial and ExAIS holdout content and selection remain unchanged and unscored.",
+    "Prior email/SMS/regional tests and both previous internal tests remain excluded.",
+    "Author labels, source rights, and genuine-device image quality require review.",
+    "Approximate campaign grouping can miss related templates.",
+    "Financial holdout is a separate file of the same author as added training.",
+    "Controlled paired renderings are not genuine device captures."
+  ]
+}

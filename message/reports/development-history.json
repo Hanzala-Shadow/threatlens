@@ -1,0 +1,2209 @@
+{
+  "trials": [
+    {
+      "model_version": "message-0.2.0",
+      "model_run_id": "2e6743c3d9d04023a2cd02927370581f",
+      "status": "superseded_source_markers",
+      "manifest": {
+        "model_version": "message-0.2.0",
+        "model_sha256": "222e78446bf5a2c27c655d8cae0659e213a61ef385719427b38775cf8ab8adf9",
+        "threshold": 0.7558696020008507,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "0fe0c8734e98da5bbd64bffa62f07258655d87ab",
+        "dataset_sha256": "89005e6c0b3489e2732880efbf5c39e791284073eb51469f292d16fb9b3e98d1",
+        "split_manifest_sha256": "0debc947a9baa96f48b210767dd61995adb618ee8c402f23e507f3b807bb7b38",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "2e6743c3d9d04023a2cd02927370581f",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": false,
+        "preprocessing_sha256": "d7eb8bb7085ef2cdb7c00e39c3b7a0371836aba0c2ac4ca534d0058b7ce35d22"
+      },
+      "metrics_summary": {
+        "selected_class_weight": null,
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": false,
+        "training_source_counts": {
+          "imc25_smishing": 10171,
+          "enron_legitimate": 10028,
+          "smishdetect_english": 1252,
+          "nazario_phishing": 1001
+        },
+        "test": {
+          "precision": 0.9976733364355514,
+          "recall": 0.979442667884879,
+          "f1": 0.9884739511295528,
+          "false_positive_rate": 0.0027412280701754384,
+          "confusion_matrix": [
+            [
+              1819,
+              5
+            ],
+            [
+              45,
+              2144
+            ]
+          ],
+          "denominators": {
+            "precision": 2149,
+            "recall": 2189,
+            "false_positive_rate": 1824,
+            "sample_count": 4013
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 1.0,
+            "recall": 0.9494949494949495,
+            "f1": 0.9740932642487047,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                1706,
+                0
+              ],
+              [
+                10,
+                188
+              ]
+            ],
+            "denominators": {
+              "precision": 188,
+              "recall": 198,
+              "false_positive_rate": 1706,
+              "sample_count": 1904
+            }
+          },
+          "sms": {
+            "precision": 0.9974502804691484,
+            "recall": 0.982420894023104,
+            "f1": 0.9898785425101214,
+            "false_positive_rate": 0.0423728813559322,
+            "confusion_matrix": [
+              [
+                113,
+                5
+              ],
+              [
+                35,
+                1956
+              ]
+            ],
+            "denominators": {
+              "precision": 1961,
+              "recall": 1991,
+              "false_positive_rate": 118,
+              "sample_count": 2109
+            }
+          }
+        }
+      },
+      "audit": {
+        "trial_version": "message-0.2.0",
+        "source_commit": "0fe0c8734e98da5bbd64bffa62f07258655d87ab",
+        "model_sha256": "222e78446bf5a2c27c655d8cae0659e213a61ef385719427b38775cf8ab8adf9",
+        "status": "superseded_source_marker_audit",
+        "reason": "Anonymization tags could identify the phishing source instead of message intent.",
+        "marker_counts": {
+          "<US_DRIVER_LICENSE>": 1576,
+          "<URL>": 10472,
+          "<PHONE_NUMBER>": 2682,
+          "<DATE_TIME>": 11948,
+          "<LOCATION>": 1582,
+          "<NAMED_ENTITY>": 4343,
+          "<NRP>": 462,
+          "<US_BANK_NUMBER>": 849,
+          "<IP_ADDRESS>": 144,
+          "<EMAIL_ADDRESS>": 391,
+          "<US_PASSPORT>": 36,
+          "<ATTENTION>": 1,
+          "<UK_NHS>": 227,
+          "<MEDICAL_LICENSE>": 26,
+          "<US_SSN>": 19,
+          "<CREDIT_CARD>": 10,
+          "<ADV>": 3,
+          "<UNBW>": 2,
+          "<CRYPTO>": 3,
+          "<NAME>": 1,
+          "<US_ITIN>": 2,
+          "<MRP>": 1,
+          "<EPIC>": 1
+        },
+        "candidates": [
+          {
+            "feature_set": "word",
+            "C": 1.0,
+            "class_weight": null,
+            "weak_negative_training": false,
+            "threshold": 0.5792745370328606,
+            "validation": {
+              "precision": 0.9947621126145788,
+              "recall": 0.979372582724538,
+              "f1": 0.9870073624945864,
+              "false_positive_rate": 0.0058679706601467,
+              "confusion_matrix": [
+                [
+                  2033,
+                  12
+                ],
+                [
+                  48,
+                  2279
+                ]
+              ],
+              "denominators": {
+                "precision": 2291,
+                "recall": 2327,
+                "false_positive_rate": 2045,
+                "sample_count": 4372
+              }
+            },
+            "targets_met": false,
+            "worst_channel_f1": 0.9869646182495344,
+            "channels": {
+              "email": {
+                "precision": 0.9875776397515528,
+                "recall": 0.9875776397515528,
+                "f1": 0.9875776397515528,
+                "false_positive_rate": 0.0010638297872340426,
+                "confusion_matrix": [
+                  [
+                    1878,
+                    2
+                  ],
+                  [
+                    2,
+                    159
+                  ]
+                ],
+                "denominators": {
+                  "precision": 161,
+                  "recall": 161,
+                  "false_positive_rate": 1880,
+                  "sample_count": 2041
+                }
+              },
+              "sms": {
+                "precision": 0.9953051643192489,
+                "recall": 0.9787626962142197,
+                "f1": 0.9869646182495344,
+                "false_positive_rate": 0.06060606060606061,
+                "confusion_matrix": [
+                  [
+                    155,
+                    10
+                  ],
+                  [
+                    46,
+                    2120
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2130,
+                  "recall": 2166,
+                  "false_positive_rate": 165,
+                  "sample_count": 2331
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word",
+            "C": 1.0,
+            "class_weight": "balanced",
+            "weak_negative_training": false,
+            "threshold": 0.5469325237126814,
+            "validation": {
+              "precision": 0.9943330427201394,
+              "recall": 0.9802320584443489,
+              "f1": 0.9872322008223329,
+              "false_positive_rate": 0.006356968215158924,
+              "confusion_matrix": [
+                [
+                  2032,
+                  13
+                ],
+                [
+                  46,
+                  2281
+                ]
+              ],
+              "denominators": {
+                "precision": 2294,
+                "recall": 2327,
+                "false_positive_rate": 2045,
+                "sample_count": 4372
+              }
+            },
+            "targets_met": false,
+            "worst_channel_f1": 0.987206327052803,
+            "channels": {
+              "email": {
+                "precision": 0.9875776397515528,
+                "recall": 0.9875776397515528,
+                "f1": 0.9875776397515528,
+                "false_positive_rate": 0.0010638297872340426,
+                "confusion_matrix": [
+                  [
+                    1878,
+                    2
+                  ],
+                  [
+                    2,
+                    159
+                  ]
+                ],
+                "denominators": {
+                  "precision": 161,
+                  "recall": 161,
+                  "false_positive_rate": 1880,
+                  "sample_count": 2041
+                }
+              },
+              "sms": {
+                "precision": 0.9948429442100328,
+                "recall": 0.9796860572483841,
+                "f1": 0.987206327052803,
+                "false_positive_rate": 0.06666666666666667,
+                "confusion_matrix": [
+                  [
+                    154,
+                    11
+                  ],
+                  [
+                    44,
+                    2122
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2133,
+                  "recall": 2166,
+                  "false_positive_rate": 165,
+                  "sample_count": 2331
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 1.0,
+            "class_weight": null,
+            "weak_negative_training": false,
+            "threshold": 0.7724334135588811,
+            "validation": {
+              "precision": 0.9995523724261415,
+              "recall": 0.959604641168887,
+              "f1": 0.9791712343784258,
+              "false_positive_rate": 0.0004889975550122249,
+              "confusion_matrix": [
+                [
+                  2044,
+                  1
+                ],
+                [
+                  94,
+                  2233
+                ]
+              ],
+              "denominators": {
+                "precision": 2234,
+                "recall": 2327,
+                "false_positive_rate": 2045,
+                "sample_count": 4372
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9579288025889967,
+            "channels": {
+              "email": {
+                "precision": 1.0,
+                "recall": 0.9192546583850931,
+                "f1": 0.9579288025889967,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": [
+                  [
+                    1880,
+                    0
+                  ],
+                  [
+                    13,
+                    148
+                  ]
+                ],
+                "denominators": {
+                  "precision": 148,
+                  "recall": 161,
+                  "false_positive_rate": 1880,
+                  "sample_count": 2041
+                }
+              },
+              "sms": {
+                "precision": 0.9995206136145733,
+                "recall": 0.9626038781163435,
+                "f1": 0.9807149576669802,
+                "false_positive_rate": 0.006060606060606061,
+                "confusion_matrix": [
+                  [
+                    164,
+                    1
+                  ],
+                  [
+                    81,
+                    2085
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2086,
+                  "recall": 2166,
+                  "false_positive_rate": 165,
+                  "sample_count": 2331
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 1.0,
+            "class_weight": "balanced",
+            "weak_negative_training": false,
+            "threshold": 0.7632607267091922,
+            "validation": {
+              "precision": 0.9995517705064993,
+              "recall": 0.9583154275891707,
+              "f1": 0.9784993418165863,
+              "false_positive_rate": 0.0004889975550122249,
+              "confusion_matrix": [
+                [
+                  2044,
+                  1
+                ],
+                [
+                  97,
+                  2230
+                ]
+              ],
+              "denominators": {
+                "precision": 2231,
+                "recall": 2327,
+                "false_positive_rate": 2045,
+                "sample_count": 4372
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9579288025889967,
+            "channels": {
+              "email": {
+                "precision": 1.0,
+                "recall": 0.9192546583850931,
+                "f1": 0.9579288025889967,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": [
+                  [
+                    1880,
+                    0
+                  ],
+                  [
+                    13,
+                    148
+                  ]
+                ],
+                "denominators": {
+                  "precision": 148,
+                  "recall": 161,
+                  "false_positive_rate": 1880,
+                  "sample_count": 2041
+                }
+              },
+              "sms": {
+                "precision": 0.99951992318771,
+                "recall": 0.961218836565097,
+                "f1": 0.97999529301012,
+                "false_positive_rate": 0.006060606060606061,
+                "confusion_matrix": [
+                  [
+                    164,
+                    1
+                  ],
+                  [
+                    84,
+                    2082
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2083,
+                  "recall": 2166,
+                  "false_positive_rate": 165,
+                  "sample_count": 2331
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 4.0,
+            "class_weight": null,
+            "weak_negative_training": false,
+            "threshold": 0.7558696020008507,
+            "validation": {
+              "precision": 0.9991224221149627,
+              "recall": 0.9785131070047272,
+              "f1": 0.9887103777681285,
+              "false_positive_rate": 0.0009779951100244498,
+              "confusion_matrix": [
+                [
+                  2043,
+                  2
+                ],
+                [
+                  50,
+                  2277
+                ]
+              ],
+              "denominators": {
+                "precision": 2279,
+                "recall": 2327,
+                "false_positive_rate": 2045,
+                "sample_count": 4372
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9875,
+            "channels": {
+              "email": {
+                "precision": 0.9937106918238994,
+                "recall": 0.9813664596273292,
+                "f1": 0.9875,
+                "false_positive_rate": 0.0005319148936170213,
+                "confusion_matrix": [
+                  [
+                    1879,
+                    1
+                  ],
+                  [
+                    3,
+                    158
+                  ]
+                ],
+                "denominators": {
+                  "precision": 159,
+                  "recall": 161,
+                  "false_positive_rate": 1880,
+                  "sample_count": 2041
+                }
+              },
+              "sms": {
+                "precision": 0.9995283018867924,
+                "recall": 0.9783010156971376,
+                "f1": 0.9888007466168922,
+                "false_positive_rate": 0.006060606060606061,
+                "confusion_matrix": [
+                  [
+                    164,
+                    1
+                  ],
+                  [
+                    47,
+                    2119
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2120,
+                  "recall": 2166,
+                  "false_positive_rate": 165,
+                  "sample_count": 2331
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 4.0,
+            "class_weight": "balanced",
+            "weak_negative_training": false,
+            "threshold": 0.726714858712901,
+            "validation": {
+              "precision": 0.9991224221149627,
+              "recall": 0.9785131070047272,
+              "f1": 0.9887103777681285,
+              "false_positive_rate": 0.0009779951100244498,
+              "confusion_matrix": [
+                [
+                  2043,
+                  2
+                ],
+                [
+                  50,
+                  2277
+                ]
+              ],
+              "denominators": {
+                "precision": 2279,
+                "recall": 2327,
+                "false_positive_rate": 2045,
+                "sample_count": 4372
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9875,
+            "channels": {
+              "email": {
+                "precision": 0.9937106918238994,
+                "recall": 0.9813664596273292,
+                "f1": 0.9875,
+                "false_positive_rate": 0.0005319148936170213,
+                "confusion_matrix": [
+                  [
+                    1879,
+                    1
+                  ],
+                  [
+                    3,
+                    158
+                  ]
+                ],
+                "denominators": {
+                  "precision": 159,
+                  "recall": 161,
+                  "false_positive_rate": 1880,
+                  "sample_count": 2041
+                }
+              },
+              "sms": {
+                "precision": 0.9995283018867924,
+                "recall": 0.9783010156971376,
+                "f1": 0.9888007466168922,
+                "false_positive_rate": 0.006060606060606061,
+                "confusion_matrix": [
+                  [
+                    164,
+                    1
+                  ],
+                  [
+                    47,
+                    2119
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2120,
+                  "recall": 2166,
+                  "false_positive_rate": 165,
+                  "sample_count": 2331
+                }
+              }
+            }
+          }
+        ],
+        "test_evaluated_by_trial": true,
+        "test_metrics_used_for_revision": false,
+        "external_benchmark_evaluated": false
+      }
+    },
+    {
+      "model_version": "message-0.2.1",
+      "model_run_id": "a4d95a6002434500af1d96009bd35f44",
+      "status": "superseded_calibration_protocol",
+      "manifest": {
+        "model_version": "message-0.2.1",
+        "model_sha256": "90700f69082ae61632e0e039019afab8a01d8eab2e06fd7227b38867025addc3",
+        "threshold": 0.8939644858767299,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "06647dc2c57573c7ebc8798209f8137ce4a44471",
+        "dataset_sha256": "5abd816d9bff840e124c33bc226a960f17561c1e661eed838ef88a775f4396a1",
+        "split_manifest_sha256": "574befa04336720ae04c9ad10f59f0c4bb1550310b1ff977309e0ab7321333e6",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "a4d95a6002434500af1d96009bd35f44",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": false,
+        "preprocessing_sha256": "832cc74f88d711586e0cd0eff9dea45263b19a7df3344f2632381403c8973735"
+      },
+      "metrics_summary": {
+        "selected_class_weight": null,
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": false,
+        "training_source_counts": {
+          "imc25_smishing": 10243,
+          "smishdetect_english": 1289,
+          "enron_legitimate": 10019,
+          "nazario_phishing": 968
+        },
+        "test": {
+          "precision": 0.9990243902439024,
+          "recall": 0.9416091954022988,
+          "f1": 0.9694674556213018,
+          "false_positive_rate": 0.001110494169905608,
+          "confusion_matrix": [
+            [
+              1799,
+              2
+            ],
+            [
+              127,
+              2048
+            ]
+          ],
+          "denominators": {
+            "precision": 2050,
+            "recall": 2175,
+            "false_positive_rate": 1801,
+            "sample_count": 3976
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 1.0,
+            "recall": 0.9405405405405406,
+            "f1": 0.9693593314763231,
+            "false_positive_rate": 0.0,
+            "confusion_matrix": [
+              [
+                1669,
+                0
+              ],
+              [
+                11,
+                174
+              ]
+            ],
+            "denominators": {
+              "precision": 174,
+              "recall": 185,
+              "false_positive_rate": 1669,
+              "sample_count": 1854
+            }
+          },
+          "sms": {
+            "precision": 0.9989339019189766,
+            "recall": 0.9417085427135679,
+            "f1": 0.9694774961200207,
+            "false_positive_rate": 0.015151515151515152,
+            "confusion_matrix": [
+              [
+                130,
+                2
+              ],
+              [
+                116,
+                1874
+              ]
+            ],
+            "denominators": {
+              "precision": 1876,
+              "recall": 1990,
+              "false_positive_rate": 132,
+              "sample_count": 2122
+            }
+          }
+        }
+      },
+      "audit": {
+        "trial_version": "message-0.2.1",
+        "source_commit": "06647dc2c57573c7ebc8798209f8137ce4a44471",
+        "model_sha256": "90700f69082ae61632e0e039019afab8a01d8eab2e06fd7227b38867025addc3",
+        "status": "superseded_calibration_protocol",
+        "reason": "Use the three agreed observed validation targets rather than an extra assumed deployment prevalence.",
+        "candidates": [
+          {
+            "feature_set": "word",
+            "C": 1.0,
+            "class_weight": null,
+            "weak_negative_training": false,
+            "threshold": 0.595350292501702,
+            "validation": {
+              "precision": 0.9928154467894028,
+              "recall": 0.9710144927536232,
+              "f1": 0.9817939609236235,
+              "false_positive_rate": 0.007770762506070908,
+              "confusion_matrix": [
+                [
+                  2043,
+                  16
+                ],
+                [
+                  66,
+                  2211
+                ]
+              ],
+              "denominators": {
+                "precision": 2227,
+                "recall": 2277,
+                "false_positive_rate": 2059,
+                "sample_count": 4336
+              }
+            },
+            "targets_met": false,
+            "worst_channel_f1": 0.972972972972973,
+            "channels": {
+              "email": {
+                "precision": 0.9850746268656716,
+                "recall": 0.9611650485436893,
+                "f1": 0.972972972972973,
+                "false_positive_rate": 0.001557632398753894,
+                "confusion_matrix": [
+                  [
+                    1923,
+                    3
+                  ],
+                  [
+                    8,
+                    198
+                  ]
+                ],
+                "denominators": {
+                  "precision": 201,
+                  "recall": 206,
+                  "false_positive_rate": 1926,
+                  "sample_count": 2132
+                }
+              },
+              "sms": {
+                "precision": 0.993583415597236,
+                "recall": 0.9719942056977305,
+                "f1": 0.9826702465218452,
+                "false_positive_rate": 0.09774436090225563,
+                "confusion_matrix": [
+                  [
+                    120,
+                    13
+                  ],
+                  [
+                    58,
+                    2013
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2026,
+                  "recall": 2071,
+                  "false_positive_rate": 133,
+                  "sample_count": 2204
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word",
+            "C": 1.0,
+            "class_weight": "balanced",
+            "weak_negative_training": false,
+            "threshold": 0.5934354686674987,
+            "validation": {
+              "precision": 0.9923698384201077,
+              "recall": 0.9710144927536232,
+              "f1": 0.9815760266370699,
+              "false_positive_rate": 0.00825643516270034,
+              "confusion_matrix": [
+                [
+                  2042,
+                  17
+                ],
+                [
+                  66,
+                  2211
+                ]
+              ],
+              "denominators": {
+                "precision": 2228,
+                "recall": 2277,
+                "false_positive_rate": 2059,
+                "sample_count": 4336
+              }
+            },
+            "targets_met": false,
+            "worst_channel_f1": 0.972972972972973,
+            "channels": {
+              "email": {
+                "precision": 0.9850746268656716,
+                "recall": 0.9611650485436893,
+                "f1": 0.972972972972973,
+                "false_positive_rate": 0.001557632398753894,
+                "confusion_matrix": [
+                  [
+                    1923,
+                    3
+                  ],
+                  [
+                    8,
+                    198
+                  ]
+                ],
+                "denominators": {
+                  "precision": 201,
+                  "recall": 206,
+                  "false_positive_rate": 1926,
+                  "sample_count": 2132
+                }
+              },
+              "sms": {
+                "precision": 0.9930932412432166,
+                "recall": 0.9719942056977305,
+                "f1": 0.9824304538799414,
+                "false_positive_rate": 0.10526315789473684,
+                "confusion_matrix": [
+                  [
+                    119,
+                    14
+                  ],
+                  [
+                    58,
+                    2013
+                  ]
+                ],
+                "denominators": {
+                  "precision": 2027,
+                  "recall": 2071,
+                  "false_positive_rate": 133,
+                  "sample_count": 2204
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 1.0,
+            "class_weight": null,
+            "weak_negative_training": false,
+            "threshold": 0.8717084902666085,
+            "validation": {
+              "precision": 0.9995185363505056,
+              "recall": 0.9117259552042161,
+              "f1": 0.9536058796508957,
+              "false_positive_rate": 0.00048567265662943174,
+              "confusion_matrix": [
+                [
+                  2058,
+                  1
+                ],
+                [
+                  201,
+                  2076
+                ]
+              ],
+              "denominators": {
+                "precision": 2077,
+                "recall": 2277,
+                "false_positive_rate": 2059,
+                "sample_count": 4336
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9489795918367347,
+            "channels": {
+              "email": {
+                "precision": 1.0,
+                "recall": 0.9029126213592233,
+                "f1": 0.9489795918367347,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": [
+                  [
+                    1926,
+                    0
+                  ],
+                  [
+                    20,
+                    186
+                  ]
+                ],
+                "denominators": {
+                  "precision": 186,
+                  "recall": 206,
+                  "false_positive_rate": 1926,
+                  "sample_count": 2132
+                }
+              },
+              "sms": {
+                "precision": 0.9994711792702274,
+                "recall": 0.9126026074360213,
+                "f1": 0.9540636042402827,
+                "false_positive_rate": 0.007518796992481203,
+                "confusion_matrix": [
+                  [
+                    132,
+                    1
+                  ],
+                  [
+                    181,
+                    1890
+                  ]
+                ],
+                "denominators": {
+                  "precision": 1891,
+                  "recall": 2071,
+                  "false_positive_rate": 133,
+                  "sample_count": 2204
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 1.0,
+            "class_weight": "balanced",
+            "weak_negative_training": false,
+            "threshold": 0.8615065963705179,
+            "validation": {
+              "precision": 0.9995183044315993,
+              "recall": 0.9112867808519982,
+              "f1": 0.9533654950608775,
+              "false_positive_rate": 0.00048567265662943174,
+              "confusion_matrix": [
+                [
+                  2058,
+                  1
+                ],
+                [
+                  202,
+                  2075
+                ]
+              ],
+              "denominators": {
+                "precision": 2076,
+                "recall": 2277,
+                "false_positive_rate": 2059,
+                "sample_count": 4336
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9408740359897172,
+            "channels": {
+              "email": {
+                "precision": 1.0,
+                "recall": 0.8883495145631068,
+                "f1": 0.9408740359897172,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": [
+                  [
+                    1926,
+                    0
+                  ],
+                  [
+                    23,
+                    183
+                  ]
+                ],
+                "denominators": {
+                  "precision": 183,
+                  "recall": 206,
+                  "false_positive_rate": 1926,
+                  "sample_count": 2132
+                }
+              },
+              "sms": {
+                "precision": 0.9994717379820391,
+                "recall": 0.9135683244809271,
+                "f1": 0.9545913218970736,
+                "false_positive_rate": 0.007518796992481203,
+                "confusion_matrix": [
+                  [
+                    132,
+                    1
+                  ],
+                  [
+                    179,
+                    1892
+                  ]
+                ],
+                "denominators": {
+                  "precision": 1893,
+                  "recall": 2071,
+                  "false_positive_rate": 133,
+                  "sample_count": 2204
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 4.0,
+            "class_weight": null,
+            "weak_negative_training": false,
+            "threshold": 0.8939644858767299,
+            "validation": {
+              "precision": 0.9990684676292502,
+              "recall": 0.9420289855072463,
+              "f1": 0.9697106690777577,
+              "false_positive_rate": 0.0009713453132588635,
+              "confusion_matrix": [
+                [
+                  2057,
+                  2
+                ],
+                [
+                  132,
+                  2145
+                ]
+              ],
+              "denominators": {
+                "precision": 2147,
+                "recall": 2277,
+                "false_positive_rate": 2059,
+                "sample_count": 4336
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9694105943795076,
+            "channels": {
+              "email": {
+                "precision": 0.9949238578680203,
+                "recall": 0.9514563106796117,
+                "f1": 0.9727047146401985,
+                "false_positive_rate": 0.0005192107995846313,
+                "confusion_matrix": [
+                  [
+                    1925,
+                    1
+                  ],
+                  [
+                    10,
+                    196
+                  ]
+                ],
+                "denominators": {
+                  "precision": 197,
+                  "recall": 206,
+                  "false_positive_rate": 1926,
+                  "sample_count": 2132
+                }
+              },
+              "sms": {
+                "precision": 0.9994871794871795,
+                "recall": 0.9410912602607436,
+                "f1": 0.9694105943795076,
+                "false_positive_rate": 0.007518796992481203,
+                "confusion_matrix": [
+                  [
+                    132,
+                    1
+                  ],
+                  [
+                    122,
+                    1949
+                  ]
+                ],
+                "denominators": {
+                  "precision": 1950,
+                  "recall": 2071,
+                  "false_positive_rate": 133,
+                  "sample_count": 2204
+                }
+              }
+            }
+          },
+          {
+            "feature_set": "word_char",
+            "C": 4.0,
+            "class_weight": "balanced",
+            "weak_negative_training": false,
+            "threshold": 0.9012474353948016,
+            "validation": {
+              "precision": 0.999530736743313,
+              "recall": 0.9354413702239789,
+              "f1": 0.9664246823956443,
+              "false_positive_rate": 0.00048567265662943174,
+              "confusion_matrix": [
+                [
+                  2058,
+                  1
+                ],
+                [
+                  147,
+                  2130
+                ]
+              ],
+              "denominators": {
+                "precision": 2131,
+                "recall": 2277,
+                "false_positive_rate": 2059,
+                "sample_count": 4336
+              }
+            },
+            "targets_met": true,
+            "worst_channel_f1": 0.9660678642714571,
+            "channels": {
+              "email": {
+                "precision": 1.0,
+                "recall": 0.941747572815534,
+                "f1": 0.97,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": [
+                  [
+                    1926,
+                    0
+                  ],
+                  [
+                    12,
+                    194
+                  ]
+                ],
+                "denominators": {
+                  "precision": 194,
+                  "recall": 206,
+                  "false_positive_rate": 1926,
+                  "sample_count": 2132
+                }
+              },
+              "sms": {
+                "precision": 0.9994837377387713,
+                "recall": 0.9348140994688556,
+                "f1": 0.9660678642714571,
+                "false_positive_rate": 0.007518796992481203,
+                "confusion_matrix": [
+                  [
+                    132,
+                    1
+                  ],
+                  [
+                    135,
+                    1936
+                  ]
+                ],
+                "denominators": {
+                  "precision": 1937,
+                  "recall": 2071,
+                  "false_positive_rate": 133,
+                  "sample_count": 2204
+                }
+              }
+            }
+          }
+        ],
+        "test_evaluated_by_trial": true,
+        "test_metrics_used_for_revision": false,
+        "external_benchmark_evaluated": false
+      }
+    },
+    {
+      "model_version": "message-0.2.2",
+      "model_run_id": "219deb87a60f40f3bfe0b28d0ff0db58",
+      "status": "failed_numerical_targets",
+      "manifest": {
+        "model_version": "message-0.2.2",
+        "model_sha256": "fb709317e84608b1db535b1c4f5f0436181038955608667a88fa01d12b31fb75",
+        "threshold": 0.7569833925210107,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "2366d7640a66677e4ebd26c8e5f75cb08793fc82",
+        "dataset_sha256": "5abd816d9bff840e124c33bc226a960f17561c1e661eed838ef88a775f4396a1",
+        "split_manifest_sha256": "574befa04336720ae04c9ad10f59f0c4bb1550310b1ff977309e0ab7321333e6",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "219deb87a60f40f3bfe0b28d0ff0db58",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": false,
+        "preprocessing_sha256": "832cc74f88d711586e0cd0eff9dea45263b19a7df3344f2632381403c8973735"
+      },
+      "metrics_summary": {
+        "selected_class_weight": null,
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": false,
+        "training_source_counts": {
+          "imc25_smishing": 10243,
+          "smishdetect_english": 1289,
+          "enron_legitimate": 10019,
+          "nazario_phishing": 968
+        },
+        "test": {
+          "precision": 0.9971804511278195,
+          "recall": 0.975632183908046,
+          "f1": 0.9862886358354637,
+          "false_positive_rate": 0.003331482509716824,
+          "confusion_matrix": [
+            [
+              1795,
+              6
+            ],
+            [
+              53,
+              2122
+            ]
+          ],
+          "denominators": {
+            "precision": 2128,
+            "recall": 2175,
+            "false_positive_rate": 1801,
+            "sample_count": 3976
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 0.9945054945054945,
+            "recall": 0.9783783783783784,
+            "f1": 0.9863760217983651,
+            "false_positive_rate": 0.0005991611743559018,
+            "confusion_matrix": [
+              [
+                1668,
+                1
+              ],
+              [
+                4,
+                181
+              ]
+            ],
+            "denominators": {
+              "precision": 182,
+              "recall": 185,
+              "false_positive_rate": 1669,
+              "sample_count": 1854
+            }
+          },
+          "sms": {
+            "precision": 0.9974306269270298,
+            "recall": 0.9753768844221106,
+            "f1": 0.9862804878048781,
+            "false_positive_rate": 0.03787878787878788,
+            "confusion_matrix": [
+              [
+                127,
+                5
+              ],
+              [
+                49,
+                1941
+              ]
+            ],
+            "denominators": {
+              "precision": 1946,
+              "recall": 1990,
+              "false_positive_rate": 132,
+              "sample_count": 2122
+            }
+          }
+        }
+      },
+      "validation_run_id": "c1705b9835cc4be7b1e915b90e349e91",
+      "validation": {
+        "model_version": "message-0.2.2",
+        "model_sha256": "fb709317e84608b1db535b1c4f5f0436181038955608667a88fa01d12b31fb75",
+        "threshold": 0.7569833925210107,
+        "source_commit": "d80d7d1e62b3472d161377677ad2505bd4aaaf3c",
+        "dataset_manifest_sha256": "dee879d62aaf21717159987e73632d118215744bbea3a6e90014e031d78fc857",
+        "training_overlap_manifest_sha256": "574befa04336720ae04c9ad10f59f0c4bb1550310b1ff977309e0ab7321333e6",
+        "benchmark_role": "observed regression set",
+        "dataset": {
+          "source": {
+            "title": "SMS PHISHING DATASET FOR MACHINE LEARNING AND PATTERN RECOGNITION",
+            "authors": "Sandhya Mishra and Devpriya Soni",
+            "doi": "10.17632/f45bkkt8pr.1",
+            "record": "https://data.mendeley.com/datasets/f45bkkt8pr/1",
+            "download": "https://data.mendeley.com/public-api/zip/f45bkkt8pr/download/1",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+            "csv_sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e"
+          },
+          "conversion": {
+            "source_counts": {
+              "ham": 4844,
+              "smishing": 638,
+              "spam": 489
+            },
+            "rejected": {
+              "duplicate": 140
+            },
+            "exact_conflicts": 34
+          },
+          "overlap_check": {
+            "reference_rows": 17024,
+            "overlapping_external_rows_removed": 0,
+            "contradictory_external_groups_removed": 11,
+            "contradictory_external_rows_removed": 25,
+            "remaining_reference_group_overlap": 0,
+            "method": "combined template groups; MinHash128 candidates; 5-word Jaccard >=0.85",
+            "limitation": "Approximate campaign detection can miss near duplicates."
+          },
+          "reference_sha256": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+          "binary_class_counts": {
+            "0": 4834,
+            "1": 515
+          },
+          "binary_groups": 5193,
+          "ordinary_spam_rows": 423,
+          "messages_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+          "ordinary_spam_sha256": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+          "screenshots_sha256": "63ff4cad20ef7dd05a0103d740cc9afd1511878b2d964522084d7aa3183c2448",
+          "screenshots": {
+            "images": 120,
+            "unique_messages": 60,
+            "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+          },
+          "source_commit": "f55500a113b4b18480f31e04f9f7ba19b0a2c985",
+          "use": "External evaluation only; never fit vectorizer, model, or threshold on these rows.",
+          "label_review": "Source-author labels; no independent human reannotation has been claimed.",
+          "limitations": [
+            "Historical SMS; does not establish modern email or multilingual accuracy.",
+            "Author labels are based on collection sources; ambiguous labels need adjudication.",
+            "Rendered screenshots measure controlled OCR, not real phone capture quality.",
+            "Two renderings of each message are paired observations, not independent messages."
+          ]
+        },
+        "text": {
+          "precision": 0.2856265356265356,
+          "recall": 0.9029126213592233,
+          "f1": 0.43397106859542695,
+          "false_positive_rate": 0.24058750517170047,
+          "confusion_matrix": [
+            [
+              3671,
+              1163
+            ],
+            [
+              50,
+              465
+            ]
+          ],
+          "denominators": {
+            "precision": 1628,
+            "recall": 515,
+            "false_positive_rate": 4834,
+            "sample_count": 5349
+          }
+        },
+        "screenshots": {
+          "precision": 0.8275862068965517,
+          "recall": 0.8,
+          "f1": 0.8135593220338984,
+          "false_positive_rate": 0.16666666666666666,
+          "confusion_matrix": [
+            [
+              50,
+              10
+            ],
+            [
+              12,
+              48
+            ]
+          ],
+          "denominators": {
+            "precision": 58,
+            "recall": 60,
+            "false_positive_rate": 60,
+            "sample_count": 120
+          }
+        },
+        "ocr": {
+          "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+          "normalized_character_error_rate": 0.0016198704103671706,
+          "edit_errors": 24,
+          "reference_characters": 14816,
+          "unscored_images": 0,
+          "median_ms": 2071.923725000488,
+          "p95_ms": 4678.34065570023,
+          "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+        },
+        "ordinary_spam": {
+          "rows": 423,
+          "flagged": 292,
+          "note": "Challenge set only; no binary phishing ground truth assigned."
+        },
+        "targets": {
+          "precision_minimum": 0.9,
+          "recall_minimum": 0.85,
+          "false_positive_rate_maximum": 0.05,
+          "evaluation_population": "independent reviewed messages and screenshot text",
+          "approved_by": "project owner",
+          "approved_on": "2026-11-08",
+          "status": "provisional",
+          "release_requires": [
+            "Frozen model and threshold",
+            "Zero training/evaluation group overlap",
+            "Independent review set with both classes and documented provenance",
+            "All three metric targets met on that set with reported denominators",
+            "Two reviewed failure examples",
+            "Passing standalone text, email, OCR, QR, and failure-case proof"
+          ]
+        },
+        "text_targets_met": false,
+        "screenshot_targets_met": false,
+        "acceptance_status": "failed_numerical_targets",
+        "mlflow_run_id": "c1705b9835cc4be7b1e915b90e349e91"
+      },
+      "email_regression": {
+        "precision": 0.9947368421052631,
+        "recall": 0.9947368421052631,
+        "f1": 0.9947368421052631,
+        "false_positive_rate": 0.0005376344086021505,
+        "confusion_matrix": [
+          [
+            1859,
+            1
+          ],
+          [
+            1,
+            189
+          ]
+        ],
+        "denominators": {
+          "precision": 190,
+          "recall": 190,
+          "false_positive_rate": 1860,
+          "sample_count": 2050
+        },
+        "model_version": "message-0.2.2",
+        "model_sha256": "fb709317e84608b1db535b1c4f5f0436181038955608667a88fa01d12b31fb75",
+        "threshold": 0.7569833925210107,
+        "dataset_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+        "source_commit": "4b7ae6a3e49c609ce35d73c3fcc420a8a2c7dcbe"
+      }
+    },
+    {
+      "model_version": "message-0.3.0",
+      "model_run_id": "88e7374653b64aa5859df82f3f727fe6",
+      "status": "superseded_explicit_gates",
+      "manifest": {
+        "model_version": "message-0.3.0",
+        "model_sha256": "e5237a3f98be03f20954cd3d631a5d5db46d3050daf0b37e5530850d689c2fc9",
+        "threshold": 0.648423560860257,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "d80d7d1e62b3472d161377677ad2505bd4aaaf3c",
+        "dataset_sha256": "4894f56c247aa43fcb3a788fe56cf06b48ce78c81ca41faf54c21894367ef434",
+        "split_manifest_sha256": "f05b5e3156df598bf51075b809d9d31c3b6d5cf7c743828fcae3f62e9c78bd19",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "88e7374653b64aa5859df82f3f727fe6",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": true,
+        "preprocessing_sha256": "832cc74f88d711586e0cd0eff9dea45263b19a7df3344f2632381403c8973735"
+      },
+      "metrics_summary": {
+        "selected_class_weight": "balanced",
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": true,
+        "training_source_counts": {
+          "imc25_smishing": 10286,
+          "enron_legitimate": 9520,
+          "smishdetect_english": 1229,
+          "nazario_phishing": 1000,
+          "nus_weak_negative": 29308
+        },
+        "test": {
+          "precision": 0.9897410845139228,
+          "recall": 0.9615567157095396,
+          "f1": 0.9754453538757824,
+          "false_positive_rate": 0.01108179419525066,
+          "confusion_matrix": [
+            [
+              1874,
+              21
+            ],
+            [
+              81,
+              2026
+            ]
+          ],
+          "denominators": {
+            "precision": 2047,
+            "recall": 2107,
+            "false_positive_rate": 1895,
+            "sample_count": 4002
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 0.9659090909090909,
+            "recall": 0.9550561797752809,
+            "f1": 0.96045197740113,
+            "false_positive_rate": 0.003418803418803419,
+            "confusion_matrix": [
+              [
+                1749,
+                6
+              ],
+              [
+                8,
+                170
+              ]
+            ],
+            "denominators": {
+              "precision": 176,
+              "recall": 178,
+              "false_positive_rate": 1755,
+              "sample_count": 1933
+            }
+          },
+          "sms": {
+            "precision": 0.9919828968466061,
+            "recall": 0.96215655780197,
+            "f1": 0.9768421052631578,
+            "false_positive_rate": 0.10714285714285714,
+            "confusion_matrix": [
+              [
+                125,
+                15
+              ],
+              [
+                73,
+                1856
+              ]
+            ],
+            "denominators": {
+              "precision": 1871,
+              "recall": 1929,
+              "false_positive_rate": 140,
+              "sample_count": 2069
+            }
+          }
+        }
+      },
+      "audit": {
+        "model_version": "message-0.3.0",
+        "reason": "Pooled weak negatives could conceal failures on explicit SMS labels; require separate explicit channel gates.",
+        "internal_sms_test_fpr_observed": 0.10714285714285714,
+        "external_evaluation_started": true,
+        "external_metrics_used_for_revision": false,
+        "next_model_version": "message-0.3.1",
+        "next_model_data": "Unchanged frozen data/broader-0.3.0; development selection only."
+      },
+      "validation_run_id": "fb8a149b78874553b86ba24b6e085ed4",
+      "validation": {
+        "model_version": "message-0.3.0",
+        "model_sha256": "e5237a3f98be03f20954cd3d631a5d5db46d3050daf0b37e5530850d689c2fc9",
+        "threshold": 0.648423560860257,
+        "source_commit": "856c1496258f9c96a71f0d295e6b1fd6aa60a74b",
+        "dataset_manifest_sha256": "dee879d62aaf21717159987e73632d118215744bbea3a6e90014e031d78fc857",
+        "training_overlap_manifest_sha256": "f05b5e3156df598bf51075b809d9d31c3b6d5cf7c743828fcae3f62e9c78bd19",
+        "benchmark_role": "observed regression set",
+        "dataset": {
+          "source": {
+            "title": "SMS PHISHING DATASET FOR MACHINE LEARNING AND PATTERN RECOGNITION",
+            "authors": "Sandhya Mishra and Devpriya Soni",
+            "doi": "10.17632/f45bkkt8pr.1",
+            "record": "https://data.mendeley.com/datasets/f45bkkt8pr/1",
+            "download": "https://data.mendeley.com/public-api/zip/f45bkkt8pr/download/1",
+            "licence": "CC BY 4.0",
+            "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+            "csv_sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e"
+          },
+          "conversion": {
+            "source_counts": {
+              "ham": 4844,
+              "smishing": 638,
+              "spam": 489
+            },
+            "rejected": {
+              "duplicate": 140
+            },
+            "exact_conflicts": 34
+          },
+          "overlap_check": {
+            "reference_rows": 17024,
+            "overlapping_external_rows_removed": 0,
+            "contradictory_external_groups_removed": 11,
+            "contradictory_external_rows_removed": 25,
+            "remaining_reference_group_overlap": 0,
+            "method": "combined template groups; MinHash128 candidates; 5-word Jaccard >=0.85",
+            "limitation": "Approximate campaign detection can miss near duplicates."
+          },
+          "reference_sha256": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+          "binary_class_counts": {
+            "0": 4834,
+            "1": 515
+          },
+          "binary_groups": 5193,
+          "ordinary_spam_rows": 423,
+          "messages_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+          "ordinary_spam_sha256": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+          "screenshots_sha256": "63ff4cad20ef7dd05a0103d740cc9afd1511878b2d964522084d7aa3183c2448",
+          "screenshots": {
+            "images": 120,
+            "unique_messages": 60,
+            "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+          },
+          "source_commit": "f55500a113b4b18480f31e04f9f7ba19b0a2c985",
+          "use": "External evaluation only; never fit vectorizer, model, or threshold on these rows.",
+          "label_review": "Source-author labels; no independent human reannotation has been claimed.",
+          "limitations": [
+            "Historical SMS; does not establish modern email or multilingual accuracy.",
+            "Author labels are based on collection sources; ambiguous labels need adjudication.",
+            "Rendered screenshots measure controlled OCR, not real phone capture quality.",
+            "Two renderings of each message are paired observations, not independent messages."
+          ]
+        },
+        "text": {
+          "precision": 0.88,
+          "recall": 0.8543689320388349,
+          "f1": 0.8669950738916257,
+          "false_positive_rate": 0.012412081092263137,
+          "confusion_matrix": [
+            [
+              4774,
+              60
+            ],
+            [
+              75,
+              440
+            ]
+          ],
+          "denominators": {
+            "precision": 500,
+            "recall": 515,
+            "false_positive_rate": 4834,
+            "sample_count": 5349
+          }
+        },
+        "screenshots": {
+          "precision": 1.0,
+          "recall": 0.7666666666666667,
+          "f1": 0.8679245283018868,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": [
+            [
+              60,
+              0
+            ],
+            [
+              14,
+              46
+            ]
+          ],
+          "denominators": {
+            "precision": 46,
+            "recall": 60,
+            "false_positive_rate": 60,
+            "sample_count": 120
+          }
+        },
+        "ocr": {
+          "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+          "normalized_character_error_rate": 0.0016198704103671706,
+          "edit_errors": 24,
+          "reference_characters": 14816,
+          "unscored_images": 0,
+          "median_ms": 2096.7980870000247,
+          "p95_ms": 4999.10177604952,
+          "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+        },
+        "ordinary_spam": {
+          "rows": 423,
+          "flagged": 193,
+          "note": "Challenge set only; no binary phishing ground truth assigned."
+        },
+        "targets": {
+          "precision_minimum": 0.9,
+          "recall_minimum": 0.85,
+          "false_positive_rate_maximum": 0.05,
+          "evaluation_population": "independent reviewed messages and screenshot text",
+          "approved_by": "project owner",
+          "approved_on": "2026-11-08",
+          "status": "provisional",
+          "release_requires": [
+            "Frozen model and threshold",
+            "Zero training/evaluation group overlap",
+            "Independent review set with both classes and documented provenance",
+            "All three metric targets met on that set with reported denominators",
+            "Two reviewed failure examples",
+            "Passing standalone text, email, OCR, QR, and failure-case proof"
+          ]
+        },
+        "text_targets_met": false,
+        "screenshot_targets_met": false,
+        "acceptance_status": "failed_numerical_targets",
+        "mlflow_run_id": "fb8a149b78874553b86ba24b6e085ed4"
+      },
+      "email_regression": {
+        "precision": 0.9842105263157894,
+        "recall": 0.9842105263157894,
+        "f1": 0.9842105263157894,
+        "false_positive_rate": 0.0016129032258064516,
+        "confusion_matrix": [
+          [
+            1857,
+            3
+          ],
+          [
+            3,
+            187
+          ]
+        ],
+        "denominators": {
+          "precision": 190,
+          "recall": 190,
+          "false_positive_rate": 1860,
+          "sample_count": 2050
+        },
+        "model_version": "message-0.3.0",
+        "model_sha256": "e5237a3f98be03f20954cd3d631a5d5db46d3050daf0b37e5530850d689c2fc9",
+        "threshold": 0.648423560860257,
+        "dataset_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+        "source_commit": "07abd8f610cd270f8bec313d63c36984bb0ad244"
+      }
+    },
+    {
+      "model_version": "message-0.3.1",
+      "model_run_id": "dbd4123caed54f6aad3bd1f7d7a3a818",
+      "status": "failed_sms_precision",
+      "manifest": {
+        "model_version": "message-0.3.1",
+        "model_sha256": "53c9496e1f35b5a08a26aac2216371fbba3881c5e9a64d3bc6c150e0683af337",
+        "threshold": 0.6852646788944022,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "856c1496258f9c96a71f0d295e6b1fd6aa60a74b",
+        "dataset_sha256": "4894f56c247aa43fcb3a788fe56cf06b48ce78c81ca41faf54c21894367ef434",
+        "split_manifest_sha256": "f05b5e3156df598bf51075b809d9d31c3b6d5cf7c743828fcae3f62e9c78bd19",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "dbd4123caed54f6aad3bd1f7d7a3a818",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": true,
+        "preprocessing_sha256": "832cc74f88d711586e0cd0eff9dea45263b19a7df3344f2632381403c8973735"
+      },
+      "metrics_summary": {
+        "selected_class_weight": "balanced",
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": true,
+        "training_source_counts": {
+          "imc25_smishing": 10286,
+          "enron_legitimate": 9520,
+          "smishdetect_english": 1229,
+          "nazario_phishing": 1000,
+          "nus_weak_negative": 29308
+        },
+        "test": {
+          "precision": 0.9911591355599214,
+          "recall": 0.9577598481252966,
+          "f1": 0.9741733043688149,
+          "false_positive_rate": 0.00949868073878628,
+          "confusion_matrix": [
+            [
+              1877,
+              18
+            ],
+            [
+              89,
+              2018
+            ]
+          ],
+          "denominators": {
+            "precision": 2036,
+            "recall": 2107,
+            "false_positive_rate": 1895,
+            "sample_count": 4002
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 0.9767441860465116,
+            "recall": 0.9438202247191011,
+            "f1": 0.96,
+            "false_positive_rate": 0.002279202279202279,
+            "confusion_matrix": [
+              [
+                1751,
+                4
+              ],
+              [
+                10,
+                168
+              ]
+            ],
+            "denominators": {
+              "precision": 172,
+              "recall": 178,
+              "false_positive_rate": 1755,
+              "sample_count": 1933
+            }
+          },
+          "sms": {
+            "precision": 0.9924892703862661,
+            "recall": 0.9590461378952825,
+            "f1": 0.975481149485895,
+            "false_positive_rate": 0.1,
+            "confusion_matrix": [
+              [
+                126,
+                14
+              ],
+              [
+                79,
+                1850
+              ]
+            ],
+            "denominators": {
+              "precision": 1864,
+              "recall": 1929,
+              "false_positive_rate": 140,
+              "sample_count": 2069
+            }
+          }
+        }
+      },
+      "audit": {
+        "model_version": "message-0.3.1",
+        "status": "failed_sms_precision",
+        "sms_report": "sms-text-regression-0.3.1.json",
+        "ocr_evaluated": false,
+        "reason": "Expand verified phishing coverage and normalize bare URL domains after source-schema audit.",
+        "external_metrics_used_to_identify_coverage_gap": true,
+        "external_rows_used_for_fitting": false,
+        "next_model": "message-0.4.0",
+        "next_threshold_selection": "Development observations only; external sets remain observed regression evidence."
+      },
+      "sms-text_regression": {
+        "precision": 0.8920570264765784,
+        "recall": 0.8504854368932039,
+        "f1": 0.8707753479125249,
+        "false_positive_rate": 0.010964004964832437,
+        "confusion_matrix": [
+          [
+            4781,
+            53
+          ],
+          [
+            77,
+            438
+          ]
+        ],
+        "denominators": {
+          "precision": 491,
+          "recall": 515,
+          "false_positive_rate": 4834,
+          "sample_count": 5349
+        },
+        "model_version": "message-0.3.1",
+        "model_sha256": "53c9496e1f35b5a08a26aac2216371fbba3881c5e9a64d3bc6c150e0683af337",
+        "threshold": 0.6852646788944022,
+        "dataset_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+        "source_commit": "856c1496258f9c96a71f0d295e6b1fd6aa60a74b"
+      },
+      "email_regression": {
+        "precision": 0.9842105263157894,
+        "recall": 0.9842105263157894,
+        "f1": 0.9842105263157894,
+        "false_positive_rate": 0.0016129032258064516,
+        "confusion_matrix": [
+          [
+            1857,
+            3
+          ],
+          [
+            3,
+            187
+          ]
+        ],
+        "denominators": {
+          "precision": 190,
+          "recall": 190,
+          "false_positive_rate": 1860,
+          "sample_count": 2050
+        },
+        "model_version": "message-0.3.1",
+        "model_sha256": "53c9496e1f35b5a08a26aac2216371fbba3881c5e9a64d3bc6c150e0683af337",
+        "threshold": 0.6852646788944022,
+        "dataset_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+        "source_commit": "856c1496258f9c96a71f0d295e6b1fd6aa60a74b"
+      }
+    },
+    {
+      "model_version": "message-0.4.0",
+      "model_run_id": "dad08df622964ebb8423df5a3cd0a64a",
+      "status": "failed_sms_and_ocr_recall",
+      "manifest": {
+        "model_version": "message-0.4.0",
+        "model_sha256": "8458c91aed08f6d49210b0c97cfa84eb1808e2a909f8e19e56ae0859b92750d1",
+        "threshold": 0.7546935485197512,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "783640b21f3bdceb8336257e741c1bf353259928",
+        "dataset_sha256": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+        "split_manifest_sha256": "0bfece9bd0e4cd36cb549f83224d5bd345befdf8b2496a2b65a6f45c32b8fe15",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "dad08df622964ebb8423df5a3cd0a64a",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": true,
+        "preprocessing_sha256": "6c689f40848a9bf2f60a7648670cc1485976b7e461ceddc6a124baecfd0f6178"
+      },
+      "metrics_summary": {
+        "selected_class_weight": "balanced",
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": true,
+        "training_source_counts": {
+          "ncsu_gateway_phishing": 7835,
+          "imc25_smishing": 10526,
+          "enron_legitimate": 10241,
+          "smishdetect_english": 1311,
+          "nazario_phishing": 1007,
+          "nus_weak_negative": 29305
+        },
+        "test": {
+          "precision": 0.9984596426370919,
+          "recall": 0.9674626865671642,
+          "f1": 0.9827167980594299,
+          "false_positive_rate": 0.0030156815440289505,
+          "confusion_matrix": [
+            [
+              1653,
+              5
+            ],
+            [
+              109,
+              3241
+            ]
+          ],
+          "denominators": {
+            "precision": 3246,
+            "recall": 3350,
+            "false_positive_rate": 1658,
+            "sample_count": 5008
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 0.9930555555555556,
+            "recall": 0.9794520547945206,
+            "f1": 0.9862068965517241,
+            "false_positive_rate": 0.0006506180871828237,
+            "confusion_matrix": [
+              [
+                1536,
+                1
+              ],
+              [
+                3,
+                143
+              ]
+            ],
+            "denominators": {
+              "precision": 144,
+              "recall": 146,
+              "false_positive_rate": 1537,
+              "sample_count": 1683
+            }
+          },
+          "sms": {
+            "precision": 0.9987105093488072,
+            "recall": 0.966916354556804,
+            "f1": 0.9825562955915002,
+            "false_positive_rate": 0.03305785123966942,
+            "confusion_matrix": [
+              [
+                117,
+                4
+              ],
+              [
+                106,
+                3098
+              ]
+            ],
+            "denominators": {
+              "precision": 3102,
+              "recall": 3204,
+              "false_positive_rate": 121,
+              "sample_count": 3325
+            }
+          }
+        }
+      },
+      "audit": {
+        "model_version": "message-0.4.0",
+        "status": "failed_sms_and_ocr_recall",
+        "ocr_evaluation": "Rescored preserved real OCR transcripts; full new OCR run skipped after numerical failure.",
+        "reason": "Compare shared contact-method representations after eight of nine missed screenshot messages had phone-like numbers and no web link.",
+        "external_metrics_used_to_identify_coverage_gap": true,
+        "external_rows_used_for_fitting": false,
+        "next_model": "message-0.5.0",
+        "next_model_data": "Unchanged frozen data/broader-0.4.0; all candidate and threshold selection uses development observations."
+      },
+      "sms-text_regression": {
+        "precision": 0.934640522875817,
+        "recall": 0.8330097087378641,
+        "f1": 0.8809034907597536,
+        "false_positive_rate": 0.006206040546131568,
+        "confusion_matrix": [
+          [
+            4804,
+            30
+          ],
+          [
+            86,
+            429
+          ]
+        ],
+        "denominators": {
+          "precision": 459,
+          "recall": 515,
+          "false_positive_rate": 4834,
+          "sample_count": 5349
+        },
+        "model_version": "message-0.4.0",
+        "model_sha256": "8458c91aed08f6d49210b0c97cfa84eb1808e2a909f8e19e56ae0859b92750d1",
+        "threshold": 0.7546935485197512,
+        "dataset_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+        "source_commit": "783640b21f3bdceb8336257e741c1bf353259928"
+      },
+      "email_regression": {
+        "precision": 0.9894736842105263,
+        "recall": 0.9894736842105263,
+        "f1": 0.9894736842105263,
+        "false_positive_rate": 0.001075268817204301,
+        "confusion_matrix": [
+          [
+            1858,
+            2
+          ],
+          [
+            2,
+            188
+          ]
+        ],
+        "denominators": {
+          "precision": 190,
+          "recall": 190,
+          "false_positive_rate": 1860,
+          "sample_count": 2050
+        },
+        "model_version": "message-0.4.0",
+        "model_sha256": "8458c91aed08f6d49210b0c97cfa84eb1808e2a909f8e19e56ae0859b92750d1",
+        "threshold": 0.7546935485197512,
+        "dataset_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45",
+        "source_commit": "783640b21f3bdceb8336257e741c1bf353259928"
+      },
+      "ocr_screening": {
+        "precision": 0.9545454545454546,
+        "recall": 0.7,
+        "f1": 0.8076923076923077,
+        "false_positive_rate": 0.03333333333333333,
+        "confusion_matrix": [
+          [
+            58,
+            2
+          ],
+          [
+            18,
+            42
+          ]
+        ],
+        "denominators": {
+          "precision": 44,
+          "recall": 60,
+          "false_positive_rate": 60,
+          "sample_count": 120
+        },
+        "model_version": "message-0.4.0",
+        "model_sha256": "8458c91aed08f6d49210b0c97cfa84eb1808e2a909f8e19e56ae0859b92750d1",
+        "threshold": 0.7546935485197512,
+        "input_sha256": "807051fe8eb47258af824e05093762a3ff4e6cc6ec1db82b8bdd8d64bec691c5",
+        "method": "Screening by rescoring preserved real PaddleOCR transcripts; full new OCR run still required."
+      }
+    },
+    {
+      "model_version": "message-0.5.0",
+      "model_run_id": "ec94117afe054c9eb2af1a0fd08a3b19",
+      "status": "superseded_reviewed_regional_training",
+      "manifest": {
+        "model_version": "message-0.5.0",
+        "model_sha256": "c4580f3e75841c62f72e1f33e051b6a0ed3a1273e41111b6bb6af43f28f97a4b",
+        "threshold": 0.7546935485197512,
+        "positive_class": 1,
+        "sklearn_version": "1.7.2",
+        "source_commit": "6132025c29b9aa668eed886b80d73955ab5f7f5e",
+        "dataset_sha256": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+        "split_manifest_sha256": "0bfece9bd0e4cd36cb549f83224d5bd345befdf8b2496a2b65a6f45c32b8fe15",
+        "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+        "mlflow_run_id": "ec94117afe054c9eb2af1a0fd08a3b19",
+        "feature_set": "word_char",
+        "training_scope": "broader",
+        "weak_negative_training": true,
+        "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f"
+      },
+      "metrics_summary": {
+        "selected_class_weight": "balanced",
+        "selected_feature_set": "word_char",
+        "selected_C": 4.0,
+        "weak_negative_training": true,
+        "training_source_counts": {
+          "ncsu_gateway_phishing": 7835,
+          "imc25_smishing": 10526,
+          "enron_legitimate": 10241,
+          "smishdetect_english": 1311,
+          "nazario_phishing": 1007,
+          "nus_weak_negative": 29305
+        },
+        "test": {
+          "precision": 0.9984596426370919,
+          "recall": 0.9674626865671642,
+          "f1": 0.9827167980594299,
+          "false_positive_rate": 0.0030156815440289505,
+          "confusion_matrix": [
+            [
+              1653,
+              5
+            ],
+            [
+              109,
+              3241
+            ]
+          ],
+          "denominators": {
+            "precision": 3246,
+            "recall": 3350,
+            "false_positive_rate": 1658,
+            "sample_count": 5008
+          }
+        },
+        "test_channels": {
+          "email": {
+            "precision": 0.9930555555555556,
+            "recall": 0.9794520547945206,
+            "f1": 0.9862068965517241,
+            "false_positive_rate": 0.0006506180871828237,
+            "confusion_matrix": [
+              [
+                1536,
+                1
+              ],
+              [
+                3,
+                143
+              ]
+            ],
+            "denominators": {
+              "precision": 144,
+              "recall": 146,
+              "false_positive_rate": 1537,
+              "sample_count": 1683
+            }
+          },
+          "sms": {
+            "precision": 0.9987105093488072,
+            "recall": 0.966916354556804,
+            "f1": 0.9825562955915002,
+            "false_positive_rate": 0.03305785123966942,
+            "confusion_matrix": [
+              [
+                117,
+                4
+              ],
+              [
+                106,
+                3098
+              ]
+            ],
+            "denominators": {
+              "precision": 3102,
+              "recall": 3204,
+              "false_positive_rate": 121,
+              "sample_count": 3325
+            }
+          }
+        }
+      },
+      "audit": {
+        "model_version": "message-0.5.0",
+        "status": "superseded_reviewed_regional_training",
+        "external_benchmark_evaluated": false,
+        "internal_test_evaluated": true,
+        "reason": "Shared-contact candidates were compared; development selection retained separate contact features. The next run adds published source-reviewed regional training groups and a separately frozen holdout."
+      }
+    }
+  ],
+  "policy": "Preserved development history. External SMS and earlier internal test results are observed regression evidence for later models; never threshold-selection inputs."
+}

@@ -1,0 +1,44 @@
+{
+  "model_version": "message-0.25.0",
+  "source_commit": "ddce169d26af379a5f40010f755af7a60ddb58e2",
+  "policy_sha256": "448e9083ba374a2620c64388997d637b02f5a52eafa84b72c8a2b813d944be43",
+  "code_sha256": {
+    "conditional_nli.py": "066378044ebaf29212995ae3d8041c5607f24d6251bb8bc0e0288ef9925912ae",
+    "conditional_nli_train.py": "a723f511826c5506d6b293fcd52ccb53d59a42470acf1bdc384aa0dd2623d033",
+    "multiview_train.py": "51aa265331cf9f6c0384777377272044313c2c5df200d72c668f251da07c21aa",
+    "model.py": "66d9b52fb4e883e6222cd655870d817436be903b0c1dc66ace6813e7277589a6",
+    "train.py": "c7622a2083de7f04650d5a622ee3ba95b61e3eb00ac299171a72c05ac68490aa"
+  },
+  "launcher_sha256": "6c1c7b9becb55cd485d67b451331a195870340b2ab9dec864724dc31b75c4270",
+  "result": "pending_internal_evaluation",
+  "private_checkpoint_complete": true,
+  "status": "stored_pending_original_fit_readback",
+  "original_files": {
+    "pretest-manifest.json": {
+      "sha256": "bf64b30e25f4e2d951b631f145e69ff3e4f389539314630298641dc57515ff87",
+      "md5": "cef24c00117f7534fcc2dc640598f682",
+      "size": 11129
+    },
+    "retrieval.json": {
+      "sha256": "0b6da9d8f343a96ea466ae1bbe96c0aecfc32b25a82b85616ed1fc4de65c6d18",
+      "md5": "918d3c344310e29ac78b14e5afe85571",
+      "size": 1915
+    },
+    "fitting.json": {
+      "sha256": "b87d70e67812228c706695e86859598762e110f1e9d580b25bd5d123525f13e0",
+      "md5": "bb4c0809fd523b47aa33b7f928d30307",
+      "size": 46671
+    }
+  },
+  "pointer_sha256": "92fa905295e6155bca329f789598c158112734b4bbff98b0bd2448f24c0cd22f",
+  "selected_model": true,
+  "classifier_fits": 1,
+  "configurations": 1,
+  "provider_feature_calls": 0,
+  "held_out_csv_reads": 0,
+  "model_runs": 0,
+  "fitting_log_sha256": "a332c3c3ea29225ee2b47cd5ef2725f3d748c05b613421611fe3b119f37b23db",
+  "model_pointer_sha256": "eb5294ecefada95f8be232078ed2373e9363d60994abc8af3b33a021b92ceda7",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "pretest_manifest_sha256": "bf64b30e25f4e2d951b631f145e69ff3e4f389539314630298641dc57515ff87"
+}

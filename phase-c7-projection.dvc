@@ -1,0 +1,6 @@
+outs:
+- md5: 34bc95ed77f68ce1104c44c6b4f08f33.dir
+  size: 33826447
+  nfiles: 56
+  hash: md5
+  path: artifacts/phase-c7/projection

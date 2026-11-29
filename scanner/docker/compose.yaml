@@ -1,0 +1,181 @@
+name: threatlens-scanner
+services:
+  scanner:
+    image: threatlens-scanner:local
+    restart: unless-stopped
+    build:
+      context: ../..
+      dockerfile: scanner/docker/Dockerfile
+      additional_contexts:
+        inputs: ${SCANNER_BUILD_INPUTS:?Prepare the verified Linux build inputs}
+    platform: linux/amd64
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp.json
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 128
+    shm_size: 16m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=536870912,mode=1777
+    environment:
+      MOBSF_API_KEY: ${MOBSF_API_KEY:?Set a private MobSF API key}
+      CLAMAV_DATABASE_REVISION: ${CLAMAV_DATABASE_REVISION:?Set the pinned daily revision}
+      OSV_DATABASE_REVISION: ${OSV_DATABASE_REVISION:?Set the pinned OSV revision}
+      CLAMD_SOCKET: /run/clamav/clamd.sock
+    volumes:
+      - type: volume
+        source: clamav_socket
+        target: /run/clamav
+        read_only: true
+      - type: bind
+        source: ${JOBS_DIRECTORY:?Set the jobs directory}
+        target: /data/jobs
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${CLAMAV_SNAPSHOT:?Set the ClamAV snapshot directory}
+        target: /data/clamav
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${OSV_SNAPSHOT:?Set the OSV snapshot directory}
+        target: /data/osv
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [analysis]
+    depends_on:
+      mobsf: {condition: service_healthy}
+      clamd: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8012/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+    stop_grace_period: 5s
+    logging:
+      driver: json-file
+      options: {max-size: 1m, max-file: "2"}
+
+  clamd:
+    image: threatlens-scanner:local
+    restart: unless-stopped
+    platform: linux/amd64
+    command: [python, -m, scanner.av_service]
+    user: "10001:10001"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp.json
+    network_mode: none
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 64
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=536870912,mode=1777
+    environment:
+      CLAMAV_DATABASE_REVISION: ${CLAMAV_DATABASE_REVISION:?Set the pinned daily revision}
+    volumes:
+      - type: bind
+        source: ${CLAMAV_SNAPSHOT:?Set the ClamAV snapshot directory}
+        target: /data/clamav
+        read_only: true
+        bind: {create_host_path: false}
+      - type: volume
+        source: clamav_socket
+        target: /run/clamav
+    healthcheck:
+      test: [CMD, python, -c, "from scanner.clamd_version import version; assert version('/run/clamav/clamd.sock').startswith('ClamAV 1.5.4/')"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 180s
+    stop_grace_period: 5s
+    logging:
+      driver: none
+
+  mobsf:
+    image: threatlens-mobsf:local
+    restart: unless-stopped
+    build:
+      context: ../..
+      dockerfile: scanner/docker/Dockerfile.mobsf
+    platform: linux/amd64
+    user: "9901:9901"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp.json
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    shm_size: 64m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=268435456,mode=1777
+      - /home/mobsf/.MobSF:rw,nosuid,nodev,size=1073741824,uid=9901,gid=9901,mode=0700
+    environment:
+      MOBSF_API_KEY: ${MOBSF_API_KEY:?Set a private MobSF API key}
+      MOBSF_DISABLE_AUTHENTICATION: "1"
+    networks: [analysis]
+    healthcheck:
+      test: [CMD, python3, -c, "import sqlite3,urllib.request; c=sqlite3.connect('file:/home/mobsf/.MobSF/db.sqlite3?mode=ro',uri=True); c.execute('SELECT 1 FROM StaticAnalyzer_recentscansdb LIMIT 1'); urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 90s
+    stop_grace_period: 5s
+    logging:
+      driver: none
+
+  relay:
+    image: threatlens-scanner:local
+    restart: unless-stopped
+    platform: linux/amd64
+    command: [python, -m, scanner.proxy]
+    user: "10002:10002"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp.json
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 16
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16777216,mode=1777
+    ports:
+      - "127.0.0.1:8012:8012"
+    networks: [ingress, analysis]
+    depends_on:
+      scanner: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8012/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    stop_grace_period: 5s
+    logging:
+      driver: none
+
+networks:
+  analysis:
+    internal: true
+  ingress: {}
+
+volumes:
+  clamav_socket: {}

@@ -1,0 +1,103 @@
+{
+  "stage": "train_source_family_transfer_audit_2026_11_11",
+  "purpose": "Measure whether a fixed, already documented lexical-plus-frozen-NLI baseline ranks both labels when an entire mixed-label TRAIN source family is absent from fitting. This is a TRAIN-only diagnostic, not candidate selection, model acceptance, or a change to any earlier result.",
+  "motivation": {
+    "source": "message/reports/train-projection-coherence-2026-11-11-coherence.json",
+    "source_sha256": "a6f5bb706820a29a6abce4e360c31fb7333bb82910356e975db95e2020c3e5fd",
+    "observation": "The preserved TRAIN aggregate has 15 single-label source names among 18. Existing source-family mapping combines related names; five of eleven families contain both labels. Source-label association is a hypothesis about shortcut risk, not proof of causation.",
+    "development_context": "The completed message-0.24.0 ratio-zero control won its fixed development selection. This audit neither reruns that completed fit nor retunes its configurations. Earlier held-out cohort labels, scores, errors and thresholds do not determine this scope."
+  },
+  "input_snapshot": {
+    "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+    "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+    "train_csv_sha256": "da51db2686d052d6c99abe415bb38044b34b1a1d3ad83daad618bc4c1d22c994",
+    "train_nli_matrix_sha256": "a840c252c893d10492a516cb275e43304ec49433db537e13ec37167dcd0a0a79",
+    "cache_manifest_sha256": "e6f0516d2a98d67a1024c98abd5ce84e11714a35c64a6befa9f0e60e0caea462",
+    "provider_manifest_sha256": "29fe94fe1a8267219a26fb03d7a7ea206ca9f1b5c7d92a7ef2d1a79f411d9a87",
+    "rows": 57356,
+    "labels": {
+      "0": 49581,
+      "1": 7775
+    },
+    "original_reserved_exclusions": "Use the unchanged intent-0.14.0 split manifest and its already committed protected-source bindings; never retrieve or score reserved messages."
+  },
+  "family_mapping": {
+    "prefixes": {
+      "finee_weak_negative": "finee_weak_negative",
+      "fintech_": "fintech",
+      "pakistan_": "pakistan",
+      "notification_synthetic": "notification"
+    },
+    "other": "Exact TRAIN source name",
+    "source": "Frozen source_balance_policy.json mapping; no mapping is learned from labels or scores."
+  },
+  "fixed_held_out_families": {
+    "fintech": {
+      "0": 988,
+      "1": 509
+    },
+    "notification": {
+      "0": 200,
+      "1": 200
+    },
+    "pakistan": {
+      "0": 761,
+      "1": 245
+    },
+    "roman_training": {
+      "0": 153,
+      "1": 136
+    },
+    "smishdetect_english": {
+      "0": 278,
+      "1": 198
+    }
+  },
+  "fold_order": [
+    "fintech",
+    "notification",
+    "pakistan",
+    "roman_training",
+    "smishdetect_english"
+  ],
+  "frozen_code_sha256": {
+    "nli_blend.py": "262377712d3bcf1bcf4956688eb8a1815c55244c4e617385070826c2f600887f",
+    "nli_histogram.py": "920d965d8b8f2ca93396abffd9248ee4622dcb22f53e60ec9920efdbf1240c21",
+    "nli_statements.py": "bc4fcd1d0e697fc30eedeef952b8d935944fb3bdb56918a181228dc8e2ca552d",
+    "intent_features.py": "90c24a44428096ba900751741004bf5b3cb79f73341b5543f2db00f6d3e02e00",
+    "source_balance_policy.json": "56212bbb70db1696e1c1a2c7f791d7ce8eeede7e97ba2cf01274f94a05fbe008",
+    "requirements-semantic.lock": "a1373dda0bfc1258df9a28ee2cc11f72e2a98c83473d7ad2816a3273a6721aef"
+  },
+  "procedure": "Exactly five folds, in the listed family order. For each fold, fit the fixed baseline on all original TRAIN rows outside that family using their unchanged labels and original source-confidence weights. Fit the lexical vectorizer on that fold's fitting rows only; attach the unchanged original CPU float32 NLI cache columns for both fitting and audit rows. Fit one linear and one histogram classifier per fold. Score only the excluded TRAIN family; never fit or choose a threshold on it. Do not read validation, weak development, internal, regression, blind, external or reserved CSVs. Never call the NLI provider or regenerate cache features.",
+  "fixed_baseline": {
+    "classifier": "NliBlendClassifier",
+    "linear_C": 4.0,
+    "linear_class_weight": null,
+    "linear_max_iter": 1000,
+    "linear_random_state": 42,
+    "histogram_weight": 0.1,
+    "histogram_max_depth": 3,
+    "histogram_l2_regularization": 10.0,
+    "original_confidence_weights": {
+      "fintech_": 5.0,
+      "roman_training": 5.0,
+      "nus_weak_negative": 0.5,
+      "notification_synthetic": 5.0,
+      "notification_synthetic_v2": 5.0,
+      "finee_weak_negative": 0.5
+    },
+    "original_confidence_policy": "Use the unchanged intent-0.14.0 per-source confidence weights, with 1.0 for all other sources. No source-family or row-count normalization, masked view, new statement, new feature, label edit, row removal, or exclusion change."
+  },
+  "report": "For each excluded family, publish only label denominators, ROC AUC, average precision, Brier score and a fixed-score 0.5 confusion table, plus aggregate provenance, hashes and execution counters. The 0.5 table is descriptive and not a calibrated or selected threshold. Do not publish message text, IDs, row-level labels, scores, predictions, weights, feature arrays or model objects. If a denominator is zero or an input/identity check fails, stop and report the failure; do not replace a family or adjust a parameter.",
+  "budget": {
+    "folds": 5,
+    "linear_fits": 5,
+    "histogram_fits": 5,
+    "provider_feature_calls": 0,
+    "development_and_held_out_csv_reads": 0,
+    "threshold_searches": 0,
+    "model_runs": 0
+  },
+  "stopping": "Report-only regardless of results. No classifier from these folds advances, no acceptance gates are evaluated, and no held-out or reserved source is touched. Any later classifier or data change needs its own separately committed, bounded TRAIN/DEV protocol and the unchanged precision>=0.90, recall>=0.85 and legitimate FPR<=0.05 gates with zero denominators failing.",
+  "preservation": "Use a fresh isolated cloud root and pinned Python 3.11.14/full semantic lock. Preserve first diagnostic output and any failed setup provenance. Store the original thin aggregate at message/reports/train-source-transfer-2026-11-11.json in private DVC; commit and synchronize an original thin receipt and DVC pointer to both existing private mirrors before reading original aggregate Content/Raw. Keep raw messages, matrices, weights and predictions in private cloud storage only."
+}

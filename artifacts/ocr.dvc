@@ -1,0 +1,6 @@
+outs:
+- md5: bf7b6820e534cabe5100facebcf578b4.dir
+  size: 12918431
+  nfiles: 7
+  hash: md5
+  path: ocr

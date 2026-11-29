@@ -1,0 +1,6 @@
+{
+  "status": "external_inference_started_indeterminate_until_first_report",
+  "cohort": "email",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "input_sha256": "72449f194ae5c400f4c44ec231e926f1581c4c781d3f30c5174c2130e4643e45"
+}

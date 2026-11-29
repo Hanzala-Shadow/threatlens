@@ -1,0 +1,1921 @@
+{
+  "cohorts": {
+    "awesome_selfhosted": {
+      "models": {
+        "global_half_budget": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "awesome_selfhosted": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "hybrid": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "awesome_selfhosted": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "original": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "awesome_selfhosted": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.00881057268722467,
+            "false_warnings": 2,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "route_half_budget": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "awesome_selfhosted": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "routed": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.022026431718061675,
+            "false_warnings": 5,
+            "phishing": 0,
+            "recall": null
+          },
+          "awesome_selfhosted": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.022026431718061675,
+            "false_warnings": 5,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.022026431718061675,
+            "false_warnings": 5,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 227,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.022026431718061675,
+            "false_warnings": 5,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        }
+      },
+      "ranking_diagnostics": {
+        "hybrid": {},
+        "original": {},
+        "routed": {}
+      },
+      "rows": 227
+    },
+    "development_test": {
+      "models": {
+        "global_half_budget": {
+          "akamai_luda": {
+            "balanced_accuracy": null,
+            "benign": 1641,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.003656307129798903,
+            "false_warnings": 6,
+            "phishing": 0,
+            "recall": null
+          },
+          "all": {
+            "balanced_accuracy": 0.5722452563794591,
+            "benign": 18274,
+            "detected_phishing": 2142,
+            "false_warning_rate": 0.0006019481230163074,
+            "false_warnings": 11,
+            "phishing": 14763,
+            "recall": 0.14509246088193456
+          },
+          "dated_phishtank": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 463,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 1376,
+            "recall": 0.33648255813953487
+          },
+          "deep": {
+            "balanced_accuracy": 0.5378315548453936,
+            "benign": 17269,
+            "detected_phishing": 936,
+            "false_warning_rate": 0.0005211650935201807,
+            "false_warnings": 9,
+            "phishing": 12286,
+            "recall": 0.07618427478430734
+          },
+          "ebbu2017": {
+            "balanced_accuracy": 0.5693140452546668,
+            "benign": 5972,
+            "detected_phishing": 688,
+            "false_warning_rate": 0.0005023442732752846,
+            "false_warnings": 3,
+            "phishing": 4945,
+            "recall": 0.1391304347826087
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5722730126061031,
+            "benign": 18269,
+            "detected_phishing": 2136,
+            "false_warning_rate": 0.0006021128687941321,
+            "false_warnings": 11,
+            "phishing": 14716,
+            "recall": 0.14514813808100027
+          },
+          "literal_ip": {
+            "balanced_accuracy": 0.5638297872340425,
+            "benign": 5,
+            "detected_phishing": 6,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 47,
+            "recall": 0.1276595744680851
+          },
+          "phishtank_common_crawl": {
+            "balanced_accuracy": 0.558597402605778,
+            "benign": 10286,
+            "detected_phishing": 991,
+            "false_warning_rate": 0.00019443904335990667,
+            "false_warnings": 2,
+            "phishing": 8442,
+            "recall": 0.1173892442549159
+          },
+          "public_apis": {
+            "balanced_accuracy": null,
+            "benign": 375,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": 0.7424446198559083,
+            "benign": 1005,
+            "detected_phishing": 1206,
+            "false_warning_rate": 0.001990049751243781,
+            "false_warnings": 2,
+            "phishing": 2477,
+            "recall": 0.48687928946306014
+          }
+        },
+        "hybrid": {
+          "akamai_luda": {
+            "balanced_accuracy": null,
+            "benign": 1641,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.006093845216331505,
+            "false_warnings": 10,
+            "phishing": 0,
+            "recall": null
+          },
+          "all": {
+            "balanced_accuracy": 0.6215772482743676,
+            "benign": 18274,
+            "detected_phishing": 3601,
+            "false_warning_rate": 0.0007661157929298456,
+            "false_warnings": 14,
+            "phishing": 14763,
+            "recall": 0.24392061234166498
+          },
+          "dated_phishtank": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 727,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 1376,
+            "recall": 0.528343023255814
+          },
+          "deep": {
+            "balanced_accuracy": 0.5875809752711042,
+            "benign": 17269,
+            "detected_phishing": 2162,
+            "false_warning_rate": 0.0008107012565869477,
+            "false_warnings": 14,
+            "phishing": 12286,
+            "recall": 0.17597265179879537
+          },
+          "ebbu2017": {
+            "balanced_accuracy": 0.6255987835378717,
+            "benign": 5972,
+            "detected_phishing": 1243,
+            "false_warning_rate": 0.00016744809109176155,
+            "false_warnings": 1,
+            "phishing": 4945,
+            "recall": 0.2513650151668352
+          },
+          "hostname": {
+            "balanced_accuracy": 0.6217288242182891,
+            "benign": 18269,
+            "detected_phishing": 3594,
+            "false_warning_rate": 0.00076632546937435,
+            "false_warnings": 14,
+            "phishing": 14716,
+            "recall": 0.2442239739059527
+          },
+          "literal_ip": {
+            "balanced_accuracy": 0.574468085106383,
+            "benign": 5,
+            "detected_phishing": 7,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 47,
+            "recall": 0.14893617021276595
+          },
+          "phishtank_common_crawl": {
+            "balanced_accuracy": 0.5964545023924386,
+            "benign": 10286,
+            "detected_phishing": 1631,
+            "false_warning_rate": 0.00029165856503986,
+            "false_warnings": 3,
+            "phishing": 8442,
+            "recall": 0.1932006633499171
+          },
+          "public_apis": {
+            "balanced_accuracy": null,
+            "benign": 375,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": 0.7904723455793299,
+            "benign": 1005,
+            "detected_phishing": 1439,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 2477,
+            "recall": 0.5809446911586597
+          }
+        },
+        "original": {
+          "akamai_luda": {
+            "balanced_accuracy": null,
+            "benign": 1641,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.006093845216331505,
+            "false_warnings": 10,
+            "phishing": 0,
+            "recall": null
+          },
+          "all": {
+            "balanced_accuracy": 0.6231650679399279,
+            "benign": 18274,
+            "detected_phishing": 3660,
+            "false_warning_rate": 0.0015869541424975374,
+            "false_warnings": 29,
+            "phishing": 14763,
+            "recall": 0.24791709002235318
+          },
+          "dated_phishtank": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 541,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 1376,
+            "recall": 0.39316860465116277
+          },
+          "deep": {
+            "balanced_accuracy": 0.6002799710533593,
+            "benign": 17269,
+            "detected_phishing": 2484,
+            "false_warning_rate": 0.0016214025131738954,
+            "false_warnings": 28,
+            "phishing": 12286,
+            "recall": 0.20218134461989257
+          },
+          "ebbu2017": {
+            "balanced_accuracy": 0.6709840055750563,
+            "benign": 5972,
+            "detected_phishing": 1696,
+            "false_warning_rate": 0.0010046885465505692,
+            "false_warnings": 6,
+            "phishing": 4945,
+            "recall": 0.3429726996966633
+          },
+          "hostname": {
+            "balanced_accuracy": 0.623220983665466,
+            "benign": 18269,
+            "detected_phishing": 3650,
+            "false_warning_rate": 0.0015873884722754394,
+            "false_warnings": 29,
+            "phishing": 14716,
+            "recall": 0.2480293558032074
+          },
+          "literal_ip": {
+            "balanced_accuracy": 0.6063829787234043,
+            "benign": 5,
+            "detected_phishing": 10,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 47,
+            "recall": 0.2127659574468085
+          },
+          "phishtank_common_crawl": {
+            "balanced_accuracy": 0.5836490491811012,
+            "benign": 10286,
+            "detected_phishing": 1423,
+            "false_warning_rate": 0.0012638537818393933,
+            "false_warnings": 13,
+            "phishing": 8442,
+            "recall": 0.1685619521440417
+          },
+          "public_apis": {
+            "balanced_accuracy": null,
+            "benign": 375,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": 0.7368864197382085,
+            "benign": 1005,
+            "detected_phishing": 1176,
+            "false_warning_rate": 0.0009950248756218905,
+            "false_warnings": 1,
+            "phishing": 2477,
+            "recall": 0.47476786435203877
+          }
+        },
+        "route_half_budget": {
+          "akamai_luda": {
+            "balanced_accuracy": null,
+            "benign": 1641,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.003656307129798903,
+            "false_warnings": 6,
+            "phishing": 0,
+            "recall": null
+          },
+          "all": {
+            "balanced_accuracy": 0.531996517580004,
+            "benign": 18274,
+            "detected_phishing": 952,
+            "false_warning_rate": 0.000492503009740615,
+            "false_warnings": 9,
+            "phishing": 14763,
+            "recall": 0.0644855381697487
+          },
+          "dated_phishtank": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 81,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 1376,
+            "recall": 0.05886627906976744
+          },
+          "deep": {
+            "balanced_accuracy": 0.5378315548453936,
+            "benign": 17269,
+            "detected_phishing": 936,
+            "false_warning_rate": 0.0005211650935201807,
+            "false_warnings": 9,
+            "phishing": 12286,
+            "recall": 0.07618427478430734
+          },
+          "ebbu2017": {
+            "balanced_accuracy": 0.5675603608887312,
+            "benign": 5972,
+            "detected_phishing": 669,
+            "false_warning_rate": 0.00016744809109176155,
+            "false_warnings": 1,
+            "phishing": 4945,
+            "recall": 0.1352881698685541
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5319974973535466,
+            "benign": 18269,
+            "detected_phishing": 949,
+            "false_warning_rate": 0.0004926378017406536,
+            "false_warnings": 9,
+            "phishing": 14716,
+            "recall": 0.06448763250883392
+          },
+          "literal_ip": {
+            "balanced_accuracy": 0.5319148936170213,
+            "benign": 5,
+            "detected_phishing": 3,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 47,
+            "recall": 0.06382978723404255
+          },
+          "phishtank_common_crawl": {
+            "balanced_accuracy": 0.51186677005425,
+            "benign": 10286,
+            "detected_phishing": 202,
+            "false_warning_rate": 0.00019443904335990667,
+            "false_warnings": 2,
+            "phishing": 8442,
+            "recall": 0.02392797915185975
+          },
+          "public_apis": {
+            "balanced_accuracy": null,
+            "benign": 375,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": 0.5032297133629391,
+            "benign": 1005,
+            "detected_phishing": 16,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 2477,
+            "recall": 0.006459426725878078
+          }
+        },
+        "routed": {
+          "akamai_luda": {
+            "balanced_accuracy": null,
+            "benign": 1641,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.006703229737964655,
+            "false_warnings": 11,
+            "phishing": 0,
+            "recall": null
+          },
+          "all": {
+            "balanced_accuracy": 0.6680914955512745,
+            "benign": 18274,
+            "detected_phishing": 4997,
+            "false_warning_rate": 0.002298347378789537,
+            "false_warnings": 42,
+            "phishing": 14763,
+            "recall": 0.3384813384813385
+          },
+          "dated_phishtank": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 793,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 1376,
+            "recall": 0.5763081395348837
+          },
+          "deep": {
+            "balanced_accuracy": 0.6277917674956834,
+            "benign": 17269,
+            "detected_phishing": 3165,
+            "false_warning_rate": 0.002026753141467369,
+            "false_warnings": 35,
+            "phishing": 12286,
+            "recall": 0.2576102881328341
+          },
+          "ebbu2017": {
+            "balanced_accuracy": 0.7322090720632923,
+            "benign": 5972,
+            "detected_phishing": 2304,
+            "false_warning_rate": 0.001507032819825854,
+            "false_warnings": 9,
+            "phishing": 4945,
+            "recall": 0.4659251769464105
+          },
+          "hostname": {
+            "balanced_accuracy": 0.6679861464792763,
+            "benign": 18269,
+            "detected_phishing": 4978,
+            "false_warning_rate": 0.00229897640812305,
+            "false_warnings": 42,
+            "phishing": 14716,
+            "recall": 0.33827126936667573
+          },
+          "literal_ip": {
+            "balanced_accuracy": 0.7021276595744681,
+            "benign": 5,
+            "detected_phishing": 19,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 47,
+            "recall": 0.40425531914893614
+          },
+          "phishtank_common_crawl": {
+            "balanced_accuracy": 0.6115117702415029,
+            "benign": 10286,
+            "detected_phishing": 1900,
+            "false_warning_rate": 0.00204160995527902,
+            "false_warnings": 21,
+            "phishing": 8442,
+            "recall": 0.22506515043828476
+          },
+          "public_apis": {
+            "balanced_accuracy": null,
+            "benign": 375,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026666666666666666,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": 0.8663195929918434,
+            "benign": 1005,
+            "detected_phishing": 1832,
+            "false_warning_rate": 0.006965174129353234,
+            "false_warnings": 7,
+            "phishing": 2477,
+            "recall": 0.73960436011304
+          }
+        }
+      },
+      "ranking_diagnostics": {
+        "hybrid": {
+          "all": {
+            "average_precision": 0.9828930308341177,
+            "retrospective_recall_at_1pct": 0.6796721533563639,
+            "roc_auc": 0.9882308360906082
+          },
+          "deep": {
+            "average_precision": 0.9800007524955977,
+            "retrospective_recall_at_1pct": 0.6784958489337457,
+            "roc_auc": 0.9887439481969421
+          },
+          "ebbu2017": {
+            "average_precision": 0.9957492185066493,
+            "retrospective_recall_at_1pct": 0.9492416582406471,
+            "roc_auc": 0.9967638666998063
+          },
+          "hostname": {
+            "average_precision": 0.9829292796567337,
+            "retrospective_recall_at_1pct": 0.6815031258494156,
+            "roc_auc": 0.9882836087451564
+          },
+          "literal_ip": {
+            "average_precision": 0.9886919020978708,
+            "retrospective_recall_at_1pct": 0.6382978723404256,
+            "roc_auc": 0.9063829787234042
+          },
+          "phishtank_common_crawl": {
+            "average_precision": 0.976338916959021,
+            "retrospective_recall_at_1pct": 0.5890784174366264,
+            "roc_auc": 0.9840412001638246
+          },
+          "root": {
+            "average_precision": 0.9949956350406803,
+            "retrospective_recall_at_1pct": 0.8708114654824385,
+            "roc_auc": 0.9870441896291654
+          }
+        },
+        "original": {
+          "all": {
+            "average_precision": 0.9692109581000024,
+            "retrospective_recall_at_1pct": 0.5443338074917022,
+            "roc_auc": 0.9789487258281
+          },
+          "deep": {
+            "average_precision": 0.9646755320473083,
+            "retrospective_recall_at_1pct": 0.5010581149275598,
+            "roc_auc": 0.9795398914517
+          },
+          "ebbu2017": {
+            "average_precision": 0.9918040058335263,
+            "retrospective_recall_at_1pct": 0.8770475227502528,
+            "roc_auc": 0.9942791334281924
+          },
+          "hostname": {
+            "average_precision": 0.9692362098794605,
+            "retrospective_recall_at_1pct": 0.5460723022560479,
+            "roc_auc": 0.9790128648974863
+          },
+          "literal_ip": {
+            "average_precision": 0.9711660324704986,
+            "retrospective_recall_at_1pct": 0.6170212765957447,
+            "roc_auc": 0.7531914893617021
+          },
+          "phishtank_common_crawl": {
+            "average_precision": 0.9563060693915127,
+            "retrospective_recall_at_1pct": 0.35595830371949777,
+            "roc_auc": 0.9709701610002266
+          },
+          "root": {
+            "average_precision": 0.990032300891406,
+            "retrospective_recall_at_1pct": 0.7351635042389988,
+            "roc_auc": 0.9758265595719424
+          }
+        },
+        "routed": {
+          "all": {
+            "average_precision": 0.9726100675323507,
+            "retrospective_recall_at_1pct": 0.5574747680010838,
+            "roc_auc": 0.9809390581986677
+          },
+          "deep": {
+            "average_precision": 0.9670622114437889,
+            "retrospective_recall_at_1pct": 0.5323945954745238,
+            "roc_auc": 0.9811635445511976
+          },
+          "ebbu2017": {
+            "average_precision": 0.9906642010062686,
+            "retrospective_recall_at_1pct": 0.8883720930232558,
+            "roc_auc": 0.994208023015393
+          },
+          "hostname": {
+            "average_precision": 0.972606986576146,
+            "retrospective_recall_at_1pct": 0.5606822506115793,
+            "roc_auc": 0.9809838959319718
+          },
+          "literal_ip": {
+            "average_precision": 0.9841989301444776,
+            "retrospective_recall_at_1pct": 0.6382978723404256,
+            "roc_auc": 0.8638297872340426
+          },
+          "phishtank_common_crawl": {
+            "average_precision": 0.9622704445972837,
+            "retrospective_recall_at_1pct": 0.3874674247808576,
+            "roc_auc": 0.9743813547099277
+          },
+          "root": {
+            "average_precision": 0.9917645497432993,
+            "retrospective_recall_at_1pct": 0.78118691966088,
+            "roc_auc": 0.9802336721720424
+          }
+        }
+      },
+      "rows": 33037
+    },
+    "dmoz_directory": {
+      "models": {
+        "global_half_budget": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "dmoz_directory": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "hybrid": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "dmoz_directory": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "original": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "dmoz_directory": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "route_half_budget": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "dmoz_directory": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        },
+        "routed": {
+          "all": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "deep": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "dmoz_directory": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "hostname": {
+            "balanced_accuracy": null,
+            "benign": 381,
+            "detected_phishing": 0,
+            "false_warning_rate": 0.0026246719160104987,
+            "false_warnings": 1,
+            "phishing": 0,
+            "recall": null
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          },
+          "root": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 0,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 0,
+            "recall": null
+          }
+        }
+      },
+      "ranking_diagnostics": {
+        "hybrid": {},
+        "original": {},
+        "routed": {}
+      },
+      "rows": 381
+    },
+    "hannousse": {
+      "models": {
+        "global_half_budget": {
+          "all": {
+            "balanced_accuracy": 0.570344700867953,
+            "benign": 1997,
+            "detected_phishing": 623,
+            "false_warning_rate": 0.005007511266900351,
+            "false_warnings": 10,
+            "phishing": 4276,
+            "recall": 0.14569691300280635
+          },
+          "deep": {
+            "balanced_accuracy": 0.5518455882109828,
+            "benign": 181,
+            "detected_phishing": 365,
+            "false_warning_rate": 0.0055248618784530384,
+            "false_warnings": 1,
+            "phishing": 3342,
+            "recall": 0.10921603830041891
+          },
+          "hannousse_yahiouche": {
+            "balanced_accuracy": 0.570344700867953,
+            "benign": 1997,
+            "detected_phishing": 623,
+            "false_warning_rate": 0.005007511266900351,
+            "false_warnings": 10,
+            "phishing": 4276,
+            "recall": 0.14569691300280635
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5707515024927449,
+            "benign": 1997,
+            "detected_phishing": 613,
+            "false_warning_rate": 0.005007511266900351,
+            "false_warnings": 10,
+            "phishing": 4184,
+            "recall": 0.14651051625239006
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 10,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 92,
+            "recall": 0.10869565217391304
+          },
+          "root": {
+            "balanced_accuracy": 0.6356376581233668,
+            "benign": 1816,
+            "detected_phishing": 258,
+            "false_warning_rate": 0.004955947136563877,
+            "false_warnings": 9,
+            "phishing": 934,
+            "recall": 0.2762312633832976
+          }
+        },
+        "hybrid": {
+          "all": {
+            "balanced_accuracy": 0.6097163167576435,
+            "benign": 1997,
+            "detected_phishing": 949,
+            "false_warning_rate": 0.0025037556334501754,
+            "false_warnings": 5,
+            "phishing": 4276,
+            "recall": 0.22193638914873715
+          },
+          "deep": {
+            "balanced_accuracy": 0.6096648713345302,
+            "benign": 181,
+            "detected_phishing": 733,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 3342,
+            "recall": 0.21932974266906044
+          },
+          "hannousse_yahiouche": {
+            "balanced_accuracy": 0.6097163167576435,
+            "benign": 1997,
+            "detected_phishing": 949,
+            "false_warning_rate": 0.0025037556334501754,
+            "false_warnings": 5,
+            "phishing": 4276,
+            "recall": 0.22193638914873715
+          },
+          "hostname": {
+            "balanced_accuracy": 0.6112003210360474,
+            "benign": 1997,
+            "detected_phishing": 941,
+            "false_warning_rate": 0.0025037556334501754,
+            "false_warnings": 5,
+            "phishing": 4184,
+            "recall": 0.22490439770554493
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 8,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 92,
+            "recall": 0.08695652173913043
+          },
+          "root": {
+            "balanced_accuracy": 0.6142550396664433,
+            "benign": 1816,
+            "detected_phishing": 216,
+            "false_warning_rate": 0.0027533039647577094,
+            "false_warnings": 5,
+            "phishing": 934,
+            "recall": 0.23126338329764454
+          }
+        },
+        "original": {
+          "all": {
+            "balanced_accuracy": 0.649706962220693,
+            "benign": 1997,
+            "detected_phishing": 1291,
+            "false_warning_rate": 0.0025037556334501754,
+            "false_warnings": 5,
+            "phishing": 4276,
+            "recall": 0.30191768007483627
+          },
+          "deep": {
+            "balanced_accuracy": 0.6578503625380641,
+            "benign": 181,
+            "detected_phishing": 1092,
+            "false_warning_rate": 0.011049723756906077,
+            "false_warnings": 2,
+            "phishing": 3342,
+            "recall": 0.3267504488330341
+          },
+          "hannousse_yahiouche": {
+            "balanced_accuracy": 0.649706962220693,
+            "benign": 1997,
+            "detected_phishing": 1291,
+            "false_warning_rate": 0.0025037556334501754,
+            "false_warnings": 5,
+            "phishing": 4276,
+            "recall": 0.30191768007483627
+          },
+          "hostname": {
+            "balanced_accuracy": 0.6505167646306936,
+            "benign": 1997,
+            "detected_phishing": 1270,
+            "false_warning_rate": 0.0025037556334501754,
+            "false_warnings": 5,
+            "phishing": 4184,
+            "recall": 0.3035372848948375
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 21,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 92,
+            "recall": 0.22826086956521738
+          },
+          "root": {
+            "balanced_accuracy": 0.6057050580611081,
+            "benign": 1816,
+            "detected_phishing": 199,
+            "false_warning_rate": 0.0016519823788546256,
+            "false_warnings": 3,
+            "phishing": 934,
+            "recall": 0.21306209850107066
+          }
+        },
+        "route_half_budget": {
+          "all": {
+            "balanced_accuracy": 0.542663562696711,
+            "benign": 1997,
+            "detected_phishing": 367,
+            "false_warning_rate": 0.000500751126690035,
+            "false_warnings": 1,
+            "phishing": 4276,
+            "recall": 0.08582787652011226
+          },
+          "deep": {
+            "balanced_accuracy": 0.5518455882109828,
+            "benign": 181,
+            "detected_phishing": 365,
+            "false_warning_rate": 0.0055248618784530384,
+            "false_warnings": 1,
+            "phishing": 3342,
+            "recall": 0.10921603830041891
+          },
+          "hannousse_yahiouche": {
+            "balanced_accuracy": 0.542663562696711,
+            "benign": 1997,
+            "detected_phishing": 367,
+            "false_warning_rate": 0.000500751126690035,
+            "false_warnings": 1,
+            "phishing": 4276,
+            "recall": 0.08582787652011226
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5433681712817792,
+            "benign": 1997,
+            "detected_phishing": 365,
+            "false_warning_rate": 0.000500751126690035,
+            "false_warnings": 1,
+            "phishing": 4184,
+            "recall": 0.08723709369024857
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 2,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 92,
+            "recall": 0.021739130434782608
+          },
+          "root": {
+            "balanced_accuracy": 0.5010706638115632,
+            "benign": 1816,
+            "detected_phishing": 2,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 934,
+            "recall": 0.0021413276231263384
+          }
+        },
+        "routed": {
+          "all": {
+            "balanced_accuracy": 0.7063251565842684,
+            "benign": 1997,
+            "detected_phishing": 1848,
+            "false_warning_rate": 0.019529293940911366,
+            "false_warnings": 39,
+            "phishing": 4276,
+            "recall": 0.4321796071094481
+          },
+          "deep": {
+            "balanced_accuracy": 0.6839736023355849,
+            "benign": 181,
+            "detected_phishing": 1322,
+            "false_warning_rate": 0.027624309392265192,
+            "false_warnings": 5,
+            "phishing": 3342,
+            "recall": 0.39557151406343505
+          },
+          "hannousse_yahiouche": {
+            "balanced_accuracy": 0.7063251565842684,
+            "benign": 1997,
+            "detected_phishing": 1848,
+            "false_warning_rate": 0.019529293940911366,
+            "false_warnings": 39,
+            "phishing": 4276,
+            "recall": 0.4321796071094481
+          },
+          "hostname": {
+            "balanced_accuracy": 0.7066550471022021,
+            "benign": 1997,
+            "detected_phishing": 1811,
+            "false_warning_rate": 0.019529293940911366,
+            "false_warnings": 39,
+            "phishing": 4184,
+            "recall": 0.4328393881453155
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 37,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 92,
+            "recall": 0.40217391304347827
+          },
+          "root": {
+            "balanced_accuracy": 0.7722233489609373,
+            "benign": 1816,
+            "detected_phishing": 526,
+            "false_warning_rate": 0.018722466960352423,
+            "false_warnings": 34,
+            "phishing": 934,
+            "recall": 0.563169164882227
+          }
+        }
+      },
+      "ranking_diagnostics": {
+        "hybrid": {
+          "all": {
+            "average_precision": 0.9771890435087598,
+            "retrospective_recall_at_1pct": 0.5159027128157156,
+            "roc_auc": 0.9539786761526763
+          },
+          "deep": {
+            "average_precision": 0.9956962989148253,
+            "retrospective_recall_at_1pct": 0.44344703770197486,
+            "roc_auc": 0.9328122571920742
+          },
+          "hannousse_yahiouche": {
+            "average_precision": 0.9771890435087598,
+            "retrospective_recall_at_1pct": 0.5159027128157156,
+            "roc_auc": 0.9539786761526763
+          },
+          "hostname": {
+            "average_precision": 0.9766256586219066,
+            "retrospective_recall_at_1pct": 0.5169694072657743,
+            "roc_auc": 0.9536252275162265
+          },
+          "root": {
+            "average_precision": 0.9231041723166659,
+            "retrospective_recall_at_1pct": 0.550321199143469,
+            "roc_auc": 0.9538158316746691
+          }
+        },
+        "original": {
+          "all": {
+            "average_precision": 0.9730233263750528,
+            "retrospective_recall_at_1pct": 0.4997661365762395,
+            "roc_auc": 0.9455982383303675
+          },
+          "deep": {
+            "average_precision": 0.9940841082909261,
+            "retrospective_recall_at_1pct": 0.22591262716935967,
+            "roc_auc": 0.9138521611765212
+          },
+          "hannousse_yahiouche": {
+            "average_precision": 0.9730233263750528,
+            "retrospective_recall_at_1pct": 0.4997661365762395,
+            "roc_auc": 0.9455982383303675
+          },
+          "hostname": {
+            "average_precision": 0.9724702587437645,
+            "retrospective_recall_at_1pct": 0.499282982791587,
+            "roc_auc": 0.9455112400914949
+          },
+          "root": {
+            "average_precision": 0.8964744943538552,
+            "retrospective_recall_at_1pct": 0.4271948608137045,
+            "roc_auc": 0.940377703779868
+          }
+        },
+        "routed": {
+          "all": {
+            "average_precision": 0.9566835287272522,
+            "retrospective_recall_at_1pct": 0.31407857811038353,
+            "roc_auc": 0.9226181999847292
+          },
+          "deep": {
+            "average_precision": 0.993394927560629,
+            "retrospective_recall_at_1pct": 0.28096947935368044,
+            "roc_auc": 0.9116732958396567
+          },
+          "hannousse_yahiouche": {
+            "average_precision": 0.9566835287272522,
+            "retrospective_recall_at_1pct": 0.31407857811038353,
+            "roc_auc": 0.9226181999847292
+          },
+          "hostname": {
+            "average_precision": 0.9556664536150393,
+            "retrospective_recall_at_1pct": 0.3154875717017208,
+            "roc_auc": 0.922233673167495
+          },
+          "root": {
+            "average_precision": 0.8956364750731203,
+            "retrospective_recall_at_1pct": 0.43790149892933616,
+            "roc_auc": 0.938588350989067
+          }
+        }
+      },
+      "rows": 6273
+    },
+    "legitphish": {
+      "models": {
+        "global_half_budget": {
+          "all": {
+            "balanced_accuracy": 0.5007379767827529,
+            "benign": 34713,
+            "detected_phishing": 89,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60300,
+            "recall": 0.0014759535655058044
+          },
+          "deep": {
+            "balanced_accuracy": 0.5004322886357968,
+            "benign": 65,
+            "detected_phishing": 52,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60145,
+            "recall": 0.0008645772715936487
+          },
+          "hostname": {
+            "balanced_accuracy": 0.503444667306183,
+            "benign": 34713,
+            "detected_phishing": 79,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 11467,
+            "recall": 0.00688933461236592
+          },
+          "legitphish_v2": {
+            "balanced_accuracy": 0.5007379767827529,
+            "benign": 34713,
+            "detected_phishing": 89,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60300,
+            "recall": 0.0014759535655058044
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 10,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 48833,
+            "recall": 0.00020477955480924785
+          },
+          "root": {
+            "balanced_accuracy": 0.6193548387096774,
+            "benign": 34648,
+            "detected_phishing": 37,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 155,
+            "recall": 0.23870967741935484
+          }
+        },
+        "hybrid": {
+          "all": {
+            "balanced_accuracy": 0.5014013266998342,
+            "benign": 34713,
+            "detected_phishing": 169,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60300,
+            "recall": 0.002802653399668325
+          },
+          "deep": {
+            "balanced_accuracy": 0.501080721589492,
+            "benign": 65,
+            "detected_phishing": 130,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60145,
+            "recall": 0.0021614431789841217
+          },
+          "hostname": {
+            "balanced_accuracy": 0.506889334612366,
+            "benign": 34713,
+            "detected_phishing": 158,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 11467,
+            "recall": 0.01377866922473184
+          },
+          "legitphish_v2": {
+            "balanced_accuracy": 0.5014013266998342,
+            "benign": 34713,
+            "detected_phishing": 169,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60300,
+            "recall": 0.002802653399668325
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 11,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 48833,
+            "recall": 0.00022525751029017264
+          },
+          "root": {
+            "balanced_accuracy": 0.6258064516129032,
+            "benign": 34648,
+            "detected_phishing": 39,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 155,
+            "recall": 0.25161290322580643
+          }
+        },
+        "original": {
+          "all": {
+            "balanced_accuracy": 0.5045295431063506,
+            "benign": 34713,
+            "detected_phishing": 548,
+            "false_warning_rate": 2.880765131218852e-05,
+            "false_warnings": 1,
+            "phishing": 60300,
+            "recall": 0.009087893864013267
+          },
+          "deep": {
+            "balanced_accuracy": 0.50429794662898,
+            "benign": 65,
+            "detected_phishing": 517,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60145,
+            "recall": 0.00859589325795993
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5182118105285778,
+            "benign": 34713,
+            "detected_phishing": 418,
+            "false_warning_rate": 2.880765131218852e-05,
+            "false_warnings": 1,
+            "phishing": 11467,
+            "recall": 0.03645242870846778
+          },
+          "legitphish_v2": {
+            "balanced_accuracy": 0.5045295431063506,
+            "benign": 34713,
+            "detected_phishing": 548,
+            "false_warning_rate": 2.880765131218852e-05,
+            "false_warnings": 1,
+            "phishing": 60300,
+            "recall": 0.009087893864013267
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 130,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 48833,
+            "recall": 0.002662134212520222
+          },
+          "root": {
+            "balanced_accuracy": 0.5999855691526206,
+            "benign": 34648,
+            "detected_phishing": 31,
+            "false_warning_rate": 2.8861694758716232e-05,
+            "false_warnings": 1,
+            "phishing": 155,
+            "recall": 0.2
+          }
+        },
+        "route_half_budget": {
+          "all": {
+            "balanced_accuracy": 0.5004394693200663,
+            "benign": 34713,
+            "detected_phishing": 53,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60300,
+            "recall": 0.00087893864013267
+          },
+          "deep": {
+            "balanced_accuracy": 0.5004322886357968,
+            "benign": 65,
+            "detected_phishing": 52,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60145,
+            "recall": 0.0008645772715936487
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5019621522630157,
+            "benign": 34713,
+            "detected_phishing": 45,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 11467,
+            "recall": 0.00392430452603122
+          },
+          "legitphish_v2": {
+            "balanced_accuracy": 0.5004394693200663,
+            "benign": 34713,
+            "detected_phishing": 53,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60300,
+            "recall": 0.00087893864013267
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 8,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 48833,
+            "recall": 0.00016382364384739828
+          },
+          "root": {
+            "balanced_accuracy": 0.5032258064516129,
+            "benign": 34648,
+            "detected_phishing": 1,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 155,
+            "recall": 0.0064516129032258064
+          }
+        },
+        "routed": {
+          "all": {
+            "balanced_accuracy": 0.5086265844745678,
+            "benign": 34713,
+            "detected_phishing": 1056,
+            "false_warning_rate": 0.00025926886180969663,
+            "false_warnings": 9,
+            "phishing": 60300,
+            "recall": 0.017512437810945275
+          },
+          "deep": {
+            "balanced_accuracy": 0.5081885443511514,
+            "benign": 65,
+            "detected_phishing": 985,
+            "false_warning_rate": 0.0,
+            "false_warnings": 0,
+            "phishing": 60145,
+            "recall": 0.01637708870230277
+          },
+          "hostname": {
+            "balanced_accuracy": 0.5311775950100998,
+            "benign": 34713,
+            "detected_phishing": 718,
+            "false_warning_rate": 0.00025926886180969663,
+            "false_warnings": 9,
+            "phishing": 11467,
+            "recall": 0.06261445888200924
+          },
+          "legitphish_v2": {
+            "balanced_accuracy": 0.5086265844745678,
+            "benign": 34713,
+            "detected_phishing": 1056,
+            "false_warning_rate": 0.00025926886180969663,
+            "false_warnings": 9,
+            "phishing": 60300,
+            "recall": 0.017512437810945275
+          },
+          "literal_ip": {
+            "balanced_accuracy": null,
+            "benign": 0,
+            "detected_phishing": 338,
+            "false_warning_rate": null,
+            "false_warnings": 0,
+            "phishing": 48833,
+            "recall": 0.006921548952552577
+          },
+          "root": {
+            "balanced_accuracy": 0.7289023804381018,
+            "benign": 34648,
+            "detected_phishing": 71,
+            "false_warning_rate": 0.0002597552528284461,
+            "false_warnings": 9,
+            "phishing": 155,
+            "recall": 0.45806451612903226
+          }
+        }
+      },
+      "ranking_diagnostics": {
+        "hybrid": {
+          "all": {
+            "average_precision": 0.9954089886460358,
+            "retrospective_recall_at_1pct": 0.8576451077943615,
+            "roc_auc": 0.9926394377510847
+          },
+          "deep": {
+            "average_precision": 0.9999825774660984,
+            "retrospective_recall_at_1pct": 0.5562390888685677,
+            "roc_auc": 0.9868249167077
+          },
+          "hostname": {
+            "average_precision": 0.9819039828250984,
+            "retrospective_recall_at_1pct": 0.9292753117641929,
+            "roc_auc": 0.9901041936848307
+          },
+          "legitphish_v2": {
+            "average_precision": 0.9954089886460358,
+            "retrospective_recall_at_1pct": 0.8576451077943615,
+            "roc_auc": 0.9926394377510847
+          },
+          "root": {
+            "average_precision": 0.8542366817564889,
+            "retrospective_recall_at_1pct": 0.9225806451612903,
+            "roc_auc": 0.994030470501486
+          }
+        },
+        "original": {
+          "all": {
+            "average_precision": 0.9765205427726155,
+            "retrospective_recall_at_1pct": 0.49645107794361526,
+            "roc_auc": 0.9661512313789945
+          },
+          "deep": {
+            "average_precision": 0.9999406149920922,
+            "retrospective_recall_at_1pct": 0.2401529636711281,
+            "roc_auc": 0.9645807247868933
+          },
+          "hostname": {
+            "average_precision": 0.9734163982278425,
+            "retrospective_recall_at_1pct": 0.8841022063312113,
+            "roc_auc": 0.9866533990688413
+          },
+          "legitphish_v2": {
+            "average_precision": 0.9765205427726155,
+            "retrospective_recall_at_1pct": 0.49645107794361526,
+            "roc_auc": 0.9661512313789945
+          },
+          "root": {
+            "average_precision": 0.7211900741611534,
+            "retrospective_recall_at_1pct": 0.8451612903225807,
+            "roc_auc": 0.98993546152643
+          }
+        },
+        "routed": {
+          "all": {
+            "average_precision": 0.9721962439623174,
+            "retrospective_recall_at_1pct": 0.4375787728026534,
+            "roc_auc": 0.9612410123591512
+          },
+          "deep": {
+            "average_precision": 0.999928904384505,
+            "retrospective_recall_at_1pct": 0.29731482251226204,
+            "roc_auc": 0.9572768373865722
+          },
+          "hostname": {
+            "average_precision": 0.9693145701053167,
+            "retrospective_recall_at_1pct": 0.8806139356414058,
+            "roc_auc": 0.9857896644372378
+          },
+          "legitphish_v2": {
+            "average_precision": 0.9721962439623174,
+            "retrospective_recall_at_1pct": 0.4375787728026534,
+            "roc_auc": 0.9612410123591512
+          },
+          "root": {
+            "average_precision": 0.7704668498035785,
+            "retrospective_recall_at_1pct": 0.8903225806451613,
+            "roc_auc": 0.9888729787503444
+          }
+        }
+      },
+      "rows": 95013
+    }
+  },
+  "scope": "Previously evaluated cohorts. Thresholds are frozen; retrospective recall is a ranking diagnostic using evaluation labels.",
+  "thresholds": {
+    "global_half_budget": {
+      "deep": 0.9979970455169678,
+      "root": 0.9979970455169678
+    },
+    "hybrid": {
+      "deep": 0.9929373059643841,
+      "root": 0.9929373059643841
+    },
+    "original": {
+      "deep": 0.9923683404922485,
+      "root": 0.9923683404922485
+    },
+    "route_half_budget": {
+      "deep": 0.9979970455169678,
+      "root": 0.9999986290931702
+    },
+    "routed": {
+      "deep": 0.9885062575340271,
+      "root": 0.9885062575340271
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "passed_fresh_model_recovery_before_regressions",
+  "time_utc": "2026-11-10T01:32:36.543254+00:00",
+  "model_version": "message-0.20.0",
+  "model_sha256": "97850e14c3903c183a28053e0894b3b9bc67bb9ed5de4427d1593074d03bafe7",
+  "threshold": 0.7749011605400795,
+  "fitted_source_commit": "89b6d66a53b9d806df6702321d9b180803328f7a",
+  "verification_source_commit": "61a0ddd5253f808a72dc9f0280b2c420965d79fb",
+  "mlflow_run_id": "9be4c94dce774e3aa7763f08de00976a",
+  "empty_model_cache_before_original_pull": true,
+  "restored_model_file_count": 14,
+  "model_manifest_sha256": "d2e1b7ec6243d770b952aa5bb74419da64fcb35caea6188c198bc94bf20ee83d",
+  "original_internal_metrics_sha256": "87a03a958c50d0e7cbd7c5176d06d6d4b7f07ddfec5c3802deb7c558eb994ea0",
+  "ocr_directory_dvc_md5": "bf7b6820e534cabe5100facebcf578b4.dir",
+  "ocr_file_sha256": {
+    "PP-OCRv5_mobile_det/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+    "PP-OCRv5_mobile_det/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+    "PP-OCRv5_mobile_det/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+    "checkpoints.json": "cb7f89aed8b1534ffde26ba681474b76802cb315fed0df256906a2c723d7df34",
+    "en_PP-OCRv5_mobile_rec/inference.json": "fd1b6ec722ea841a72d3ba43e527df1d1066d5d7808e0503ee3eec7265188753",
+    "en_PP-OCRv5_mobile_rec/inference.pdiparams": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b",
+    "en_PP-OCRv5_mobile_rec/inference.yml": "27e91d0582f40168aa218303c76e184bc78fa7a5d105aad0cfbad8458b441067"
+  },
+  "protected_evaluation_references_verified": 30,
+  "reserved175_messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+  "reserved175_manifest_sha256": "ff07a83af0d5d6bcfe39e07c57d26b86b0f813e8ca7601e9e3f16c2afb153fdf",
+  "reserved175_model_sha256": "97850e14c3903c183a28053e0894b3b9bc67bb9ed5de4427d1593074d03bafe7",
+  "reserved_manual_email_scored": false,
+  "accuracy_inference_performed": false,
+  "storage_synchronized": true,
+  "credentials_written_to_files": false,
+  "publication_repair": "Original restoration and membership backup completed; proof used a nonexistent OCR manifest filename. Revalidated existing files and corrected proof to the actual seven-file OCR inventory without repeating restoration, membership preparation or inference.",
+  "dvc_pointers": {
+    "data/verification-0.20.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: verification-0.20.0\n",
+    "data/phishfuzzer-external-0.20.0.dvc": "outs:\n- md5: f1affdc6cee171f4b5382f7f64890276.dir\n  size: 8423942\n  nfiles: 4\n  hash: md5\n  path: phishfuzzer-external-0.20.0\n"
+  }
+}

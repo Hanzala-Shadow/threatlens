@@ -1,0 +1,6 @@
+outs:
+- md5: d67bae4efdbf8d2c94ba4cb4b4441ef7.dir
+  size: 72079474
+  nfiles: 139
+  hash: md5
+  path: contact-0.13.0

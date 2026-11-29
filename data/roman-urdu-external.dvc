@@ -1,0 +1,6 @@
+outs:
+- md5: bb5a2a98a1cdb73aa606c862d6e6f01e.dir
+  size: 2569284
+  nfiles: 128
+  hash: md5
+  path: roman-urdu-external

@@ -1,0 +1,6 @@
+outs:
+- md5: 46258fc9ddaaeccc510a3fcb03d8bd64.dir
+  size: 25820
+  nfiles: 5
+  hash: md5
+  path: proof-message-0.17.0

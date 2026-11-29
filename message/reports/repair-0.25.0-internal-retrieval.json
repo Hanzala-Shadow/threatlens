@@ -1,0 +1,34 @@
+{
+  "stage": "repair-0.25.0-first-internal",
+  "source_commit": "3326716d05e634702db29feb15aee9d9c35ad224",
+  "policy_sha256": "83946f519c9c3aaf309a71c29e1a6cec9ea705e4dd970e1df4df81f7f01613c0",
+  "checker_sha256": "f56c8e12a86ad1c7e2548132c2f00e3118e872cc30922c7d45f4131324df5d71",
+  "launcher_sha256": "cb5e9f23cc1c3e8418c6115e1518ad1ff7199eaeb13529f18c70f800058476cc",
+  "model_bound_reservation_sha256": "71363d74ae1b727ee49d554897222b60e4e2a9c9563eeda2821a9e565b317e5b",
+  "observed_at_utc": "2026-11-11T03:35:21.277550+00:00",
+  "empty_dvc_cache_before_pull": true,
+  "cache_files_before_pull": 0,
+  "training_data_directory_md5": "3f24f3ba6e0e67f7bb0b350b816c5cee.dir",
+  "training_data_directory_object_size": 21052,
+  "original_internal_inputs": {
+    "splits/manifest.json": {
+      "md5": "fffdcd1c4921f8416b647d91c7e1d25f",
+      "sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+      "size": 19761
+    },
+    "splits/test.csv": {
+      "md5": "32aa99d5866e5ddf13b92b741502de87",
+      "sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+      "size": 2444101
+    }
+  },
+  "model_directory_md5": "f83609cdb9dde92c4ee3f27430c10fd1.dir",
+  "model_pointer_sha256": "eb5294ecefada95f8be232078ed2373e9363d60994abc8af3b33a021b92ceda7",
+  "model_recovered_files": 11,
+  "model_recovered_size": 456612609,
+  "reserved_csv_reads": 0,
+  "external_csv_reads": 0,
+  "reserved_prediction_calls": 0,
+  "classifier_fits": 0,
+  "model_runs": 0
+}

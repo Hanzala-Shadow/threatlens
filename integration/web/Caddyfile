@@ -1,0 +1,18 @@
+http://13.211.83.120 {
+    redir https://13-211-83-120.sslip.io{uri} permanent
+}
+
+13-211-83-120.sslip.io {
+    header {
+        X-Robots-Tag "noindex, nofollow"
+        Strict-Transport-Security "max-age=604800"
+    }
+    handle /internal/* {
+        respond 404
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8080 {
+            header_up X-Forwarded-For {remote_host}
+        }
+    }
+}

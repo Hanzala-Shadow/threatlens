@@ -1,0 +1,533 @@
+{
+  "candidate": {
+    "development_domains_sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a",
+    "model_sha256": "67d9cb467065a2dcb428bcbe6e0f37567960916dc77051315ea1ea115152fbb1",
+    "model_version": "url-rebuild-dev-2",
+    "normalizer_version": "url-normalizer-1.0.0",
+    "positive_class": 1,
+    "scikit_learn_version": "1.9.0",
+    "sources": {
+      "dated_phishtank": {
+        "input_counts": {
+          "development_domain_overlap": 4468,
+          "duplicate": 4,
+          "invalid": 32,
+          "source_rows": 11382
+        },
+        "sha256": "61ab34b744c164368cef0b4c0b5df8b2e2389bc42f5d3df3d0fb195c720e2ede",
+        "source_url": "https://github.com/MinhLinhEdu/URLBlaclist_2025-07-01_to_2025-08-26/tree/8003ed8fd3ffa69296a72f586cc9c106d7d57c89",
+        "submission_dates": [
+          "2025-07-01T02:47:39+00:00",
+          "2025-08-26T02:00:12+00:00"
+        ]
+      },
+      "ebbu2017": {
+        "input_counts_by_label": {
+          "0": {
+            "cross_source_duplicates": 21,
+            "duplicate_rows": 6490,
+            "invalid_rows": 26,
+            "source_rows": 36400
+          },
+          "1": {
+            "duplicate_rows": 12214,
+            "invalid_rows": 235,
+            "source_rows": 37175
+          }
+        },
+        "sha256": "6103c4aa16bf79f1f9fac071646b00110c6ecc81010c9c1afed75b9a1b7eafee",
+        "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/ebbu2017.csv"
+      },
+      "phishtank_common_crawl": {
+        "input_counts_by_label": {
+          "0": {
+            "cross_source_duplicates": 21,
+            "duplicate_rows": 0,
+            "invalid_rows": 2,
+            "source_rows": 51453
+          },
+          "1": {
+            "duplicate_rows": 38,
+            "invalid_rows": 91,
+            "source_rows": 42335
+          }
+        },
+        "sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d",
+        "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/PhishTank.csv"
+      },
+      "public_apis": {
+        "input_counts": {
+          "development_domain_overlap": 596,
+          "duplicate": 9,
+          "source_rows": 2480
+        },
+        "sha256": "dbbb7fbe3ffaa3566eca9aed0156bf1551ac623c10e868b38715304744f0c45a",
+        "source_url": "https://github.com/public-apis/public-apis/blob/d6dab92da95c003e82e5b32c623bd2ad9d6a017f/README.md"
+      }
+    },
+    "suffix_list_version": "tldextract-5.3.0-bundled-private",
+    "threshold": 0.8592223342390788
+  },
+  "false_warning_budget_per_source": 0.01,
+  "independent_test": {
+    "archive_sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e",
+    "benign_path_metrics": {
+      "deep": {
+        "benign_urls": 65,
+        "false_warning_rate": 0.015384615384615385,
+        "false_warnings": 1
+      },
+      "root_or_empty": {
+        "benign_urls": 34669,
+        "false_warning_rate": 0.0,
+        "false_warnings": 0
+      }
+    },
+    "metrics": {
+      "average_precision": 0.999660570800873,
+      "f1": 0.5321373367574213,
+      "false_positive_rate": 2.879023435250763e-05,
+      "fn": 38440,
+      "fp": 1,
+      "precision": 0.999954258530784,
+      "recall": 0.3625313013051193,
+      "roc_auc": 0.9993525770924591,
+      "tn": 34733,
+      "tp": 21861
+    },
+    "passed_false_warning_budget": true,
+    "population": {
+      "domain_count": 60245,
+      "url_count": 95035,
+      "url_shape_by_source_and_label": {
+        "legitphish_v2": {
+          "0": {
+            "deep": 65,
+            "root": 34669
+          },
+          "1": {
+            "deep": 60146,
+            "root": 155
+          }
+        }
+      }
+    },
+    "row_audit_by_label": {
+      "0": {
+        "development_domain": 2646,
+        "duplicate": 160,
+        "source_rows": 37540
+      },
+      "1": {
+        "development_domain": 1199,
+        "duplicate": 855,
+        "invalid_http_url": 1323,
+        "source_rows": 63678
+      }
+    },
+    "source": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+    "unlabeled_rows": 1
+  },
+  "partitions": {
+    "development_test": {
+      "domain_count": 11782,
+      "url_count": 31396,
+      "url_shape_by_source_and_label": {
+        "dated_phishtank": {
+          "1": {
+            "deep": 672,
+            "root": 704
+          }
+        },
+        "ebbu2017": {
+          "0": {
+            "deep": 5686,
+            "root": 286
+          },
+          "1": {
+            "deep": 4871,
+            "root": 74
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep": 9709,
+            "root": 577
+          },
+          "1": {
+            "deep": 6743,
+            "root": 1699
+          }
+        },
+        "public_apis": {
+          "0": {
+            "deep": 233,
+            "root": 142
+          }
+        }
+      }
+    },
+    "train": {
+      "domain_count": 35476,
+      "url_count": 94187,
+      "url_shape_by_source_and_label": {
+        "dated_phishtank": {
+          "1": {
+            "deep": 2111,
+            "root": 2016
+          }
+        },
+        "ebbu2017": {
+          "0": {
+            "deep": 17026,
+            "root": 892
+          },
+          "1": {
+            "deep": 14514,
+            "root": 322
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep": 29169,
+            "root": 1689
+          },
+          "1": {
+            "deep": 17421,
+            "root": 7902
+          }
+        },
+        "public_apis": {
+          "0": {
+            "deep": 693,
+            "root": 432
+          }
+        }
+      }
+    },
+    "validation": {
+      "domain_count": 11836,
+      "url_count": 31395,
+      "url_shape_by_source_and_label": {
+        "dated_phishtank": {
+          "1": {
+            "deep": 685,
+            "root": 690
+          }
+        },
+        "ebbu2017": {
+          "0": {
+            "deep": 5661,
+            "root": 312
+          },
+          "1": {
+            "deep": 4863,
+            "root": 82
+          }
+        },
+        "phishtank_common_crawl": {
+          "0": {
+            "deep": 9706,
+            "root": 580
+          },
+          "1": {
+            "deep": 3307,
+            "root": 5134
+          }
+        },
+        "public_apis": {
+          "0": {
+            "deep": 226,
+            "root": 149
+          }
+        }
+      }
+    }
+  },
+  "prior_rebuild_solver_iterations": 15,
+  "scikit_learn_version": "1.9.0",
+  "selected_variant": "supplemented",
+  "selection": "Highest mean validation recall across phishing sources, using a threshold capped at 1% false warnings on each benign source.",
+  "solver_iteration_cap": 1000,
+  "sources": {
+    "dated_phishtank": {
+      "input_counts": {
+        "development_domain_overlap": 4468,
+        "duplicate": 4,
+        "invalid": 32,
+        "source_rows": 11382
+      },
+      "sha256": "61ab34b744c164368cef0b4c0b5df8b2e2389bc42f5d3df3d0fb195c720e2ede",
+      "source_url": "https://github.com/MinhLinhEdu/URLBlaclist_2025-07-01_to_2025-08-26/tree/8003ed8fd3ffa69296a72f586cc9c106d7d57c89",
+      "submission_dates": [
+        "2025-07-01T02:47:39+00:00",
+        "2025-08-26T02:00:12+00:00"
+      ]
+    },
+    "ebbu2017": {
+      "input_counts_by_label": {
+        "0": {
+          "cross_source_duplicates": 21,
+          "duplicate_rows": 6490,
+          "invalid_rows": 26,
+          "source_rows": 36400
+        },
+        "1": {
+          "duplicate_rows": 12214,
+          "invalid_rows": 235,
+          "source_rows": 37175
+        }
+      },
+      "sha256": "6103c4aa16bf79f1f9fac071646b00110c6ecc81010c9c1afed75b9a1b7eafee",
+      "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/ebbu2017.csv"
+    },
+    "phishtank_common_crawl": {
+      "input_counts_by_label": {
+        "0": {
+          "cross_source_duplicates": 21,
+          "duplicate_rows": 0,
+          "invalid_rows": 2,
+          "source_rows": 51453
+        },
+        "1": {
+          "duplicate_rows": 38,
+          "invalid_rows": 91,
+          "source_rows": 42335
+        }
+      },
+      "sha256": "b2adb3b26dc28de3a9a29f89298c736d3eaa81ddce71a1f35b014b093deb5e8d",
+      "source_url": "https://github.com/aI-area/PhishDetecting/blob/aedc3dd65fd92a187f5c174cd8a93a89588a98f6/dataset/PhishTank.csv"
+    },
+    "public_apis": {
+      "input_counts": {
+        "development_domain_overlap": 596,
+        "duplicate": 9,
+        "source_rows": 2480
+      },
+      "sha256": "dbbb7fbe3ffaa3566eca9aed0156bf1551ac623c10e868b38715304744f0c45a",
+      "source_url": "https://github.com/public-apis/public-apis/blob/d6dab92da95c003e82e5b32c623bd2ad9d6a017f/README.md"
+    }
+  },
+  "supplemental_cross_label_conflicts": 0,
+  "threshold": 0.8592223342390788,
+  "variants": {
+    "supplemented": {
+      "development_test": {
+        "dated_phishtank": {
+          "recall": 0.6940406976744186,
+          "urls": 1376,
+          "warnings": 955
+        },
+        "ebbu2017": {
+          "average_precision": 0.984367273620168,
+          "f1": 0.8148590539894888,
+          "false_positive_rate": 0.0026791694574681848,
+          "fn": 1534,
+          "fp": 16,
+          "precision": 0.9953311934636708,
+          "recall": 0.6897876643073811,
+          "roc_auc": 0.986569477920894,
+          "tn": 5956,
+          "tp": 3411
+        },
+        "phishtank_common_crawl": {
+          "average_precision": 0.9334169216078538,
+          "f1": 0.4372865712967236,
+          "false_positive_rate": 0.00233326852031888,
+          "fn": 6073,
+          "fp": 24,
+          "precision": 0.9899707480150439,
+          "recall": 0.2806207059938403,
+          "roc_auc": 0.9494134307030261,
+          "tn": 10262,
+          "tp": 2369
+        },
+        "public_apis": {
+          "false_positive_rate": 0.0,
+          "urls": 375,
+          "warnings": 0
+        }
+      },
+      "mean_validation_recall": 0.5738908523859055,
+      "solver_iterations": 17,
+      "threshold": 0.8592223342390788,
+      "train": {
+        "domain_count": 35476,
+        "url_count": 94187,
+        "url_shape_by_source_and_label": {
+          "dated_phishtank": {
+            "1": {
+              "deep": 2111,
+              "root": 2016
+            }
+          },
+          "ebbu2017": {
+            "0": {
+              "deep": 17026,
+              "root": 892
+            },
+            "1": {
+              "deep": 14514,
+              "root": 322
+            }
+          },
+          "phishtank_common_crawl": {
+            "0": {
+              "deep": 29169,
+              "root": 1689
+            },
+            "1": {
+              "deep": 17421,
+              "root": 7902
+            }
+          },
+          "public_apis": {
+            "0": {
+              "deep": 693,
+              "root": 432
+            }
+          }
+        }
+      },
+      "validation": {
+        "dated_phishtank": {
+          "recall": 0.6909090909090909,
+          "urls": 1375,
+          "warnings": 950
+        },
+        "ebbu2017": {
+          "average_precision": 0.9870432698074281,
+          "f1": 0.8223567105731577,
+          "false_positive_rate": 0.002846140967687929,
+          "fn": 1480,
+          "fp": 17,
+          "precision": 0.995117748420448,
+          "recall": 0.7007077856420627,
+          "roc_auc": 0.9881118217011943,
+          "tn": 5956,
+          "tp": 3465
+        },
+        "phishtank_common_crawl": {
+          "average_precision": 0.9825431919322036,
+          "f1": 0.49550911516229434,
+          "false_positive_rate": 0.00174995139023916,
+          "fn": 5655,
+          "fp": 18,
+          "precision": 0.9935805991440799,
+          "recall": 0.3300556806065632,
+          "roc_auc": 0.9870507881645707,
+          "tn": 10268,
+          "tp": 2786
+        },
+        "public_apis": {
+          "false_positive_rate": 0.008,
+          "urls": 375,
+          "warnings": 3
+        }
+      }
+    },
+    "two_source_control": {
+      "development_test": {
+        "dated_phishtank": {
+          "recall": 0.3008720930232558,
+          "urls": 1376,
+          "warnings": 414
+        },
+        "ebbu2017": {
+          "average_precision": 0.9865065392983088,
+          "f1": 0.6578947368421053,
+          "false_positive_rate": 0.0003348961821835231,
+          "fn": 2520,
+          "fp": 2,
+          "precision": 0.9991759373712402,
+          "recall": 0.4903943377148635,
+          "roc_auc": 0.9882017666535508,
+          "tn": 5970,
+          "tp": 2425
+        },
+        "phishtank_common_crawl": {
+          "average_precision": 0.973644351916344,
+          "f1": 0.33129197945476097,
+          "false_positive_rate": 0.00048609760839976666,
+          "fn": 6765,
+          "fp": 5,
+          "precision": 0.9970273483947681,
+          "recall": 0.19864960909737028,
+          "roc_auc": 0.9819265891959975,
+          "tn": 10281,
+          "tp": 1677
+        },
+        "public_apis": {
+          "false_positive_rate": 0.016,
+          "urls": 375,
+          "warnings": 6
+        }
+      },
+      "mean_validation_recall": 0.335014444998526,
+      "solver_iterations": 31,
+      "threshold": 0.9442965362914602,
+      "train": {
+        "domain_count": 31094,
+        "url_count": 88935,
+        "url_shape_by_source_and_label": {
+          "ebbu2017": {
+            "0": {
+              "deep": 17026,
+              "root": 892
+            },
+            "1": {
+              "deep": 14514,
+              "root": 322
+            }
+          },
+          "phishtank_common_crawl": {
+            "0": {
+              "deep": 29169,
+              "root": 1689
+            },
+            "1": {
+              "deep": 17421,
+              "root": 7902
+            }
+          }
+        }
+      },
+      "validation": {
+        "dated_phishtank": {
+          "recall": 0.288,
+          "urls": 1375,
+          "warnings": 396
+        },
+        "ebbu2017": {
+          "average_precision": 0.9880811494627932,
+          "f1": 0.6720365149684522,
+          "false_positive_rate": 0.00016742005692281934,
+          "fn": 2442,
+          "fp": 1,
+          "precision": 0.9996006389776357,
+          "recall": 0.5061678463094035,
+          "roc_auc": 0.9892450980541523,
+          "tn": 5972,
+          "tp": 2503
+        },
+        "phishtank_common_crawl": {
+          "average_precision": 0.9845658564083922,
+          "f1": 0.34820031298904536,
+          "false_positive_rate": 0.00029165856503986,
+          "fn": 6661,
+          "fp": 3,
+          "precision": 0.9983174425126192,
+          "recall": 0.21087548868617462,
+          "roc_auc": 0.988819616796373,
+          "tn": 10283,
+          "tp": 1780
+        },
+        "public_apis": {
+          "false_positive_rate": 0.008,
+          "urls": 375,
+          "warnings": 3
+        }
+      }
+    }
+  }
+}

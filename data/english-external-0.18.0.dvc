@@ -1,0 +1,6 @@
+outs:
+- md5: 0554757e134e6a6b36b10bb2b097ca57.dir
+  size: 203781
+  nfiles: 4
+  hash: md5
+  path: english-external-0.18.0

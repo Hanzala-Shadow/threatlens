@@ -1,0 +1,7 @@
+**
+!contracts/
+!contracts/__init__.py
+!contracts/models.py
+!message/
+!message/*.py
+!message/requirements-ocr.lock

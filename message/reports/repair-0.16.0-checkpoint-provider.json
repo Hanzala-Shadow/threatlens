@@ -1,0 +1,16 @@
+{
+  "status": "stored_pending_fitting",
+  "model_version": "message-0.16.0",
+  "provider_manifest_sha256": "9ee808b63b7092c88e0a4eeafcb34fcc42d38b1b7edda30c2d72ef9ab4434d4e",
+  "model_weights_sha256": "91b323ccf247ec1e3b5925d566230bae7c52de8147e6062b42e250089a3fc80b",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "smoke_sha256": "df68c2fdf58a92682e156317af7fc26a4c643b24782e9f325dcc96b89c5ba586",
+  "uploaded_objects": 9,
+  "credentials_removed_from_runtime_config": true,
+  "dvc_pointers": {
+    "artifacts/nli-encoder-0.16.0.dvc": "outs:\n- md5: dacd2f5ed85e275df7406072cb79f363.dir\n  size: 450159982\n  nfiles: 9\n  hash: md5\n  path: nli-encoder-0.16.0\n"
+  },
+  "test_evaluated": false,
+  "external_evaluated": false
+}

@@ -1,0 +1,7 @@
+# Phase C.12 technical pilot preregistration
+
+Use CC-MAIN-2026-39 and the eight C.11 publisher seeds. Probe the primary www hosts using prefix CDX queries, at most one page and 64 KiB per host. Take up to two unique captures per publisher per cell (HTTP/HTTPS × root/deep × query/no query), ranked by SHA-256 of the timestamp and original URL, then interleave publishers and cap total archive records at 100, including redirect follow-ups. Keep redirects among candidates. Empty cells remain empty. Report this capped-prefix convenience sample separately from population estimates.
+
+Use only the Common Crawl index and WARC origins. Verify status 206 and exact content range, gzip and WARC parsing, archived HTTP status, and body availability. For redirects, require a captured Location header and report whether destination evidence is available in the same crawl. Never follow live redirects. Count failed and truncated requests explicitly. Cap each archive record at 1 MB and total response body bytes at 250,000,000. Do not retain content or emit raw URLs.
+
+Technical success requires at least eight successful records, all eight structural cells represented among successful records, at least 80% successful retrieval among selected records, and archive evidence for at least one redirect destination. Report historical overlaps using the C.8 split manifest if accessible, with denominators and scope. Full intake also requires two independently documented qualifying evaluation cohorts and two confirmed reviewers.

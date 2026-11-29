@@ -1,0 +1,42 @@
+{
+  "status": "first_external_cohort_complete",
+  "cohort": "sms",
+  "model_version": "message-0.25.0",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "threshold": 0.6577501916311822,
+  "external_policy_sha256": "17de44b23dcb52ce4383c00bf6ef7f08f2e018ce6014d4fa72eb40fdfb48b71e",
+  "model_bound_reservation_sha256": "71363d74ae1b727ee49d554897222b60e4e2a9c9563eeda2821a9e565b317e5b",
+  "first_internal_report_sha256": "69211391884c8cd466045e6befb9e537ec84ac17276fd2fde108ee8c78ff0dd1",
+  "input_sha256": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+  "cohort_manifest_sha256": null,
+  "populations": {
+    "all": {
+      "precision": 0.9578454332552693,
+      "recall": 0.7941747572815534,
+      "f1": 0.8683651804670913,
+      "false_positive_rate": 0.003723624327678941,
+      "confusion_matrix": [
+        [
+          4816,
+          18
+        ],
+        [
+          106,
+          409
+        ]
+      ],
+      "denominators": {
+        "precision": 427,
+        "recall": 515,
+        "false_positive_rate": 4834,
+        "sample_count": 5349
+      },
+      "targets_met": false
+    }
+  },
+  "all_fixed_targets_met": false,
+  "reserved_scored": false,
+  "model_run_created": false,
+  "release_accepted": false,
+  "limitations": []
+}

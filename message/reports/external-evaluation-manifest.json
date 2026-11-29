@@ -1,0 +1,78 @@
+{
+  "dataset_id": "roman_urdu_external_v1",
+  "source": {
+    "dataset_id": "roman_urdu_external_v1",
+    "title": "Roman Urdu Phishing SMS Dataset for Smishing Detection Research",
+    "author": "Ghufran Siddiq",
+    "record": "https://zenodo.org/records/21810885",
+    "url": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+    "publication_date": "2026-08-05",
+    "licence": "CC BY 4.0 (Zenodo API metadata)",
+    "md5": "c75f4d913d9e83da4da1e60e5b095593",
+    "sha256": "3b5bd433e772943271021d4c46dcee34deb91e524a72be559780b3b488dd9319",
+    "annotation": "Publisher labels; collection and independent annotation audit not established."
+  },
+  "source_columns": [
+    "ID",
+    "Raw_text",
+    "Labels",
+    "Source_Type",
+    "Normalized_text"
+  ],
+  "input_column": "Raw_text",
+  "missing_advertised_column": "Template_ID",
+  "label_review": "Publisher labels; collection and independent annotation audit not established.",
+  "source_commit": "4cbd64ea287b5698164d9a7ca71f47ab43eef7f6",
+  "reference_sha256": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+  "overlap_references": {
+    "data/broader-0.6.0/processed/messages.csv": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "data/broader-0.4.0/processed/messages.csv": "1854b5b1b583e0890baca132f06b1036a4a5cb4bf251b72473d48607561124ec",
+    "data/processed/messages.csv": "ba96feb7502fa64cbc6942428dbb36bcdf29085416e0641a1d86a1f6e7fcc7a5",
+    "data/independent/messages.csv": "d9b91ad8d2c93fa518db6b141fe7137a5b5ad228f41d12cb36ed8bf448633438",
+    "data/independent/ordinary-spam.csv": "6a4335d17c99d52a645ffcafd30ee16df6d15fa2b2397cc812ee237e59ed8b41",
+    "data/pakistan/training.csv": "44a9777b13aaf415e7c7600a3a4f80efe42e66867dcdaf10e7204392c51741ce",
+    "data/pakistan/evaluation/messages.csv": "65e53d555369decb7b3a9a5e09e17f7e6b7a33942ac53e1f5dcd6381ca01c7d3",
+    "data/pakistan/evaluation/ordinary-spam.csv": "4f51086803404bfbd62d31f858bef5cd6bfbc67b67a8936133009a2a6cd3b58a"
+  },
+  "overlap_check": {
+    "reference_rows": 185977,
+    "reference_overlap_rows_removed": 0,
+    "conflicting_group_rows_removed": 0,
+    "remaining_reference_group_overlap": 0,
+    "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+  },
+  "binary_class_counts": {
+    "1": 405,
+    "0": 595
+  },
+  "binary_groups": 469,
+  "groups_per_class": {
+    "0": 178,
+    "1": 291
+  },
+  "messages_sha256": "637fc05b3f19641a9869d5bdb09bb73c67fb8b5527b51c81aeef8a935011cf1c",
+  "ordinary_spam_sha256": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+  "categories_sha256": "2012e1f507945dec61b94f628e03474c3a17bfe8ccdfa79da378868c33fa7aab",
+  "screenshots_sha256": "fe53e0a84feec5bf03a338532057f90e93f48b0b1d91099a420510bf57c4bc9d",
+  "screenshots": {
+    "images": 120,
+    "unique_messages": 60,
+    "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+  },
+  "post_fit_evaluation": {
+    "model_version": "message-0.6.0",
+    "model_sha256": "8af84be84cfd1b9d9fd7e9eface95c226481d5e82c8a058ea91b9da5d6be3ab1",
+    "threshold": 0.5948973281925909,
+    "selection": "All non-overlapping groups; no fitting, selection, or threshold changes.",
+    "group_summary": "First content hash per group, chosen before scoring."
+  },
+  "use": "External evaluation only, frozen after model fitting and before scoring.",
+  "limitations": [
+    "Roman Urdu/English adds distribution shift; performance is source specific.",
+    "Collection method, dates, authenticity, and independent annotation not established.",
+    "Advertised Template_ID is absent; approximate grouping can miss related templates.",
+    "Publisher normalized text, label, ID, and source type are never model inputs.",
+    "Controlled paired renderings are not independent messages or genuine phone captures.",
+    "Passing an additional dataset would not prove the absence of overfitting."
+  ]
+}

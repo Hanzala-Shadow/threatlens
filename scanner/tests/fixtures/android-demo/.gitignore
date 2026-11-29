@@ -1,0 +1,7 @@
+.gradle/
+.gradle-user-home/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore

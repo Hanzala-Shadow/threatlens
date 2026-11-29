@@ -1,0 +1,6 @@
+outs:
+- md5: 3a71d72dd5d6d8196700876878005b14.dir
+  size: 202305653
+  nfiles: 3
+  hash: md5
+  path: finee-0.12.0

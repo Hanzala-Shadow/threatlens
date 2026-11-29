@@ -1,0 +1,14 @@
+**
+!contracts/
+!contracts/__init__.py
+!contracts/models.py
+!url_explain/
+!url_explain/app.py
+!url_explain/c8_serving.py
+!url_explain/explain.py
+!url_explain/model.py
+!url_explain/schemas.py
+!url_explain/urls.py
+!url_explain/requirements-c8-service.in
+!url_explain/reports/
+!url_explain/reports/phase-c8-comparison-v1.json

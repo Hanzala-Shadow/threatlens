@@ -1,0 +1,6 @@
+outs:
+- md5: 356192cbd134d09abaf562b1ad762d90.dir
+  size: 15118
+  nfiles: 3
+  hash: md5
+  path: train-projection-coherence-2026-11-11

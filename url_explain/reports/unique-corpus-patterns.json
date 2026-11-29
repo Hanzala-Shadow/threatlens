@@ -1,0 +1,3502 @@
+{
+  "all": {
+    "domain_weighted": {
+      "deep": {
+        "benign": 0.264928847047559,
+        "phishing": 0.5185358143099557
+      },
+      "explicit_port": {
+        "benign": 0.00017532368724127202,
+        "phishing": 0.17231827662540908
+      },
+      "hostname_digit": {
+        "benign": 0.06705425236503963,
+        "phishing": 0.4191820796777191
+      },
+      "hostname_dots_3": {
+        "benign": 0.11380354077314535,
+        "phishing": 0.29837693702441087
+      },
+      "hostname_hyphen": {
+        "benign": 0.07425103813979678,
+        "phishing": 0.23742243577031588
+      },
+      "hostname_length_30": {
+        "benign": 0.02440881348679838,
+        "phishing": 0.17628595424250249
+      },
+      "key_length_80": {
+        "benign": 0.061661447784250235,
+        "phishing": 0.06898009574077121
+      },
+      "literal_ip": {
+        "benign": 0.00011848341232227489,
+        "phishing": 0.18205367017870655
+      },
+      "path_digit": {
+        "benign": 0.09844880125638844,
+        "phishing": 0.10574957451381928
+      },
+      "path_length_25": {
+        "benign": 0.13037697130734213,
+        "phishing": 0.13609162070400269
+      },
+      "path_segments_3": {
+        "benign": 0.07611994174985731,
+        "phishing": 0.13693909341739743
+      },
+      "percent_encoded": {
+        "benign": 0.007489930672377651,
+        "phishing": 0.0062174177573327775
+      },
+      "query": {
+        "benign": 0.03035665871891952,
+        "phishing": 0.05845844898446816
+      },
+      "query_fields_3": {
+        "benign": 0.005935792020168428,
+        "phishing": 0.013449609967270171
+      }
+    },
+    "domains": {
+      "benign": 185680,
+      "phishing": 137432
+    },
+    "url_weighted": {
+      "deep": {
+        "benign": 0.49007030655072875,
+        "phishing": 0.6663217205436827
+      },
+      "explicit_port": {
+        "benign": 0.00019126215311597925,
+        "phishing": 0.1464010819413568
+      },
+      "hostname_digit": {
+        "benign": 0.05798430941966104,
+        "phishing": 0.3929245602829034
+      },
+      "hostname_dots_3": {
+        "benign": 0.12347388740326208,
+        "phishing": 0.31904780596423743
+      },
+      "hostname_hyphen": {
+        "benign": 0.06445180370836064,
+        "phishing": 0.20794184922048123
+      },
+      "hostname_length_30": {
+        "benign": 0.020815697664122407,
+        "phishing": 0.15270289076745755
+      },
+      "key_length_80": {
+        "benign": 0.056351497334726476,
+        "phishing": 0.13585643580255283
+      },
+      "literal_ip": {
+        "benign": 7.792161793613969e-05,
+        "phishing": 0.176975203131635
+      },
+      "path_digit": {
+        "benign": 0.20680043211079038,
+        "phishing": 0.2536567262709778
+      },
+      "path_length_25": {
+        "benign": 0.24010838188676573,
+        "phishing": 0.23915828388114346
+      },
+      "path_segments_3": {
+        "benign": 0.2179361396922096,
+        "phishing": 0.19052801735673733
+      },
+      "percent_encoded": {
+        "benign": 0.008890148228168665,
+        "phishing": 0.010612445894011141
+      },
+      "query": {
+        "benign": 0.03601749694511839,
+        "phishing": 0.12114388892259052
+      },
+      "query_fields_3": {
+        "benign": 0.005801618644518037,
+        "phishing": 0.038581629121065386
+      }
+    },
+    "urls": {
+      "benign": 282335,
+      "phishing": 280237
+    }
+  },
+  "deep_named": {
+    "domain_weighted": {
+      "deep": {
+        "benign": 1.0,
+        "phishing": 1.0
+      },
+      "explicit_port": {
+        "benign": 0.0002680194176441896,
+        "phishing": 0.001452402620543331
+      },
+      "hostname_digit": {
+        "benign": 0.16919575948195076,
+        "phishing": 0.21294645345477117
+      },
+      "hostname_dots_3": {
+        "benign": 0.07976301671241043,
+        "phishing": 0.1384344580325181
+      },
+      "hostname_hyphen": {
+        "benign": 0.0676233112506706,
+        "phishing": 0.2390832937566051
+      },
+      "hostname_length_30": {
+        "benign": 0.01391966797039552,
+        "phishing": 0.17226602257690685
+      },
+      "key_length_80": {
+        "benign": 0.22884751977137885,
+        "phishing": 0.18829848170880137
+      },
+      "literal_ip": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_digit": {
+        "benign": 0.36936369154235726,
+        "phishing": 0.29293145787984715
+      },
+      "path_length_25": {
+        "benign": 0.4942704929151627,
+        "phishing": 0.39292610785446347
+      },
+      "path_segments_3": {
+        "benign": 0.2930003802908194,
+        "phishing": 0.3968948572380717
+      },
+      "percent_encoded": {
+        "benign": 0.028104937280893652,
+        "phishing": 0.01668263075182863
+      },
+      "query": {
+        "benign": 0.10910330125153021,
+        "phishing": 0.1469922125671762
+      },
+      "query_fields_3": {
+        "benign": 0.021260610348407268,
+        "phishing": 0.03544449577601585
+      }
+    },
+    "domains": {
+      "benign": 51978,
+      "phishing": 47434
+    },
+    "url_weighted": {
+      "deep": {
+        "benign": 1.0,
+        "phishing": 1.0
+      },
+      "explicit_port": {
+        "benign": 0.0002529833970610557,
+        "phishing": 0.0019309802092745344
+      },
+      "hostname_digit": {
+        "benign": 0.08953443826843707,
+        "phishing": 0.16974409047188785
+      },
+      "hostname_dots_3": {
+        "benign": 0.10310157644796854,
+        "phishing": 0.14557404762598736
+      },
+      "hostname_hyphen": {
+        "benign": 0.05285184569458399,
+        "phishing": 0.19298143344311988
+      },
+      "hostname_length_30": {
+        "benign": 0.013350295267764855,
+        "phishing": 0.1320717595966073
+      },
+      "key_length_80": {
+        "benign": 0.11419670543336057,
+        "phishing": 0.26205951791075227
+      },
+      "literal_ip": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_digit": {
+        "benign": 0.42196907820078206,
+        "phishing": 0.4761724328893293
+      },
+      "path_length_25": {
+        "benign": 0.48997101533079385,
+        "phishing": 0.47415401206680463
+      },
+      "path_segments_3": {
+        "benign": 0.44472312774215933,
+        "phishing": 0.38340522894867235
+      },
+      "percent_encoded": {
+        "benign": 0.01781725925015721,
+        "phishing": 0.018770584977702644
+      },
+      "query": {
+        "benign": 0.06885485258296048,
+        "phishing": 0.2220700107843423
+      },
+      "query_fields_3": {
+        "benign": 0.011073444694215354,
+        "phishing": 0.07261942930426418
+      }
+    },
+    "urls": {
+      "benign": 138349,
+      "phishing": 137236
+    }
+  },
+  "label_counts": {
+    "benign": 282335,
+    "malicious_unspecified": 200,
+    "phishing": 280237,
+    "unverified": 594
+  },
+  "mixed_label_domain_count": 530,
+  "mixed_label_domains": {
+    "domain_weighted": {
+      "deep": {
+        "benign": 0.6490319258705595,
+        "phishing": 0.7563992160329921
+      },
+      "explicit_port": {
+        "benign": 0.0,
+        "phishing": 0.006756676513813221
+      },
+      "hostname_digit": {
+        "benign": 0.09429815615836905,
+        "phishing": 0.19227302707875008
+      },
+      "hostname_dots_3": {
+        "benign": 0.1716572797944036,
+        "phishing": 0.26309912388942497
+      },
+      "hostname_hyphen": {
+        "benign": 0.06231304357383867,
+        "phishing": 0.10484086823380313
+      },
+      "hostname_length_30": {
+        "benign": 0.020920488679711326,
+        "phishing": 0.08442854288151434
+      },
+      "key_length_80": {
+        "benign": 0.08732276341625947,
+        "phishing": 0.2482545761177839
+      },
+      "literal_ip": {
+        "benign": 0.0018867924528301887,
+        "phishing": 0.0018867924528301887
+      },
+      "path_digit": {
+        "benign": 0.18839656187878473,
+        "phishing": 0.3162744197624217
+      },
+      "path_length_25": {
+        "benign": 0.2635738029315162,
+        "phishing": 0.349741333987255
+      },
+      "path_segments_3": {
+        "benign": 0.23435462725802053,
+        "phishing": 0.330926920229851
+      },
+      "percent_encoded": {
+        "benign": 0.0349905218145078,
+        "phishing": 0.04151461262794125
+      },
+      "query": {
+        "benign": 0.11514897045591956,
+        "phishing": 0.24655417910080707
+      },
+      "query_fields_3": {
+        "benign": 0.0383090643449073,
+        "phishing": 0.08375961917312011
+      }
+    },
+    "domains": {
+      "benign": 530,
+      "phishing": 530
+    },
+    "url_weighted": {
+      "deep": {
+        "benign": 0.9428849191882367,
+        "phishing": 0.7734446643177759
+      },
+      "explicit_port": {
+        "benign": 0.0,
+        "phishing": 0.0003378541435397461
+      },
+      "hostname_digit": {
+        "benign": 0.0308664479280593,
+        "phishing": 0.1120227810222501
+      },
+      "hostname_dots_3": {
+        "benign": 0.14145096609551586,
+        "phishing": 0.07524494425406632
+      },
+      "hostname_hyphen": {
+        "benign": 0.02989427633977397,
+        "phishing": 0.05864182634297022
+      },
+      "hostname_length_30": {
+        "benign": 0.022116903633491312,
+        "phishing": 0.0634200492301752
+      },
+      "key_length_80": {
+        "benign": 0.03256774820755864,
+        "phishing": 0.3201891983203823
+      },
+      "literal_ip": {
+        "benign": 0.00012152144853566654,
+        "phishing": 4.8264877648535163e-05
+      },
+      "path_digit": {
+        "benign": 0.2469315834244744,
+        "phishing": 0.6156667792847145
+      },
+      "path_length_25": {
+        "benign": 0.324340746141694,
+        "phishing": 0.43090882764612193
+      },
+      "path_segments_3": {
+        "benign": 0.2821728034998177,
+        "phishing": 0.4033013176311598
+      },
+      "percent_encoded": {
+        "benign": 0.012881273544780653,
+        "phishing": 0.018485448139388967
+      },
+      "query": {
+        "benign": 0.09077652205614291,
+        "phishing": 0.29861479801148705
+      },
+      "query_fields_3": {
+        "benign": 0.00814193705188966,
+        "phishing": 0.21699888990781407
+      }
+    },
+    "urls": {
+      "benign": 8229,
+      "phishing": 20719
+    }
+  },
+  "multiple_sources_by_label": {
+    "benign": 87267,
+    "phishing": 5717
+  },
+  "named": {
+    "domain_weighted": {
+      "deep": {
+        "benign": 0.2648794467234956,
+        "phishing": 0.41216193771250065
+      },
+      "explicit_port": {
+        "benign": 0.0001322544799952568,
+        "phishing": 0.0006930769449564815
+      },
+      "hostname_digit": {
+        "benign": 0.06694370067080631,
+        "phishing": 0.28990705239892794
+      },
+      "hostname_dots_3": {
+        "benign": 0.11369852875048544,
+        "phishing": 0.142213813553169
+      },
+      "hostname_hyphen": {
+        "benign": 0.07425983669864733,
+        "phishing": 0.2902665213036513
+      },
+      "hostname_length_30": {
+        "benign": 0.02441170586901035,
+        "phishing": 0.21552264227534074
+      },
+      "key_length_80": {
+        "benign": 0.06165798201305402,
+        "phishing": 0.08360099368596201
+      },
+      "literal_ip": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_digit": {
+        "benign": 0.0984173772058635,
+        "phishing": 0.12094225456406288
+      },
+      "path_length_25": {
+        "benign": 0.13037087565495314,
+        "phishing": 0.16359411370231394
+      },
+      "path_segments_3": {
+        "benign": 0.07610741677769611,
+        "phishing": 0.16574774774456758
+      },
+      "percent_encoded": {
+        "benign": 0.007490818210080267,
+        "phishing": 0.007251879237231507
+      },
+      "query": {
+        "benign": 0.03035486965780616,
+        "phishing": 0.07087513836377357
+      },
+      "query_fields_3": {
+        "benign": 0.0059364953964002294,
+        "phishing": 0.01614770448585784
+      }
+    },
+    "domains": {
+      "benign": 185658,
+      "phishing": 112412
+    },
+    "url_weighted": {
+      "deep": {
+        "benign": 0.49005536408171074,
+        "phishing": 0.5950173862522871
+      },
+      "explicit_port": {
+        "benign": 0.00016293971584730422,
+        "phishing": 0.0012226741009876778
+      },
+      "hostname_digit": {
+        "benign": 0.05791090031277341,
+        "phishing": 0.2623849949272032
+      },
+      "hostname_dots_3": {
+        "benign": 0.12340558174791809,
+        "phishing": 0.17262250587490569
+      },
+      "hostname_hyphen": {
+        "benign": 0.06445682628855207,
+        "phishing": 0.2526556308044502
+      },
+      "hostname_length_30": {
+        "benign": 0.020817319783361023,
+        "phishing": 0.18553862696299894
+      },
+      "key_length_80": {
+        "benign": 0.05634880434128078,
+        "phishing": 0.16163578186106606
+      },
+      "literal_ip": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_digit": {
+        "benign": 0.20678821024890812,
+        "phishing": 0.2833308764232013
+      },
+      "path_length_25": {
+        "benign": 0.24011292430741765,
+        "phishing": 0.2821298809410255
+      },
+      "path_segments_3": {
+        "benign": 0.21793895428124102,
+        "phishing": 0.22813277720449876
+      },
+      "percent_encoded": {
+        "benign": 0.008890841016885514,
+        "phishing": 0.011598061064333469
+      },
+      "query": {
+        "benign": 0.03601676153772586,
+        "phishing": 0.1444229585244665
+      },
+      "query_fields_3": {
+        "benign": 0.005802070751258355,
+        "phishing": 0.04450186869694158
+      }
+    },
+    "urls": {
+      "benign": 282313,
+      "phishing": 230642
+    }
+  },
+  "root_named": {
+    "domain_weighted": {
+      "deep": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "explicit_port": {
+        "benign": 7.831634106054565e-05,
+        "phishing": 0.00020004741864738308
+      },
+      "hostname_digit": {
+        "benign": 0.027194783173570908,
+        "phishing": 0.3451259803267743
+      },
+      "hostname_dots_3": {
+        "benign": 0.12815692027185888,
+        "phishing": 0.1506097466983667
+      },
+      "hostname_hyphen": {
+        "benign": 0.07602883417389755,
+        "phishing": 0.3311940674557868
+      },
+      "hostname_length_30": {
+        "benign": 0.02775305075435688,
+        "phishing": 0.24874329167075748
+      },
+      "key_length_80": {
+        "benign": 0.0006717406162784074,
+        "phishing": 0.011219167961453622
+      },
+      "literal_ip": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_digit": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_length_25": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_segments_3": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "percent_encoded": {
+        "benign": 0.00029190636213476107,
+        "phishing": 0.0005499611538342979
+      },
+      "query": {
+        "benign": 0.0035401090352556704,
+        "phishing": 0.01724674140362045
+      },
+      "query_fields_3": {
+        "benign": 0.0006769617056824438,
+        "phishing": 0.0024259906485908102
+      }
+    },
+    "domains": {
+      "benign": 140456,
+      "phishing": 67484
+    },
+    "url_weighted": {
+      "deep": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "explicit_port": {
+        "benign": 7.640799088661055e-05,
+        "phishing": 0.00018200115624263967
+      },
+      "hostname_digit": {
+        "benign": 0.027520769081159177,
+        "phishing": 0.3984968845684431
+      },
+      "hostname_dots_3": {
+        "benign": 0.14291767386291018,
+        "phishing": 0.21236323148405883
+      },
+      "hostname_hyphen": {
+        "benign": 0.07560918007279598,
+        "phishing": 0.34033145622336897
+      },
+      "hostname_length_30": {
+        "benign": 0.027993109388458226,
+        "phishing": 0.26409438365843735
+      },
+      "key_length_80": {
+        "benign": 0.0007571337278764136,
+        "phishing": 0.014089030683253753
+      },
+      "literal_ip": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_digit": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_length_25": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "path_segments_3": {
+        "benign": 0.0,
+        "phishing": 0.0
+      },
+      "percent_encoded": {
+        "benign": 0.000312578144536134,
+        "phishing": 0.0010598890863541958
+      },
+      "query": {
+        "benign": 0.004459448195382179,
+        "phishing": 0.03034066334068475
+      },
+      "query_fields_3": {
+        "benign": 0.0007362951849073379,
+        "phishing": 0.003190373209429801
+      }
+    },
+    "urls": {
+      "benign": 143964,
+      "phishing": 93406
+    }
+  },
+  "scheme_missing_by_label": {
+    "benign": 47403,
+    "phishing": 44142
+  },
+  "source_counts_note": "Source profiles use pooled labels. A URL can contribute to multiple profiles, including sources that did not provide its binary label.",
+  "sources": {
+    "akamai_luda": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.9617222541690627
+          },
+          "explicit_port": {
+            "benign": 0.0011500862564692352
+          },
+          "hostname_digit": {
+            "benign": 0.7944987540732222
+          },
+          "hostname_dots_3": {
+            "benign": 0.0075791972913374665
+          },
+          "hostname_hyphen": {
+            "benign": 0.017883971241345928
+          },
+          "hostname_length_30": {
+            "benign": 0.007053524112347642
+          },
+          "key_length_80": {
+            "benign": 0.7636094437852603
+          },
+          "literal_ip": {
+            "benign": 0.0025301897642323176
+          },
+          "path_digit": {
+            "benign": 0.8445490551268068
+          },
+          "path_length_25": {
+            "benign": 0.8632674562399272
+          },
+          "path_segments_3": {
+            "benign": 0.3224958797624842
+          },
+          "percent_encoded": {
+            "benign": 0.011941703592385803
+          },
+          "query": {
+            "benign": 0.03155306743945085
+          },
+          "query_fields_3": {
+            "benign": 0.006013424611672421
+          }
+        },
+        "domains": {
+          "benign": 8695
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.9651726226529376
+          },
+          "explicit_port": {
+            "benign": 0.0010094891984655764
+          },
+          "hostname_digit": {
+            "benign": 0.7264284272158288
+          },
+          "hostname_dots_3": {
+            "benign": 0.009892994144962648
+          },
+          "hostname_hyphen": {
+            "benign": 0.018069856652533817
+          },
+          "hostname_length_30": {
+            "benign": 0.008580658186957399
+          },
+          "key_length_80": {
+            "benign": 0.7133050676357763
+          },
+          "literal_ip": {
+            "benign": 0.002220876236624268
+          },
+          "path_digit": {
+            "benign": 0.8122350090854028
+          },
+          "path_length_25": {
+            "benign": 0.8386836260852009
+          },
+          "path_segments_3": {
+            "benign": 0.33242479305471434
+          },
+          "percent_encoded": {
+            "benign": 0.01665657177468201
+          },
+          "query": {
+            "benign": 0.044215626892792244
+          },
+          "query_fields_3": {
+            "benign": 0.007672117908338381
+          }
+        },
+        "urls": {
+          "benign": 9906
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.00023949227637408692
+          },
+          "hostname_digit": {
+            "benign": 0.8215880515126115
+          },
+          "hostname_dots_3": {
+            "benign": 0.004646284330999792
+          },
+          "hostname_hyphen": {
+            "benign": 0.013892017848714399
+          },
+          "hostname_length_30": {
+            "benign": 0.004798202143007626
+          },
+          "key_length_80": {
+            "benign": 0.7944266407688422
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.8784849920400813
+          },
+          "path_length_25": {
+            "benign": 0.8983965117207405
+          },
+          "path_segments_3": {
+            "benign": 0.3354031765129988
+          },
+          "percent_encoded": {
+            "benign": 0.012198355439007076
+          },
+          "query": {
+            "benign": 0.0297460755528177
+          },
+          "query_fields_3": {
+            "benign": 0.006024302385428563
+          }
+        },
+        "domains": {
+          "benign": 8351
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.00020951183741881415
+          },
+          "hostname_digit": {
+            "benign": 0.7486905510161325
+          },
+          "hostname_dots_3": {
+            "benign": 0.007332914309658495
+          },
+          "hostname_hyphen": {
+            "benign": 0.014561072700607584
+          },
+          "hostname_length_30": {
+            "benign": 0.006494866959983239
+          },
+          "key_length_80": {
+            "benign": 0.739576786088414
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.8420280745862141
+          },
+          "path_length_25": {
+            "benign": 0.8698931489629164
+          },
+          "path_segments_3": {
+            "benign": 0.3445422166352399
+          },
+          "percent_encoded": {
+            "benign": 0.017075214749633354
+          },
+          "query": {
+            "benign": 0.042949926670856904
+          },
+          "query_fields_3": {
+            "benign": 0.007751937984496124
+          }
+        },
+        "urls": {
+          "benign": 9546
+        }
+      }
+    },
+    "awesome_index": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.5
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.0
+          },
+          "hostname_dots_3": {
+            "benign": 0.0
+          },
+          "hostname_hyphen": {
+            "benign": 0.0
+          },
+          "hostname_length_30": {
+            "benign": 0.0
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.0
+          },
+          "path_length_25": {
+            "benign": 0.5
+          },
+          "path_segments_3": {
+            "benign": 0.0
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.0
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "domains": {
+          "benign": 2
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.5
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.0
+          },
+          "hostname_dots_3": {
+            "benign": 0.0
+          },
+          "hostname_hyphen": {
+            "benign": 0.0
+          },
+          "hostname_length_30": {
+            "benign": 0.0
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.0
+          },
+          "path_length_25": {
+            "benign": 0.5
+          },
+          "path_segments_3": {
+            "benign": 0.0
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.0
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "urls": {
+          "benign": 2
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.0
+          },
+          "hostname_dots_3": {
+            "benign": 0.0
+          },
+          "hostname_hyphen": {
+            "benign": 0.0
+          },
+          "hostname_length_30": {
+            "benign": 0.0
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.0
+          },
+          "path_length_25": {
+            "benign": 1.0
+          },
+          "path_segments_3": {
+            "benign": 0.0
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.0
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "domains": {
+          "benign": 1
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.0
+          },
+          "hostname_dots_3": {
+            "benign": 0.0
+          },
+          "hostname_hyphen": {
+            "benign": 0.0
+          },
+          "hostname_length_30": {
+            "benign": 0.0
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.0
+          },
+          "path_length_25": {
+            "benign": 1.0
+          },
+          "path_segments_3": {
+            "benign": 0.0
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.0
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "urls": {
+          "benign": 1
+        }
+      }
+    },
+    "awesome_selfhosted": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.1988440303657695
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.035416666666666666
+          },
+          "hostname_dots_3": {
+            "benign": 0.014492753623188406
+          },
+          "hostname_hyphen": {
+            "benign": 0.09103260869565218
+          },
+          "hostname_length_30": {
+            "benign": 0.010416666666666666
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.010015947113023574
+          },
+          "path_length_25": {
+            "benign": 0.026899040333729238
+          },
+          "path_segments_3": {
+            "benign": 0.02620456884652912
+          },
+          "percent_encoded": {
+            "benign": 0.0018115942028985507
+          },
+          "query": {
+            "benign": 0.009519459020489755
+          },
+          "query_fields_3": {
+            "benign": 0.0009057971014492754
+          }
+        },
+        "domains": {
+          "benign": 1104
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.5886736214605067
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.020491803278688523
+          },
+          "hostname_dots_3": {
+            "benign": 0.00782414307004471
+          },
+          "hostname_hyphen": {
+            "benign": 0.04731743666169896
+          },
+          "hostname_length_30": {
+            "benign": 0.004470938897168405
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.04843517138599106
+          },
+          "path_length_25": {
+            "benign": 0.0860655737704918
+          },
+          "path_segments_3": {
+            "benign": 0.019746646795827123
+          },
+          "percent_encoded": {
+            "benign": 0.0007451564828614009
+          },
+          "query": {
+            "benign": 0.009314456035767511
+          },
+          "query_fields_3": {
+            "benign": 0.00037257824143070045
+          }
+        },
+        "urls": {
+          "benign": 2684
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.0706896551724138
+          },
+          "hostname_dots_3": {
+            "benign": 0.01206896551724138
+          },
+          "hostname_hyphen": {
+            "benign": 0.09310344827586207
+          },
+          "hostname_length_30": {
+            "benign": 0.006896551724137931
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.054239541671170684
+          },
+          "path_length_25": {
+            "benign": 0.12472012034734985
+          },
+          "path_segments_3": {
+            "benign": 0.12493198933448635
+          },
+          "percent_encoded": {
+            "benign": 0.006896551724137931
+          },
+          "query": {
+            "benign": 0.027618906064209275
+          },
+          "query_fields_3": {
+            "benign": 0.0034482758620689655
+          }
+        },
+        "domains": {
+          "benign": 290
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.015822784810126583
+          },
+          "hostname_dots_3": {
+            "benign": 0.002531645569620253
+          },
+          "hostname_hyphen": {
+            "benign": 0.01708860759493671
+          },
+          "hostname_length_30": {
+            "benign": 0.0012658227848101266
+          },
+          "key_length_80": {
+            "benign": 0.0
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.08227848101265822
+          },
+          "path_length_25": {
+            "benign": 0.14620253164556962
+          },
+          "path_segments_3": {
+            "benign": 0.03354430379746835
+          },
+          "percent_encoded": {
+            "benign": 0.0012658227848101266
+          },
+          "query": {
+            "benign": 0.012025316455696202
+          },
+          "query_fields_3": {
+            "benign": 0.0006329113924050633
+          }
+        },
+        "urls": {
+          "benign": 1580
+        }
+      }
+    },
+    "dated_phishtank": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "phishing": 0.4536048271469383
+          },
+          "explicit_port": {
+            "phishing": 0.0008224360555966773
+          },
+          "hostname_digit": {
+            "phishing": 0.4291420197206804
+          },
+          "hostname_dots_3": {
+            "phishing": 0.1489907731960232
+          },
+          "hostname_hyphen": {
+            "phishing": 0.39883239530512427
+          },
+          "hostname_length_30": {
+            "phishing": 0.3238799852333527
+          },
+          "key_length_80": {
+            "phishing": 0.03980470612891388
+          },
+          "literal_ip": {
+            "phishing": 0.0014803849000740192
+          },
+          "path_digit": {
+            "phishing": 0.15683836487810676
+          },
+          "path_length_25": {
+            "phishing": 0.09712846254118512
+          },
+          "path_segments_3": {
+            "phishing": 0.10114921974947223
+          },
+          "percent_encoded": {
+            "phishing": 0.008053869637099784
+          },
+          "query": {
+            "phishing": 0.06561168348305343
+          },
+          "query_fields_3": {
+            "phishing": 0.012510840704970789
+          }
+        },
+        "domains": {
+          "phishing": 6755
+        },
+        "url_weighted": {
+          "deep": {
+            "phishing": 0.49866119243127455
+          },
+          "explicit_port": {
+            "phishing": 0.0009817922170653338
+          },
+          "hostname_digit": {
+            "phishing": 0.376561942163513
+          },
+          "hostname_dots_3": {
+            "phishing": 0.10933595144591217
+          },
+          "hostname_hyphen": {
+            "phishing": 0.3762049268118529
+          },
+          "hostname_length_30": {
+            "phishing": 0.2545519457336666
+          },
+          "key_length_80": {
+            "phishing": 0.05498036415565869
+          },
+          "literal_ip": {
+            "phishing": 0.0009817922170653338
+          },
+          "path_digit": {
+            "phishing": 0.23634416279900036
+          },
+          "path_length_25": {
+            "phishing": 0.13164941092466975
+          },
+          "path_segments_3": {
+            "phishing": 0.12861478043555874
+          },
+          "percent_encoded": {
+            "phishing": 0.008925383791503035
+          },
+          "query": {
+            "phishing": 0.10656908247054624
+          },
+          "query_fields_3": {
+            "phishing": 0.02026062120671189
+          }
+        },
+        "urls": {
+          "phishing": 11204
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "phishing": 0.0012747561336092226
+          },
+          "hostname_digit": {
+            "phishing": 0.2993980201512425
+          },
+          "hostname_dots_3": {
+            "phishing": 0.05520248300325155
+          },
+          "hostname_hyphen": {
+            "phishing": 0.32338669482958704
+          },
+          "hostname_length_30": {
+            "phishing": 0.11258510591867571
+          },
+          "key_length_80": {
+            "phishing": 0.06824581405033937
+          },
+          "literal_ip": {
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "phishing": 0.3340116883710648
+          },
+          "path_length_25": {
+            "phishing": 0.20760422342480525
+          },
+          "path_segments_3": {
+            "phishing": 0.21594668547065132
+          },
+          "percent_encoded": {
+            "phishing": 0.016208861087696466
+          },
+          "query": {
+            "phishing": 0.08770999769621127
+          },
+          "query_fields_3": {
+            "phishing": 0.01697254206134359
+          }
+        },
+        "domains": {
+          "phishing": 3184
+        },
+        "url_weighted": {
+          "deep": {
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "phishing": 0.0016131923283742606
+          },
+          "hostname_digit": {
+            "phishing": 0.2107904642409034
+          },
+          "hostname_dots_3": {
+            "phishing": 0.05932962896576447
+          },
+          "hostname_hyphen": {
+            "phishing": 0.24323355440043018
+          },
+          "hostname_length_30": {
+            "phishing": 0.08155583437892096
+          },
+          "key_length_80": {
+            "phishing": 0.09428212941387346
+          },
+          "literal_ip": {
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "phishing": 0.47392005735794945
+          },
+          "path_length_25": {
+            "phishing": 0.26420505466929556
+          },
+          "path_segments_3": {
+            "phishing": 0.2581107725398817
+          },
+          "percent_encoded": {
+            "phishing": 0.015414948915576269
+          },
+          "query": {
+            "phishing": 0.09464061659795663
+          },
+          "query_fields_3": {
+            "phishing": 0.030112923462986198
+          }
+        },
+        "urls": {
+          "phishing": 5579
+        }
+      }
+    },
+    "dmoz_directory": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.15390556383504764
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.026130853582682984
+          },
+          "hostname_dots_3": {
+            "benign": 0.11294696258974242
+          },
+          "hostname_hyphen": {
+            "benign": 0.06961888168704733
+          },
+          "hostname_length_30": {
+            "benign": 0.02011189118788166
+          },
+          "key_length_80": {
+            "benign": 0.00031959092361776926
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.02672772022910467
+          },
+          "path_length_25": {
+            "benign": 0.040027545564702484
+          },
+          "path_segments_3": {
+            "benign": 0.036696810980051016
+          },
+          "percent_encoded": {
+            "benign": 0.0004962069603539049
+          },
+          "query": {
+            "benign": 0.00593018713824083
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "domains": {
+          "benign": 3129
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.21315258148254976
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.027112777617536776
+          },
+          "hostname_dots_3": {
+            "benign": 0.13383328526103258
+          },
+          "hostname_hyphen": {
+            "benign": 0.06749351023940006
+          },
+          "hostname_length_30": {
+            "benign": 0.02047880011537352
+          },
+          "key_length_80": {
+            "benign": 0.0011537352177675222
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.03836169599077012
+          },
+          "path_length_25": {
+            "benign": 0.06720507643495818
+          },
+          "path_segments_3": {
+            "benign": 0.0565330256706086
+          },
+          "percent_encoded": {
+            "benign": 0.0008653014133256418
+          },
+          "query": {
+            "benign": 0.0074992789154888955
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "urls": {
+          "benign": 3467
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.039641025641025646
+          },
+          "hostname_dots_3": {
+            "benign": 0.2571871794871795
+          },
+          "hostname_hyphen": {
+            "benign": 0.07882051282051282
+          },
+          "hostname_length_30": {
+            "benign": 0.010153846153846154
+          },
+          "key_length_80": {
+            "benign": 0.002
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.17167406657669815
+          },
+          "path_length_25": {
+            "benign": 0.2623009350298824
+          },
+          "path_segments_3": {
+            "benign": 0.23949670329670328
+          },
+          "percent_encoded": {
+            "benign": 0.003105263157894737
+          },
+          "query": {
+            "benign": 0.035
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "domains": {
+          "benign": 500
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.037889039242219216
+          },
+          "hostname_dots_3": {
+            "benign": 0.2963464140730717
+          },
+          "hostname_hyphen": {
+            "benign": 0.06359945872801083
+          },
+          "hostname_length_30": {
+            "benign": 0.009472259810554804
+          },
+          "key_length_80": {
+            "benign": 0.005412719891745603
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.17997293640054127
+          },
+          "path_length_25": {
+            "benign": 0.3152909336941813
+          },
+          "path_segments_3": {
+            "benign": 0.2652232746955345
+          },
+          "percent_encoded": {
+            "benign": 0.0040595399188092015
+          },
+          "query": {
+            "benign": 0.03112313937753721
+          },
+          "query_fields_3": {
+            "benign": 0.0
+          }
+        },
+        "urls": {
+          "benign": 739
+        }
+      }
+    },
+    "ebbu2017": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.9091688530722981,
+            "phishing": 0.9695030829146363
+          },
+          "explicit_port": {
+            "benign": 0.00031421838177533385,
+            "phishing": 0.0007347123318639086
+          },
+          "hostname_digit": {
+            "benign": 0.0555914727472131,
+            "phishing": 0.08084017121499848
+          },
+          "hostname_dots_3": {
+            "benign": 0.06528939313184173,
+            "phishing": 0.08204790260419578
+          },
+          "hostname_hyphen": {
+            "benign": 0.07695045069936776,
+            "phishing": 0.10892429653976089
+          },
+          "hostname_length_30": {
+            "benign": 0.02766586671945269,
+            "phishing": 0.05364610301747599
+          },
+          "key_length_80": {
+            "benign": 0.13767154399822926,
+            "phishing": 0.13317634192212313
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.00926867864812931
+          },
+          "path_digit": {
+            "benign": 0.353975904777112,
+            "phishing": 0.256694214168701
+          },
+          "path_length_25": {
+            "benign": 0.603177878901828,
+            "phishing": 0.48389692165299353
+          },
+          "path_segments_3": {
+            "benign": 0.32910266796066523,
+            "phishing": 0.5576766157352165
+          },
+          "percent_encoded": {
+            "benign": 0.03716882872344357,
+            "phishing": 0.02128903598666648
+          },
+          "query": {
+            "benign": 0.03944931540303612,
+            "phishing": 0.0977111629806989
+          },
+          "query_fields_3": {
+            "benign": 0.002084984259122964,
+            "phishing": 0.03152413044392126
+          }
+        },
+        "domains": {
+          "benign": 12730,
+          "phishing": 8847
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.9502978780373519,
+            "phishing": 0.9808351003099005
+          },
+          "explicit_port": {
+            "benign": 0.00016734721199544817,
+            "phishing": 0.0004077638231936063
+          },
+          "hostname_digit": {
+            "benign": 0.03805475600776491,
+            "phishing": 0.09664002609688468
+          },
+          "hostname_dots_3": {
+            "benign": 0.057400093714438716,
+            "phishing": 0.08028869678682107
+          },
+          "hostname_hyphen": {
+            "benign": 0.05750050204163599,
+            "phishing": 0.11213505137824173
+          },
+          "hostname_length_30": {
+            "benign": 0.02824820938483165,
+            "phishing": 0.059615070950905236
+          },
+          "key_length_80": {
+            "benign": 0.1194524399223509,
+            "phishing": 0.22320991681618008
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.006198010112542815
+          },
+          "path_digit": {
+            "benign": 0.3556797643751255,
+            "phishing": 0.29428315119882564
+          },
+          "path_length_25": {
+            "benign": 0.5785527813106633,
+            "phishing": 0.5545180231609852
+          },
+          "path_segments_3": {
+            "benign": 0.3207376665104759,
+            "phishing": 0.6236339911923015
+          },
+          "percent_encoded": {
+            "benign": 0.03638128388781043,
+            "phishing": 0.028298809329636274
+          },
+          "query": {
+            "benign": 0.04320905013722472,
+            "phishing": 0.20881585385744578
+          },
+          "query_fields_3": {
+            "benign": 0.002342860967936274,
+            "phishing": 0.07237807861686511
+          }
+        },
+        "urls": {
+          "benign": 29878,
+          "phishing": 24524
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0003418511238355696,
+            "phishing": 0.0002929458636044059
+          },
+          "hostname_digit": {
+            "benign": 0.05413968110712549,
+            "phishing": 0.06983271757009477
+          },
+          "hostname_dots_3": {
+            "benign": 0.06843589715739189,
+            "phishing": 0.07187464503923933
+          },
+          "hostname_hyphen": {
+            "benign": 0.07612629727803216,
+            "phishing": 0.10555810480555866
+          },
+          "hostname_length_30": {
+            "benign": 0.025391258008085168,
+            "phishing": 0.05037545147418029
+          },
+          "key_length_80": {
+            "benign": 0.15010244514037227,
+            "phishing": 0.13626889869476377
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.38707342700756203,
+            "phishing": 0.26404626543814874
+          },
+          "path_length_25": {
+            "benign": 0.6601350355747062,
+            "phishing": 0.49663197431361006
+          },
+          "path_segments_3": {
+            "benign": 0.3599015217591436,
+            "phishing": 0.5725879365538946
+          },
+          "percent_encoded": {
+            "benign": 0.04033272465299509,
+            "phishing": 0.02178380457602574
+          },
+          "query": {
+            "benign": 0.03811840190150015,
+            "phishing": 0.09706536526274824
+          },
+          "query_fields_3": {
+            "benign": 0.002236884373906348,
+            "phishing": 0.03262873145841355
+          }
+        },
+        "domains": {
+          "benign": 11701,
+          "phishing": 8534
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.00017609974289437537,
+            "phishing": 0.00012546002007360322
+          },
+          "hostname_digit": {
+            "benign": 0.036558306624872326,
+            "phishing": 0.08765473402475744
+          },
+          "hostname_dots_3": {
+            "benign": 0.05825379494945938,
+            "phishing": 0.07239043158246905
+          },
+          "hostname_hyphen": {
+            "benign": 0.0559644982918325,
+            "phishing": 0.11061391769822683
+          },
+          "hostname_length_30": {
+            "benign": 0.02666150107420843,
+            "phishing": 0.05712612914018066
+          },
+          "key_length_80": {
+            "benign": 0.12559433663226852,
+            "phishing": 0.2269571763131482
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.3742823935477054,
+            "phishing": 0.30022582803613246
+          },
+          "path_length_25": {
+            "benign": 0.6088120311344345,
+            "phishing": 0.5650719304115088
+          },
+          "path_segments_3": {
+            "benign": 0.33751276723135987,
+            "phishing": 0.6349531615925058
+          },
+          "percent_encoded": {
+            "benign": 0.038107984362342834,
+            "phishing": 0.02889762462361994
+          },
+          "query": {
+            "benign": 0.042616137780438844,
+            "phishing": 0.2104382736701238
+          },
+          "query_fields_3": {
+            "benign": 0.0024301764519423803,
+            "phishing": 0.07397959183673469
+          }
+        },
+        "urls": {
+          "benign": 28393,
+          "phishing": 23912
+        }
+      }
+    },
+    "hannousse_yahiouche": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.493885360535775,
+            "phishing": 0.7491645984158202
+          },
+          "explicit_port": {
+            "benign": 0.002681618722574354,
+            "phishing": 0.0031219349866890853
+          },
+          "hostname_digit": {
+            "benign": 0.03998848712098346,
+            "phishing": 0.2249575223464401
+          },
+          "hostname_dots_3": {
+            "benign": 0.06959778473777432,
+            "phishing": 0.1561659344599223
+          },
+          "hostname_hyphen": {
+            "benign": 0.08572363116580957,
+            "phishing": 0.1850395072514496
+          },
+          "hostname_length_30": {
+            "benign": 0.03089987779163791,
+            "phishing": 0.14707357869490323
+          },
+          "key_length_80": {
+            "benign": 0.057312318456433003,
+            "phishing": 0.15390393032111635
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.02112232030264817
+          },
+          "path_digit": {
+            "benign": 0.1664352864821931,
+            "phishing": 0.24096405353870348
+          },
+          "path_length_25": {
+            "benign": 0.29791148931050193,
+            "phishing": 0.3429978328068421
+          },
+          "path_segments_3": {
+            "benign": 0.16807894430581136,
+            "phishing": 0.3456433475350086
+          },
+          "percent_encoded": {
+            "benign": 0.01743590564630253,
+            "phishing": 0.030644769164353852
+          },
+          "query": {
+            "benign": 0.024765159939627808,
+            "phishing": 0.15256189509880203
+          },
+          "query_fields_3": {
+            "benign": 0.0020019798176794763,
+            "phishing": 0.0390312429872737
+          }
+        },
+        "domains": {
+          "benign": 4102,
+          "phishing": 3172
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.6128919250306534,
+            "phishing": 0.8066130473637176
+          },
+          "explicit_port": {
+            "benign": 0.0019267822736030828,
+            "phishing": 0.0028596961572832885
+          },
+          "hostname_digit": {
+            "benign": 0.03625853914871256,
+            "phishing": 0.22484361036639858
+          },
+          "hostname_dots_3": {
+            "benign": 0.06200735680504467,
+            "phishing": 0.21590705987488829
+          },
+          "hostname_hyphen": {
+            "benign": 0.0765458048695043,
+            "phishing": 0.22680965147453083
+          },
+          "hostname_length_30": {
+            "benign": 0.03748467332282361,
+            "phishing": 0.22091152815013404
+          },
+          "key_length_80": {
+            "benign": 0.06551059730250482,
+            "phishing": 0.25326184092940124
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.017336907953529938
+          },
+          "path_digit": {
+            "benign": 0.1979330881064985,
+            "phishing": 0.3638963360142985
+          },
+          "path_length_25": {
+            "benign": 0.34121562445261866,
+            "phishing": 0.37229669347631816
+          },
+          "path_segments_3": {
+            "benign": 0.19232790331056226,
+            "phishing": 0.3554959785522788
+          },
+          "percent_encoded": {
+            "benign": 0.02539849360658609,
+            "phishing": 0.03646112600536193
+          },
+          "query": {
+            "benign": 0.03345594675074444,
+            "phishing": 0.23842716711349418
+          },
+          "query_fields_3": {
+            "benign": 0.003328078472587143,
+            "phishing": 0.0966934763181412
+          }
+        },
+        "urls": {
+          "benign": 5709,
+          "phishing": 5595
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.003144765411120551
+          },
+          "hostname_digit": {
+            "benign": 0.038584012351186046,
+            "phishing": 0.14342677470647586
+          },
+          "hostname_dots_3": {
+            "benign": 0.0673666061321789,
+            "phishing": 0.12896118710456525
+          },
+          "hostname_hyphen": {
+            "benign": 0.07544303697582196,
+            "phishing": 0.14830030900963234
+          },
+          "hostname_length_30": {
+            "benign": 0.023862273371596236,
+            "phishing": 0.10528019505043869
+          },
+          "key_length_80": {
+            "benign": 0.11522166520358763,
+            "phishing": 0.19603556530858451
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.3371085796907244,
+            "phishing": 0.32010654395555044
+          },
+          "path_length_25": {
+            "benign": 0.6018601265013187,
+            "phishing": 0.4560663617254251
+          },
+          "path_segments_3": {
+            "benign": 0.3392333271541361,
+            "phishing": 0.4584231765073994
+          },
+          "percent_encoded": {
+            "benign": 0.03549996309517802,
+            "phishing": 0.03847573638236239
+          },
+          "query": {
+            "benign": 0.04274578353855449,
+            "phishing": 0.18455082590982108
+          },
+          "query_fields_3": {
+            "benign": 0.0041123416982101965,
+            "phishing": 0.04851181214584451
+          }
+        },
+        "domains": {
+          "benign": 2038,
+          "phishing": 2354
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.002935199819372319
+          },
+          "hostname_digit": {
+            "benign": 0.03000857387825093,
+            "phishing": 0.16211334386994808
+          },
+          "hostname_dots_3": {
+            "benign": 0.05773078022292084,
+            "phishing": 0.20320614134116052
+          },
+          "hostname_hyphen": {
+            "benign": 0.06287510717347813,
+            "phishing": 0.20817340257394445
+          },
+          "hostname_length_30": {
+            "benign": 0.03343812517862246,
+            "phishing": 0.20185143373221948
+          },
+          "key_length_80": {
+            "benign": 0.1066018862532152,
+            "phishing": 0.3072928426281328
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.3229494141183195,
+            "phishing": 0.45473018740121923
+          },
+          "path_length_25": {
+            "benign": 0.5567304944269791,
+            "phishing": 0.46376157146082636
+          },
+          "path_segments_3": {
+            "benign": 0.3138039439839954,
+            "phishing": 0.440505757507338
+          },
+          "percent_encoded": {
+            "benign": 0.04144041154615605,
+            "phishing": 0.04199593587717318
+          },
+          "query": {
+            "benign": 0.05001428979708488,
+            "phishing": 0.28042447505080154
+          },
+          "query_fields_3": {
+            "benign": 0.0054301228922549296,
+            "phishing": 0.11537593136148115
+          }
+        },
+        "urls": {
+          "benign": 3499,
+          "phishing": 4429
+        }
+      }
+    },
+    "legitphish_v2": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.003438936309914642,
+            "phishing": 0.9934840627026066
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.9179833281812748
+          },
+          "hostname_digit": {
+            "benign": 0.026638742085229282,
+            "phishing": 0.9697768754775316
+          },
+          "hostname_dots_3": {
+            "benign": 0.13611556066620087,
+            "phishing": 0.9630607884348799
+          },
+          "hostname_hyphen": {
+            "benign": 0.0753335647411571,
+            "phishing": 0.009582256622264024
+          },
+          "hostname_length_30": {
+            "benign": 0.025978423776117903,
+            "phishing": 0.0062248988050343625
+          },
+          "key_length_80": {
+            "benign": 0.000524680927306357,
+            "phishing": 0.0024195486413970107
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.959850752069649
+          },
+          "path_digit": {
+            "benign": 0.0014136580673215025,
+            "phishing": 0.046194230474525894
+          },
+          "path_length_25": {
+            "benign": 0.0024106778846360167,
+            "phishing": 0.018461945339805268
+          },
+          "path_segments_3": {
+            "benign": 0.001025702303245658,
+            "phishing": 0.01064213960238636
+          },
+          "percent_encoded": {
+            "benign": 3.6890768563936845e-05,
+            "phishing": 0.0025206922908382117
+          },
+          "query": {
+            "benign": 0.00013725355361927916,
+            "phishing": 0.0022099237851713476
+          },
+          "query_fields_3": {
+            "benign": 0.0,
+            "phishing": 0.0002108774410382593
+          }
+        },
+        "domains": {
+          "benign": 36552,
+          "phishing": 25729
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.010545474011027248,
+            "phishing": 0.9950354609929078
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.6748474352630711
+          },
+          "hostname_digit": {
+            "benign": 0.02655104116481987,
+            "phishing": 0.8147946561108362
+          },
+          "hostname_dots_3": {
+            "benign": 0.14667309030565814,
+            "phishing": 0.8291439881246907
+          },
+          "hostname_hyphen": {
+            "benign": 0.07440715165141053,
+            "phishing": 0.020963219528286326
+          },
+          "hostname_length_30": {
+            "benign": 0.025828381778277395,
+            "phishing": 0.006432459178624443
+          },
+          "key_length_80": {
+            "benign": 0.0012311974733686633,
+            "phishing": 0.008444664357578756
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.8020946726043213
+          },
+          "path_digit": {
+            "benign": 0.003024463358492586,
+            "phishing": 0.24492825333993073
+          },
+          "path_length_25": {
+            "benign": 0.005888335742197955,
+            "phishing": 0.17055912914398813
+          },
+          "path_segments_3": {
+            "benign": 0.004148600182003105,
+            "phishing": 0.026587497938314365
+          },
+          "percent_encoded": {
+            "benign": 0.0003479471120389701,
+            "phishing": 0.008329209962064984
+          },
+          "query": {
+            "benign": 0.0010170761736523742,
+            "phishing": 0.00768596404420254
+          },
+          "query_fields_3": {
+            "benign": 0.0,
+            "phishing": 0.0031337621639452415
+          }
+        },
+        "urls": {
+          "benign": 37362,
+          "phishing": 60630
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.03536081099106309
+          },
+          "hostname_digit": {
+            "benign": 0.03759398496240601,
+            "phishing": 0.2283321171605897
+          },
+          "hostname_dots_3": {
+            "benign": 0.011278195488721804,
+            "phishing": 0.06988584272321297
+          },
+          "hostname_hyphen": {
+            "benign": 0.022556390977443608,
+            "phishing": 0.20430670347196336
+          },
+          "hostname_length_30": {
+            "benign": 0.007518796992481203,
+            "phishing": 0.13426911972563862
+          },
+          "key_length_80": {
+            "benign": 0.13824413976116762,
+            "phishing": 0.04321272915486103
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.42021576198046784,
+            "phishing": 0.3796182186220602
+          },
+          "path_length_25": {
+            "benign": 0.698609759693351,
+            "phishing": 0.2966157907963934
+          },
+          "path_segments_3": {
+            "benign": 0.307016069585729,
+            "phishing": 0.23200799584882628
+          },
+          "percent_encoded": {
+            "benign": 0.010765148164528969,
+            "phishing": 0.04233346565515681
+          },
+          "query": {
+            "benign": 0.022996680891417733,
+            "phishing": 0.05635636989390685
+          },
+          "query_fields_3": {
+            "benign": 0.0,
+            "phishing": 0.0062579765634064284
+          }
+        },
+        "domains": {
+          "benign": 133,
+          "phishing": 867
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.01632339116314845
+          },
+          "hostname_digit": {
+            "benign": 0.012690355329949238,
+            "phishing": 0.0562345098709512
+          },
+          "hostname_dots_3": {
+            "benign": 0.005076142131979695,
+            "phishing": 0.13819331681052902
+          },
+          "hostname_hyphen": {
+            "benign": 0.007614213197969543,
+            "phishing": 0.0978548841979318
+          },
+          "hostname_length_30": {
+            "benign": 0.0025380710659898475,
+            "phishing": 0.024869669259037688
+          },
+          "key_length_80": {
+            "benign": 0.11421319796954314,
+            "phishing": 0.026920776002051106
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.2868020304568528,
+            "phishing": 0.8146312281001624
+          },
+          "path_length_25": {
+            "benign": 0.5583756345177665,
+            "phishing": 0.7303649260746945
+          },
+          "path_segments_3": {
+            "benign": 0.3934010152284264,
+            "phishing": 0.11563114263738142
+          },
+          "percent_encoded": {
+            "benign": 0.03299492385786802,
+            "phishing": 0.03170669173574908
+          },
+          "query": {
+            "benign": 0.09137055837563451,
+            "phishing": 0.03768908640287155
+          },
+          "query_fields_3": {
+            "benign": 0.0,
+            "phishing": 0.016237928382189556
+          }
+        },
+        "urls": {
+          "benign": 394,
+          "phishing": 11701
+        }
+      }
+    },
+    "phishstorm": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.9959838214707135,
+            "phishing": 0.889457181959377
+          },
+          "explicit_port": {
+            "benign": 0.0005108033359449454,
+            "phishing": 0.0010866877732549375
+          },
+          "hostname_digit": {
+            "benign": 0.04128793878471469,
+            "phishing": 0.1592276377335601
+          },
+          "hostname_dots_3": {
+            "benign": 0.11854754596937632,
+            "phishing": 0.18680443866667973
+          },
+          "hostname_hyphen": {
+            "benign": 0.08549072540103965,
+            "phishing": 0.1942713991439675
+          },
+          "hostname_length_30": {
+            "benign": 0.00902800173132263,
+            "phishing": 0.13707393207770718
+          },
+          "key_length_80": {
+            "benign": 0.007331697420209518,
+            "phishing": 0.27093378781890926
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.12658719274761462,
+            "phishing": 0.2605492649810233
+          },
+          "path_length_25": {
+            "benign": 0.16761947895299284,
+            "phishing": 0.48433173227912235
+          },
+          "path_segments_3": {
+            "benign": 0.14342615192005365,
+            "phishing": 0.47515605042273995
+          },
+          "percent_encoded": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "query": {
+            "benign": 0.038771799672642604,
+            "phishing": 0.1809355532470595
+          },
+          "query_fields_3": {
+            "benign": 0.0025480880439695533,
+            "phishing": 0.04387953834194082
+          }
+        },
+        "domains": {
+          "benign": 17899,
+          "phishing": 18425
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.9965976393497711,
+            "phishing": 0.9116601372313685
+          },
+          "explicit_port": {
+            "benign": 0.0005880623346074683,
+            "phishing": 0.0008378812926017347
+          },
+          "hostname_digit": {
+            "benign": 0.04599487545679842,
+            "phishing": 0.22332933263887317
+          },
+          "hostname_dots_3": {
+            "benign": 0.16656865627756542,
+            "phishing": 0.2281075205507371
+          },
+          "hostname_hyphen": {
+            "benign": 0.06012937371361364,
+            "phishing": 0.19957426572159695
+          },
+          "hostname_length_30": {
+            "benign": 0.007497794766245222,
+            "phishing": 0.1757059716026178
+          },
+          "key_length_80": {
+            "benign": 0.010375099760574621,
+            "phishing": 0.37530288276455537
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.27195782752971814,
+            "phishing": 0.3599039833329559
+          },
+          "path_length_25": {
+            "benign": 0.23589700508253875,
+            "phishing": 0.4798342353767069
+          },
+          "path_segments_3": {
+            "benign": 0.22470281849876086,
+            "phishing": 0.4330261101927127
+          },
+          "percent_encoded": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "query": {
+            "benign": 0.04826311589028437,
+            "phishing": 0.29466246971172355
+          },
+          "query_fields_3": {
+            "benign": 0.002793296089385475,
+            "phishing": 0.05063520460155348
+          }
+        },
+        "urls": {
+          "benign": 47614,
+          "phishing": 44159
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0005127225723462639,
+            "phishing": 0.0008765577956477
+          },
+          "hostname_digit": {
+            "benign": 0.04138699170375713,
+            "phishing": 0.13941605715829583
+          },
+          "hostname_dots_3": {
+            "benign": 0.1186500060509117,
+            "phishing": 0.18129507314459972
+          },
+          "hostname_hyphen": {
+            "benign": 0.08541938804030112,
+            "phishing": 0.1757244618805998
+          },
+          "hostname_length_30": {
+            "benign": 0.009061922665114549,
+            "phishing": 0.11775962970928362
+          },
+          "key_length_80": {
+            "benign": 0.007351738752929108,
+            "phishing": 0.2910359363884937
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.12716327377419484,
+            "phishing": 0.29405970749726235
+          },
+          "path_length_25": {
+            "benign": 0.16831141818238748,
+            "phishing": 0.5428246167379115
+          },
+          "path_segments_3": {
+            "benign": 0.14399975368633033,
+            "phishing": 0.5304680882669693
+          },
+          "percent_encoded": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "query": {
+            "benign": 0.03510057112028029,
+            "phishing": 0.19452714782767913
+          },
+          "query_fields_3": {
+            "benign": 0.002377602163734717,
+            "phishing": 0.04672787665153106
+          }
+        },
+        "domains": {
+          "benign": 17832,
+          "phishing": 16572
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0005900699654387591,
+            "phishing": 0.0006458343683243082
+          },
+          "hostname_digit": {
+            "benign": 0.046025457304223215,
+            "phishing": 0.20105320681603656
+          },
+          "hostname_dots_3": {
+            "benign": 0.16684228272780915,
+            "phishing": 0.21926076804610264
+          },
+          "hostname_hyphen": {
+            "benign": 0.060166062547416334,
+            "phishing": 0.18801232053256495
+          },
+          "hostname_length_30": {
+            "benign": 0.007523392059344179,
+            "phishing": 0.16424064782155098
+          },
+          "key_length_80": {
+            "benign": 0.010368372249852483,
+            "phishing": 0.3997466342093497
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.27288628508808904,
+            "phishing": 0.39477867752993195
+          },
+          "path_length_25": {
+            "benign": 0.23670235185029082,
+            "phishing": 0.5263301704009141
+          },
+          "path_segments_3": {
+            "benign": 0.2254699485796173,
+            "phishing": 0.4749863381191316
+          },
+          "percent_encoded": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "query": {
+            "benign": 0.045119278428727976,
+            "phishing": 0.3167569178796761
+          },
+          "query_fields_3": {
+            "benign": 0.0026974626991486134,
+            "phishing": 0.05345521387053505
+          }
+        },
+        "urls": {
+          "benign": 47452,
+          "phishing": 40258
+        }
+      }
+    },
+    "phishtank_common_crawl": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.84545868784128,
+            "phishing": 0.40135664999983517
+          },
+          "explicit_port": {
+            "benign": 5.509034817100044e-05,
+            "phishing": 0.0007059181500076069
+          },
+          "hostname_digit": {
+            "benign": 0.039787872406243895,
+            "phishing": 0.46065657923997627
+          },
+          "hostname_dots_3": {
+            "benign": 0.10518972012981075,
+            "phishing": 0.09895844884303778
+          },
+          "hostname_hyphen": {
+            "benign": 0.06778139647987504,
+            "phishing": 0.4320666285085105
+          },
+          "hostname_length_30": {
+            "benign": 0.019833685141950254,
+            "phishing": 0.38813404936570534
+          },
+          "key_length_80": {
+            "benign": 0.21813642376438702,
+            "phishing": 0.06225823473847245
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0018256503879507074
+          },
+          "path_digit": {
+            "benign": 0.33881270970612326,
+            "phishing": 0.11723786944325232
+          },
+          "path_length_25": {
+            "benign": 0.49612316523862976,
+            "phishing": 0.06759770604429714
+          },
+          "path_segments_3": {
+            "benign": 0.3793555737645191,
+            "phishing": 0.053694915244827196
+          },
+          "percent_encoded": {
+            "benign": 0.057517732985292634,
+            "phishing": 0.015751953140317413
+          },
+          "query": {
+            "benign": 0.2785509498912624,
+            "phishing": 0.0732484217306391
+          },
+          "query_fields_3": {
+            "benign": 0.06296259822816705,
+            "phishing": 0.016598202355537724
+          }
+        },
+        "domains": {
+          "benign": 18152,
+          "phishing": 13146
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.9446625719172757,
+            "phishing": 0.6541099983268399
+          },
+          "explicit_port": {
+            "benign": 1.943710153941844e-05,
+            "phishing": 0.0003585343117336329
+          },
+          "hostname_digit": {
+            "benign": 0.039593375835795364,
+            "phishing": 0.24616965843631236
+          },
+          "hostname_dots_3": {
+            "benign": 0.09168480796143678,
+            "phishing": 0.0655400721849081
+          },
+          "hostname_hyphen": {
+            "benign": 0.05403514227958327,
+            "phishing": 0.2694982909864474
+          },
+          "hostname_length_30": {
+            "benign": 0.014908256880733946,
+            "phishing": 0.1734349977292827
+          },
+          "key_length_80": {
+            "benign": 0.09110169491525423,
+            "phishing": 0.14996295145445418
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.002581447044482157
+          },
+          "path_digit": {
+            "benign": 0.5108847768620743,
+            "phishing": 0.3938618925831202
+          },
+          "path_length_25": {
+            "benign": 0.5841820867672213,
+            "phishing": 0.19038171953055907
+          },
+          "path_segments_3": {
+            "benign": 0.7264616700357642,
+            "phishing": 0.1686545402395009
+          },
+          "percent_encoded": {
+            "benign": 0.02359664126885399,
+            "phishing": 0.01639696918995148
+          },
+          "query": {
+            "benign": 0.11603949619032809,
+            "phishing": 0.1815378731744628
+          },
+          "query_fields_3": {
+            "benign": 0.025870782148965946,
+            "phishing": 0.10256471544326792
+          }
+        },
+        "urls": {
+          "benign": 51448,
+          "phishing": 41837
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.0009766999363878428
+          },
+          "hostname_digit": {
+            "benign": 0.039575083604537646,
+            "phishing": 0.501213720021336
+          },
+          "hostname_dots_3": {
+            "benign": 0.1030563390608871,
+            "phishing": 0.050780554463952944
+          },
+          "hostname_hyphen": {
+            "benign": 0.06600090499724716,
+            "phishing": 0.48365674463887554
+          },
+          "hostname_length_30": {
+            "benign": 0.015551244523369924,
+            "phishing": 0.41718028797382534
+          },
+          "key_length_80": {
+            "benign": 0.25310348634431695,
+            "phishing": 0.13481864310901387
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.40059549058948657,
+            "phishing": 0.28816155653588493
+          },
+          "path_length_25": {
+            "benign": 0.5864024168826631,
+            "phishing": 0.1669090342869072
+          },
+          "path_segments_3": {
+            "benign": 0.4484582350215243,
+            "phishing": 0.13127203493467313
+          },
+          "percent_encoded": {
+            "benign": 0.06578579537699474,
+            "phishing": 0.03699273379042452
+          },
+          "query": {
+            "benign": 0.3095065939505625,
+            "phishing": 0.1316664031410727
+          },
+          "query_fields_3": {
+            "benign": 0.06966819027724781,
+            "phishing": 0.03429799745261681
+          }
+        },
+        "domains": {
+          "benign": 15369,
+          "phishing": 5383
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0,
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.0003667436828400631
+          },
+          "hostname_digit": {
+            "benign": 0.03950535997201704,
+            "phishing": 0.1371988117504676
+          },
+          "hostname_dots_3": {
+            "benign": 0.09022448097775766,
+            "phishing": 0.05420471632376132
+          },
+          "hostname_hyphen": {
+            "benign": 0.052653237587703954,
+            "phishing": 0.21062089705504822
+          },
+          "hostname_length_30": {
+            "benign": 0.013250756157280715,
+            "phishing": 0.09605017053581252
+          },
+          "key_length_80": {
+            "benign": 0.09477171251620337,
+            "phishing": 0.21879928118238162
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "benign": 0.5408119174502583,
+            "phishing": 0.6023031503282356
+          },
+          "path_length_25": {
+            "benign": 0.618402913520298,
+            "phishing": 0.2920746690138262
+          },
+          "path_segments_3": {
+            "benign": 0.7690170984136129,
+            "phishing": 0.2567572523563282
+          },
+          "percent_encoded": {
+            "benign": 0.024197032982860436,
+            "phishing": 0.022554736494663878
+          },
+          "query": {
+            "benign": 0.11594411637620625,
+            "phishing": 0.22840796567279129
+          },
+          "query_fields_3": {
+            "benign": 0.02574021110676735,
+            "phishing": 0.15040158433270986
+          }
+        },
+        "urls": {
+          "benign": 48601,
+          "phishing": 27267
+        }
+      }
+    },
+    "phiusiil": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.0,
+            "phishing": 0.17422979935918834
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.0002616030170131831
+          },
+          "hostname_digit": {
+            "benign": 0.026203994840603116,
+            "phishing": 0.3252294304846002
+          },
+          "hostname_dots_3": {
+            "benign": 0.13252983771192536,
+            "phishing": 0.15556168652418567
+          },
+          "hostname_hyphen": {
+            "benign": 0.075128055097271,
+            "phishing": 0.3041994865565315
+          },
+          "hostname_length_30": {
+            "benign": 0.027168421991323903,
+            "phishing": 0.22576294910720032
+          },
+          "key_length_80": {
+            "benign": 0.0,
+            "phishing": 0.029877140738073422
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.0023943511613365664
+          },
+          "path_digit": {
+            "benign": 0.0,
+            "phishing": 0.05244814654467664
+          },
+          "path_length_25": {
+            "benign": 0.0,
+            "phishing": 0.04414597911810966
+          },
+          "path_segments_3": {
+            "benign": 0.0,
+            "phishing": 0.04352534007959327
+          },
+          "percent_encoded": {
+            "benign": 0.0,
+            "phishing": 0.004492849223282083
+          },
+          "query": {
+            "benign": 0.0,
+            "phishing": 0.03331106489239326
+          },
+          "query_fields_3": {
+            "benign": 0.0,
+            "phishing": 0.006107686358869541
+          }
+        },
+        "domains": {
+          "benign": 132140,
+          "phishing": 65571
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.0,
+            "phishing": 0.27342562459830855
+          },
+          "explicit_port": {
+            "benign": 0.0,
+            "phishing": 0.00026524387133631904
+          },
+          "hostname_digit": {
+            "benign": 0.02637923488349666,
+            "phishing": 0.35799761280515796
+          },
+          "hostname_dots_3": {
+            "benign": 0.14824595891782824,
+            "phishing": 0.23199657223304734
+          },
+          "hostname_hyphen": {
+            "benign": 0.07464967396868022,
+            "phishing": 0.30976403497138427
+          },
+          "hostname_length_30": {
+            "benign": 0.027239749857199024,
+            "phishing": 0.23919896350856432
+          },
+          "key_length_80": {
+            "benign": 0.0,
+            "phishing": 0.07786947961192782
+          },
+          "literal_ip": {
+            "benign": 0.0,
+            "phishing": 0.006161819164889872
+          },
+          "path_digit": {
+            "benign": 0.0,
+            "phishing": 0.13409097864786837
+          },
+          "path_length_25": {
+            "benign": 0.0,
+            "phishing": 0.11342236005835366
+          },
+          "path_segments_3": {
+            "benign": 0.0,
+            "phishing": 0.07736959693133244
+          },
+          "percent_encoded": {
+            "benign": 0.0,
+            "phishing": 0.008538812319557654
+          },
+          "query": {
+            "benign": 0.0,
+            "phishing": 0.061189720779816985
+          },
+          "query_fields_3": {
+            "benign": 0.0,
+            "phishing": 0.017159238137988024
+          }
+        },
+        "urls": {
+          "benign": 134803,
+          "phishing": 98023
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "phishing": 0.0006433735229128639
+          },
+          "hostname_digit": {
+            "phishing": 0.27870397716115664
+          },
+          "hostname_dots_3": {
+            "phishing": 0.19036135848645502
+          },
+          "hostname_hyphen": {
+            "phishing": 0.30268218794109125
+          },
+          "hostname_length_30": {
+            "phishing": 0.25252128626809267
+          },
+          "key_length_80": {
+            "phishing": 0.14588397525894956
+          },
+          "literal_ip": {
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "phishing": 0.301033920047724
+          },
+          "path_length_25": {
+            "phishing": 0.2521302647896924
+          },
+          "path_segments_3": {
+            "phishing": 0.24672735341447904
+          },
+          "percent_encoded": {
+            "phishing": 0.02310349261449019
+          },
+          "query": {
+            "phishing": 0.1398101229128431
+          },
+          "query_fields_3": {
+            "phishing": 0.0270902648787829
+          }
+        },
+        "domains": {
+          "phishing": 11896
+        },
+        "url_weighted": {
+          "deep": {
+            "phishing": 1.0
+          },
+          "explicit_port": {
+            "phishing": 0.0006091989034419738
+          },
+          "hostname_digit": {
+            "phishing": 0.26785714285714285
+          },
+          "hostname_dots_3": {
+            "phishing": 0.19936034115138593
+          },
+          "hostname_hyphen": {
+            "phishing": 0.2835820895522388
+          },
+          "hostname_length_30": {
+            "phishing": 0.2307340846786476
+          },
+          "key_length_80": {
+            "phishing": 0.2533125190374657
+          },
+          "literal_ip": {
+            "phishing": 0.0
+          },
+          "path_digit": {
+            "phishing": 0.48899634480657933
+          },
+          "path_length_25": {
+            "phishing": 0.4217940907706366
+          },
+          "path_segments_3": {
+            "phishing": 0.27676667681998174
+          },
+          "percent_encoded": {
+            "phishing": 0.025434054218702408
+          },
+          "query": {
+            "phishing": 0.1727459640572647
+          },
+          "query_fields_3": {
+            "phishing": 0.044547669814194335
+          }
+        },
+        "urls": {
+          "phishing": 26264
+        }
+      }
+    },
+    "public_apis": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.6530549110595514
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.03238592420726992
+          },
+          "hostname_dots_3": {
+            "benign": 0.04245939675174014
+          },
+          "hostname_hyphen": {
+            "benign": 0.07873163186388243
+          },
+          "hostname_length_30": {
+            "benign": 0.01948955916473318
+          },
+          "key_length_80": {
+            "benign": 0.01228788499158364
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.03752436392694877
+          },
+          "path_length_25": {
+            "benign": 0.060047432268579774
+          },
+          "path_segments_3": {
+            "benign": 0.062432634508458894
+          },
+          "percent_encoded": {
+            "benign": 3.362587847607519e-06
+          },
+          "query": {
+            "benign": 0.01745939675174014
+          },
+          "query_fields_3": {
+            "benign": 0.008507347254447023
+          }
+        },
+        "domains": {
+          "benign": 2155
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.6830556684274685
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.029662738724095895
+          },
+          "hostname_dots_3": {
+            "benign": 0.04429093864282812
+          },
+          "hostname_hyphen": {
+            "benign": 0.07151564404713531
+          },
+          "hostname_length_30": {
+            "benign": 0.018691588785046728
+          },
+          "key_length_80": {
+            "benign": 0.013409183258837871
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.05444941080861439
+          },
+          "path_length_25": {
+            "benign": 0.11052417716375457
+          },
+          "path_segments_3": {
+            "benign": 0.08695652173913043
+          },
+          "percent_encoded": {
+            "benign": 0.0004063388866314506
+          },
+          "query": {
+            "benign": 0.016659894351889477
+          },
+          "query_fields_3": {
+            "benign": 0.008126777732629013
+          }
+        },
+        "urls": {
+          "benign": 2461
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.028642149929278642
+          },
+          "hostname_dots_3": {
+            "benign": 0.03571428571428571
+          },
+          "hostname_hyphen": {
+            "benign": 0.06105610561056105
+          },
+          "hostname_length_30": {
+            "benign": 0.012022630834512023
+          },
+          "key_length_80": {
+            "benign": 0.007176137781845411
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.057896042618511036
+          },
+          "path_length_25": {
+            "benign": 0.09198648034332114
+          },
+          "path_segments_3": {
+            "benign": 0.09585737437463147
+          },
+          "percent_encoded": {
+            "benign": 5.124736076092081e-06
+          },
+          "query": {
+            "benign": 0.011521687883074023
+          },
+          "query_fields_3": {
+            "benign": 0.0014144271570014145
+          }
+        },
+        "domains": {
+          "benign": 1414
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0
+          },
+          "hostname_digit": {
+            "benign": 0.024985127900059488
+          },
+          "hostname_dots_3": {
+            "benign": 0.032123735871505056
+          },
+          "hostname_hyphen": {
+            "benign": 0.052349791790600834
+          },
+          "hostname_length_30": {
+            "benign": 0.010707911957168352
+          },
+          "key_length_80": {
+            "benign": 0.00892325996430696
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.07971445568114217
+          },
+          "path_length_25": {
+            "benign": 0.1618084473527662
+          },
+          "path_segments_3": {
+            "benign": 0.1273051754907793
+          },
+          "percent_encoded": {
+            "benign": 0.000594883997620464
+          },
+          "query": {
+            "benign": 0.010707911957168352
+          },
+          "query_fields_3": {
+            "benign": 0.001189767995240928
+          }
+        },
+        "urls": {
+          "benign": 1681
+        }
+      }
+    },
+    "whois_cache": {
+      "all": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 0.9960598551081075
+          },
+          "explicit_port": {
+            "benign": 0.0005203385641157918
+          },
+          "hostname_digit": {
+            "benign": 0.04134853269014688
+          },
+          "hostname_dots_3": {
+            "benign": 0.11880680178219657
+          },
+          "hostname_hyphen": {
+            "benign": 0.08540183191240568
+          },
+          "hostname_length_30": {
+            "benign": 0.008731100047480357
+          },
+          "key_length_80": {
+            "benign": 0.007138118185427221
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.12618801503837251
+          },
+          "path_length_25": {
+            "benign": 0.16667453311241065
+          },
+          "path_segments_3": {
+            "benign": 0.14251253347839177
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.0380224941162115
+          },
+          "query_fields_3": {
+            "benign": 0.002442783443748265
+          }
+        },
+        "domains": {
+          "benign": 17571
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 0.9978947368421053
+          },
+          "explicit_port": {
+            "benign": 0.0006204986149584488
+          },
+          "hostname_digit": {
+            "benign": 0.041617728531855955
+          },
+          "hostname_dots_3": {
+            "benign": 0.1706814404432133
+          },
+          "hostname_hyphen": {
+            "benign": 0.05952354570637119
+          },
+          "hostname_length_30": {
+            "benign": 0.007623268698060941
+          },
+          "key_length_80": {
+            "benign": 0.009551246537396122
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.2673240997229917
+          },
+          "path_length_25": {
+            "benign": 0.22406648199445983
+          },
+          "path_segments_3": {
+            "benign": 0.2111246537396122
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.04518559556786703
+          },
+          "query_fields_3": {
+            "benign": 0.0027479224376731302
+          }
+        },
+        "urls": {
+          "benign": 45125
+        }
+      },
+      "deep_named": {
+        "domain_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.0005222705878029577
+          },
+          "hostname_digit": {
+            "benign": 0.04144493817276132
+          },
+          "hostname_dots_3": {
+            "benign": 0.11889834959952972
+          },
+          "hostname_hyphen": {
+            "benign": 0.08537619228346402
+          },
+          "hostname_length_30": {
+            "benign": 0.008763518845519033
+          },
+          "key_length_80": {
+            "benign": 0.007167842714667243
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.1267546096664016
+          },
+          "path_length_25": {
+            "benign": 0.16732344334377397
+          },
+          "path_segments_3": {
+            "benign": 0.143071799352555
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.034426304883348274
+          },
+          "query_fields_3": {
+            "benign": 0.0022684140507614236
+          }
+        },
+        "domains": {
+          "benign": 17506
+        },
+        "url_weighted": {
+          "deep": {
+            "benign": 1.0
+          },
+          "explicit_port": {
+            "benign": 0.000621807683766378
+          },
+          "hostname_digit": {
+            "benign": 0.04157228514323784
+          },
+          "hostname_dots_3": {
+            "benign": 0.17073062402842548
+          },
+          "hostname_hyphen": {
+            "benign": 0.05949367088607595
+          },
+          "hostname_length_30": {
+            "benign": 0.007639351543415501
+          },
+          "key_length_80": {
+            "benign": 0.009571396846546747
+          },
+          "literal_ip": {
+            "benign": 0.0
+          },
+          "path_digit": {
+            "benign": 0.26788807461692205
+          },
+          "path_length_25": {
+            "benign": 0.22453919609149456
+          },
+          "path_segments_3": {
+            "benign": 0.2115700644015101
+          },
+          "percent_encoded": {
+            "benign": 0.0
+          },
+          "query": {
+            "benign": 0.04328225627359538
+          },
+          "query_fields_3": {
+            "benign": 0.002642682656007106
+          }
+        },
+        "urls": {
+          "benign": 45030
+        }
+      }
+    }
+  }
+}

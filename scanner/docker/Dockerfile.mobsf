@@ -1,0 +1,16 @@
+FROM opensecurity/mobile-security-framework-mobsf@sha256:35868c79cf378c2427fa98f7cd9ad5c7bcf314a342939d4381ce55668424d40b AS migrations
+USER root
+RUN MOBSF_API_KEY=public-build-placeholder python3 manage.py makemigrations --noinput \
+    && MOBSF_API_KEY=public-build-placeholder python3 manage.py makemigrations StaticAnalyzer --noinput
+
+FROM opensecurity/mobile-security-framework-mobsf@sha256:35868c79cf378c2427fa98f7cd9ad5c7bcf314a342939d4381ce55668424d40b
+USER root
+COPY --from=migrations /home/mobsf/Mobile-Security-Framework-MobSF/mobsf/StaticAnalyzer/migrations /home/mobsf/Mobile-Security-Framework-MobSF/mobsf/StaticAnalyzer/migrations
+COPY scanner/docker/mobsf_gunicorn.py /opt/threatlens/mobsf_gunicorn.py
+COPY scanner/docker/mobsf_entrypoint.sh /opt/threatlens/mobsf_entrypoint.sh
+RUN test -x /home/mobsf/.MobSF/tools/jadx/jadx-1.5.0/bin/jadx \
+    && cp -a /home/mobsf/.MobSF/tools /opt/threatlens/tools
+ENV MOBSF_JADX_BINARY=/opt/threatlens/tools/jadx/jadx-1.5.0/bin/jadx
+RUN chmod 555 /opt/threatlens/mobsf_entrypoint.sh
+USER 9901:9901
+CMD ["/opt/threatlens/mobsf_entrypoint.sh"]

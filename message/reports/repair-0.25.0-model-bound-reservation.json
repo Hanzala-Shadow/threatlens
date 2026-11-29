@@ -1,0 +1,21 @@
+{
+  "status": "model_bound_unscored_membership",
+  "model_version": "message-0.25.0",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "threshold": 0.6577501916311822,
+  "pretest_manifest_sha256": "bf64b30e25f4e2d951b631f145e69ff3e4f389539314630298641dc57515ff87",
+  "internal_policy_sha256": "83946f519c9c3aaf309a71c29e1a6cec9ea705e4dd970e1df4df81f7f01613c0",
+  "original_cohort_manifest_sha256": "d47fd630230425334753f929a9d43b65825ffc1b282c6e17a747e3eceea9b361",
+  "original_cohort_pointer_sha256": "9b0573201bad1fd3ecb61734e67143ba3be71b80ca2844faec9ceb34da266607",
+  "original_cohort_directory_md5": "bd9804631dd3a547daab43b0941cb6f4.dir",
+  "original_messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+  "original_lineage_sha256": "e4d918e4ea5476c7d3f519fc1277abb79e33540ef4e23434e5d0108b81a3b795",
+  "retained_rows": 175,
+  "protected_references": 36,
+  "protected_references_sha256": "bcb5f503133caac3accbea5d0fe8a5f4bb30e83be075e2fdd67a932a3da101e1",
+  "dataset_sha256": "c0710ad32d3bbf6278dcc18a7c53db6a8ada74e5a37602d57a5301c0fb3ce31c",
+  "split_manifest_sha256": "9cb6db7d467e955c11da0ee2ee5d7b71322f48600a78b375554a4d0fec39ce3f",
+  "reserved_scored": false,
+  "internal_scored": false,
+  "role": "Exact original reserved membership bound to .25; no predictions or acceptance."
+}

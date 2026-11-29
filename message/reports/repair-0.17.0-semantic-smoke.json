@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "provider_manifest_sha256": "28583543f38016cb53cc96aa45555916efd004ebf975610c805244d423972852",
+  "feature_code_sha256": "638e79466feab9c130960082d434b23aafd5349e554058ead4c370817235c0fb",
+  "source_commit": "59c0badfa6b122b83ead6fc7cbd2e85815756e47",
+  "cases": 3,
+  "feature_dimensions": 30,
+  "gpu_cpu_max_difference": 3.1441450119018555e-06,
+  "tail_request_retained": true,
+  "cached_uncached_max_difference": 0.0,
+  "provider_code_sha256": "fabdff5fb00aeb82597529d49abee352efa763c6ccf83909792d4a14ddf7004a",
+  "inference_dtype": "float32",
+  "gpu": "Tesla T4",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

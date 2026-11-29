@@ -1,0 +1,43 @@
+{
+  "status": "passed_fresh_model_recovery_before_regressions",
+  "time_utc": "2026-11-10T08:21:35.603494+00:00",
+  "model_version": "message-0.22.0",
+  "model_sha256": "84ebf8c386683003408790f19990335681b2dacafbe3214d01cd32b492973c58",
+  "threshold": 0.620304612594196,
+  "fitted_source_commit": "34a9f4fa5b5b3b8c9257d011b0a2a3db62e2fa3e",
+  "verification_source_commit": "ae9d7f1a57419f3762484a7df19f29163bbdde8a",
+  "mlflow_run_id": "484126968bb24a21bfd3cad2b7d5900c",
+  "empty_model_cache_before_pull": true,
+  "empty_cache_evidence_sha256": "65baf98c840c8092ec038c148f07e80936b7789a25d47e88253d0039c3e04b57",
+  "restored_model_file_count": 14,
+  "model_manifest_sha256": "b5cb1a5b59d2883909ae5282f63907afe87dc333f6744c22ac56efce8b69e1b4",
+  "original_internal_metrics_sha256": "3ecce357c94de0a5b08e76861b8b8c8533568584a046c6616eac26c3dd30b532",
+  "ocr_directory_dvc_md5": "bf7b6820e534cabe5100facebcf578b4.dir",
+  "ocr_file_sha256": {
+    "PP-OCRv5_mobile_det/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+    "PP-OCRv5_mobile_det/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+    "PP-OCRv5_mobile_det/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+    "checkpoints.json": "cb7f89aed8b1534ffde26ba681474b76802cb315fed0df256906a2c723d7df34",
+    "en_PP-OCRv5_mobile_rec/inference.json": "fd1b6ec722ea841a72d3ba43e527df1d1066d5d7808e0503ee3eec7265188753",
+    "en_PP-OCRv5_mobile_rec/inference.pdiparams": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b",
+    "en_PP-OCRv5_mobile_rec/inference.yml": "27e91d0582f40168aa218303c76e184bc78fa7a5d105aad0cfbad8458b441067"
+  },
+  "protected_evaluation_references_verified": 30,
+  "reserved175_messages_sha256": "7605c8e3bd107632ec5f5974ec081f40f792fbc70ae290fcf7601202a2fcbdec",
+  "reserved175_manifest_sha256": "1f5a4f3c43319580465447518434a74d64cea67fd2f4d5d5f142f1d893a6b537",
+  "reserved175_model_sha256": "84ebf8c386683003408790f19990335681b2dacafbe3214d01cd32b492973c58",
+  "reserved_manual_email_scored": false,
+  "accuracy_inference_performed": false,
+  "fitting_repeated": false,
+  "membership_preparation_repeated": false,
+  "membership_recovery_mode": "repaired_missing22_binding_metadata_from_unchanged_original20_membership_and_frozen22_manifest",
+  "membership_original_reference_dvc_md5": "f1affdc6cee171f4b5382f7f64890276.dir",
+  "uploaded_objects": 2,
+  "storage_synchronized": true,
+  "credentials_written_to_files": false,
+  "publication_repair": "Original runtime lost during publication. Restored original model and data with no inference; inspected exact content-addressed partial membership metadata before repairing storage only. Original cohort messages and lineage copied byte-identically without repeating filtering/quarantine.",
+  "dvc_pointers": {
+    "data/verification-0.22.0.dvc": "outs:\n- md5: 3f24f3ba6e0e67f7bb0b350b816c5cee.dir\n  size: 71595658\n  nfiles: 140\n  hash: md5\n  path: verification-0.22.0\n",
+    "data/phishfuzzer-external-0.22.0.dvc": "outs:\n- md5: eb36ab0d99225c338247dcd1a2b41325.dir\n  size: 8427344\n  nfiles: 4\n  hash: md5\n  path: phishfuzzer-external-0.22.0\n"
+  }
+}

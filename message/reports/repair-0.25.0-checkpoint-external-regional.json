@@ -1,0 +1,36 @@
+{
+  "stage": "repair-0.25.0-first-external-regional",
+  "source_commit": "ed8c3b8ce6bb89249059d7b624245b63c82ac5f4",
+  "external_policy_sha256": "17de44b23dcb52ce4383c00bf6ef7f08f2e018ce6014d4fa72eb40fdfb48b71e",
+  "checker_sha256": "3cf95a1757ffaafb08c413263e8de86fc4a0a36830ed482b9e090670dce80eb8",
+  "launcher_sha256": "f7af49b607f519882f4c952d457d726998f2fe3e4f23c5d2daff20af18fee870",
+  "cohort": "regional",
+  "model_sha256": "f999d198ff83aad4d68d8417bdf133145ede892731f9e2d1b19ee3b9d22c658e",
+  "first_financial_report_sha256": "aa3a3b075f81a860dc39b61653bc2734666c1a5d5865864a49160a2b54d8f6a4",
+  "first_email_report_sha256": "bbf9c4741f31b514ffae1236fb65e525a332ded480f97d68473ee549243a93e1",
+  "first_sms_report_sha256": "ea7bba378efd40fbb5c3cd0aa33f19468dabf6c67fdf4e11453f51e79ab2fc57",
+  "result": true,
+  "private_checkpoint_complete": true,
+  "status": "stored_pending_original_regional_readback",
+  "original_files": {
+    "regional.json": {
+      "sha256": "43f1630a657174f796f868e4d95c2797a325418eaa052834e65af7eb25c9c8bf",
+      "md5": "efc74dc8338b57a80d8c6a5a2ccb54a4",
+      "size": 1299
+    },
+    "retrieval.json": {
+      "sha256": "47295b6bdd811847448f394ed56e0668e10a0ed97f4ae216886cd457b65487fb",
+      "md5": "c91d3ed0fbb19493e9155a7484163a3c",
+      "size": 1601
+    },
+    "regional.started.json": {
+      "sha256": "8c61887e69db4389741a39b064c9425a69b874b869f5f06d4505da0e7fcb30ae",
+      "md5": "c215050a408c0b32104d8281bbcdf421",
+      "size": 274
+    }
+  },
+  "pointer_sha256": "d036f1c78298fb8357177d6de3fefe44f888566c92f53de0d4063fc6df9e8b24",
+  "reserved_prediction_calls": 0,
+  "classifier_fits": 0,
+  "model_runs": 0
+}

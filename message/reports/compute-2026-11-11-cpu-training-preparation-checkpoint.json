@@ -1,0 +1,38 @@
+{
+  "stage": "cpu-training-preparation-2026-11-11",
+  "source_commit": "2d81aba5aa2992feaacd60ae09368fac17f517e8",
+  "checker_sha256": "b13c45067a18172377636e39a7ea5de4d04d48ead233c052a49656cde8e9d812",
+  "policy_sha256": "80440ec6ec7cdae7b543e61270d4dd165e17297760376f3f25746ef46a968c4e",
+  "launcher_sha256": "ea9dfe9fd51483ba2780f82e3d3478a65a43abc9a626acc22d802a89975e6e29",
+  "retrieval_repair_launcher_sha256": "b5c65fd125550c592b58634a70983c1820586d252a26bb9dcc2d63eb47e9931e",
+  "result": "passed",
+  "original_files": {
+    "integrity.json": {
+      "sha256": "bcf1a13a7a3850ef6bebd5854dd089d48874423e322ff0a6750cfe3584524b41",
+      "md5": "0baecefd9f4ed2237bf7644ed26512bd",
+      "size": 23927
+    },
+    "retrieval.json": {
+      "sha256": "df031412f99adec708a1478680688b747019359e238f24d0d40216f52a612824",
+      "md5": "c0cd7411870f6108e77917b99a5e9a8d",
+      "size": 779
+    },
+    "retrieval-repair.json": {
+      "sha256": "156d32d3cb1035a0b43a162d0f1bb845e9176900280c16646777c03151b77fb9",
+      "md5": "63d0a2c795ace0d32a3e9a8f9383b971",
+      "size": 1295
+    }
+  },
+  "pointer_sha256": "4fe8b4231331bb9690312705dbb0e8a338cfc955406d27ba234f83ec9e26c33f",
+  "empty_cache_before_pull": true,
+  "verified_files": 83,
+  "private_checkpoint_complete": true,
+  "retrieval_repair_performed": true,
+  "dataset_csv_reads": 0,
+  "provider_feature_calls": 0,
+  "classifier_fits": 0,
+  "accuracy_evaluations": 0,
+  "threshold_searches": 0,
+  "model_runs": 0,
+  "status": "stored_pending_original_integrity_readback"
+}

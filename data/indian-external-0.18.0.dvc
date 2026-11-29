@@ -1,0 +1,6 @@
+outs:
+- md5: 589a7d01d41091e9f2eeb6f3860de0b7.dir
+  size: 1057036
+  nfiles: 3
+  hash: md5
+  path: indian-external-0.18.0

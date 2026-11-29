@@ -1,0 +1,16 @@
+{
+  "model_version": "message-0.7.0",
+  "model_sha256": "f2bdc544a8918215decb089e6ae226cf425b756500588e66c898badc089076f1",
+  "threshold": 0.6053573713038581,
+  "positive_class": 1,
+  "sklearn_version": "1.7.2",
+  "source_commit": "09b2d74b0cd39f788acd8367424d840bb21dd89a",
+  "dataset_sha256": "f11789540e5dec9cb4def6e08ad78c228f61eacf00ee2c98ccaff0c41961ae1e",
+  "split_manifest_sha256": "fc8d550cb4bb2a1f9fcf7154524337f6677a908208fb01c7547c9b752c3619fd",
+  "lock_sha256": "41789e2a0c977e1343389c42e3044ce2e0854072d25680c4d59fc124d8a2e675",
+  "mlflow_run_id": "8fc2d444451949888aea6d930670e89f",
+  "feature_set": "word_char",
+  "training_scope": "broader",
+  "weak_negative_training": true,
+  "preprocessing_sha256": "8d95555a236d3dcd7d687add0594cf42a157f9fc522617006ac4183533c07e5f"
+}

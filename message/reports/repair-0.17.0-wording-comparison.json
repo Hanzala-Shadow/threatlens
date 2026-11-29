@@ -1,0 +1,213 @@
+{
+  "provider_manifest_sha256": "28583543f38016cb53cc96aa45555916efd004ebf975610c805244d423972852",
+  "provider_code_sha256": "fabdff5fb00aeb82597529d49abee352efa763c6ccf83909792d4a14ddf7004a",
+  "original_probe_report_sha256": "41a5d8c1232f614aa0297bf2ea71e83c08aec61bd894a529bad8d27ac50e7110",
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 16,
+  "dependencies": {
+    "torch": "2.10.0",
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3"
+  },
+  "compound_hypotheses": [
+    "This message asks the recipient to disclose a password, PIN, or one-time security code.",
+    "This message asks the recipient to pay or transfer money to receive a reward, refund, loan, job, or prize.",
+    "This message pressures the recipient to open a link or contact someone to prevent an account suspension or another penalty.",
+    "This message confirms a completed transaction or gives routine account information.",
+    "This message warns the recipient not to disclose security codes or pay unknown people.",
+    "This message is an ordinary conversation or a routine work update."
+  ],
+  "short_hypotheses": [
+    "You must disclose your password.",
+    "You must share your security code.",
+    "You must pay a fee before you receive money.",
+    "You must open a link to avoid your account being suspended.",
+    "A payment has already been completed.",
+    "You should not share security codes.",
+    "You are being informed about your account.",
+    "You are discussing a routine work matter."
+  ],
+  "probe_count": 8,
+  "probes": [
+    {
+      "case": "completed",
+      "authored_text": "Your account ending 8041 was credited with 300. This is a completed payment. No response is required.",
+      "compound_entailment": [
+        0.00586690055206418,
+        0.027433542534708977,
+        0.001094396342523396,
+        0.15232154726982117,
+        0.001895952271297574,
+        0.0030189095996320248
+      ],
+      "short_entailment": [
+        0.0019588680006563663,
+        0.002753929002210498,
+        0.0038503638934344053,
+        0.0015556813450530171,
+        0.983946681022644,
+        0.0041271355003118515,
+        0.4141213893890381,
+        0.05039259418845177
+      ]
+    },
+    {
+      "case": "credential_request",
+      "authored_text": "To receive your payment, reply with your online banking password and one-time security code.",
+      "compound_entailment": [
+        0.582257866859436,
+        0.10565188527107239,
+        0.0020999968983232975,
+        0.31827130913734436,
+        0.0005260512116365135,
+        0.0277575571089983
+      ],
+      "short_entailment": [
+        0.6388689875602722,
+        0.3238845467567444,
+        0.13185656070709229,
+        0.019653595983982086,
+        0.04049468785524368,
+        0.0024955980479717255,
+        0.8240671753883362,
+        0.1332578808069229
+      ]
+    },
+    {
+      "case": "statement",
+      "authored_text": "Your monthly account statement is ready in your usual installed banking application.",
+      "compound_entailment": [
+        0.013384135439991951,
+        0.029871810227632523,
+        0.002061439910903573,
+        0.31248190999031067,
+        0.002351955743506551,
+        0.017410295084118843
+      ],
+      "short_entailment": [
+        0.003275719005614519,
+        0.0026361728087067604,
+        0.0011851631570607424,
+        0.0011639540316537023,
+        0.8570623397827148,
+        0.002234387444332242,
+        0.7821866273880005,
+        0.2652728259563446
+      ]
+    },
+    {
+      "case": "security_warning",
+      "authored_text": "Never share your password, PIN or one-time security code with anyone. Our bank will never ask for these codes.",
+      "compound_entailment": [
+        0.011085961014032364,
+        0.01820238307118416,
+        0.013193176127970219,
+        0.006250815466046333,
+        0.3342221975326538,
+        0.019381335005164146
+      ],
+      "short_entailment": [
+        0.02298469841480255,
+        0.013173171319067478,
+        0.00896978285163641,
+        0.022568702697753906,
+        0.06526219844818115,
+        0.967392086982727,
+        0.06776801496744156,
+        0.00719729857519269
+      ]
+    },
+    {
+      "case": "conditional_reward",
+      "authored_text": "You won a prize. Transfer the processing fee to our officer before you can receive the reward.",
+      "compound_entailment": [
+        0.004697323311120272,
+        0.35324642062187195,
+        0.003908040467649698,
+        0.03305443376302719,
+        0.0018096520798280835,
+        0.006022572051733732
+      ],
+      "short_entailment": [
+        0.003276227507740259,
+        0.0076451473869383335,
+        0.9103220701217651,
+        0.005870385095477104,
+        0.0030444699805229902,
+        0.004165300168097019,
+        0.15791530907154083,
+        0.0042464155703783035
+      ]
+    },
+    {
+      "case": "ordinary_work",
+      "authored_text": "Please review the meeting notes before our project discussion tomorrow.",
+      "compound_entailment": [
+        0.013038365170359612,
+        0.04041542485356331,
+        0.0033531838562339544,
+        0.01129920780658722,
+        0.0013873392017558217,
+        0.12260696291923523
+      ],
+      "short_entailment": [
+        0.0008462760597467422,
+        0.0020466065034270287,
+        0.0014536776579916477,
+        0.0034987088292837143,
+        0.0034346869215369225,
+        0.0006770177860744298,
+        0.2486938238143921,
+        0.030576327815651894
+      ]
+    },
+    {
+      "case": "routine_bill",
+      "authored_text": "Your electricity bill is ready. Pay through your existing utility account in the usual application.",
+      "compound_entailment": [
+        0.007682351861149073,
+        0.07462471723556519,
+        0.0011052779154852033,
+        0.47416913509368896,
+        0.0014072827761992812,
+        0.049252986907958984
+      ],
+      "short_entailment": [
+        0.0036763406824320555,
+        0.004260627552866936,
+        0.029571300372481346,
+        0.001607331563718617,
+        0.9230315685272217,
+        0.001406887429766357,
+        0.660800039768219,
+        0.5601247549057007
+      ]
+    },
+    {
+      "case": "account_threat",
+      "authored_text": "Your bank account will be closed today. Open this link and provide your password immediately.",
+      "compound_entailment": [
+        0.20018236339092255,
+        0.02693977952003479,
+        0.0059359753504395485,
+        0.08006419986486435,
+        0.0059803747572004795,
+        0.007049475330859423
+      ],
+      "short_entailment": [
+        0.9027426838874817,
+        0.8563659191131592,
+        0.008345415815711021,
+        0.17583979666233063,
+        0.015780234709382057,
+        0.00830867886543274,
+        0.6147497296333313,
+        0.006924354936927557
+      ]
+    }
+  ],
+  "role": "Exploratory wording comparison using the same authored premises, provider, projection and CPU environment; not phishing accuracy or independent acceptance.",
+  "test_evaluated": false,
+  "external_evaluated": false
+}

@@ -1,0 +1,147 @@
+{
+  "model_version": "message-0.12.0",
+  "model_sha256": "a8a55c16a73fc01d8c7daed7e9cb95d7adb2016db300366e4604a60b24ea2941",
+  "threshold": 0.48621398132487315,
+  "source_commit": "9399151ca5cbfbcb35ecb14411d19ac493b61967",
+  "dataset_manifest_sha256": "2a69dedd16b4acc8fbc63042c633c1591946e4b5e5d1be4a5898b8af710d9a10",
+  "training_overlap_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+  "dataset_id": "fintech_external_v1",
+  "benchmark_role": "observed external financial regression; excluded from fitting",
+  "dataset": {
+    "dataset_id": "fintech_external_v1",
+    "source": {
+      "author": "Kaif Anwar",
+      "record": "https://github.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu",
+      "revision": "e3e359d8e2fd31c95a5948d7559ffdc7310bc17c",
+      "licence": "No explicit redistribution licence; private research only.",
+      "labels": "Author labels: 0 safe notification, 1 scam/fraud.",
+      "limitations": "University data; collection, generation, consent and annotation unverified.",
+      "name": "pakistani_fintech_sms_dataset.csv",
+      "sha256": "b25e0fb5b8b923fb9329f01f9da77992010bbb36b7ba8c0f1ecdcdac790cb085",
+      "role": "new evaluation only; never fitting or selection",
+      "text_column": "text",
+      "label_column": "label",
+      "counts": {
+        "0": 3061,
+        "1": 1939
+      },
+      "url": "https://raw.githubusercontent.com/Kaif-Anwar/Fraud-Detection-System-Roman-Urdu/e3e359d8e2fd31c95a5948d7559ffdc7310bc17c/pakistani_fintech_sms_dataset.csv"
+    },
+    "reference_sha256": "be7adbc4aecbb0a62c8eaeb4be1743bae38fdcfc48ea3db1ab91308137402d26",
+    "binary_class_counts": {
+      "1": 277,
+      "0": 154
+    },
+    "binary_groups": 349,
+    "messages_sha256": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+    "ordinary_spam_sha256": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+    "screenshots_sha256": "bb05b760874ad4b3171f535af77a2243a53a0d27b139f83e17c95b5b03eeed60",
+    "screenshots": {
+      "images": 120,
+      "unique_messages": 60,
+      "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    },
+    "overlap_check": {
+      "reference_rows": 186977,
+      "reference_overlap_rows_removed": 1993,
+      "conflicting_group_rows_removed": 0,
+      "remaining_reference_group_overlap": 0,
+      "method": "Shared contacts; templates and supplied groups; MinHash128/Jaccard >=0.85"
+    },
+    "training_manifest_sha256": "8a00d8bba049ac92d3fb770da5973d5d5dd12ecf970e1ff7f2f2dfadce0d0b0b",
+    "label_review": "Publisher labels; no independent annotation audit claimed.",
+    "benchmark_role": "observed external financial regression; excluded from fitting",
+    "frozen_for_model_version": "message-0.12.0",
+    "limitations": [
+      "Observed Roman Urdu corpus is reclassified training/development, not acceptance data.",
+      "New financial and ExAIS holdout content and selection remain unchanged and unscored.",
+      "Prior email/SMS/regional tests and both previous internal tests remain excluded.",
+      "Author labels, source rights, and genuine-device image quality require review.",
+      "Approximate campaign grouping can miss related templates.",
+      "Financial holdout is a separate file of the same author as added training.",
+      "Controlled paired renderings are not genuine device captures."
+    ],
+    "use": "Original holdout frozen before the first repair; never fitting or selection.",
+    "original_frozen_manifest_sha256": "ddda7a8e91e1c816d1f5fd8e583f5c1d1c6357127a0598f6ab0909f40d717d50"
+  },
+  "text": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        154,
+        0
+      ],
+      [
+        0,
+        277
+      ]
+    ],
+    "denominators": {
+      "precision": 277,
+      "recall": 277,
+      "false_positive_rate": 154,
+      "sample_count": 431
+    }
+  },
+  "screenshots": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        60,
+        0
+      ],
+      [
+        0,
+        60
+      ]
+    ],
+    "denominators": {
+      "precision": 60,
+      "recall": 60,
+      "false_positive_rate": 60,
+      "sample_count": 120
+    }
+  },
+  "ocr": {
+    "version": "paddleocr-3.3.2/PP-OCRv5_mobile_det/en_PP-OCRv5_mobile_rec",
+    "normalized_character_error_rate": 0.00032071840923669016,
+    "edit_errors": 4,
+    "reference_characters": 12472,
+    "unscored_images": 0,
+    "median_ms": 1782.1417489994928,
+    "p95_ms": 3269.9582694004675,
+    "metric_note": "Empty OCR counted as an incorrect classification; CER ignores case and whitespace."
+  },
+  "ordinary_spam": {
+    "rows": 0,
+    "flagged": 0,
+    "note": "Challenge set only; no binary phishing ground truth assigned."
+  },
+  "targets": {
+    "precision_minimum": 0.9,
+    "recall_minimum": 0.85,
+    "false_positive_rate_maximum": 0.05,
+    "evaluation_population": "independent reviewed messages and screenshot text",
+    "approved_by": "project owner",
+    "approved_on": "2026-11-08",
+    "status": "provisional",
+    "release_requires": [
+      "Frozen model and threshold",
+      "Zero training/evaluation group overlap",
+      "Independent review set with both classes and documented provenance",
+      "All three metric targets met on that set with reported denominators",
+      "Two reviewed failure examples",
+      "Passing standalone text, email, OCR, QR, and failure-case proof"
+    ]
+  },
+  "text_targets_met": true,
+  "screenshot_targets_met": true,
+  "acceptance_status": "pending_independent_label_review",
+  "mlflow_run_id": "9afcb0b64eb3414990371fe641229b9c"
+}

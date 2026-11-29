@@ -1,0 +1,24 @@
+{
+  "model_version": "message-0.19.0",
+  "hypothesis": "Shallow tree ensembles can model interactions between frozen relation features that a linear classifier cannot express. Generalization remains unproven until held-out verification.",
+  "input_snapshot": "Unchanged data/intent-0.14.0 and its protected references",
+  "feature_provider": "Unchanged eight-statement 0.18.0 provider and verified training/development feature cache",
+  "feature_columns": 40,
+  "max_depth": [2, 3, 4],
+  "l2_regularization": [1.0, 10.0],
+  "class_weight": [null, "balanced"],
+  "fixed_parameters": {
+    "learning_rate": 0.1,
+    "max_iter": 200,
+    "min_samples_leaf": 30,
+    "max_bins": 63,
+    "early_stopping": false,
+    "random_state": 43
+  },
+  "candidate_count": 12,
+  "training_weights": "Retain the unchanged source-confidence policy; class balancing multiplies those weights when selected.",
+  "selection": "Use the existing development thresholds, explicit-channel gates and separate weak-source false-positive gates. Rank feasible candidates by weakest-channel F1, aggregate F1 and precision; retain the first candidate on exact ties.",
+  "early_stopping": "Disabled to avoid an implicit random row split. Tree count and grid are fixed before fitting.",
+  "evaluation": "Save and privately back up the selected pipeline before internal or external inference. Failed development selection creates no model. The 175 reserved manual-email bodies stay unscored until all earlier gates pass.",
+  "compute": "Colab CPU only; no encoder training, GPU allocation or laptop datasets/weights"
+}

@@ -1,0 +1,7 @@
+{
+  "seccomp": {
+    "source": "https://github.com/moby/profiles/blob/f862455628f78f84c937e967e4a03902fb1dee11/seccomp/default.json",
+    "sha256": "3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406"
+  },
+  "architecture": "linux/amd64"
+}

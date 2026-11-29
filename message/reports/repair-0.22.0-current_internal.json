@@ -1,0 +1,73 @@
+{
+  "precision": 0.9924085576259489,
+  "recall": 0.9429508196721311,
+  "f1": 0.9670477471418965,
+  "false_positive_rate": 0.007757404795486601,
+  "confusion_matrix": [
+    [
+      1407,
+      11
+    ],
+    [
+      87,
+      1438
+    ]
+  ],
+  "denominators": {
+    "precision": 1449,
+    "recall": 1525,
+    "false_positive_rate": 1418,
+    "sample_count": 2943
+  },
+  "model_version": "message-0.22.0",
+  "model_sha256": "84ebf8c386683003408790f19990335681b2dacafbe3214d01cd32b492973c58",
+  "threshold": 0.620304612594196,
+  "dataset_sha256": "b11b5d4c9b3b659276470da79e0e62b047dc431184173178b007c707b099f754",
+  "channels": {
+    "email": {
+      "precision": 0.9393939393939394,
+      "recall": 0.9789473684210527,
+      "f1": 0.9587628865979382,
+      "false_positive_rate": 0.0071090047393364926,
+      "confusion_matrix": [
+        [
+          838,
+          6
+        ],
+        [
+          2,
+          93
+        ]
+      ],
+      "denominators": {
+        "precision": 99,
+        "recall": 95,
+        "false_positive_rate": 844,
+        "sample_count": 939
+      }
+    },
+    "sms": {
+      "precision": 0.9962962962962963,
+      "recall": 0.9405594405594405,
+      "f1": 0.9676258992805755,
+      "false_positive_rate": 0.008710801393728223,
+      "confusion_matrix": [
+        [
+          569,
+          5
+        ],
+        [
+          85,
+          1345
+        ]
+      ],
+      "denominators": {
+        "precision": 1350,
+        "recall": 1430,
+        "false_positive_rate": 574,
+        "sample_count": 2004
+      }
+    }
+  },
+  "role": "New group split from previously observed fitting corpus; not independent acceptance."
+}

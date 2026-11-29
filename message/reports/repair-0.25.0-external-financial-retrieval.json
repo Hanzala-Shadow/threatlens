@@ -1,0 +1,44 @@
+{
+  "stage": "repair-0.25.0-first-external-financial",
+  "source_commit": "dbfd196e446f909381e4d9219b45a271ff94de46",
+  "external_policy_sha256": "17de44b23dcb52ce4383c00bf6ef7f08f2e018ce6014d4fa72eb40fdfb48b71e",
+  "checker_sha256": "3cf95a1757ffaafb08c413263e8de86fc4a0a36830ed482b9e090670dce80eb8",
+  "launcher_sha256": "33aefea690cd08ca4f698495f367c91aa491d59843ae95cf8b9b0cacbe79589a",
+  "observed_at_utc": "2026-11-11T04:45:59.452996+00:00",
+  "cohort": "financial",
+  "verification_directory_md5": "cb05ddebb5ee688800200e3ee1bf27e2.dir",
+  "verification_directory_object_size": 22690,
+  "fixed_original_inputs": {
+    "evaluation/manifest.json": {
+      "md5": "9f05c15af728942c2ed5834f7b10d438",
+      "sha256": "bc349acaa7bcbeda64e00ba90085d22c4f3c3df82a5efb3aa29efc245901afd1",
+      "size": 2927
+    },
+    "evaluation/messages.csv": {
+      "md5": "f01af3f71756832845ae23333565e354",
+      "sha256": "1fb05abc94fe28f9b4fa3dcf541fe1829498f876da73991e4bc0b55e56c7ddb2",
+      "size": 95571
+    },
+    "evaluation/ordinary-spam.csv": {
+      "md5": "d415f2bf963cde5830ceee94cc450d7e",
+      "sha256": "894eb8d24f33b6e6f032db95b2d631f386ee1e81ccc588f1a6d5e07b8f17faab",
+      "size": 39
+    },
+    "evaluation/screenshots.json": {
+      "md5": "b03ddf94448c6653a0f2533e2f8a8ce9",
+      "sha256": "bb05b760874ad4b3171f535af77a2243a53a0d27b139f83e17c95b5b03eeed60",
+      "size": 63235
+    }
+  },
+  "controlled_image_count": 120,
+  "controlled_image_total_size": 1840036,
+  "verified_object_inventory_sha256": "2b88801e6247378b717397ba1b1af7ae931952a152634b52f2dc62275645bd6f",
+  "model_directory_md5": "f83609cdb9dde92c4ee3f27430c10fd1.dir",
+  "model_pointer_sha256": "eb5294ecefada95f8be232078ed2373e9363d60994abc8af3b33a021b92ceda7",
+  "ocr_directory_md5": "bf7b6820e534cabe5100facebcf578b4.dir",
+  "ocr_pointer_sha256": "168f97e3ad2c0a537643dab2b344b476f86db0483186d13b01972b968c7a2ef3",
+  "ocr_checkpoints_sha256": "cb7f89aed8b1534ffde26ba681474b76802cb315fed0df256906a2c723d7df34",
+  "reserved_csv_reads": 0,
+  "classifier_fits": 0,
+  "model_runs": 0
+}

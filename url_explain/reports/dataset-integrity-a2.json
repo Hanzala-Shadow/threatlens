@@ -1,0 +1,210 @@
+{
+  "legitphish": {
+    "archive": {
+      "bytes": 1816706,
+      "path": "../LegitPhish Dataset.zip",
+      "sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e"
+    },
+    "development_register": {
+      "bytes": 1132802,
+      "path": "artifacts/url-rebuild-dev-2/development-domains.txt",
+      "sha256": "09f03a89a760e9a9c4a168f5350492de0f7b5753d4d679adf2daf82248e5d65a"
+    },
+    "intake": {
+      "archive_sha256": "ff4d9bc3d64027eb9037dfa4916eef5314b185f6354bac87c15285f59ad0473e",
+      "population": {
+        "domain_count": 60223,
+        "url_count": 95013,
+        "url_shape_by_source_and_label": {
+          "legitphish_v2": {
+            "0": {
+              "deep": 65,
+              "root": 34648
+            },
+            "1": {
+              "deep": 60145,
+              "root": 155
+            }
+          }
+        }
+      },
+      "row_audit_by_label": {
+        "0": {
+          "development_domain": 2667,
+          "duplicate": 160,
+          "source_rows": 37540
+        },
+        "1": {
+          "development_domain": 1200,
+          "duplicate": 855,
+          "invalid_http_url": 1323,
+          "source_rows": 63678
+        }
+      },
+      "source": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+      "unlabeled_rows": 1
+    },
+    "overlap_with_phiusiil_splits": {
+      "test": {
+        "equivalent_label_pairs": {
+          "agree_only": 4962,
+          "disagree_only": 4
+        },
+        "exact_agree": 4961,
+        "exact_disagree": 0,
+        "shared_domains": 4944,
+        "shared_equivalent_keys": 4962,
+        "shared_exact_urls": 4961
+      },
+      "train": {
+        "equivalent_label_pairs": {
+          "agree_only": 24648,
+          "disagree_only": 2
+        },
+        "exact_agree": 24646,
+        "exact_disagree": 0,
+        "shared_domains": 24564,
+        "shared_equivalent_keys": 24648,
+        "shared_exact_urls": 24646
+      },
+      "validation": {
+        "equivalent_label_pairs": {
+          "agree_only": 5025,
+          "disagree_only": 5
+        },
+        "exact_agree": 5025,
+        "exact_disagree": 0,
+        "shared_domains": 4999,
+        "shared_equivalent_keys": 5025,
+        "shared_exact_urls": 5025
+      }
+    },
+    "population": {
+      "domains": 60223,
+      "rows": 95013
+    },
+    "reserved_domains": 66952
+  },
+  "phiusiil_equivalent_conflicts": {
+    "key_serialization": "Python json.dumps(key) with default arguments, UTF-8",
+    "keys": 43,
+    "quarantine_sha256": [
+      "01d010f73bda9561fdfa13eedaf3bc46cc15c9c71db7b08ba668e842dbc509bc",
+      "03f624447425830eba359eecc25254d5d1c8d3b9d39d81b2c7375ff0c2399662",
+      "1afa3e749f02d55e354ff87d444166eadd6ba43c09892dd601ec108a04c92c09",
+      "1e5a49c3910f37234dd782853a3720d939ab800423e2802fade34e0ef8f099f3",
+      "1f2b2af66fc563e0d05b1d0ad4117577e817ec39c5338674d4ed35a14b084f53",
+      "201617bdbbfaab31011e4cd7ab676a3abfb9e42e9572608cab77e831730acb62",
+      "2226c52799dfafe2b1df69c82cdfa4f7a801b897a7b776ee10d84213c3a7a43c",
+      "24813234d6d20d011e79f4f9acde96689bddfa1fa5208f391fce23fe99a73ac1",
+      "29be6a4cee9c8b35d5913453a53f4b45f6d46fbf2f457a645a4b1196a19adf8b",
+      "2cc602244ade3f8c363293c353f8762b565d64080a4c6eac8959150d8cc06fba",
+      "2e135048cf6556ace326fee2a16245c05b89eebdd87aaf47407742f515bfebe0",
+      "324aa0092894af2e543a1184b5eec9b72a95afca1d0ae89f68e41c269cab8897",
+      "335b586e9feaf868fb2ceef57e98ad1f24c23b13f6c8fc9cfae4438a3c4ae616",
+      "33d91b41b45a03dba3ff03e47be525e9bc05130af3c72df6fc1eecdacd1f150b",
+      "3646b652275f19cf9e012836f67e42fe6477d9a1cd4a36ad70a3ee7469a2aec1",
+      "4037be325a97cba2b67a5dc453435469b8da1eca49ea53c8dacaad69967e582d",
+      "495c19c7c3d9f980be3da456209f99172e6e828b1a082c6d780e44317abe69d7",
+      "4a36c9af63e1c4591fe664b1a7f3d857748d7c2ab4bd653c05e4f8a0eac1a769",
+      "4ccc6c9f00afa8294ea387b1f7a04136207e4bdb2d9c8307e4142b30b2624060",
+      "4d81c86a29b0741b01a8054a92860eff276883ab9db7bcfae62a0349c668492d",
+      "4eda305444b2830deb5be1b47ebe7c67bb2c57b3feb6fb24f5da04ea02e62dcb",
+      "567b1efef3239e26571de331cfb4206118d3963870fcd7f3571c355879239752",
+      "56bc3f585746bf5a414631eba7ddb39810ea855e2a3be3b7b3387a179387f49a",
+      "636a97cf43d7aed894a3729023578670019fd5f36243ad8ffa41fd31ca091cd1",
+      "63eea804b8186a7172199835c5ebb3af2ed6f53ba6a959d22a071deab3e5d589",
+      "67de4dd1f0197f41c731e9f77e3068e6ca375f47e056a5ac3c79dd5b01de528e",
+      "700fdd3ddcf685023718f6f7d78707fa69c7c2120fe08e489fb02b7b2c4d98f4",
+      "7f3274f699cbe316d99aba42f75f493d0cde1c77685550b6f656de8dccd2d432",
+      "82e9cd0e825c72ea6f00c4a8ad5f4a356a7a9c5cb4f9fbdcf5189fb362152398",
+      "83c76dbc5501354d5a802e47cf743fd62186e3e914a47ecb5f5ba3c08678ee1b",
+      "898768baea1f9f212e0d6cef89b74134cd4465fd0103ecfd37ff38a2c0ed1be8",
+      "8d5a0cbffdaf8a3183b75caa2989c3f65896d7ca56a29aa232ddcbb6e89c59b3",
+      "93430152953821dad02fd1a7c1172c8c8b8f0a10908fd4f9d7a329a399bd7cc0",
+      "9b5aca1e02b8d9a2e87abfe86b6be9a67af404607ba72332e411d23cd4c0a3d5",
+      "9b9f29786978dfab63ba285da47f2f3ec7c63ae18e21a762816f06d0b68891c5",
+      "9bcc2d8a016f3b21941ec2ac41ab674091847201f5643195355c8480fff9da59",
+      "a2508f7c4c588d934c6c1c1fd05e35ad0aee7e5e95764efb2950d22ee297119e",
+      "af8dd55c84ee74c41e771f823188bcbed293e700f6d349106a656e2388b20a95",
+      "b57b1ac7d0e568cc265784d335841a6d33ff6ea823bd7ff8630c6fd5d5b7b17c",
+      "c3cec51c2a0bd6622790dad10bf8cb36972e0bd084fad11f9bd9259b4633c1ff",
+      "d46d0c054e6b56696b5c3d5f7155c5fe231b40b18d8fb09c823bc644929fc8e8",
+      "d77b815a6ef1ab215e16716115b75750c7149eb0172db6561e5e89b043be95ba",
+      "e40f31245eda59fd024f059ed1bf724ba318c1e6726002e71ed052801dcb63e6"
+    ],
+    "source_label_signatures": {
+      "test:0 | test:1": 9,
+      "train:0 | train:1": 24,
+      "validation:0 | validation:1": 10
+    }
+  },
+  "policy": "Exclude unresolved keys from future development and evaluation. Existing splits and model are preserved.",
+  "pooled_exact_conflicts": {
+    "key_serialization": "Python json.dumps(key) with default arguments, UTF-8",
+    "keys": 55,
+    "quarantine_sha256": [
+      "003afb0e6992e434483f3e303615ae9b3286b5b7c27effda801ee5589abc9809",
+      "028fdbd357b4123241ac82cee97f0a407806701906dbff4137e559d3f3894f90",
+      "054584d6492df236a55bd99237a8496a5eb760175dda20a509fd6d20818b1f17",
+      "0b9b1eb6c86a12324743048d98203cee246c47b1a8c7d51a8b9ae0ba84775d6d",
+      "14712c41441c099d37526fa4a7cf0d460eae2a8ee0b74ae12e7e24cb77d4241c",
+      "20a4456568fb5a3972d68e03a5ec767a89c0320ce9ba53b3b32e3b438bfa691d",
+      "2aa96c0cf6616c0ed6a9339e19f5fc070387da725ed46bf2cf49c3b0b8c37357",
+      "308dce7952a1e7b5228eca4693545850718282e98a2fda7e609a55129b9008a9",
+      "31ed50fd6025771ab1217192c6ac6d16c55f95b65e7d4db390f2724bc691dcdb",
+      "3791b1af392e3a8a11382c4ff6fac8d6e515331f79afa141f3695453135b44a5",
+      "37eda2afd4c1de1a102e12b31ba7a16b7534a604a8c13b6aa0f04242f9b46cc1",
+      "39958c0152c294058ee8e4a8f654fd4e6d188bef008becba85096dd45f97bdc6",
+      "3ca983b205e60c58c97b56930cc3c0ebdabb4e415ee09247df0167ae661f2e80",
+      "452f5e2ba3ce0136eb55971d1302c14d4afa94aa5c3ea5a0bc60303774cfb76e",
+      "47d7b2e7d4c58ebe855f2734bb0991d09cee5fb51bddfaaf07a58e191a98bdbc",
+      "48a9f14a97e9c353a34ffe8897f888d538e0aa292f21a566a7ee308b27fa8742",
+      "4d24fc08d5aa5d5dfb6a0d8daaa92ecd5bb8491397080c6f795490df5beef84a",
+      "4d616ffe25069a7d61f6d7003e57c749916f71950f4ccb0a534805c3b8cc8781",
+      "4d6679f66a76b04728871adb3bc3df889e62b56dfe807ff9826bb31b00434c20",
+      "50a81aaee8d7dd3c71cb5dd1d322c1d68b4dc84b6b7a38955a87f5fd634914f5",
+      "5dad7b300e174a7e90f9119fcb811ea55a2619b687125f2d291263e216104091",
+      "6cff3a0d30f608ff020dd4d5f9d50291eea18e0ed5f179a095fd08cf26453424",
+      "71ac81c0556c87ec0de1be383baa3ca6b3f4eba119cfa09b40eaab07edd65e4c",
+      "7c7118cea449584860ad7b32f290c520a5e3898174a6796d45f579112888b54e",
+      "80754fd9e53a7613fea9215c1f3c71f38b174760fd3e24622120cb8191540102",
+      "82d91613e9fd4d3f4cb301c585755f8c58c9437c89917dd5f95e3d92e58571c0",
+      "8b460a6e323e77fbf92042e8d49c61a8201ef415616053062fb989e5b71eb678",
+      "8d95b054392c14a139aed1c9bc97419a367962df14c2b3e95e21cf49adecf0dd",
+      "952e59e1a389b2af011e30c32d53ab829b8f72ab9085df3d14e1392f729afba7",
+      "95706eb1e4b63225b210e07dc35558979ab063d8189d0f8e677e568f5cd737b9",
+      "ad403a1271013d382ece8a3345cd4bc003e9a4d5b3ffb2211a50ca4ece53c7c8",
+      "afadf96258e3962922d18aeed0e6326f4ba9c02cd63372c270767f8222c5f41b",
+      "b199f79c8dca5daed210fb8bd09871a5282e2f742fa4d93f54e6c44fc1488007",
+      "b8028f2cef165b20e97697165e34574a1746b8685c88c881004afdb70c6e69fa",
+      "b812c0f236ad900b35e27b73f7e50a3f8655359a972488015484c29b49785b62",
+      "b87d1ac3f3d55d3aedd1ac5d1fbf57431aa1ec1a9c7cbd89ca09972e6359ec00",
+      "be8365aa41e999e9655024b3660dd7a3e96d6889ee3e34cdcda881e96936c277",
+      "bf74d79bae3e50201ba3e3f8914e312ee398f19abcc7007640635218dc87f365",
+      "c0c27f77997eb93fa9fb356051145169a9c7610ad73383276ef3ee2a9abbad52",
+      "c582c113314f05a1e44737d0872a30c60e675ea85fe777c98dec90d32642f7eb",
+      "c96a4611d5593c1caf36fb1811f46b7320a1a689766e5bd503304cc5c3c91885",
+      "cb20657b533d85b2746400967891d9372603f81e918ebdfa17bc75e27dc94015",
+      "cf3edc87df89675b582268fe637c4e4bb368f3a9a67dd791b5f5b47584e9afdc",
+      "d926641d86b096ec1e575d66de8ede45f85e8700645ae232cfcc2f6b7913267e",
+      "dadfdf5ac7b33a4f23e93e08ced4b78e944f89389dd15a0d6a52cd0bf469469e",
+      "ddbefaef720efcd15741694b71cd41ffcea7a71335ad2f406707675f8291440e",
+      "e1bdb91fbc3d4e457abe71c215e99abc52a1d16dd2cb97138b1bfae9bde61331",
+      "e1c35f1bc89d571edd5908f31a8ed9e874a938d6bc697e6e1dbb823cddcad451",
+      "e335113dee5ea7be1a9631bbaa2b94418158ca6df7dd1f8342ba8c942f66da8d",
+      "ea6737fd3ab8f976f6091e059ee6c732289dc66eefe2e252510c70b1808dafd3",
+      "f441dc4444ee096846159688a0ce8485fca22e535ea7ad17a6f6ee4906812ac6",
+      "f44c76c1b0ead6f385de76aa2748b7dcb1d5ced77256b3266aca19a02f80dd0b",
+      "f68caaef5382c9c2431d711945f4e1c4c9f2654582c42ceb58c335f95ee1d335",
+      "f80928d96e81241964d649ea9e0f6eafd9b658f462881c0bf8160d0bf4ead008",
+      "fe0b1ced5958634f13699d8d990963d186e3d420b17a26c9c7cb771d3bb1341f"
+    ],
+    "source_label_signatures": {
+      "akamai_luda[benign]:benign | ebbu2017[1]:phishing": 52,
+      "akamai_luda[benign]:benign | ebbu2017[1]:phishing | hannousse_yahiouche[phishing]:phishing": 1,
+      "akamai_luda[benign]:benign | hannousse_yahiouche[phishing]:phishing": 1,
+      "dated_phishtank[yes]:phishing | phishtank_common_crawl[1]:phishing | public_apis[curated]:benign": 1
+    }
+  }
+}
