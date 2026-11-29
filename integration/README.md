@@ -32,3 +32,6 @@ For the scanner's complete engine and APK acceptance, use its existing
 `scanner/docker/verify_runtime.py` with the pinned database snapshots and a
 controlled APK in the private scanner environment. A `partial` response is
 useful diagnostic evidence, but is not a complete scanner acceptance.
+
+The final-system recording sequence and its current limitations are in
+`integration/FINAL_DEMO.md`.
