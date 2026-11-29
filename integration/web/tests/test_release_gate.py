@@ -7,7 +7,7 @@ from integration.release_gate import no_regression
 
 def report(tp=90, fp=5, fn=10, tn=95):
     return {
-        "precision": tp / (tp + fp),
+        "precision": tp / (tp + fp) if tp + fp else None,
         "recall": tp / (tp + fn),
         "f1": 2 * tp / (2 * tp + fp + fn),
         "false_positive_rate": fp / (tn + fp),
@@ -32,6 +32,13 @@ class ReleaseGateTests(unittest.TestCase):
         ):
             with self.subTest(candidate=candidate), self.assertRaises(ValueError):
                 no_regression(candidate, report())
+
+    def test_undefined_champion_precision_does_not_crash(self):
+        champion = report(tp=0, fp=0, fn=10, tn=90)
+        challenger = report(tp=2, fp=0, fn=8, tn=90)
+        no_regression(challenger, champion)
+        with self.assertRaisesRegex(ValueError, "false-positive rate"):
+            no_regression(report(tp=2, fp=1, fn=8, tn=89), champion)
 
 
 if __name__ == "__main__":

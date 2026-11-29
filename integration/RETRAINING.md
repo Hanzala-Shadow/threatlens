@@ -72,6 +72,12 @@ private output directory each time. Do not describe this as a live HTTP alert,
 new independent acceptance, production promotion, or evidence of model
 quality. The real path above remains gated on reviewed, independent data.
 
+On 29 November 2026, the private EC2 rehearsal emitted a message-size drift
+alert (PSI 20.19), completed the fixed comparison, and returned
+`champion_retained`. The synthetic comparison gate passed, but the rehearsal
+still wrote no candidate model artifact and made no registry or serving change.
+Only aggregate JSON reports remain in the private output directory.
+
 MLflow logging and registry promotion for a future genuine batch still need
 their trusted execution and approval path. The pull-request fixed-data gate
 also remains fail-closed until a trusted private evaluation can attest to its

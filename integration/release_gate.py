@@ -15,6 +15,8 @@ MODEL = Path(__file__).resolve().parents[1] / "message/reports/repair-0.12.0-mod
 
 def no_regression(actual, baseline):
     for name in ("precision", "recall", "f1"):
+        if baseline[name] is None:
+            continue
         if actual[name] is None or actual[name] + 1e-12 < baseline[name]:
             raise ValueError(f"{name} below frozen champion")
     if actual["false_positive_rate"] > baseline["false_positive_rate"] + 1e-12:
@@ -90,7 +92,11 @@ def evaluate(model_dir, data_dir):
         "threshold": threshold,
         "test": result,
         "test_channels": channels,
-        "comparison": "candidate dominates frozen champion on precision, recall, F1 and FPR",
+        "comparison": (
+            "frozen champion reproduced and meets fixed benchmark"
+            if candidate.manifest["model_sha256"] == frozen_model["model_sha256"]
+            else "candidate meets no-regression gate on fixed benchmark"
+        ),
     }
 
 
