@@ -119,18 +119,15 @@ class GatewayTests(unittest.TestCase):
                 urlopen(request, timeout=5)
             self.assertEqual(rejected.exception.code, 403)
 
-    def test_public_scan_quota_and_concurrency(self):
-        slots = [self.server.admit("192.0.2.4", True)]
+    def test_no_request_quota_and_concurrency(self):
+        slots = [self.server.admit(True)]
         with self.assertRaises(GatewayError) as busy:
-            self.server.admit("192.0.2.5", True)
+            self.server.admit(True)
         self.assertEqual(busy.exception.status, 503)
         slots.pop().release()
-        for _ in range(3):
-            slot = self.server.admit("192.0.2.4", True)
-            slot.release()
-        with self.assertRaises(GatewayError) as limited:
-            self.server.admit("192.0.2.4", True)
-        self.assertEqual(limited.exception.status, 429)
+        for _ in range(31):
+            self.server.admit(True).release()
+            self.server.admit(False).release()
 
 
 class GitHubLinkTests(unittest.TestCase):

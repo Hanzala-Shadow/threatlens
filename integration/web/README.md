@@ -17,11 +17,10 @@ Uploads use generated job and artifact IDs. The gateway deletes the staged
 copy before returning the response. GitHub input accepts only `https://github.com`
 repository roots or commit links; it cannot fetch private repositories or
 arbitrary remote addresses. Scanner archives remain subject to the existing
-entry-count, path, extraction-size, and request-time limits. The public demo
-accepts at most four scans and thirty other analyses per client per hour,
-twenty-four scans globally per hour, one concurrent scan, and four concurrent
-message or URL analyses. These are resource limits for a small demo instance,
-not user authentication.
+entry-count, path, extraction-size, and request-time limits. There is no
+hourly request quota. The small demo instance accepts one concurrent scan and
+four concurrent message or URL analyses; an additional simultaneous request
+receives a temporary busy response.
 
 On the EC2 host, place this directory under
 `/home/ubuntu/threatlens-runtime/integration/web`, then run:

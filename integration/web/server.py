@@ -243,38 +243,15 @@ class Gateway(ThreadingHTTPServer):
         self.jobs_root.mkdir(parents=True, exist_ok=True)
         self.light_slots = threading.BoundedSemaphore(4)
         self.scan_slots = threading.BoundedSemaphore(1)
-        self.limit_lock = threading.Lock()
-        self.usage = {}
         self.monitor = monitor or Monitor()
         super().__init__(address, GatewayHandler)
 
-    def admit(self, client, scan):
-        """Bound public demo work per client and avoid parallel expensive scans."""
-        now = time.monotonic()
-        with self.limit_lock:
-            if len(self.usage) > 4096:
-                self.usage = {
-                    key: value for key, value in self.usage.items() if now - value[0] < 3600
-                }
-            key = (client, scan)
-            started, count = self.usage.get(key, (now, 0))
-            if now - started >= 3600:
-                started, count = now, 0
-            if count >= (4 if scan else 30):
-                raise GatewayError("Demo request limit reached. Try again in an hour.", 429)
-            if scan:
-                global_started, global_count = self.usage.get(("*", True), (now, 0))
-                if now - global_started >= 3600:
-                    global_started, global_count = now, 0
-                if global_count >= 24:
-                    raise GatewayError("Scanner demo capacity reached. Try later.", 429)
-            slot = self.scan_slots if scan else self.light_slots
-            if not slot.acquire(blocking=False):
-                raise GatewayError("All demo workers are busy. Try again shortly.", 503)
-            self.usage[key] = (started, count + 1)
-            if scan:
-                self.usage[("*", True)] = (global_started, global_count + 1)
-            return slot
+    def admit(self, scan):
+        """Keep concurrent work within the demo host's capacity."""
+        slot = self.scan_slots if scan else self.light_slots
+        if not slot.acquire(blocking=False):
+            raise GatewayError("All demo workers are busy. Try again shortly.", 503)
+        return slot
 
 
 class GatewayHandler(BaseHTTPRequestHandler):
@@ -329,15 +306,6 @@ class GatewayHandler(BaseHTTPRequestHandler):
             and not parsed.query
             and not parsed.fragment
         )
-
-    def client_ip(self):
-        # Only the loopback reverse proxy may supply this header. Caddy overwrites
-        # it with the actual remote address before forwarding the request.
-        if self.client_address[0] in ("127.0.0.1", "::1"):
-            forwarded = self.headers.get("X-Forwarded-For", "")
-            if forwarded and len(forwarded) <= 64 and "," not in forwarded:
-                return forwarded
-        return self.client_address[0]
 
     def json_input(self, limit=512 * 1024):
         if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
@@ -454,7 +422,7 @@ class GatewayHandler(BaseHTTPRequestHandler):
             scan = route.path in ("/api/upload", "/api/repository")
             if route.path not in ("/api/message", "/api/url", "/api/upload", "/api/repository"):
                 raise GatewayError("API route not found.", 404)
-            slot = self.server.admit(self.client_ip(), scan)
+            slot = self.server.admit(scan)
             if route.path == "/api/message" and not route.query:
                 data = self.json_input()
                 text = data.get("text")

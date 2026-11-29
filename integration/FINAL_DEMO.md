@@ -31,9 +31,7 @@ python3 -m integration.live_drift_drill \
   --count 25 --text-bytes 40
 ```
 
-On the demo computer, send 25 through public HTTPS. These must be two ordinary
-client addresses; do not spoof forwarding headers or bypass the gateway's
-30-per-client hourly limit:
+On the demo computer, send 25 through public HTTPS:
 
 ```sh
 cd /home/hanzala/ThreatLens-runtime

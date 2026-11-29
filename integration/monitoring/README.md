@@ -66,11 +66,9 @@ folder. No model or threshold changed. The staging instance was stopped again
 to save credits.
 
 To repeat this bounded live drill while the instance is running, use
-`integration/live_drift_drill.py` from two ordinary client addresses. The
-gateway permits 30 analysis requests per client per hour, so send at most 25
-from each address and avoid other demo traffic in that hour. For example, run
-25 against `http://127.0.0.1:8080/api/message` on EC2 and 25 against the public
-`https://13-211-83-120.sslip.io/api/message` from a separate client. The script
+`integration/live_drift_drill.py`. Run 25 against
+`http://127.0.0.1:8080/api/message` on EC2 and 25 against the public
+`https://13-211-83-120.sslip.io/api/message` from a demo computer. The script
 rejects non-fictional text and more than 25 requests per invocation. Inspect
 `/internal/metrics` and `http://127.0.0.1:9090/alerts` through the SSH tunnel.
 This verifies the alert path, not reduced model accuracy. The separate
