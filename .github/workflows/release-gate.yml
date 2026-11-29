@@ -18,8 +18,8 @@ jobs:
           cache: pip
           cache-dependency-path: message/requirements-dev.lock
       - run: python -m pip install -r message/requirements-dev.lock
-      - run: ruff check integration/web integration/release_gate.py integration/pull_release_benchmark.py integration/retrain_message.py
-      - run: ruff format --check integration/web integration/release_gate.py integration/pull_release_benchmark.py integration/retrain_message.py
+      - run: ruff check integration/web integration/release_gate.py integration/pull_release_benchmark.py integration/retrain_message.py integration/demo_drift_response.py
+      - run: ruff format --check integration/web integration/release_gate.py integration/pull_release_benchmark.py integration/retrain_message.py integration/demo_drift_response.py
       - run: python -m pytest message/tests integration/web/tests
       - run: python -m contracts.export && git diff --exit-code -- contracts/
 

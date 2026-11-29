@@ -40,11 +40,39 @@ new batch holdout. Both comparisons must be non-regressing. A failed comparison
 writes only an aggregate rollback report; a passing comparison writes an
 eligible challenger artifact, still marked pending further evaluation.
 
-The current host has only inference artifacts, not the private training
-snapshot or a newly labelled batch. No real retraining run, registry entry,
-promotion, or rollback has occurred. A model must also pass independent
-original-English SMS and email acceptance before a production promotion.
-The retraining step is deliberately separate from the drift alert: unlabeled
-drift alone cannot establish that a challenger is better. MLflow logging,
-registry comparison, approved promotion, and an end-to-end alert-triggered
-run remain to be implemented and demonstrated.
+The stopped staging EC2 host has the private DVC-restored training snapshot;
+the laptop does not. No newly labelled batch exists, so no real retraining,
+registry entry, promotion, or rollback has occurred. A challenger must also
+pass fresh independent original-English SMS and email acceptance before
+production promotion. Unlabelled drift alone cannot establish that a
+challenger is better.
+
+For a demonstration without new data, run the segregated synthetic rehearsal
+on the private EC2 host after starting and warming it:
+
+```sh
+cd /home/ubuntu/threatlens-eval-482ffa1
+source /home/ubuntu/threatlens-eval-venv/bin/activate
+python -m integration.demo_drift_response \
+  --champion-dir artifacts/message-0.12.0 \
+  --data-dir data/coverage-0.12.0 \
+  --baseline /home/ubuntu/threatlens-private/drift-baseline.json \
+  --output /home/ubuntu/threatlens-private/demo-rehearsal-001
+```
+
+The command verifies the reference hashes against the frozen champion,
+simulates 50 requests through the gateway's `Monitor`, and requires a drift
+alert. That alert triggers one fixed-parameter retraining attempt on 160
+fictional, visibly labelled SMS/email examples. It compares aggregate
+challenger and champion metrics on the frozen internal test and the synthetic
+holdout. The output contains only aggregate reports and a decision to retain
+the champion; synthetic mode cannot write model weights, change MLflow, or
+update the running service. The temporary fictional CSV is deleted. Use a new
+private output directory each time. Do not describe this as a live HTTP alert,
+new independent acceptance, production promotion, or evidence of model
+quality. The real path above remains gated on reviewed, independent data.
+
+MLflow logging and registry promotion for a future genuine batch still need
+their trusted execution and approval path. The pull-request fixed-data gate
+also remains fail-closed until a trusted private evaluation can attest to its
+result without exposing DVC credentials to pull-request code.

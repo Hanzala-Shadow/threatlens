@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from integration.retrain_message import FIELDS, split_batch
+from integration.retrain_message import FIELDS, split_batch, validate_batch_manifest
 
 
 class RetrainBatchTests(unittest.TestCase):
@@ -45,6 +45,24 @@ class RetrainBatchTests(unittest.TestCase):
             split_batch(self.path, set(), {"group-1"})
         with self.assertRaisesRegex(ValueError, "ID"):
             split_batch(self.path, {"new-1"}, set())
+
+    def test_demo_manifest_cannot_claim_independent_review(self):
+        manifest = {
+            "schema_version": 1,
+            "batch_sha256": "expected",
+            "source_description": "Fictional examples",
+            "collected_at_utc": "2026-11-29T00:00:00Z",
+            "source_role": "synthetic_demo",
+            "synthetic_demo": True,
+            "independent_of_frozen_test": False,
+            "labels_human_reviewed": False,
+        }
+        validate_batch_manifest(manifest, "expected", demo_only=True)
+        with self.assertRaises(ValueError):
+            validate_batch_manifest(manifest, "expected")
+        manifest["independent_of_frozen_test"] = True
+        with self.assertRaises(ValueError):
+            validate_batch_manifest(manifest, "expected", demo_only=True)
 
 
 if __name__ == "__main__":

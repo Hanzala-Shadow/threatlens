@@ -19,6 +19,31 @@ FIELDS = ["message_id", "text", "label", "source", "group_id"]
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def validate_batch_manifest(manifest, batch_sha, demo_only=False):
+    common = (
+        manifest.get("schema_version") == 1
+        and manifest.get("batch_sha256") == batch_sha
+        and bool(manifest.get("source_description"))
+        and bool(manifest.get("collected_at_utc"))
+    )
+    if demo_only:
+        valid_role = (
+            manifest.get("source_role") == "synthetic_demo"
+            and manifest.get("synthetic_demo") is True
+            and manifest.get("independent_of_frozen_test") is False
+            and manifest.get("labels_human_reviewed") is False
+        )
+    else:
+        valid_role = (
+            manifest.get("source_role") == "new_labeled_drift_batch"
+            and manifest.get("independent_of_frozen_test") is True
+            and manifest.get("labels_human_reviewed") is True
+            and manifest.get("synthetic_demo") is not True
+        )
+    if not (common and valid_role):
+        raise ValueError("New batch provenance and label review are incomplete")
+
+
 def split_batch(path, existing_ids, existing_groups):
     """Validate and make a deterministic whole-group 80/20 simulation split."""
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
@@ -61,7 +86,7 @@ def score_report(model, rows, threshold):
     return metrics([int(row["label"]) for row in rows], scores, threshold)
 
 
-def run(champion_dir, data_dir, batch_path, batch_manifest_path, output):
+def run(champion_dir, data_dir, batch_path, batch_manifest_path, output, demo_only=False):
     import joblib
     import sklearn
     from sklearn.linear_model import LogisticRegression
@@ -85,16 +110,7 @@ def run(champion_dir, data_dir, batch_path, batch_manifest_path, output):
         raise ValueError("The configured champion differs from selected 0.12.0")
     batch_sha = sha256(batch_path)
     batch_manifest = json.loads(Path(batch_manifest_path).read_text())
-    if (
-        batch_manifest.get("schema_version") != 1
-        or batch_manifest.get("batch_sha256") != batch_sha
-        or batch_manifest.get("source_role") != "new_labeled_drift_batch"
-        or batch_manifest.get("independent_of_frozen_test") is not True
-        or batch_manifest.get("labels_human_reviewed") is not True
-        or not batch_manifest.get("source_description")
-        or not batch_manifest.get("collected_at_utc")
-    ):
-        raise ValueError("New batch provenance and label review are incomplete")
+    validate_batch_manifest(batch_manifest, batch_sha, demo_only=demo_only)
     base = Path(data_dir)
     original_train = read_csv(base / "splits/train.csv")
     original_test = read_csv(base / "splits/test.csv")
@@ -102,6 +118,13 @@ def run(champion_dir, data_dir, batch_path, batch_manifest_path, output):
     fresh_train, fresh_holdout = split_batch(
         batch_path, {row["message_id"] for row in processed}, {row["group_id"] for row in processed}
     )
+    synthetic_rows = [
+        row["source"].endswith("_synthetic_demo") for row in (*fresh_train, *fresh_holdout)
+    ]
+    if demo_only and not all(synthetic_rows):
+        raise ValueError("Synthetic demo cannot include real-source rows")
+    if not demo_only and any(synthetic_rows):
+        raise ValueError("Real retraining cannot include synthetic demo rows")
     lineage = {
         "schema_version": 1,
         "base_dataset_sha256": frozen["dataset_sha256"],
@@ -166,8 +189,19 @@ def run(champion_dir, data_dir, batch_path, batch_manifest_path, output):
     except ValueError as exc:
         accepted, reason = False, str(exc)
     report = {
-        "status": "eligible_challenger" if accepted else "rejected_champion_retained",
-        "reason": reason,
+        "status": (
+            "demo_champion_retained"
+            if demo_only
+            else "eligible_challenger"
+            if accepted
+            else "rejected_champion_retained"
+        ),
+        "reason": (
+            "Synthetic demo data cannot establish production promotion" if demo_only else reason
+        ),
+        "demo_only": demo_only,
+        "quality_gate_passed": accepted,
+        "quality_gate_reason": reason,
         "champion_model_sha256": frozen["model_sha256"],
         "batch_sha256": batch_sha,
         "batch_training_rows": len(fresh_train),
@@ -180,15 +214,16 @@ def run(champion_dir, data_dir, batch_path, batch_manifest_path, output):
         "new_holdout_champion": new_champion,
         "new_holdout_challenger": new_candidate,
         "notes": (
-            "Simulation comparison only; new batch provenance and independent "
-            "acceptance require review."
+            "Synthetic rehearsal only; no model artifact or registry change is allowed."
+            if demo_only
+            else "New batch provenance and independent acceptance require review."
         ),
     }
     output.mkdir(parents=True)
     output.chmod(0o700)
     (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     (output / "split-lineage.json").write_bytes(lineage_bytes)
-    if accepted:
+    if accepted and not demo_only:
         artifact = output / "candidate"
         artifact.mkdir(mode=0o700)
         (artifact / "split-lineage.json").write_bytes(lineage_bytes)

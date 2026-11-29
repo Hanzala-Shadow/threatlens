@@ -27,9 +27,10 @@ Then open `http://127.0.0.1:9090/alerts`. The rules cover gateway 5xx rate,
 p95 latency, and input/prediction distribution drift. Alert state is visible
 locally in Prometheus; no external notification destination is configured.
 
-Drift alerts require an explicit frozen reference. In an authorized private
-environment containing the selected 0.12.0 model and the complete DVC-restored
-`data/coverage-0.12.0` snapshot, run:
+Drift alerts require an explicit frozen reference. The staging EC2 host has
+one for message traffic, built from the selected 0.12.0 model and DVC-restored
+`data/coverage-0.12.0` validation role. To rebuild it in another authorized
+private environment, run:
 
 ```sh
 python -m integration.web.build_drift_baseline \
@@ -40,12 +41,12 @@ python -m integration.web.build_drift_baseline \
 
 The builder verifies the dataset and split manifest, scores the previously
 frozen validation role, and writes only aggregate bin counts with mode 0600.
-It does not change the classifier or threshold. To enable alerts, add
+It does not change the classifier or threshold. Staging enables the baseline
+through `threatlens-web.service.d/drift-baseline.conf`. On a new host, add
 `--drift-baseline /home/ubuntu/threatlens-private/drift-baseline.json` to the
-web service's `ExecStart`, then restart the service. Until that file exists,
-metrics work but drift gauges and alerts remain absent. The current builder
-provides a message reference only; URL and scan inputs need their own reviewed
-reference before those route-level drift alerts are valid.
+web service's `ExecStart`, then restart it. The current builder provides a
+message reference only; URL and scan inputs need their own reviewed reference
+before those route-level drift alerts are valid.
 
 The drift statistic is population stability index over the latest 50 requests,
 with an alert threshold of 0.2 and no labels. This detects distribution shift,
@@ -56,6 +57,8 @@ On 29 November 2026 the staging EC2 host ran Prometheus 3.16.0 with its gateway
 target `up`. A controlled message request appeared in the Prometheus request
 counter, and the three rules loaded. The public HTTPS `/internal/metrics` route
 returned 404 after the updated Caddyfile was installed; the loopback route
-continued to serve metrics. The drift rule is inactive until an aggregate
-reference from the frozen validation data is installed. No alert or retraining
-event is claimed by this smoke test.
+continued to serve metrics. The message reference was installed later on 29
+November; a local scrape showed the gateway target `up`. The staging instance
+is currently stopped to save credits. No live HTTP drift alert or production
+retraining is claimed. `integration/demo_drift_response.py` provides a
+separate synthetic rehearsal; see `integration/RETRAINING.md`.
