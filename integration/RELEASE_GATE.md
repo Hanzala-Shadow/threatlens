@@ -20,6 +20,12 @@ available to run in controlled private compute, with credentials confined to
 that environment. Never use `pull_request_target` to execute candidate code
 with private credentials.
 
+Install `integration/requirements-private-eval.txt` in an isolated private
+environment before running the pull. It pins DVC and `pathspec==0.12.1`;
+PathSpec 1.x removed an internal symbol still imported by this DVC release.
+The DagsHub token is used as both S3 access key and secret, and should be
+supplied only to the private process, not written to tracked configuration.
+
 The candidate directory is currently `artifacts/message-0.12.0`. A new message
 version needs its own DVC pointer and an explicit workflow update to pull and
 score it. A derived challenger carries its separate batch and split lineage;
