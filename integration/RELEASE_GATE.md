@@ -30,6 +30,11 @@ not be used to select model parameters or thresholds. The URL C.8 model does
 not yet have a private PR evaluation gate; do not describe this workflow as
 covering both classifiers or as proof of external English acceptance.
 
-No workflow run is claimed by this document. The GitHub workflow becomes
-testable only after these local changes are published and private evaluation
-credentials are configured.
+On 29 November 2026, draft PR #4 ran the new workflow. The unit, scanner, and
+URL jobs passed. The `frozen-message-eval` job failed closed because the
+`private-eval` environment has no read-only DVC secrets. The `main` branch
+requires all four jobs with up-to-date status checks, including administrator
+pushes. No merge or deployment is permitted while the private evaluation job
+is failing. The existing message-service workflow is scoped to the message
+runtime and message tests because repository-wide research scripts contain
+pre-existing lint debt.

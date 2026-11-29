@@ -189,3 +189,20 @@ scoring, `.eml` and PNG screenshot uploads, an APK upload, and a public GitHub
 repository link were exercised through the gateway. The GitHub fixture returned `partial`
 because two checks were skipped; its result includes per-check coverage.
 The temporary jobs directory was empty after the upload and repository runs.
+
+## Start/stop and monitoring verification, 29 November 2026
+
+The existing Sydney instance started with its Elastic IP unchanged. The six
+classifier/scanner containers recovered through their restart policies, and
+the host web and Caddy services were active. All three private service health
+checks passed. The public HTTPS page and gateway health endpoint returned 200,
+and one controlled message request returned `ok`.
+
+Prometheus 3.16.0 is installed as a seventh, loopback-only container with a
+150 MB data cap. Its gateway scrape target was `up`, the controlled request
+appeared in its counter, and the three alert rules loaded. After the updated
+Caddyfile was installed, public `/internal/metrics` returned 404 while the
+loopback metrics endpoint remained available. Drift alerts still need a frozen
+aggregate reference; this check did not produce a drift alert or retrain a
+model. See [monitoring](../monitoring/README.md). When the instance is stopped,
+the public URL remains stable but is unavailable until the next warm-up.

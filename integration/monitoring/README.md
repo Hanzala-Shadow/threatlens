@@ -51,3 +51,11 @@ The drift statistic is population stability index over the latest 50 requests,
 with an alert threshold of 0.2 and no labels. This detects distribution shift,
 not reduced accuracy. A drift alert should initiate review of new labeled data;
 it must never auto-promote a model on its own.
+
+On 29 November 2026 the staging EC2 host ran Prometheus 3.16.0 with its gateway
+target `up`. A controlled message request appeared in the Prometheus request
+counter, and the three rules loaded. The public HTTPS `/internal/metrics` route
+returned 404 after the updated Caddyfile was installed; the loopback route
+continued to serve metrics. The drift rule is inactive until an aggregate
+reference from the frozen validation data is installed. No alert or retraining
+event is claimed by this smoke test.
