@@ -11,27 +11,47 @@ from integration.web.explanations import describe
 def scan_answer(findings=None, checks=None):
     return {
         "kind": "scan",
-        "scan": {"status": "partial", "result": {
-            "kind": "repo_zip", "findings": findings or [],
-            "checks": checks or [{"tool": "semgrep", "status": "ok"}],
-        }},
+        "scan": {
+            "status": "partial",
+            "result": {
+                "kind": "repo_zip",
+                "findings": findings or [],
+                "checks": checks or [{"tool": "semgrep", "status": "ok"}],
+            },
+        },
         "repository": {"name": "private/example", "commit": "a" * 40},
     }
 
 
 def finding(source="gitleaks", rule="threatlens-generic-api-key"):
     return {
-        "id": "scan-1", "source": source, "rule_id": rule,
-        "title": "Potential hardcoded credential", "severity": "high",
+        "id": "scan-1",
+        "source": source,
+        "rule_id": rule,
+        "title": "Potential hardcoded credential",
+        "severity": "high",
         "evidence": {"kind": "file", "value": "PRIVATE-SECRET-VALUE", "path": "secret.py"},
     }
 
 
 class FakeResponse:
     def __init__(self, summary, ids):
-        self.body = json.dumps({"choices": [{"message": {"content": json.dumps({
-            "summary": summary, "finding_ids": ids,
-        })}}]}).encode()
+        self.body = json.dumps(
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "summary": summary,
+                                    "finding_ids": ids,
+                                }
+                            )
+                        }
+                    }
+                ]
+            }
+        ).encode()
 
     def __enter__(self):
         return self
@@ -55,10 +75,13 @@ class FakeOpener:
 
 class ExplanationTests(unittest.TestCase):
     def test_scanner_findings_and_incomplete_checks_are_explained(self):
-        answer = scan_answer([finding()], [
-            {"tool": "gitleaks", "status": "ok"},
-            {"tool": "semgrep", "status": "timeout"},
-        ])
+        answer = scan_answer(
+            [finding()],
+            [
+                {"tool": "gitleaks", "status": "ok"},
+                {"tool": "semgrep", "status": "timeout"},
+            ],
+        )
         with patch.dict(os.environ, {"THREATLENS_LLM_URL": ""}):
             result = describe(answer)
         self.assertEqual(result["mode"], "evidence")
@@ -75,11 +98,19 @@ class ExplanationTests(unittest.TestCase):
     def test_local_model_receives_only_allowlisted_facts(self):
         captured = []
         response = FakeResponse(
-            "A possible credential is present and needs private verification. Rotate it if the finding is real.",
+            "A possible credential is present and needs private verification. "
+            "Rotate it if the finding is real.",
             ["scan-1"],
         )
-        with patch.dict(os.environ, {"THREATLENS_LLM_URL": "http://127.0.0.1:8014/v1/chat/completions"}), \
-             patch("integration.web.explanations.build_opener", return_value=FakeOpener(response, captured)):
+        with (
+            patch.dict(
+                os.environ, {"THREATLENS_LLM_URL": "http://127.0.0.1:8014/v1/chat/completions"}
+            ),
+            patch(
+                "integration.web.explanations.build_opener",
+                return_value=FakeOpener(response, captured),
+            ),
+        ):
             result = describe(scan_answer([finding()]))
         self.assertEqual(result["mode"], "local_llm")
         payload = json.dumps(captured[0][0])
@@ -89,8 +120,14 @@ class ExplanationTests(unittest.TestCase):
 
     def test_unsupported_model_output_keeps_evidence_summary(self):
         response = FakeResponse("Confirmed malicious behavior and safe to delete.", ["wrong-id"])
-        with patch.dict(os.environ, {"THREATLENS_LLM_URL": "http://127.0.0.1:8014/v1/chat/completions"}), \
-             patch("integration.web.explanations.build_opener", return_value=FakeOpener(response, [])):
+        with (
+            patch.dict(
+                os.environ, {"THREATLENS_LLM_URL": "http://127.0.0.1:8014/v1/chat/completions"}
+            ),
+            patch(
+                "integration.web.explanations.build_opener", return_value=FakeOpener(response, [])
+            ),
+        ):
             result = describe(scan_answer([finding()]))
         self.assertEqual(result["mode"], "evidence")
 
@@ -99,32 +136,66 @@ class ExplanationTests(unittest.TestCase):
             "Malware was found and the repository is compromised. Delete the entire project.",
             ["scan-1"],
         )
-        with patch.dict(os.environ, {"THREATLENS_LLM_URL": "http://127.0.0.1:8014/v1/chat/completions"}), \
-             patch("integration.web.explanations.build_opener", return_value=FakeOpener(response, [])):
+        with (
+            patch.dict(
+                os.environ, {"THREATLENS_LLM_URL": "http://127.0.0.1:8014/v1/chat/completions"}
+            ),
+            patch(
+                "integration.web.explanations.build_opener", return_value=FakeOpener(response, [])
+            ),
+        ):
             result = describe(scan_answer([finding()]))
         self.assertEqual(result["mode"], "evidence")
 
     def test_message_and_url_low_risk_limitations(self):
         with patch.dict(os.environ, {"THREATLENS_LLM_URL": ""}):
-            message = describe({"kind": "message", "message": {
-                "status": "ok", "result": {"message_score": {"label": "low_risk"}},
-            }})
-            url = describe({"kind": "url", "url": {
-                "status": "ok", "result": {"label": "low_risk"},
-            }})
+            message = describe(
+                {
+                    "kind": "message",
+                    "message": {
+                        "status": "ok",
+                        "result": {"message_score": {"label": "low_risk"}},
+                    },
+                }
+            )
+            url = describe(
+                {
+                    "kind": "url",
+                    "url": {
+                        "status": "ok",
+                        "result": {"label": "low_risk"},
+                    },
+                }
+            )
         self.assertIn("not proof", message["summary"])
         self.assertIn("not visited", url["summary"])
 
     def test_suspicious_message_and_url_have_specific_actions(self):
         with patch.dict(os.environ, {"THREATLENS_LLM_URL": ""}):
-            message = describe({"kind": "message", "message": {
-                "status": "ok", "result": {"message_score": {"label": "suspicious"},
-                    "findings": [{"id": "msg-1", "source": "message_classifier"}]},
-            }})
-            url = describe({"kind": "url", "url": {
-                "status": "ok", "result": {"label": "suspicious",
-                    "findings": [{"id": "url-1", "source": "url_classifier"}]},
-            }})
+            message = describe(
+                {
+                    "kind": "message",
+                    "message": {
+                        "status": "ok",
+                        "result": {
+                            "message_score": {"label": "suspicious"},
+                            "findings": [{"id": "msg-1", "source": "message_classifier"}],
+                        },
+                    },
+                }
+            )
+            url = describe(
+                {
+                    "kind": "url",
+                    "url": {
+                        "status": "ok",
+                        "result": {
+                            "label": "suspicious",
+                            "findings": [{"id": "url-1", "source": "url_classifier"}],
+                        },
+                    },
+                }
+            )
         self.assertIn("sender", message["details"][0]["action"])
         self.assertIn("destination", url["details"][0]["action"])
 

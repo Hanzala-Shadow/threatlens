@@ -22,7 +22,8 @@ _UNSUPPORTED_CLAIM = re.compile(
 
 GUIDANCE = {
     "shell": (
-        "A source rule found code that runs a shell command. That pattern needs a review of where its input comes from.",
+        "A source rule found code that runs a shell command. "
+        "That pattern needs a review of where its input comes from.",
         "Check the cited line and make sure untrusted input cannot control the command.",
     ),
     "eval": (
@@ -34,19 +35,23 @@ GUIDANCE = {
         "Verify the finding privately and rotate the credential if it is real.",
     ),
     "dependency": (
-        "A dependency version matched a published vulnerability advisory; exploitability in this project has not been established.",
+        "A dependency version matched a published vulnerability advisory; "
+        "exploitability in this project has not been established.",
         "Review the advisory and update or otherwise mitigate the affected dependency.",
     ),
     "permission": (
-        "The APK declares an Android permission with a dangerous or unknown protection level. A declaration alone does not prove misuse.",
+        "The APK declares an Android permission with a dangerous or unknown protection level. "
+        "A declaration alone does not prove misuse.",
         "Check whether the app needs this permission and how it uses the capability.",
     ),
     "signature": (
-        "The file matched a ClamAV signature. Confirm the match before treating the file as malicious.",
+        "The file matched a ClamAV signature. "
+        "Confirm the match before treating the file as malicious.",
         "Keep the file isolated and inspect the reported signature.",
     ),
     "message": (
-        "The message classifier found a suspicious text pattern. Its score does not prove the sender's intent.",
+        "The message classifier found a suspicious text pattern. "
+        "Its score does not prove the sender's intent.",
         "Verify the request with the sender using a trusted channel.",
     ),
     "url": (
@@ -93,12 +98,21 @@ def _facts(answer):
             return None
         label = score.get("label")
         if label == "suspicious":
-            summary = "The message model flagged a suspicious pattern. Verify the request with the sender before acting on it."
+            summary = (
+                "The message model flagged a suspicious pattern. "
+                "Verify the request with the sender before acting on it."
+            )
         elif label == "low_risk":
-            summary = "The message score is below the model threshold. This is a screening result, not proof that the message is safe."
+            summary = (
+                "The message score is below the model threshold. "
+                "This is a screening result, not proof that the message is safe."
+            )
         else:
             summary = "The message could not be scored. Review the extracted text and any warnings."
-        note = "Extracted links are scored separately; neither model verifies the sender or visits a website."
+        note = (
+            "Extracted links are scored separately; neither model verifies "
+            "the sender or visits a website."
+        )
     elif kind == "url":
         response = answer.get("url") or {}
         result = response.get("result") or {}
@@ -107,9 +121,15 @@ def _facts(answer):
             return None
         label = result.get("label")
         if label == "suspicious":
-            summary = "The URL model flagged a suspicious address pattern. Verify the destination before opening it."
+            summary = (
+                "The URL model flagged a suspicious address pattern. "
+                "Verify the destination before opening it."
+            )
         else:
-            summary = "The URL score is below the model threshold. The site was not visited, so its content and current behavior remain unknown."
+            summary = (
+                "The URL score is below the model threshold. The site was not visited, "
+                "so its content and current behavior remain unknown."
+            )
         note = "This model examines the URL string, not the live website."
     elif kind == "scan":
         response = answer.get("scan") or {}
@@ -121,12 +141,21 @@ def _facts(answer):
         failed = sum(check.get("status") != "ok" for check in checks if isinstance(check, dict))
         count = len(findings)
         if count:
-            summary = f"The scanner reported {count} finding{'s' if count != 1 else ''} for review. A finding is an indicator, not proof of malicious behavior."
+            summary = (
+                f"The scanner reported {count} finding{'s' if count != 1 else ''} "
+                "for review. A finding is an indicator, not proof of malicious behavior."
+            )
         else:
-            summary = "The completed checks reported no findings. This does not establish that the file or code is safe."
+            summary = (
+                "The completed checks reported no findings. "
+                "This does not establish that the file or code is safe."
+            )
         if failed:
             summary += f" {failed} check{'s' if failed != 1 else ''} did not complete."
-        note = "Scanner findings come from signature, static-code, dependency, secret, or permission checks; no code was executed to establish intent."
+        note = (
+            "Scanner findings come from signature, static-code, dependency, secret, "
+            "or permission checks; no code was executed to establish intent."
+        )
     else:
         return None
 
@@ -153,13 +182,17 @@ def _local_overview(answer, explanation):
         payload = {
             "model": MODEL_NAME,
             "messages": [
-                {"role": "system", "content": (
-                    "You are a security report editor. Write one or two plain-English sentences "
-                    "explaining the supplied findings. Use only the supplied facts. Do not infer "
-                    "malware, exploitation, exfiltration, intent, or safety. Do not mention a path, "
-                    "URL, credential, package, or code snippet. Return a JSON object with keys "
-                    "summary and finding_ids. finding_ids must list every supplied id once."
-                )},
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a security report editor. Write one or two plain-English "
+                        "sentences explaining the supplied findings. Use only the supplied "
+                        "facts. Do not infer malware, exploitation, exfiltration, intent, "
+                        "or safety. Do not mention a path, "
+                        "URL, credential, package, or code snippet. Return a JSON object with keys "
+                        "summary and finding_ids. finding_ids must list every supplied id once."
+                    ),
+                },
                 {"role": "user", "content": json.dumps({"kind": answer["kind"], "facts": facts})},
             ],
             "response_format": {"type": "json_object"},
@@ -167,8 +200,10 @@ def _local_overview(answer, explanation):
             "max_tokens": 125,
         }
         request = Request(
-            endpoint, json.dumps(payload).encode(),
-            {"Content-Type": "application/json"}, method="POST",
+            endpoint,
+            json.dumps(payload).encode(),
+            {"Content-Type": "application/json"},
+            method="POST",
         )
         with build_opener(ProxyHandler({})).open(request, timeout=20) as response:
             raw = response.read(16 * 1024 + 1)
@@ -185,7 +220,16 @@ def _local_overview(answer, explanation):
         if _UNSUPPORTED_CLAIM.search(summary):
             return explanation
         return {**explanation, "mode": "local_llm", "summary": summary.strip(), "model": MODEL_NAME}
-    except (HTTPError, URLError, TimeoutError, ValueError, TypeError, KeyError, IndexError, OSError):
+    except (
+        HTTPError,
+        URLError,
+        TimeoutError,
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        OSError,
+    ):
         return explanation
     finally:
         _LLM_SLOT.release()
