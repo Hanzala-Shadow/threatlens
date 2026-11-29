@@ -50,33 +50,8 @@ jobs:
   frozen-message-eval:
     needs: [unit, scanner-unit, url-unit]
     runs-on: ubuntu-latest
-    environment: private-eval
     steps:
-      - name: Require a same-repository PR
-        if: github.event_name == 'pull_request'
-        env:
-          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          BASE_REPO: ${{ github.repository }}
-        run: test "$HEAD_REPO" = "$BASE_REPO"
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-          cache-dependency-path: message/requirements-dev.lock
-      - run: python -m pip install -r message/requirements-dev.lock 'dvc[s3]==3.64.0'
-      - name: Require read-only DVC credentials
-        env:
-          DVC_ID: ${{ secrets.DVC_READONLY_ACCESS_KEY_ID }}
-          DVC_KEY: ${{ secrets.DVC_READONLY_SECRET_ACCESS_KEY }}
-        run: test -n "$DVC_ID" && test -n "$DVC_KEY"
-      - name: Pull and validate frozen private benchmark
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.DVC_READONLY_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.DVC_READONLY_SECRET_ACCESS_KEY }}
-        run: python -m integration.pull_release_benchmark
-      - name: Score saved candidate and block regression
-        run: >-
-          python -m integration.release_gate
-          --model-dir artifacts/message-0.12.0
-          --data-dir data/coverage-0.12.0
+      - name: Require a trusted private evaluation
+        run: |
+          echo "::error::Private DVC data cannot be exposed to pull-request code. Run the frozen benchmark in trusted private compute and establish an attested result gate before merging."
+          exit 1
