@@ -54,11 +54,26 @@ not reduced accuracy. A drift alert should initiate review of new labeled data;
 it must never auto-promote a model on its own.
 
 On 29 November 2026 the staging EC2 host ran Prometheus 3.16.0 with its gateway
-target `up`. A controlled message request appeared in the Prometheus request
-counter, and the three rules loaded. The public HTTPS `/internal/metrics` route
-returned 404 after the updated Caddyfile was installed; the loopback route
-continued to serve metrics. The message reference was installed later on 29
-November; a local scrape showed the gateway target `up`. The staging instance
-is currently stopped to save credits. No live HTTP drift alert or production
-retraining is claimed. `integration/demo_drift_response.py` provides a
-separate synthetic rehearsal; see `integration/RETRAINING.md`.
+target `up`. The public HTTPS `/internal/metrics` route returned 404; the
+loopback route continued to serve metrics. With the message reference loaded,
+50 clearly fictional 40-byte messages were sent through the live HTTP gateway:
+25 from localhost and 25 through public HTTPS. All 50 returned 200. The
+gateway reported `threatlens_drift_alert` equal to 1 for both message size and
+score; Prometheus showed two `ThreatLensInputOrPredictionDrift` alerts firing
+after the 30-second rule interval. The aggregate evidence and Prometheus
+screenshot are saved outside Git in the local `Downloads/ThreatLens-final-evidence`
+folder. No model or threshold changed. The staging instance was stopped again
+to save credits.
+
+To repeat this bounded live drill while the instance is running, use
+`integration/live_drift_drill.py` from two ordinary client addresses. The
+gateway permits 30 analysis requests per client per hour, so send at most 25
+from each address and avoid other demo traffic in that hour. For example, run
+25 against `http://127.0.0.1:8080/api/message` on EC2 and 25 against the public
+`https://13-211-83-120.sslip.io/api/message` from a separate client. The script
+rejects non-fictional text and more than 25 requests per invocation. Inspect
+`/internal/metrics` and `http://127.0.0.1:9090/alerts` through the SSH tunnel.
+This verifies the alert path, not reduced model accuracy. The separate
+`integration/demo_drift_response.py` exercises a synthetic retraining and
+champion-retention decision; see `integration/RETRAINING.md`. Genuine retraining
+still requires newly labeled, independent data.
